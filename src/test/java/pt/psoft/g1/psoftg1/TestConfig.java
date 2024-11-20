@@ -29,8 +29,8 @@ public class TestConfig {
     public DirectExchange testDirectExchange() {
         return new DirectExchange("testExchange");
     }
-    @Bean
-    public BookEventRabbitmqReceiver mockRabbitmqReceiver() {
-        return Mockito.mock(BookEventRabbitmqReceiver.class);
-    }
+//    @Bean
+//    public BookEventRabbitmqReceiver mockRabbitmqReceiver() {
+//        return Mockito.mock(BookEventRabbitmqReceiver.class);
+//    }
 }
