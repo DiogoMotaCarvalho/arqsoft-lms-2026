@@ -3,10 +3,10 @@ pipeline {
 
     environment {
 
-        MAVEN_HOME = '/opt/homebrew' // (MacOS)
-        //MAVEN_HOME = '/usr/share/maven' // (Ubuntu)
+        //MAVEN_HOME = '/opt/homebrew' // (MacOS)
+        MAVEN_HOME = '/usr/share/maven' // (Ubuntu)
 
-        GIT_REPO_URL = 'https://nunopsilva@bitbucket.org/nunopsilva/lms-books-private.git'  // Your Git repository URL
+        GIT_REPO_URL = 'https://nunopsilva@bitbucket.org/nunopsilva/lms-books.git'  // Your Git repository URL
         GIT_BRANCH = 'master'  // Specify the branch to check out
         CREDENTIALS_ID = 'user_app_password_para_bitbucket'  // Credentials ID for authentication
 
