@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
-import pt.psoft.g1.psoftg1.bookmanagement.api.BookEventRabbitmqReceiver;
+import pt.psoft.g1.psoftg1.bookmanagement.api.BookRabbitmqController;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
 import pt.psoft.g1.psoftg1.shared.model.BookEvents;
 
@@ -62,8 +62,8 @@ public  class RabbitmqClientConfig {
         }
 
         @Bean
-        public BookEventRabbitmqReceiver receiver(BookService bookService, @Qualifier("autoDeleteQueue_Book_Created") Queue autoDeleteQueue_Book_Created) {
-            return new BookEventRabbitmqReceiver(bookService);
+        public BookRabbitmqController receiver(BookService bookService, @Qualifier("autoDeleteQueue_Book_Created") Queue autoDeleteQueue_Book_Created) {
+            return new BookRabbitmqController(bookService);
         }
     }
 }

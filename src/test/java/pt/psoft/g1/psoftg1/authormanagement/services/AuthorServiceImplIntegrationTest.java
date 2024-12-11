@@ -6,11 +6,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import pt.psoft.g1.psoftg1.TestConfig;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
 import pt.psoft.g1.psoftg1.authormanagement.repositories.AuthorRepository;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,11 +24,16 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
  * Adaptations to Junit 5 with ChatGPT
  */
 @ExtendWith(SpringExtension.class)
-//@SpringBootTest
-@Import(TestConfig.class)
-@SpringBootTest(properties = {"spring.profiles.active=test"})
+@SpringBootTest(
+        webEnvironment = SpringBootTest.WebEnvironment.NONE,
+        classes = {TestConfig.class},
+        properties = {
+                "stubrunner.amqp.mockConnection=true",
+                "spring.profiles.active=test"
+        }
+)
+
 public class AuthorServiceImplIntegrationTest {
-    //@Autowired
     @MockBean
     private AuthorService authorService;
     @MockBean

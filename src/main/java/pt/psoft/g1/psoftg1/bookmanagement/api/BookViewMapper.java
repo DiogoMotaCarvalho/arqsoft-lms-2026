@@ -26,14 +26,6 @@ public abstract class BookViewMapper extends MapperInterface {
 
     public abstract List<BookView> toBookView(List<Book> bookList);
 
-    @Mapping(target = "bookView", source = "book")
-    public abstract BookCountView toBookCountView(BookCountDTO bookCountDto);
-
-    public abstract List<BookCountView> toBookCountView(List<BookCountDTO> bookCountDtos);
-
-    public abstract BookAverageLendingDurationView toBookAverageLendingDurationView(Book book,
-            Double averageLendingDuration);
-
     protected List<String> mapAuthors(List<Author> authors) {
         return authors.stream().map(Author::getName).collect(Collectors.toList());
     }
@@ -48,7 +40,7 @@ public abstract class BookViewMapper extends MapperInterface {
 
         List<Map<String, String>> authorLinks = book.getAuthors().stream().map(author -> {
             String authorUri = ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/authors/")
-                    .path(author.getAuthorNumber().toString()).toUriString();
+                    .path(author.getAuthorNumber()+"").toUriString();
             Map<String, String> authorLink = new HashMap<>();
             authorLink.put("href", authorUri);
             return authorLink;
