@@ -1,23 +1,41 @@
-package pt.psoft.g1.psoftg1.bookmanagement.model;
+package model;
 
 import org.junit.jupiter.api.Test;
-import pt.psoft.g1.psoftg1.bookmanagement.model.Description;
+import pt.psoft.g1.psoftg1.bookmanagement.model.Title;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class DescriptionTest {
+class TitleTest {
 
     @Test
-    void ensureDescriptionCanBeNull() {
-        assertDoesNotThrow(() -> new Description(null));
+    void ensureTitleMustNotBeNull() {
+        assertThrows(IllegalArgumentException.class, () -> new Title(null));
+    }
+
+    @Test
+    void ensureTitleMustNotBeBlank() {
+        assertThrows(IllegalArgumentException.class, () -> new Title(""));
+    }
+
+    @Test
+    void ensureTitleCantStartWithWhitespace() {
+        final var title = new Title(" Some title");
+        assertEquals("Some title", title.toString());
+    }
+
+    @Test
+    void ensureTitleCantEndWithWhitespace() {
+        final var title = new Title("Some title ");
+        assertEquals("Some title", title.toString());
     }
 
     /**
      * Text from <a href="https://www.lipsum.com/">Lorem Ipsum</a> generator.
      */
     @Test
-    void ensureDescriptionMustNotBeOversize() {
-        assertThrows(IllegalArgumentException.class, () -> new Description("\n" + "\n"
+    void ensureTitleMustNotBeOversize() {
+        assertThrows(IllegalArgumentException.class, () -> new Title("\n" + "\n"
                 + "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam venenatis semper nisl, eget condimentum felis tempus vitae. Morbi tempus turpis a felis luctus, ut feugiat tortor mattis. Duis gravida nunc sed augue ultricies tempor. Phasellus ultrices in dolor id viverra. Sed vitae odio ut est vestibulum lacinia sed sed neque. Mauris commodo, leo in tincidunt porta, justo mi commodo arcu, non ultricies ipsum dolor a mauris. Pellentesque convallis vulputate nisl, vel commodo felis ornare nec. Aliquam tristique diam dignissim hendrerit auctor. Mauris nec dolor hendrerit, dignissim urna non, pharetra quam. Sed diam est, convallis nec efficitur eu, sollicitudin ac nibh. In orci leo, dapibus ut eleifend et, suscipit sit amet felis. Integer lectus quam, tristique posuere vulputate sed, tristique eget sem.\n"
                 + "\n"
                 + "Mauris ac neque porttitor, faucibus velit vel, congue augue. Vestibulum porttitor ipsum eu sem facilisis sagittis. Mauris dapibus tincidunt elit. Phasellus porttitor massa nulla, quis dictum lorem aliquet in. Integer sed turpis in mauris auctor viverra. Suspendisse faucibus tempus tellus, in faucibus urna dapibus at. Nullam dolor quam, molestie nec efficitur nec, bibendum a nunc.\n"
@@ -36,16 +54,16 @@ class DescriptionTest {
     }
 
     @Test
-    void ensureDescriptionIsSet() {
-        final var description = new Description("Some description");
-        assertEquals("Some description", description.toString());
+    void ensureTitleIsSet() {
+        final var title = new Title("Some title");
+        assertEquals("Some title", title.toString());
     }
 
     @Test
-    void ensureDescriptionIsChanged() {
-        final var description = new Description("Some description");
-        description.setDescription("Some other description");
-        assertEquals("Some other description", description.toString());
+    void ensureTitleIsChanged() {
+        final var title = new Title("Some title");
+        title.setTitle("Some other title");
+        assertEquals("Some other title", title.toString());
     }
 
 }

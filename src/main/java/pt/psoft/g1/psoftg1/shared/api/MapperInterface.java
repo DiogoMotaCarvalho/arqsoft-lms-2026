@@ -45,7 +45,7 @@ public abstract class MapperInterface {
     protected Map<String, String> mapAuthorLink(Author author) {
         Map<String, String> authorLink = new HashMap<>();
         String authorUri = ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/authors/")
-                .path(author.getAuthorNumber().toString()).toUriString();
+                .path(author.getAuthorNumber()+"").toUriString();
         authorLink.put("href", authorUri);
         return authorLink;
     }

@@ -20,8 +20,17 @@
 		<maven.compiler.target>21</maven.compiler.target>
 		<maven.compiler.release>21</maven.compiler.release>
 
+		<skipTests>false</skipTests>
+		<skipIT>false</skipIT>
+
 		<!-- automatically run annotation processors within the incremental compilation -->
 		<m2e.apt.activation>jdt_apt</m2e.apt.activation>
+
+		<spring-cloud-contract.version>4.1.4</spring-cloud-contract.version>
+
+
+		<PACT_FOLDER>./target/pacts</PACT_FOLDER>
+
 	</properties>
 
 	<dependencies>
@@ -39,7 +48,6 @@
 			<scope>test</scope>
 
 		</dependency>
-
 		<!-- database drivers -->
 		<dependency>
 			<groupId>com.h2database</groupId>
@@ -142,7 +150,60 @@
 			<artifactId>spring-boot-starter-amqp</artifactId>
 		</dependency>
 
-    </dependencies>
+		<!-- Spring Rabbit Test for mocking RabbitMQ components -->
+		<dependency>
+			<groupId>org.springframework.amqp</groupId>
+			<artifactId>spring-rabbit-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>1.17.1</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>rabbitmq</artifactId>
+			<version>1.17.2</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.github.fridujo</groupId>
+			<artifactId>rabbitmq-mock</artifactId>
+			<version>1.0.14</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- spring cloud contract test dependencies -->
+
+		<dependency>
+			<groupId>au.com.dius.pact.provider</groupId>
+			<artifactId>junit5</artifactId>
+			<version>4.6.15</version> <!-- Use the latest version -->
+		</dependency>
+
+		<dependency>
+			<groupId>au.com.dius.pact.consumer</groupId>
+			<artifactId>junit5</artifactId>
+			<version>4.6.15</version> <!-- Use the latest version -->
+		</dependency>
+
+
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+
+	</dependencies>
 
 	<build>
 		<plugins>
@@ -196,6 +257,35 @@
 					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
+
+		<plugin>
+			<groupId>org.apache.maven.plugins</groupId>
+			<artifactId>maven-surefire-plugin</artifactId>
+			<version>3.0.0-M9</version>
+			<configuration>
+				<skipTests>${skipTests}</skipTests>
+			</configuration>
+		</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-failsafe-plugin</artifactId>
+				<version>3.0.0-M9</version>
+				<configuration>
+					<skipTests>${skipIT}</skipTests>
+				</configuration>
+				<executions>
+					<execution>
+						<id>integration-tests</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>integration-test</goal>
+							<goal>verify</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
 		</plugins>
 	</build>
 

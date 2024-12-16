@@ -2,28 +2,28 @@ package pt.psoft.g1.psoftg1.bookmanagement.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
-import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
 import org.springframework.amqp.core.Message;
 
 import java.nio.charset.StandardCharsets;
 
-@Component
+@Service
 @RequiredArgsConstructor
-public class BookEventRabbitmqReceiver {
+public class BookRabbitmqController {
 
+    @Autowired
     private final BookService bookService;
 
     @RabbitListener(queues = "#{autoDeleteQueue_Book_Created.name}")
-    public void receiveBookCreated(Message msg) {
+    public void receiveBookCreatedMsg(Message msg) {
 
         try {
-            ObjectMapper objectMapper = new ObjectMapper();
-
             String jsonReceived = new String(msg.getBody(), StandardCharsets.UTF_8);
+
+            ObjectMapper objectMapper = new ObjectMapper();
             BookViewAMQP bookViewAMQP = objectMapper.readValue(jsonReceived, BookViewAMQP.class);
 
             System.out.println(" [x] Received Book Created by AMQP: " + msg + ".");
@@ -58,10 +58,5 @@ public class BookEventRabbitmqReceiver {
         catch(Exception ex) {
             System.out.println(" [x] Exception receiving book event from AMQP: '" + ex.getMessage() + "'");
         }
-    }
-
-    @RabbitListener(queues = "#{autoDeleteQueue_Book_Deleted.name}")
-    public void receiveBookDeleted(String in) {
-        System.out.println(" [x] Received Book Deleted '" + in + "'");
     }
 }
