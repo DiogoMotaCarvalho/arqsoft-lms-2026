@@ -25,11 +25,17 @@ BACKEND="$SERVICE"
 # Apply label reset + new labels
 docker service update \
   --label-rm traefik.enable \
+    --label-rm traefik.http.routers.lmsbooks_router_ab.entrypoints \
+    --label-rm traefik.http.routers.lmsbooks_router_ab.service \
+    --label-rm traefik.http.services.lmsbooks_service_ab.loadbalancer.server.port \
+    --label-rm traefik.http.routers.lmsbooks_router_ab.rule \
   --label-rm traefik.http.routers.lmsbooks_router_canary_with_config_file.entrypoints \
   --label-rm traefik.http.routers.lmsbooks_router_canary_with_config_file.service \
   --label-rm traefik.http.services.${BACKEND}.loadbalancer.server.port \
 \
   --label-add traefik.enable=true \
+  --label-add traefik.http.routers.lmsbooks_router_ab.entrypoints=web \
+  --label-add "traefik.http.routers.lmsbooks_router_ab.rule=PathPrefix(\`/actuator\`)" \
   --label-add traefik.http.routers.lmsbooks_router_canary_with_config_file.entrypoints=web \
   --label-add traefik.http.routers.lmsbooks_router_canary_with_config_file.service=lmsbooks_split@file \
   --label-add traefik.http.services.${BACKEND}.loadbalancer.server.port=8080 \

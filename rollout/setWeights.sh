@@ -17,7 +17,7 @@ http:
   routers:
     lmsbooks_router:
       entryPoints: ["web"]
-      rule: "PathPrefix(\`/\`)"
+      rule: "PathPrefix(\`/actuator\`)"
       service: lmsbooks_split
 EOF
 

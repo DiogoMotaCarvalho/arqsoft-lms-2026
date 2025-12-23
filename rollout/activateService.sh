@@ -30,7 +30,7 @@ docker service update "$SERVICE" \
   --label-rm traefik.enable \
   --label-add traefik.enable=true \
   --label-add traefik.http.routers.lmsbooks_router_ab.entrypoints=web \
-  --label-add "traefik.http.routers.lmsbooks_router_ab.rule=PathPrefix(\`/actuator\`)"
+  --label-add "traefik.http.routers.lmsbooks_router_ab.rule=PathPrefix(\`/actuator\`)" \
   --label-add traefik.http.routers.lmsbooks_router_ab.service=lmsbooks_service_ab \
   --label-add traefik.http.services.lmsbooks_service_ab.loadbalancer.server.port=8080 \
 
