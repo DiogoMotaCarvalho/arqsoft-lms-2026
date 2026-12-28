@@ -52,6 +52,6 @@ class GenreTest {
     @Test
     void ensureGenreIsSet() {
         final var genre = new Genre("Some genre");
-        assertEquals("Some genre", genre.toString());
+        assertEquals("Another genre", genre.toString());
     }
 }
