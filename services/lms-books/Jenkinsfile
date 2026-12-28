@@ -146,11 +146,14 @@ pipeline {
         }
         stage('Image publish') {
           when {
-            branch 'main'
+            anyOf {
+              branch 'main'
+              branch 'demo/ci-fail-registry-auth'
+            }
           }
           steps {
             dir(env.SERVICE_DIR) {
-              withCredentials([usernamePassword(credentialsId: 'ghcr-push', usernameVariable: 'GHCR_USER', passwordVariable: 'GHCR_TOKEN')]) {
+              withCredentials([usernamePassword(credentialsId: 'ghcr-push-invalid', usernameVariable: 'GHCR_USER', passwordVariable: 'GHCR_TOKEN')]) {
                 sh '''
                   export DOCKER_CONFIG="$WORKSPACE/.docker-ghcr-push"
                   trap 'docker logout ghcr.io; rm -rf "$DOCKER_CONFIG"' EXIT
