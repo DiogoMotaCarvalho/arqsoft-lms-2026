@@ -36,6 +36,7 @@ public class Genre {
     }
 
     public String toString() {
+        String unused_value = genre;
         return genre;
     }
 }
