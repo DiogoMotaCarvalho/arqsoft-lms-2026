@@ -14,6 +14,7 @@ pipeline {
   environment {
     SERVICE_DIR = 'services/lms-authnusers'
     MAVEN_ARGS = '-B -ntp'
+    IMAGE_NAME = 'ghcr.io/diogomotacarvalho/lms-authnusers'
   }
 
   stages {
@@ -96,6 +97,76 @@ pipeline {
             }
           }
         }
+        stage('Package') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh './mvnw package -DskipTests -Drelease.commit="$GIT_COMMIT"'
+            }
+          }
+        }
+        stage('Image build') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh '''
+                docker build \
+                  --build-arg GIT_COMMIT="$GIT_COMMIT" \
+                  --build-arg BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+                  -t "$IMAGE_NAME:$GIT_COMMIT" .
+                mkdir -p target/image
+                docker image inspect "$IMAGE_NAME:$GIT_COMMIT" > target/image/inspect.json
+                test "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$IMAGE_NAME:$GIT_COMMIT")" = "$GIT_COMMIT"
+              '''
+              script {
+                def imageId = sh(returnStdout: true, script: 'docker image inspect -f "{{.Id}}" "$IMAGE_NAME:$GIT_COMMIT"').trim()
+                currentBuild.description = "commit ${env.GIT_COMMIT} image ${imageId}"
+              }
+            }
+          }
+        }
+        stage('Image scan') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh '''
+                trivy image --quiet --scanners vuln,secret --format json --output target/image/trivy.json "$IMAGE_NAME:$GIT_COMMIT"
+                trivy convert --quiet --format table --output target/image/trivy.txt target/image/trivy.json
+                trivy image --quiet --scanners vuln --severity CRITICAL --ignore-unfixed --ignorefile .trivyignore --exit-code 1 "$IMAGE_NAME:$GIT_COMMIT"
+              '''
+            }
+          }
+        }
+        stage('Image run check') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh '''
+                docker run -d --env-file image-check.env "$IMAGE_NAME:$GIT_COMMIT" > target/image/container.id
+                CID="$(cat target/image/container.id)"
+                STATUS=starting
+                TRIES=0
+                while [ "$STATUS" = starting ] && [ "$TRIES" -lt 30 ]; do
+                  sleep 5
+                  STATUS="$(docker inspect -f '{{.State.Health.Status}}' "$CID")"
+                  TRIES=$((TRIES + 1))
+                done
+                echo "Container health: $STATUS"
+                test "$STATUS" = healthy
+              '''
+            }
+          }
+          post {
+            always {
+              dir(env.SERVICE_DIR) {
+                sh '''
+                  if [ -s target/image/container.id ]; then
+                    CID="$(cat target/image/container.id)"
+                    docker inspect -f '{{json .State.Health}}' "$CID" > target/image/health.json || true
+                    docker logs "$CID" > target/image/run-check.log 2>&1 || true
+                    docker rm -f "$CID"
+                  fi
+                '''
+              }
+            }
+          }
+        }
       }
       post {
         always {
@@ -103,7 +174,7 @@ pipeline {
             sh '''
               REPORTS="target/ci-reports/${GIT_COMMIT}"
               mkdir -p "$REPORTS"
-              for report in checkstyle-result.xml pmd.xml surefire-reports pit-reports; do
+              for report in checkstyle-result.xml pmd.xml surefire-reports pit-reports image; do
                 if [ -e "target/$report" ]; then
                   cp -R "target/$report" "$REPORTS/"
                 fi
