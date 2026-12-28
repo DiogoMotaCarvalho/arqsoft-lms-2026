@@ -1,21 +1,19 @@
 package pt.psoft.g1.psoftg1.bookmanagement.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.nio.charset.StandardCharsets;
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
-import org.springframework.amqp.core.Message;
-
-import java.nio.charset.StandardCharsets;
 
 @Service
 @RequiredArgsConstructor
 public class BookRabbitmqController {
 
-    @Autowired
-    private final BookService bookService;
+    @Autowired private final BookService bookService;
 
     @RabbitListener(queues = "#{autoDeleteQueue_Book_Created.name}")
     public void receiveBookCreatedMsg(Message msg) {
@@ -33,9 +31,9 @@ public class BookRabbitmqController {
             } catch (Exception e) {
                 System.out.println(" [x] Book already exists. No need to store it.");
             }
-        }
-        catch(Exception ex) {
-            System.out.println(" [x] Exception receiving book event from AMQP: '" + ex.getMessage() + "'");
+        } catch (Exception ex) {
+            System.out.println(
+                    " [x] Exception receiving book event from AMQP: '" + ex.getMessage() + "'");
         }
     }
 
@@ -54,9 +52,9 @@ public class BookRabbitmqController {
             } catch (Exception e) {
                 System.out.println(" [x] Book does not exists or wrong version. Nothing stored.");
             }
-        }
-        catch(Exception ex) {
-            System.out.println(" [x] Exception receiving book event from AMQP: '" + ex.getMessage() + "'");
+        } catch (Exception ex) {
+            System.out.println(
+                    " [x] Exception receiving book event from AMQP: '" + ex.getMessage() + "'");
         }
     }
 }

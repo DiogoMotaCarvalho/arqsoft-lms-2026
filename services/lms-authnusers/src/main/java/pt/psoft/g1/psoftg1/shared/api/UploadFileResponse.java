@@ -22,12 +22,7 @@ package pt.psoft.g1.psoftg1.shared.api;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
-/**
- * <p>
- * code based on https://github.com/callicoder/spring-boot-file-upload-download-rest-api-example
- *
- *
- */
+/** code based on https://github.com/callicoder/spring-boot-file-upload-download-rest-api-example */
 @Schema(description = "Metadata about the uploaded file")
 public class UploadFileResponse {
 
@@ -42,7 +37,10 @@ public class UploadFileResponse {
     @Schema(description = "File size in bytes")
     private final long size;
 
-    public UploadFileResponse(final String fileName, final String fileDownloadUri, final String fileType,
+    public UploadFileResponse(
+            final String fileName,
+            final String fileDownloadUri,
+            final String fileType,
             final long size) {
         this.fileName = fileName;
         this.fileDownloadUri = fileDownloadUri;

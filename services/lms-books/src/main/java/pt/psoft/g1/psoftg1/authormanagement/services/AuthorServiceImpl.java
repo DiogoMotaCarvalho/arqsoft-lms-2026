@@ -1,20 +1,16 @@
 package pt.psoft.g1.psoftg1.authormanagement.services;
 
+import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import pt.psoft.g1.psoftg1.authormanagement.api.AuthorLendingView;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
 import pt.psoft.g1.psoftg1.authormanagement.repositories.AuthorRepository;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookRepository;
 import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
 import pt.psoft.g1.psoftg1.shared.repositories.PhotoRepository;
-
-import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -61,11 +57,16 @@ public class AuthorServiceImpl implements AuthorService {
     }
 
     @Override
-    public Author partialUpdate(final Long authorNumber, final UpdateAuthorRequest request, final long desiredVersion) {
+    public Author partialUpdate(
+            final Long authorNumber, final UpdateAuthorRequest request, final long desiredVersion) {
         // first let's check if the object exists so we don't create a new object with
         // save
-        final var author = findByAuthorNumber(authorNumber)
-                .orElseThrow(() -> new NotFoundException("Cannot update an object that does not yet exist"));
+        final var author =
+                findByAuthorNumber(authorNumber)
+                        .orElseThrow(
+                                () ->
+                                        new NotFoundException(
+                                                "Cannot update an object that does not yet exist"));
         /*
          * Since photos can be null (no photo uploaded) that means the URI can be null as well. To avoid the client
          * sending false data, photoURI has to be set to any value / null according to the MultipartFile photo object
@@ -103,8 +104,10 @@ public class AuthorServiceImpl implements AuthorService {
 
     @Override
     public Optional<Author> removeAuthorPhoto(Long authorNumber, long desiredVersion) {
-        Author author = authorRepository.findByAuthorNumber(authorNumber)
-                .orElseThrow(() -> new NotFoundException("Cannot find reader"));
+        Author author =
+                authorRepository
+                        .findByAuthorNumber(authorNumber)
+                        .orElseThrow(() -> new NotFoundException("Cannot find reader"));
 
         String photoFile = author.getPhoto().getPhotoFile();
         author.removePhoto(desiredVersion);
@@ -112,5 +115,4 @@ public class AuthorServiceImpl implements AuthorService {
         photoRepository.deleteByPhotoFile(photoFile);
         return updatedAuthor;
     }
-
 }

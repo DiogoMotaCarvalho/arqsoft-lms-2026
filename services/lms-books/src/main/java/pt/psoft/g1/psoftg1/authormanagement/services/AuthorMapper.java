@@ -12,5 +12,4 @@ public abstract class AuthorMapper extends MapperInterface {
     public abstract Author create(CreateAuthorRequest request);
 
     public abstract void update(UpdateAuthorRequest request, @MappingTarget Author author);
-
 }

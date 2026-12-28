@@ -1,5 +1,8 @@
 package pt.psoft.g1.psoftg1.authormanagement.api;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -9,10 +12,6 @@ import pt.psoft.g1.psoftg1.authormanagement.model.Author;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookShortView;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.shared.api.MapperInterface;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 @Mapper(componentModel = "spring")
 public abstract class AuthorViewMapper extends MapperInterface {
@@ -34,15 +33,23 @@ public abstract class AuthorViewMapper extends MapperInterface {
     @IterableMapping(qualifiedByName = "toBookShortView")
     public abstract List<BookShortView> toBookShortView(List<Book> books);
 
-    public abstract AuthorCoAuthorBooksView toAuthorCoAuthorBooksView(Author author, List<CoAuthorView> coauthors);
+    public abstract AuthorCoAuthorBooksView toAuthorCoAuthorBooksView(
+            Author author, List<CoAuthorView> coauthors);
 
     @Named(value = "mapAuthorLinks")
     public Map<String, Object> mapLinks(final Author author) {
-        String authorUri = ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/authors/")
-                .path(author.getId().toString()).toUriString();
+        String authorUri =
+                ServletUriComponentsBuilder.fromCurrentContextPath()
+                        .path("/api/authors/")
+                        .path(author.getId().toString())
+                        .toUriString();
 
-        String booksByAuthorUri = ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/authors/")
-                .path(author.getId().toString()).path("/books").toUriString();
+        String booksByAuthorUri =
+                ServletUriComponentsBuilder.fromCurrentContextPath()
+                        .path("/api/authors/")
+                        .path(author.getId().toString())
+                        .path("/books")
+                        .toUriString();
 
         Map<String, Object> links = new HashMap<>();
 
@@ -55,14 +62,18 @@ public abstract class AuthorViewMapper extends MapperInterface {
 
     protected String generatePhotoUrl(Author author) {
         Long authorNumber = author.getAuthorNumber();
-        return ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/authors/{authorNumber}/photo")
-                .buildAndExpand(authorNumber).toUri().toString();
+        return ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/api/authors/{authorNumber}/photo")
+                .buildAndExpand(authorNumber)
+                .toUri()
+                .toString();
     }
 
     @Named(value = "mapBookShortLink")
     public String mapShortBookLink(final Book book) {
-        return ServletUriComponentsBuilder.fromCurrentContextPath().path("/api/books/").path(book.getIsbn())
+        return ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/api/books/")
+                .path(book.getIsbn())
                 .toUriString();
     }
-
 }

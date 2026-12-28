@@ -16,14 +16,11 @@ public class Author extends EntityWithPhoto {
     @Getter
     private long authorNumber;
 
-    @Version
-    private long version;
+    @Version private long version;
 
-    @Embedded
-    private Name name;
+    @Embedded private Name name;
 
-    @Embedded
-    private Bio bio;
+    @Embedded private Bio bio;
 
     public void setName(String name) {
         this.name = new Name(name);
@@ -53,18 +50,17 @@ public class Author extends EntityWithPhoto {
 
     public void applyPatch(final long desiredVersion, final UpdateAuthorRequest request) {
         if (this.version != desiredVersion)
-            throw new StaleObjectStateException("Object was already modified by another user", this.authorNumber);
-        if (request.getName() != null)
-            setName(request.getName());
-        if (request.getBio() != null)
-            setBio(request.getBio());
-        if (request.getPhotoURI() != null)
-            setPhotoInternal(request.getPhotoURI());
+            throw new StaleObjectStateException(
+                    "Object was already modified by another user", this.authorNumber);
+        if (request.getName() != null) setName(request.getName());
+        if (request.getBio() != null) setBio(request.getBio());
+        if (request.getPhotoURI() != null) setPhotoInternal(request.getPhotoURI());
     }
 
     public void removePhoto(long desiredVersion) {
         if (desiredVersion != this.version) {
-            throw new ConflictException("Provided version does not match latest version of this object");
+            throw new ConflictException(
+                    "Provided version does not match latest version of this object");
         }
 
         setPhotoInternal(null);

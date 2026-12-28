@@ -5,6 +5,9 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.ValidationException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -25,10 +28,6 @@ import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
 import pt.psoft.g1.psoftg1.shared.api.ListResponse;
 import pt.psoft.g1.psoftg1.shared.services.ConcurrencyService;
 import pt.psoft.g1.psoftg1.shared.services.FileStorageService;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 @Tag(name = "Author", description = "Endpoints for managing Authors")
 @RestController
@@ -58,24 +57,28 @@ public class AuthorController {
 
         final var author = authorService.create(resource);
 
-        final var newauthorUri = ServletUriComponentsBuilder.fromCurrentRequestUri().build().toUri();
+        final var newauthorUri =
+                ServletUriComponentsBuilder.fromCurrentRequestUri().build().toUri();
 
-        return ResponseEntity.created(newauthorUri).eTag(Long.toString(author.getVersion()))
+        return ResponseEntity.created(newauthorUri)
+                .eTag(Long.toString(author.getVersion()))
                 .body(authorViewMapper.toAuthorView(author));
-
     }
 
     // Update
     @Operation(summary = "Updates a specific author")
     @PatchMapping(value = "/{authorNumber}")
     public ResponseEntity<AuthorView> partialUpdate(
-            @PathVariable("authorNumber") @Parameter(description = "The number of the Author to find") final Long authorNumber,
-            final WebRequest request, @Valid UpdateAuthorRequest resource) {
+            @PathVariable("authorNumber")
+                    @Parameter(description = "The number of the Author to find")
+                    final Long authorNumber,
+            final WebRequest request,
+            @Valid UpdateAuthorRequest resource) {
 
         final String ifMatchValue = request.getHeader(ConcurrencyService.IF_MATCH);
         if (ifMatchValue == null || ifMatchValue.isEmpty() || ifMatchValue.equals("null")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "You must issue a conditional PATCH using 'if-match'");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "You must issue a conditional PATCH using 'if-match'");
         }
 
         MultipartFile file = resource.getPhoto();
@@ -85,22 +88,33 @@ public class AuthorController {
         if (fileName != null) {
             resource.setPhotoURI(fileName);
         }
-        Author author = authorService.partialUpdate(authorNumber, resource,
-                concurrencyService.getVersionFromIfMatchHeader(ifMatchValue));
+        Author author =
+                authorService.partialUpdate(
+                        authorNumber,
+                        resource,
+                        concurrencyService.getVersionFromIfMatchHeader(ifMatchValue));
 
-        return ResponseEntity.ok().eTag(Long.toString(author.getVersion())).body(authorViewMapper.toAuthorView(author));
+        return ResponseEntity.ok()
+                .eTag(Long.toString(author.getVersion()))
+                .body(authorViewMapper.toAuthorView(author));
     }
 
     // Gets
     @Operation(summary = "Know an author’s detail given its author number")
     @GetMapping(value = "/{authorNumber}")
     public ResponseEntity<AuthorView> findByAuthorNumber(
-            @PathVariable("authorNumber") @Parameter(description = "The number of the Author to find") final Long authorNumber) {
+            @PathVariable("authorNumber")
+                    @Parameter(description = "The number of the Author to find")
+                    final Long authorNumber) {
 
-        final var author = authorService.findByAuthorNumber(authorNumber)
-                .orElseThrow(() -> new NotFoundException(Author.class, authorNumber));
+        final var author =
+                authorService
+                        .findByAuthorNumber(authorNumber)
+                        .orElseThrow(() -> new NotFoundException(Author.class, authorNumber));
 
-        return ResponseEntity.ok().eTag(Long.toString(author.getVersion())).body(authorViewMapper.toAuthorView(author));
+        return ResponseEntity.ok()
+                .eTag(Long.toString(author.getVersion()))
+                .body(authorViewMapper.toAuthorView(author));
     }
 
     @Operation(summary = "Search authors by name")
@@ -115,13 +129,17 @@ public class AuthorController {
     @Operation(summary = "Know the books of an author")
     @GetMapping("/{authorNumber}/books")
     public ListResponse<BookView> getBooksByAuthorNumber(
-            @PathVariable("authorNumber") @Parameter(description = "The number of the Author to find") final Long authorNumber) {
+            @PathVariable("authorNumber")
+                    @Parameter(description = "The number of the Author to find")
+                    final Long authorNumber) {
 
         // Checking if author exists with this id
-        authorService.findByAuthorNumber(authorNumber)
+        authorService
+                .findByAuthorNumber(authorNumber)
                 .orElseThrow(() -> new NotFoundException(Author.class, authorNumber));
 
-        return new ListResponse<>(bookViewMapper.toBookView(authorService.findBooksByAuthorNumber(authorNumber)));
+        return new ListResponse<>(
+                bookViewMapper.toBookView(authorService.findBooksByAuthorNumber(authorNumber)));
     }
 
     // get - Photo
@@ -129,10 +147,14 @@ public class AuthorController {
     @GetMapping("/{authorNumber}/photo")
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<byte[]> getSpecificAuthorPhoto(
-            @PathVariable("authorNumber") @Parameter(description = "The number of the Author to find") final Long authorNumber) {
+            @PathVariable("authorNumber")
+                    @Parameter(description = "The number of the Author to find")
+                    final Long authorNumber) {
 
-        Author authorDetails = authorService.findByAuthorNumber(authorNumber)
-                .orElseThrow(() -> new NotFoundException(Author.class, authorNumber));
+        Author authorDetails =
+                authorService
+                        .findByAuthorNumber(authorNumber)
+                        .orElseThrow(() -> new NotFoundException(Author.class, authorNumber));
 
         // In case the user has no photo, just return a 200 OK without body
         if (authorDetails.getPhoto() == null) {
@@ -141,23 +163,29 @@ public class AuthorController {
 
         String photoFile = authorDetails.getPhoto().getPhotoFile();
         byte[] image = this.fileStorageService.getFile(photoFile);
-        String fileFormat = this.fileStorageService.getExtension(authorDetails.getPhoto().getPhotoFile())
-                .orElseThrow(() -> new ValidationException("Unable to get file extension"));
+        String fileFormat =
+                this.fileStorageService
+                        .getExtension(authorDetails.getPhoto().getPhotoFile())
+                        .orElseThrow(() -> new ValidationException("Unable to get file extension"));
 
         if (image == null) {
             return ResponseEntity.ok().build();
         }
 
-        return ResponseEntity.ok().contentType(fileFormat.equals("png") ? MediaType.IMAGE_PNG : MediaType.IMAGE_JPEG)
+        return ResponseEntity.ok()
+                .contentType(fileFormat.equals("png") ? MediaType.IMAGE_PNG : MediaType.IMAGE_JPEG)
                 .body(image);
     }
 
     // Co-authors and their respective books
     @Operation(summary = "Get co-authors and their respective books for a specific author")
     @GetMapping("/{authorNumber}/coauthors")
-    public AuthorCoAuthorBooksView getAuthorWithCoAuthors(@PathVariable("authorNumber") Long authorNumber) {
-        var author = authorService.findByAuthorNumber(authorNumber)
-                .orElseThrow(() -> new NotFoundException("Author not found"));
+    public AuthorCoAuthorBooksView getAuthorWithCoAuthors(
+            @PathVariable("authorNumber") Long authorNumber) {
+        var author =
+                authorService
+                        .findByAuthorNumber(authorNumber)
+                        .orElseThrow(() -> new NotFoundException("Author not found"));
         var coAuthors = authorService.findCoAuthorsByAuthorNumber(authorNumber);
         List<CoAuthorView> coAuthorViews = new ArrayList<>();
         for (Author coAuthor : coAuthors) {
@@ -171,11 +199,13 @@ public class AuthorController {
     // Delete a foto
     @Operation(summary = "Deletes a author photo")
     @DeleteMapping("/{authorNumber}/photo")
-    public ResponseEntity<Void> deleteBookPhoto(@PathVariable("authorNumber") final Long authorNumber) {
+    public ResponseEntity<Void> deleteBookPhoto(
+            @PathVariable("authorNumber") final Long authorNumber) {
 
         Optional<Author> optionalAuthor = authorService.findByAuthorNumber(authorNumber);
         if (optionalAuthor.isEmpty()) {
-            throw new AccessDeniedException("A author could not be found with provided authorNumber");
+            throw new AccessDeniedException(
+                    "A author could not be found with provided authorNumber");
         }
         Author author = optionalAuthor.get();
         if (author.getPhoto() == null) {

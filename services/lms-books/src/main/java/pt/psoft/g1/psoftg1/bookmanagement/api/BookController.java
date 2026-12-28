@@ -4,6 +4,11 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.ValidationException;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -25,12 +30,6 @@ import pt.psoft.g1.psoftg1.shared.services.ConcurrencyService;
 import pt.psoft.g1.psoftg1.shared.services.FileStorageService;
 import pt.psoft.g1.psoftg1.shared.services.SearchRequest;
 
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
-
 @Tag(name = "Books", description = "Endpoints for managing Books")
 @RestController
 @RequiredArgsConstructor
@@ -45,7 +44,8 @@ public class BookController {
     @Operation(summary = "Register a new Book")
     @PutMapping(value = "/{isbn}")
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<BookView> create(CreateBookRequest resource, @PathVariable("isbn") String isbn) {
+    public ResponseEntity<BookView> create(
+            CreateBookRequest resource, @PathVariable("isbn") String isbn) {
 
         // Guarantee that the client doesn't provide a link on the body, null = no photo or error
         resource.setPhotoURI(null);
@@ -64,22 +64,28 @@ public class BookController {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
         // final var savedBook = bookService.save(book);
-        final var newBookUri = ServletUriComponentsBuilder.fromCurrentRequestUri().pathSegment(book.getIsbn()).build()
-                .toUri();
+        final var newBookUri =
+                ServletUriComponentsBuilder.fromCurrentRequestUri()
+                        .pathSegment(book.getIsbn())
+                        .build()
+                        .toUri();
 
-        return ResponseEntity.created(newBookUri).eTag(Long.toString(book.getVersion()))
+        return ResponseEntity.created(newBookUri)
+                .eTag(Long.toString(book.getVersion()))
                 .body(bookViewMapper.toBookView(book));
     }
 
     @Operation(summary = "Updates a specific Book")
     @PatchMapping(value = "/{isbn}")
-    public ResponseEntity<BookView> updateBook(@PathVariable final String isbn, final WebRequest request,
-                                               @Valid final UpdateBookRequest resource) {
+    public ResponseEntity<BookView> updateBook(
+            @PathVariable final String isbn,
+            final WebRequest request,
+            @Valid final UpdateBookRequest resource) {
 
         final String ifMatchValue = request.getHeader(ConcurrencyService.IF_MATCH);
         if (ifMatchValue == null || ifMatchValue.isEmpty() || ifMatchValue.equals("null")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "You must issue a conditional PATCH using 'if-match'");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "You must issue a conditional PATCH using 'if-match'");
         }
 
         MultipartFile file = resource.getPhoto();
@@ -93,45 +99,45 @@ public class BookController {
         Book book;
         resource.setIsbn(isbn);
         try {
-            book = bookService.update(resource,
-                    concurrencyService.getVersionFromIfMatchHeader(ifMatchValue));
+            book =
+                    bookService.update(
+                            resource, concurrencyService.getVersionFromIfMatchHeader(ifMatchValue));
         } catch (Exception e) {
             throw new ConflictException("Could not update book: " + e.getMessage());
         }
-        return ResponseEntity.ok().eTag(Long.toString(book.getVersion())).body(bookViewMapper.toBookView(book));
+        return ResponseEntity.ok()
+                .eTag(Long.toString(book.getVersion()))
+                .body(bookViewMapper.toBookView(book));
     }
 
     @Operation(summary = "Gets Books by title or genre")
     @GetMapping
-    public ListResponse<BookView> findBooks(@RequestParam(value = "title", required = false) final String title,
-                                            @RequestParam(value = "genre", required = false) final String genre,
-                                            @RequestParam(value = "authorName", required = false) final String authorName) {
+    public ListResponse<BookView> findBooks(
+            @RequestParam(value = "title", required = false) final String title,
+            @RequestParam(value = "genre", required = false) final String genre,
+            @RequestParam(value = "authorName", required = false) final String authorName) {
 
         // Este método, como está, faz uma junção 'OR'.
         // Para uma junção 'AND', ver o "/search"
 
         List<Book> booksByTitle = null;
-        if (title != null)
-            booksByTitle = bookService.findByTitle(title);
+        if (title != null) booksByTitle = bookService.findByTitle(title);
 
         List<Book> booksByGenre = null;
-        if (genre != null)
-            booksByGenre = bookService.findByGenre(genre);
+        if (genre != null) booksByGenre = bookService.findByGenre(genre);
 
         List<Book> booksByAuthorName = null;
-        if (authorName != null)
-            booksByAuthorName = bookService.findByAuthorName(authorName);
+        if (authorName != null) booksByAuthorName = bookService.findByAuthorName(authorName);
 
         Set<Book> bookSet = new HashSet<>();
-        if (booksByTitle != null)
-            bookSet.addAll(booksByTitle);
-        if (booksByGenre != null)
-            bookSet.addAll(booksByGenre);
-        if (booksByAuthorName != null)
-            bookSet.addAll(booksByAuthorName);
+        if (booksByTitle != null) bookSet.addAll(booksByTitle);
+        if (booksByGenre != null) bookSet.addAll(booksByGenre);
+        if (booksByAuthorName != null) bookSet.addAll(booksByAuthorName);
 
-        List<Book> books = bookSet.stream().sorted(Comparator.comparing(b -> b.getTitle().toString()))
-                .collect(Collectors.toList());
+        List<Book> books =
+                bookSet.stream()
+                        .sorted(Comparator.comparing(b -> b.getTitle().toString()))
+                        .collect(Collectors.toList());
 
         if (books.isEmpty())
             throw new NotFoundException("No books found with the provided criteria");
@@ -164,16 +170,18 @@ public class BookController {
 
         String photoFile = book.getPhoto().getPhotoFile();
         byte[] image = fileStorageService.getFile(photoFile);
-        String fileFormat = fileStorageService.getExtension(book.getPhoto().getPhotoFile())
-                .orElseThrow(() -> new ValidationException("Unable to get file extension"));
+        String fileFormat =
+                fileStorageService
+                        .getExtension(book.getPhoto().getPhotoFile())
+                        .orElseThrow(() -> new ValidationException("Unable to get file extension"));
 
         if (image == null) {
             return ResponseEntity.ok().build();
         }
 
-        return ResponseEntity.ok().contentType(fileFormat.equals("png") ? MediaType.IMAGE_PNG : MediaType.IMAGE_JPEG)
+        return ResponseEntity.ok()
+                .contentType(fileFormat.equals("png") ? MediaType.IMAGE_PNG : MediaType.IMAGE_JPEG)
                 .body(image);
-
     }
 
     @Operation(summary = "Deletes a book photo")
@@ -192,7 +200,8 @@ public class BookController {
     }
 
     @PostMapping("/search")
-    public ListResponse<BookView> searchBooks(@RequestBody final SearchRequest<SearchBooksQuery> request) {
+    public ListResponse<BookView> searchBooks(
+            @RequestBody final SearchRequest<SearchBooksQuery> request) {
         final var bookList = bookService.searchBooks(request.getPage(), request.getQuery());
         return new ListResponse<>(bookViewMapper.toBookView(bookList));
     }

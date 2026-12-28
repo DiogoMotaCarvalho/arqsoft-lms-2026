@@ -57,7 +57,7 @@ pipeline {
                 ],
                 qualityGates: [
                   [threshold: 1, type: 'NEW', criticality: 'FAILURE'],
-                  [threshold: 900, type: 'TOTAL', criticality: 'FAILURE']
+                  [threshold: 400, type: 'TOTAL', criticality: 'FAILURE']
                 ]
             }
           }

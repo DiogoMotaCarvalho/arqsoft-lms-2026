@@ -23,6 +23,7 @@ package pt.psoft.g1.psoftg1.usermanagement.api;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import pt.psoft.g1.psoftg1.shared.api.ListResponse;
@@ -34,12 +35,7 @@ import pt.psoft.g1.psoftg1.usermanagement.services.EditUserRequest;
 import pt.psoft.g1.psoftg1.usermanagement.services.SearchUsersQuery;
 import pt.psoft.g1.psoftg1.usermanagement.services.UserService;
 
-import java.util.List;
-
-/**
- * Based on https://github.com/Yoh0xFF/java-spring-security-example
- *
- */
+/** Based on https://github.com/Yoh0xFF/java-spring-security-example */
 @Tag(name = "UserAdmin")
 @RestController
 @RequestMapping(path = "api/admin/users")
@@ -57,7 +53,8 @@ public class UserAdminApi {
     }
 
     @PutMapping("{id}")
-    public UserView update(@PathVariable final Long id, @RequestBody @Valid final EditUserRequest request) {
+    public UserView update(
+            @PathVariable final Long id, @RequestBody @Valid final EditUserRequest request) {
         final var user = userService.update(id, request);
         return userViewMapper.toUserView(user);
     }
@@ -75,8 +72,10 @@ public class UserAdminApi {
     }
 
     @PostMapping("search")
-    public ListResponse<UserView> search(@RequestBody final SearchRequest<SearchUsersQuery> request) {
-        final List<User> searchUsers = userService.searchUsers(request.getPage(), request.getQuery());
+    public ListResponse<UserView> search(
+            @RequestBody final SearchRequest<SearchUsersQuery> request) {
+        final List<User> searchUsers =
+                userService.searchUsers(request.getPage(), request.getQuery());
         return new ListResponse<>(userViewMapper.toUserView(searchUsers));
     }
 }

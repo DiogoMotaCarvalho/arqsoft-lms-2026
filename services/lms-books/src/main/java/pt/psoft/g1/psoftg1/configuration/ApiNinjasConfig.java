@@ -7,9 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.client.WebClient;
 
-/**
- * Based on https://www.baeldung.com/spring-5-webclient
- */
+/** Based on https://www.baeldung.com/spring-5-webclient */
 @Configuration
 @EnableConfigurationProperties
 @RequiredArgsConstructor
@@ -23,6 +21,9 @@ public class ApiNinjasConfig {
 
     @Bean
     public WebClient webClient() {
-        return WebClient.builder().baseUrl("https://api.api-ninjas.com/" + VERSION).defaultHeader(HEADER, key).build();
+        return WebClient.builder()
+                .baseUrl("https://api.api-ninjas.com/" + VERSION)
+                .defaultHeader(HEADER, key)
+                .build();
     }
 }

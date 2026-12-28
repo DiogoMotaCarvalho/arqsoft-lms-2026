@@ -1,31 +1,29 @@
 package pt.psoft.g1.psoftg1.bookmanagement.services;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Service;
-
 import org.springframework.web.multipart.MultipartFile;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
+import pt.psoft.g1.psoftg1.authormanagement.repositories.AuthorRepository;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQP;
 import pt.psoft.g1.psoftg1.bookmanagement.model.*;
 import pt.psoft.g1.psoftg1.bookmanagement.publishers.BookEventsPublisher;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookRepository;
-import lombok.RequiredArgsConstructor;
-import pt.psoft.g1.psoftg1.genremanagement.repositories.GenreRepository;
-import pt.psoft.g1.psoftg1.authormanagement.repositories.AuthorRepository;
 import pt.psoft.g1.psoftg1.exceptions.ConflictException;
 import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
 import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
+import pt.psoft.g1.psoftg1.genremanagement.repositories.GenreRepository;
 import pt.psoft.g1.psoftg1.shared.repositories.PhotoRepository;
 import pt.psoft.g1.psoftg1.shared.services.Page;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
-@PropertySource({ "classpath:config/library.properties" })
+@PropertySource({"classpath:config/library.properties"})
 public class BookServiceImpl implements BookService {
 
     private final BookRepository bookRepository;
@@ -49,7 +47,7 @@ public class BookServiceImpl implements BookService {
 
         Book savedBook = create(isbn, title, description, photoURI, genre, authorIds);
 
-        if( savedBook!=null ) {
+        if (savedBook != null) {
             bookEventsPublisher.sendBookCreated(savedBook);
         }
 
@@ -71,12 +69,13 @@ public class BookServiceImpl implements BookService {
         return bookCreated;
     }
 
-    private Book create( String isbn,
-                            String title,
-                            String description,
-                            String photoURI,
-                            String genreName,
-                            List<Long> authorIds) {
+    private Book create(
+            String isbn,
+            String title,
+            String description,
+            String photoURI,
+            String genreName,
+            List<Long> authorIds) {
 
         if (bookRepository.findByIsbn(isbn).isPresent()) {
             throw new ConflictException("Book with ISBN " + isbn + " already exists");
@@ -84,8 +83,10 @@ public class BookServiceImpl implements BookService {
 
         List<Author> authors = getAuthors(authorIds);
 
-        final Genre genre = genreRepository.findByString(String.valueOf(genreName))
-                .orElseThrow(() -> new NotFoundException("Genre not found"));
+        final Genre genre =
+                genreRepository
+                        .findByString(String.valueOf(genreName))
+                        .orElseThrow(() -> new NotFoundException("Genre not found"));
 
         Book newBook = new Book(isbn, title, description, genre, authors, photoURI);
 
@@ -111,8 +112,9 @@ public class BookServiceImpl implements BookService {
         String title = request.getTitle();
         String description = request.getDescription();
 
-        Book updatedBook = update( book, currentVersion, title, description, photoURI, genreId, authorsId);
-        if( updatedBook!=null ) {
+        Book updatedBook =
+                update(book, currentVersion, title, description, photoURI, genreId, authorsId);
+        if (updatedBook != null) {
             bookEventsPublisher.sendBookUpdated(updatedBook, currentVersion);
         }
 
@@ -137,13 +139,14 @@ public class BookServiceImpl implements BookService {
         return bookUpdated;
     }
 
-    private Book update( Book book,
-                         Long currentVersion,
-                         String title,
-                         String description,
-                         String photoURI,
-                         String genreId,
-                         List<Long> authorsId) {
+    private Book update(
+            Book book,
+            Long currentVersion,
+            String title,
+            String description,
+            String photoURI,
+            String genreId,
+            List<Long> authorsId) {
 
         Genre genreObj = null;
         if (genreId != null) {
@@ -164,9 +167,7 @@ public class BookServiceImpl implements BookService {
                 Author author = temp.get();
                 authors.add(author);
             }
-        }
-        else
-            authors = null;
+        } else authors = null;
 
         book.applyPatch(currentVersion, title, description, photoURI, genreObj, authors);
 
@@ -188,7 +189,7 @@ public class BookServiceImpl implements BookService {
         book.removePhoto(desiredVersion);
 
         var deletedBook = bookRepository.save(book);
-        if( deletedBook!=null ) {
+        if (deletedBook != null) {
             photoRepository.deleteByPhotoFile(photoFile);
 
             bookEventsPublisher.sendBookDeleted(deletedBook, desiredVersion);
@@ -211,7 +212,9 @@ public class BookServiceImpl implements BookService {
     }
 
     public Book findByIsbn(String isbn) {
-        return this.bookRepository.findByIsbn(isbn).orElseThrow(() -> new NotFoundException(Book.class, isbn));
+        return this.bookRepository
+                .findByIsbn(isbn)
+                .orElseThrow(() -> new NotFoundException(Book.class, isbn));
     }
 
     @Override
@@ -224,8 +227,6 @@ public class BookServiceImpl implements BookService {
         }
         return bookRepository.searchBooks(page, query);
     }
-
-
 
     private List<Author> getAuthors(List<Long> authorNumbers) {
 
@@ -243,5 +244,4 @@ public class BookServiceImpl implements BookService {
 
         return authors;
     }
-
 }

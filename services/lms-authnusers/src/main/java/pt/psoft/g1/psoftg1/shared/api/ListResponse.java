@@ -21,13 +21,10 @@
 package pt.psoft.g1.psoftg1.shared.api;
 
 import java.util.List;
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-/**
- * Based on https://github.com/Yoh0xFF/java-spring-security-example
- */
+/** Based on https://github.com/Yoh0xFF/java-spring-security-example */
 @Data
 @AllArgsConstructor
 public class ListResponse<T> {

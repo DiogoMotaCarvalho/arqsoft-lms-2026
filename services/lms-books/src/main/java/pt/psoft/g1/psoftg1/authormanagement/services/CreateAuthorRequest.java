@@ -17,13 +17,7 @@ public class CreateAuthorRequest {
     @Size(min = 1, max = 4096)
     private String bio;
 
-    @Nullable
-    @Getter
-    @Setter
-    private MultipartFile photo;
+    @Nullable @Getter @Setter private MultipartFile photo;
 
-    @Nullable
-    @Getter
-    @Setter
-    private String photoURI;
+    @Nullable @Getter @Setter private String photoURI;
 }

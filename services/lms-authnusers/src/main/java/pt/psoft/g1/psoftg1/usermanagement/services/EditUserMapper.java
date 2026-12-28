@@ -24,7 +24,6 @@ import static java.util.stream.Collectors.toSet;
 
 import java.util.HashSet;
 import java.util.Set;
-
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -32,22 +31,20 @@ import org.mapstruct.MappingTarget;
 import org.mapstruct.Named;
 import org.mapstruct.NullValueCheckStrategy;
 import org.mapstruct.NullValuePropertyMappingStrategy;
-
 import pt.psoft.g1.psoftg1.shared.api.MapperInterface;
 import pt.psoft.g1.psoftg1.usermanagement.model.Role;
 import pt.psoft.g1.psoftg1.usermanagement.model.User;
 
-/**
- * Based on https://github.com/Yoh0xFF/java-spring-security-example
- *
- */
+/** Based on https://github.com/Yoh0xFF/java-spring-security-example */
 @Mapper(componentModel = "spring")
 public abstract class EditUserMapper extends MapperInterface {
 
     @Mapping(source = "authorities", target = "authorities", qualifiedByName = "stringToRole")
     public abstract User create(CreateUserRequest request);
 
-    @BeanMapping(nullValueCheckStrategy = NullValueCheckStrategy.ALWAYS, nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @BeanMapping(
+            nullValueCheckStrategy = NullValueCheckStrategy.ALWAYS,
+            nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(source = "authorities", target = "authorities", qualifiedByName = "stringToRole")
     public abstract void update(EditUserRequest request, @MappingTarget User user);
 
@@ -58,5 +55,4 @@ public abstract class EditUserMapper extends MapperInterface {
         }
         return new HashSet<>();
     }
-
 }

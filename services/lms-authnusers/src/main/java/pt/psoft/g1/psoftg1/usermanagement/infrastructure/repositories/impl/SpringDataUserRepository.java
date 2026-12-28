@@ -20,14 +20,13 @@
  */
 package pt.psoft.g1.psoftg1.usermanagement.infrastructure.repositories.impl;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
-
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -35,51 +34,49 @@ import org.springframework.cache.annotation.Caching;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 import org.springframework.util.StringUtils;
-
 import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
+import pt.psoft.g1.psoftg1.shared.services.Page;
 import pt.psoft.g1.psoftg1.usermanagement.model.User;
 import pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository;
-import pt.psoft.g1.psoftg1.shared.services.Page;
 import pt.psoft.g1.psoftg1.usermanagement.services.SearchUsersQuery;
 
-import lombok.RequiredArgsConstructor;
-
-/**
- * Based on https://github.com/Yoh0xFF/java-spring-security-example
- *
- */
+/** Based on https://github.com/Yoh0xFF/java-spring-security-example */
 @Repository
 @CacheConfig(cacheNames = "users")
-public interface SpringDataUserRepository extends UserRepository, UserRepoCustom, CrudRepository<User, Long> {
+public interface SpringDataUserRepository
+        extends UserRepository, UserRepoCustom, CrudRepository<User, Long> {
 
     @Override
     @CacheEvict(allEntries = true)
     <S extends User> List<S> saveAll(Iterable<S> entities);
 
     @Override
-    @Caching(evict = { @CacheEvict(key = "#p0.id", condition = "#p0.id != null"),
-            @CacheEvict(key = "#p0.username", condition = "#p0.username != null") })
+    @Caching(
+            evict = {
+                @CacheEvict(key = "#p0.id", condition = "#p0.id != null"),
+                @CacheEvict(key = "#p0.username", condition = "#p0.username != null")
+            })
     <S extends User> S save(S entity);
 
-    /**
-     * findById searches a specific user and returns an optional
-     */
+    /** findById searches a specific user and returns an optional */
     @Override
     @Cacheable
     Optional<User> findById(Long objectId);
 
     /**
-     * getById explicitly loads a user or throws an exception if the user does not exist or the account is not enabled
+     * getById explicitly loads a user or throws an exception if the user does not exist or the
+     * account is not enabled
      *
      * @param id
-     * 
      * @return
      */
     @Cacheable
     default User getById(final Long id) {
         final Optional<User> maybeUser = findById(id);
         // throws 404 Not Found if the user does not exist or is not enabled
-        return maybeUser.filter(User::isEnabled).orElseThrow(() -> new NotFoundException(User.class, id));
+        return maybeUser
+                .filter(User::isEnabled)
+                .orElseThrow(() -> new NotFoundException(User.class, id));
     }
 
     @Cacheable
@@ -92,9 +89,8 @@ public interface SpringDataUserRepository extends UserRepository, UserRepoCustom
 /**
  * Custom interface to add custom methods to spring repository.
  *
- * @see https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.custom-implementations
- *
- *
+ * @see
+ *     https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.custom-implementations
  */
 interface UserRepoCustom {
 
@@ -105,7 +101,6 @@ interface UserRepoCustom {
  * use JPA Criteria API to build the custom query
  *
  * @see https://www.baeldung.com/hibernate-criteria-queries
- *
  */
 @RequiredArgsConstructor
 class UserRepoCustomImpl implements UserRepoCustom {

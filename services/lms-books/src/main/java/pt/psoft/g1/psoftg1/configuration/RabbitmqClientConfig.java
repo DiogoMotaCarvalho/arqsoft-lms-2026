@@ -11,7 +11,7 @@ import pt.psoft.g1.psoftg1.shared.model.BookEvents;
 
 @Profile("!test")
 @Configuration
-public  class RabbitmqClientConfig {
+public class RabbitmqClientConfig {
 
     @Bean
     public DirectExchange direct() {
@@ -38,31 +38,32 @@ public  class RabbitmqClientConfig {
         }
 
         @Bean
-        public Binding binding1(DirectExchange direct,
-                                @Qualifier("autoDeleteQueue_Book_Created") Queue autoDeleteQueue_Book_Created) {
+        public Binding binding1(
+                DirectExchange direct,
+                @Qualifier("autoDeleteQueue_Book_Created") Queue autoDeleteQueue_Book_Created) {
             return BindingBuilder.bind(autoDeleteQueue_Book_Created)
                     .to(direct)
                     .with(BookEvents.BOOK_CREATED);
         }
 
         @Bean
-        public Binding binding2(DirectExchange direct,
-                                Queue autoDeleteQueue_Book_Updated) {
+        public Binding binding2(DirectExchange direct, Queue autoDeleteQueue_Book_Updated) {
             return BindingBuilder.bind(autoDeleteQueue_Book_Updated)
                     .to(direct)
                     .with(BookEvents.BOOK_UPDATED);
         }
 
         @Bean
-        public Binding binding3(DirectExchange direct,
-                                Queue autoDeleteQueue_Book_Deleted) {
+        public Binding binding3(DirectExchange direct, Queue autoDeleteQueue_Book_Deleted) {
             return BindingBuilder.bind(autoDeleteQueue_Book_Deleted)
                     .to(direct)
                     .with(BookEvents.BOOK_DELETED);
         }
 
         @Bean
-        public BookRabbitmqController receiver(BookService bookService, @Qualifier("autoDeleteQueue_Book_Created") Queue autoDeleteQueue_Book_Created) {
+        public BookRabbitmqController receiver(
+                BookService bookService,
+                @Qualifier("autoDeleteQueue_Book_Created") Queue autoDeleteQueue_Book_Created) {
             return new BookRabbitmqController(bookService);
         }
     }

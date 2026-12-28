@@ -24,10 +24,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/**
- * Based on https://github.com/Yoh0xFF/java-spring-security-example
- *
- */
+/** Based on https://github.com/Yoh0xFF/java-spring-security-example */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

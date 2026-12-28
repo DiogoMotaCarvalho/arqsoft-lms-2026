@@ -9,8 +9,7 @@ import pt.psoft.g1.psoftg1.shared.model.StringUtilsCustom;
 
 @Embeddable
 public class Description {
-    @Transient
-    private final int DESC_MAX_LENGTH = 4096;
+    @Transient private final int DESC_MAX_LENGTH = 4096;
 
     @Size(max = DESC_MAX_LENGTH)
     @Column(length = DESC_MAX_LENGTH)
@@ -20,8 +19,7 @@ public class Description {
         setDescription(description);
     }
 
-    protected Description() {
-    }
+    protected Description() {}
 
     public void setDescription(@Nullable String description) {
         if (description == null || description.isBlank()) {

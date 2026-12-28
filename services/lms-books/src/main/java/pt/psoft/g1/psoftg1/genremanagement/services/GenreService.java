@@ -1,11 +1,7 @@
 package pt.psoft.g1.psoftg1.genremanagement.services;
 
-import pt.psoft.g1.psoftg1.bookmanagement.services.GenreBookCountDTO;
-import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
-import pt.psoft.g1.psoftg1.shared.services.Page;
-
-import java.util.List;
 import java.util.Optional;
+import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
 
 public interface GenreService {
     Iterable<Genre> findAll();
@@ -14,11 +10,12 @@ public interface GenreService {
 
     Optional<Genre> findByString(String name);
 
-//    List<GenreBookCountDTO> findTopGenreByBooks();
+    //    List<GenreBookCountDTO> findTopGenreByBooks();
 
-//    List<GenreLendingsDTO> getAverageLendings(GetAverageLendingsQuery query, Page page);
+    //    List<GenreLendingsDTO> getAverageLendings(GetAverageLendingsQuery query, Page page);
 
-//    List<GenreLendingsPerMonthDTO> getLendingsPerMonthLastYearByGenre();
+    //    List<GenreLendingsPerMonthDTO> getLendingsPerMonthLastYearByGenre();
 
-//    List<GenreLendingsPerMonthDTO> getLendingsAverageDurationPerMonth(String startDate, String endDate);
+    //    List<GenreLendingsPerMonthDTO> getLendingsAverageDurationPerMonth(String startDate, String
+    // endDate);
 }

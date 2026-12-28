@@ -1,10 +1,9 @@
 package pt.psoft.g1.psoftg1.shared.model;
 
-import org.junit.jupiter.api.Test;
-import pt.psoft.g1.psoftg1.shared.model.Name;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
 
 class NameTest {
     @Test
@@ -22,13 +21,14 @@ class NameTest {
         assertThrows(IllegalArgumentException.class, () -> new Name("Ricardo!"));
     }
 
-    /**
-     * Text from <a href="https://www.lipsum.com/">Lorem Ipsum</a> generator.
-     */
+    /** Text from <a href="https://www.lipsum.com/">Lorem Ipsum</a> generator. */
     @Test
     void ensureNameMustNotBeOversize() {
-        assertThrows(IllegalArgumentException.class, () -> new Name(
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut fermentum venenatis augue, a congue turpis eleifend ut. Etiam fringilla ex nulla, id quis."));
+        assertThrows(
+                IllegalArgumentException.class,
+                () ->
+                        new Name(
+                                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut fermentum venenatis augue, a congue turpis eleifend ut. Etiam fringilla ex nulla, id quis."));
     }
 
     @Test

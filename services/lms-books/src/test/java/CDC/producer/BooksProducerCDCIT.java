@@ -10,6 +10,9 @@ import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvide
 import au.com.dius.pact.provider.junitsupport.Provider;
 import au.com.dius.pact.provider.junitsupport.loader.PactFolder;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,47 +25,37 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.messaging.Message;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import pt.psoft.g1.psoftg1.TestConfig;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
+import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQP;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQPMapperImpl;
 import pt.psoft.g1.psoftg1.bookmanagement.infrastructure.publishers.impl.BookEventsRabbitmqPublisherImpl;
+import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.bookmanagement.publishers.BookEventsPublisher;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
-import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQP;
-import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
-
-import java.util.List;
 
 @Import(TestConfig.class)
 @SpringBootTest(
-         webEnvironment = SpringBootTest.WebEnvironment.NONE
-        ,classes = {BookEventsRabbitmqPublisherImpl.class, BookService.class, BookViewAMQPMapperImpl.class}
-        , properties = {
-                "stubrunner.amqp.mockConnection=true",
-                "spring.profiles.active=test"
-        }
-)
+        webEnvironment = SpringBootTest.WebEnvironment.NONE,
+        classes = {
+            BookEventsRabbitmqPublisherImpl.class,
+            BookService.class,
+            BookViewAMQPMapperImpl.class
+        },
+        properties = {"stubrunner.amqp.mockConnection=true", "spring.profiles.active=test"})
 @Provider("book_event-producer")
 @PactFolder("target/pacts")
 public class BooksProducerCDCIT {
     private static final Logger LOGGER = LoggerFactory.getLogger(BooksProducerCDCIT.class);
 
-    @Autowired
-    BookEventsPublisher bookEventsPublisher;
+    @Autowired BookEventsPublisher bookEventsPublisher;
 
-    @Autowired
-    BookViewAMQPMapperImpl bookViewAMQPMapper;
+    @Autowired BookViewAMQPMapperImpl bookViewAMQPMapper;
 
-    @MockBean
-    RabbitTemplate template;
+    @MockBean RabbitTemplate template;
 
-    @MockBean
-    DirectExchange direct;
+    @MockBean DirectExchange direct;
 
     @TestTemplate
     @ExtendWith(PactVerificationInvocationContextProvider.class)
@@ -84,13 +77,7 @@ public class BooksProducerCDCIT {
         List<Author> authors = new ArrayList<>();
         authors.add(author);
 
-        Book book = new Book(
-                "6475803429671",
-                "title",
-            "description",
-                    genre,
-                    authors,
-        "");
+        Book book = new Book("6475803429671", "title", "description", genre, authors, "");
 
         BookViewAMQP bookViewAMQP = bookEventsPublisher.sendBookCreated(book);
 
@@ -108,13 +95,7 @@ public class BooksProducerCDCIT {
         List<Author> authors = new ArrayList<>();
         authors.add(author);
 
-        Book book = new Book(
-                "6475803429671",
-                "title",
-                "description",
-                genre,
-                authors,
-                "");
+        Book book = new Book("6475803429671", "title", "description", genre, authors, "");
 
         BookViewAMQP bookViewAMQP = bookEventsPublisher.sendBookUpdated(book, 1L);
 

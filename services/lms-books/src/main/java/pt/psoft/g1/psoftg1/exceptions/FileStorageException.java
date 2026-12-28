@@ -21,14 +21,10 @@
 package pt.psoft.g1.psoftg1.exceptions;
 
 /**
- *
  * @author pgsousa
- *
  */
 public class FileStorageException extends RuntimeException {
-    /**
-     *
-     */
+    /** */
     private static final long serialVersionUID = 1L;
 
     public FileStorageException(final String message) {

@@ -9,5 +9,4 @@ public class LMSBooks {
     public static void main(String[] args) {
         SpringApplication.run(LMSBooks.class, args);
     }
-
 }

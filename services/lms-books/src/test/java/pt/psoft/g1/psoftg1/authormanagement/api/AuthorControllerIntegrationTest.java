@@ -9,8 +9,8 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 /**
  * Based on https://www.baeldung.com/spring-boot-testing
- * <p>
- * Adaptations to Junit 5 with ChatGPT
+ *
+ * <p>Adaptations to Junit 5 with ChatGPT
  */
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(AuthorController.class)
@@ -21,5 +21,4 @@ public class AuthorControllerIntegrationTest {
     public void setUp() {
         MockitoAnnotations.openMocks(this);
     }
-
 }

@@ -20,6 +20,8 @@
  */
 package pt.psoft.g1.psoftg1.usermanagement.services;
 
+import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
@@ -39,13 +41,7 @@ import pt.psoft.g1.psoftg1.usermanagement.model.Role;
 import pt.psoft.g1.psoftg1.usermanagement.model.User;
 import pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository;
 
-import java.util.List;
-import java.util.Optional;
-
-/**
- * Based on https://github.com/Yoh0xFF/java-spring-security-example
- *
- */
+/** Based on https://github.com/Yoh0xFF/java-spring-security-example */
 @Service
 @RequiredArgsConstructor
 public class UserService implements UserDetailsService {
@@ -80,17 +76,28 @@ public class UserService implements UserDetailsService {
 
         User user;
         switch (request.getRole()) {
-        case Role.READER: {
-            user = Reader.newReader(request.getUsername(), request.getPassword(), request.getName());
-            break;
-        }
-        case Role.LIBRARIAN: {
-            user = Librarian.newLibrarian(request.getUsername(), request.getPassword(), request.getName());
-            break;
-        }
-        default: {
-            return null;
-        }
+            case Role.READER:
+                {
+                    user =
+                            Reader.newReader(
+                                    request.getUsername(),
+                                    request.getPassword(),
+                                    request.getName());
+                    break;
+                }
+            case Role.LIBRARIAN:
+                {
+                    user =
+                            Librarian.newLibrarian(
+                                    request.getUsername(),
+                                    request.getPassword(),
+                                    request.getName());
+                    break;
+                }
+            default:
+                {
+                    return null;
+                }
         }
 
         // final User user = userEditMapper.create(request);
@@ -120,8 +127,12 @@ public class UserService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(final String username) throws UsernameNotFoundException {
-        return userRepo.findByUsername(username).orElseThrow(
-                () -> new UsernameNotFoundException(String.format("User with username - %s, not found", username)));
+        return userRepo.findByUsername(username)
+                .orElseThrow(
+                        () ->
+                                new UsernameNotFoundException(
+                                        String.format(
+                                                "User with username - %s, not found", username)));
     }
 
     public boolean usernameExists(final String username) {
@@ -147,7 +158,7 @@ public class UserService implements UserDetailsService {
     }
 
     public User getAuthenticatedUser(Authentication authentication) {
-        if (authentication == null || !(authentication.getPrincipal()instanceof Jwt jwt)) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof Jwt jwt)) {
             throw new AccessDeniedException("User is not logged in");
         }
 

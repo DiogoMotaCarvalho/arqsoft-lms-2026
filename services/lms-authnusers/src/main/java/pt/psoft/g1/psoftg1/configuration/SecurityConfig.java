@@ -2,9 +2,15 @@ package pt.psoft.g1.psoftg1.configuration;
 
 import static java.lang.String.format;
 
+import com.nimbusds.jose.jwk.JWK;
+import com.nimbusds.jose.jwk.JWKSet;
+import com.nimbusds.jose.jwk.RSAKey;
+import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
+import com.nimbusds.jose.jwk.source.JWKSource;
+import com.nimbusds.jose.proc.SecurityContext;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
-
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -34,26 +40,16 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
-
-import com.nimbusds.jose.jwk.JWK;
-import com.nimbusds.jose.jwk.JWKSet;
-import com.nimbusds.jose.jwk.RSAKey;
-import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
-import com.nimbusds.jose.jwk.source.JWKSource;
-import com.nimbusds.jose.proc.SecurityContext;
-
 import pt.psoft.g1.psoftg1.usermanagement.model.Role;
-
-import lombok.RequiredArgsConstructor;
 import pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository;
 
 /**
- * Check https://www.baeldung.com/security-spring and https://www.toptal.com/spring/spring-security-tutorial
- * <p>
- * Based on https://github.com/Yoh0xFF/java-spring-security-example/
+ * Check https://www.baeldung.com/security-spring and
+ * https://www.toptal.com/spring/spring-security-tutorial
+ *
+ * <p>Based on https://github.com/Yoh0xFF/java-spring-security-example/
  *
  * @author pagsousa
- *
  */
 @EnableWebSecurity
 @Configuration
@@ -77,8 +73,8 @@ public class SecurityConfig {
     private String swaggerPath;
 
     @Bean
-    public AuthenticationManager authenticationManager(final UserDetailsService userDetailsService,
-            final PasswordEncoder passwordEncoder) {
+    public AuthenticationManager authenticationManager(
+            final UserDetailsService userDetailsService, final PasswordEncoder passwordEncoder) {
         final DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
         authenticationProvider.setUserDetailsService(userDetailsService);
         authenticationProvider.setPasswordEncoder(passwordEncoder);
@@ -88,8 +84,12 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        return username -> userRepo.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException(format("User: %s, not found", username)));
+        return username ->
+                userRepo.findByUsername(username)
+                        .orElseThrow(
+                                () ->
+                                        new UsernameNotFoundException(
+                                                format("User: %s, not found", username)));
     }
 
     @Bean
@@ -98,27 +98,45 @@ public class SecurityConfig {
         http = http.cors(Customizer.withDefaults()).csrf(csrf -> csrf.disable());
 
         // Set session management to stateless
-        http = http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        http =
+                http.sessionManagement(
+                        session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
         // Set unauthorized requests exception handler
-        http = http.exceptionHandling(
-                exceptions -> exceptions.authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint())
-                        .accessDeniedHandler(new BearerTokenAccessDeniedHandler()));
+        http =
+                http.exceptionHandling(
+                        exceptions ->
+                                exceptions
+                                        .authenticationEntryPoint(
+                                                new BearerTokenAuthenticationEntryPoint())
+                                        .accessDeniedHandler(new BearerTokenAccessDeniedHandler()));
 
         // Set permissions on endpoints
         http.authorizeHttpRequests()
                 // Swagger endpoints must be publicly accessible
-                .requestMatchers("/").permitAll().requestMatchers(format("%s/**", restApiDocPath)).permitAll()
-                .requestMatchers(format("%s/**", swaggerPath)).permitAll()
+                .requestMatchers("/")
+                .permitAll()
+                .requestMatchers(format("%s/**", restApiDocPath))
+                .permitAll()
+                .requestMatchers(format("%s/**", swaggerPath))
+                .permitAll()
                 // Our public endpoints
-                .requestMatchers("/api/public/**").permitAll() // public assets & end-points
-                .requestMatchers(HttpMethod.POST, "/api/readers").permitAll() // unregistered should be able to register
+                .requestMatchers("/api/public/**")
+                .permitAll() // public assets & end-points
+                .requestMatchers(HttpMethod.POST, "/api/readers")
+                .permitAll() // unregistered should be able to register
                 // Our private endpoints
 
                 // Admin has access to all endpoints
-                .requestMatchers("/**").hasRole(Role.ADMIN).anyRequest().authenticated()
+                .requestMatchers("/**")
+                .hasRole(Role.ADMIN)
+                .anyRequest()
+                .authenticated()
                 // Set up oauth2 resource server
-                .and().httpBasic(Customizer.withDefaults()).oauth2ResourceServer().jwt();
+                .and()
+                .httpBasic(Customizer.withDefaults())
+                .oauth2ResourceServer()
+                .jwt();
 
         return http.build();
     }
@@ -126,7 +144,8 @@ public class SecurityConfig {
     // Used by JwtAuthenticationProvider to generate JWT tokens
     @Bean
     public JwtEncoder jwtEncoder() {
-        final JWK jwk = new RSAKey.Builder(this.rsaPublicKey).privateKey(this.rsaPrivateKey).build();
+        final JWK jwk =
+                new RSAKey.Builder(this.rsaPublicKey).privateKey(this.rsaPrivateKey).build();
         final JWKSource<SecurityContext> jwks = new ImmutableJWKSet<>(new JWKSet(jwk));
         return new NimbusJwtEncoder(jwks);
     }
@@ -140,12 +159,15 @@ public class SecurityConfig {
     // Extract authorities from the roles claim
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
-        final JwtGrantedAuthoritiesConverter jwtGrantedAuthoritiesConverter = new JwtGrantedAuthoritiesConverter();
+        final JwtGrantedAuthoritiesConverter jwtGrantedAuthoritiesConverter =
+                new JwtGrantedAuthoritiesConverter();
         jwtGrantedAuthoritiesConverter.setAuthoritiesClaimName("roles");
         jwtGrantedAuthoritiesConverter.setAuthorityPrefix("ROLE_");
 
-        final JwtAuthenticationConverter jwtAuthenticationConverter = new JwtAuthenticationConverter();
-        jwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(jwtGrantedAuthoritiesConverter);
+        final JwtAuthenticationConverter jwtAuthenticationConverter =
+                new JwtAuthenticationConverter();
+        jwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(
+                jwtGrantedAuthoritiesConverter);
         return jwtAuthenticationConverter;
     }
 
@@ -167,5 +189,4 @@ public class SecurityConfig {
         source.registerCorsConfiguration("/**", config);
         return new CorsFilter(source);
     }
-
 }

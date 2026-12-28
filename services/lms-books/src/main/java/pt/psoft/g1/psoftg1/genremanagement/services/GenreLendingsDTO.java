@@ -1,17 +1,15 @@
 package pt.psoft.g1.psoftg1.genremanagement.services;
 
 import jakarta.validation.constraints.NotNull;
+import java.util.Locale;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
 
-import java.util.Locale;
-
 @Data
 @AllArgsConstructor
 public class GenreLendingsDTO {
-    @NotNull
-    private String genre;
+    @NotNull private String genre;
     private Number value;
 
     public GenreLendingsDTO(String genre, Double value) {

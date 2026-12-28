@@ -1,12 +1,10 @@
 package pt.psoft.g1.psoftg1.shared.model;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 class PhotoTest {
     @Test

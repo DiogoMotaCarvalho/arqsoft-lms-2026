@@ -1,5 +1,10 @@
 package pt.psoft.g1.psoftg1.authormanagement.services;
 
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -11,33 +16,19 @@ import pt.psoft.g1.psoftg1.TestConfig;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
 import pt.psoft.g1.psoftg1.authormanagement.repositories.AuthorRepository;
 
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-
 /**
  * Based on https://www.baeldung.com/spring-boot-testing
- * <p>
- * Adaptations to Junit 5 with ChatGPT
+ *
+ * <p>Adaptations to Junit 5 with ChatGPT
  */
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.NONE,
         classes = {TestConfig.class},
-        properties = {
-                "stubrunner.amqp.mockConnection=true",
-                "spring.profiles.active=test"
-        }
-)
-
+        properties = {"stubrunner.amqp.mockConnection=true", "spring.profiles.active=test"})
 public class AuthorServiceImplIntegrationTest {
-    @MockBean
-    private AuthorService authorService;
-    @MockBean
-    private AuthorRepository authorRepository;
+    @MockBean private AuthorService authorService;
+    @MockBean private AuthorRepository authorRepository;
 
     @BeforeEach
     public void setUp() {

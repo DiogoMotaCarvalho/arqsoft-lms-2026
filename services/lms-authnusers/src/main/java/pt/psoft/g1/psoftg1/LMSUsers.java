@@ -9,5 +9,4 @@ public class LMSUsers {
     public static void main(String[] args) {
         SpringApplication.run(LMSUsers.class, args);
     }
-
 }

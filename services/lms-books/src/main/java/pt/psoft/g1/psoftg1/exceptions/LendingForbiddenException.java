@@ -9,5 +9,4 @@ public class LendingForbiddenException extends RuntimeException {
     public LendingForbiddenException(String msg, Throwable cause) {
         super(msg, cause);
     }
-
 }

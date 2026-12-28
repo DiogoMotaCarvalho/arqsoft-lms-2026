@@ -15,13 +15,7 @@ public class UpdateAuthorRequest {
     @Size(max = 150)
     private String name;
 
-    @Nullable
-    @Getter
-    @Setter
-    private MultipartFile photo;
+    @Nullable @Getter @Setter private MultipartFile photo;
 
-    @Nullable
-    @Getter
-    @Setter
-    private String photoURI;
+    @Nullable @Getter @Setter private String photoURI;
 }

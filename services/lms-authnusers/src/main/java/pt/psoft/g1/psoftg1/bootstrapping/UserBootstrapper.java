@@ -1,5 +1,7 @@
 package pt.psoft.g1.psoftg1.bootstrapping;
 
+import java.util.ArrayList;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
@@ -11,14 +13,6 @@ import pt.psoft.g1.psoftg1.usermanagement.model.Librarian;
 import pt.psoft.g1.psoftg1.usermanagement.model.Reader;
 import pt.psoft.g1.psoftg1.usermanagement.model.User;
 import pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -41,7 +35,9 @@ public class UserBootstrapper implements CommandLineRunner {
     private void createReaders() {
         // Reader1 - Manuel
         if (userRepository.findByUsername("manuel@gmail.com").isEmpty()) {
-            final Reader manuel = Reader.newReader("manuel@gmail.com", "Manuelino123!", "Manuel Sarapinto das Coives");
+            final Reader manuel =
+                    Reader.newReader(
+                            "manuel@gmail.com", "Manuelino123!", "Manuel Sarapinto das Coives");
             userRepository.save(manuel);
         }
     }
@@ -49,7 +45,8 @@ public class UserBootstrapper implements CommandLineRunner {
     private void createLibrarian() {
         // Maria
         if (userRepository.findByUsername("maria@gmail.com").isEmpty()) {
-            final User maria = Librarian.newLibrarian("maria@gmail.com", "Mariaroberta!123", "Maria Roberta");
+            final User maria =
+                    Librarian.newLibrarian("maria@gmail.com", "Mariaroberta!123", "Maria Roberta");
             userRepository.save(maria);
         }
     }

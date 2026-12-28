@@ -20,6 +20,7 @@
  */
 package pt.psoft.g1.psoftg1.shared.services;
 
+import jakarta.validation.ValidationException;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
@@ -28,43 +29,36 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Optional;
 import java.util.UUID;
-
-import jakarta.validation.ValidationException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
 import pt.psoft.g1.psoftg1.exceptions.FileStorageException;
+import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
 import pt.psoft.g1.psoftg1.shared.api.UploadFileResponse;
 import pt.psoft.g1.psoftg1.shared.model.FileUtils;
 
-/**
- * <p>
- * code based on https://github.com/callicoder/spring-boot-file-upload-download-rest-api-example
- *
- *
- */
-//@RequiredArgsConstructor
+/** code based on https://github.com/callicoder/spring-boot-file-upload-download-rest-api-example */
+// @RequiredArgsConstructor
 @Service
 public class FileStorageService {
 
     private final Path fileStorageLocation;
     private long photoMaxSize;
-    private final String[] validImageFormats = { "image/png", "image/jpeg" };
+    private final String[] validImageFormats = {"image/png", "image/jpeg"};
 
     @Autowired
     public FileStorageService(final FileStorageProperties fileStorageProperties) {
-        this.fileStorageLocation = Paths.get(fileStorageProperties.getUploadDir()).toAbsolutePath().normalize();
+        this.fileStorageLocation =
+                Paths.get(fileStorageProperties.getUploadDir()).toAbsolutePath().normalize();
         this.photoMaxSize = fileStorageProperties.getPhotoMaxSize();
 
         try {
             Files.createDirectories(fileStorageLocation);
         } catch (final Exception ex) {
-            throw new FileStorageException("Could not create the directory where the uploaded files will be stored.",
-                    ex);
+            throw new FileStorageException(
+                    "Could not create the directory where the uploaded files will be stored.", ex);
         }
     }
 
@@ -80,7 +74,8 @@ public class FileStorageService {
 
             return fileName;
         } catch (final IOException ex) {
-            throw new FileStorageException("Could not store file " + fileName + ". Please try again!", ex);
+            throw new FileStorageException(
+                    "Could not store file " + fileName + ". Please try again!", ex);
         }
     }
 
@@ -93,7 +88,8 @@ public class FileStorageService {
         try {
             Files.delete(filePath);
         } catch (IOException e) {
-            throw new NotFoundException("Reader photo could not be deleted as his photo file doesn't exist.");
+            throw new NotFoundException(
+                    "Reader photo could not be deleted as his photo file doesn't exist.");
         }
     }
 
@@ -110,13 +106,15 @@ public class FileStorageService {
         return image;
     }
 
-    // Returns the string of the fileName of the file (UUID.FILE_FORMAT) stored in the uploads folder | null for error
+    // Returns the string of the fileName of the file (UUID.FILE_FORMAT) stored in the uploads
+    // folder | null for error
     // or no photo
     public String getRequestPhoto(MultipartFile file) {
         UploadFileResponse up = null;
         if (file != null) {
             if (file.getSize() > photoMaxSize) {
-                throw new ValidationException("Attached photo can't be bigger than " + photoMaxSize + " bytes");
+                throw new ValidationException(
+                        "Attached photo can't be bigger than " + photoMaxSize + " bytes");
             }
 
             int formatIndex = -1;
@@ -162,15 +160,19 @@ public class FileStorageService {
         // final String fileName = StringUtils.cleanPath(file.getOriginalFilename());
         // // Check if the file's name contains invalid characters
         // if (fileName.contains("..")) {
-        // throw new FileStorageException("Sorry! Filename contains invalid path sequence " + fileName);
+        // throw new FileStorageException("Sorry! Filename contains invalid path sequence " +
+        // fileName);
         // }
         // return fileName;
 
-        return UUID.randomUUID().toString() + "." + getExtension(file.getOriginalFilename()).orElse("");
+        return UUID.randomUUID().toString()
+                + "."
+                + getExtension(file.getOriginalFilename()).orElse("");
     }
 
     public Optional<String> getExtension(final String filename) {
-        return Optional.ofNullable(filename).filter(f -> f.contains("."))
+        return Optional.ofNullable(filename)
+                .filter(f -> f.contains("."))
                 .map(f -> f.substring(filename.lastIndexOf(".") + 1));
     }
 

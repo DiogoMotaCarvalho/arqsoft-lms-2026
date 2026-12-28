@@ -9,8 +9,7 @@ import pt.psoft.g1.psoftg1.shared.model.StringUtilsCustom;
 
 @Embeddable
 public class Bio {
-    @Transient
-    private final int BIO_MAX_LENGTH = 4096;
+    @Transient private final int BIO_MAX_LENGTH = 4096;
 
     @Column(nullable = false, length = BIO_MAX_LENGTH)
     @NotNull
@@ -21,14 +20,11 @@ public class Bio {
         setBio(bio);
     }
 
-    protected Bio() {
-    }
+    protected Bio() {}
 
     public void setBio(String bio) {
-        if (bio == null)
-            throw new IllegalArgumentException("Bio cannot be null");
-        if (bio.isBlank())
-            throw new IllegalArgumentException("Bio cannot be blank");
+        if (bio == null) throw new IllegalArgumentException("Bio cannot be null");
+        if (bio.isBlank()) throw new IllegalArgumentException("Bio cannot be blank");
         if (bio.length() > BIO_MAX_LENGTH)
             throw new IllegalArgumentException("Bio has a maximum of 4096 characters");
         this.bio = StringUtilsCustom.sanitizeHtml(bio);

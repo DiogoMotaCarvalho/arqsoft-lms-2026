@@ -10,19 +10,15 @@ import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQP;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQPMapper;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.bookmanagement.publishers.BookEventsPublisher;
-
 import pt.psoft.g1.psoftg1.shared.model.BookEvents;
 
 @Service
 @RequiredArgsConstructor
 public class BookEventsRabbitmqPublisherImpl implements BookEventsPublisher {
 
-    @Autowired
-    private RabbitTemplate template;
-    @Autowired
-    private DirectExchange direct;
-    @Autowired
-    private final BookViewAMQPMapper bookViewAMQPMapper;
+    @Autowired private RabbitTemplate template;
+    @Autowired private DirectExchange direct;
+    @Autowired private final BookViewAMQPMapper bookViewAMQPMapper;
 
     private int count = 0;
 
@@ -55,8 +51,7 @@ public class BookEventsRabbitmqPublisherImpl implements BookEventsPublisher {
             this.template.convertAndSend(direct.getName(), bookEventType, bookViewAMQPinString);
 
             return bookViewAMQP;
-        }
-        catch( Exception ex ) {
+        } catch (Exception ex) {
             System.out.println(" [x] Exception sending book event: '" + ex.getMessage() + "'");
 
             return null;

@@ -9,7 +9,7 @@ import org.springframework.context.annotation.PropertySource;
 
 @Getter
 @Embeddable
-@PropertySource({ "classpath:config/library.properties" })
+@PropertySource({"classpath:config/library.properties"})
 public class Name {
     @NotNull
     @NotBlank
@@ -21,8 +21,7 @@ public class Name {
     }
 
     public void setName(String name) {
-        if (name == null)
-            throw new IllegalArgumentException("Name cannot be null");
+        if (name == null) throw new IllegalArgumentException("Name cannot be null");
         if (name.isBlank())
             throw new IllegalArgumentException("Name cannot be blank, nor only white spaces");
         if (!StringUtilsCustom.isAlphanumeric(name))
