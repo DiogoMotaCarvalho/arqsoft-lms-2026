@@ -75,8 +75,8 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager(
             final UserDetailsService userDetailsService, final PasswordEncoder passwordEncoder) {
-        final DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
-        authenticationProvider.setUserDetailsService(userDetailsService);
+        final DaoAuthenticationProvider authenticationProvider =
+                new DaoAuthenticationProvider(userDetailsService);
         authenticationProvider.setPasswordEncoder(passwordEncoder);
 
         return new ProviderManager(authenticationProvider);
@@ -112,31 +112,33 @@ public class SecurityConfig {
                                         .accessDeniedHandler(new BearerTokenAccessDeniedHandler()));
 
         // Set permissions on endpoints
-        http.authorizeHttpRequests()
-                // Swagger endpoints must be publicly accessible
-                .requestMatchers("/")
-                .permitAll()
-                .requestMatchers(format("%s/**", restApiDocPath))
-                .permitAll()
-                .requestMatchers(format("%s/**", swaggerPath))
-                .permitAll()
-                // Our public endpoints
-                .requestMatchers("/api/public/**")
-                .permitAll() // public assets & end-points
-                .requestMatchers(HttpMethod.POST, "/api/readers")
-                .permitAll() // unregistered should be able to register
-                // Our private endpoints
+        http.authorizeHttpRequests(
+                        auth ->
+                                auth
+                                        // Swagger endpoints must be publicly accessible
+                                        .requestMatchers("/")
+                                        .permitAll()
+                                        .requestMatchers(format("%s/**", restApiDocPath))
+                                        .permitAll()
+                                        .requestMatchers(format("%s/**", swaggerPath))
+                                        .permitAll()
+                                        // Our public endpoints
+                                        .requestMatchers("/api/public/**")
+                                        .permitAll() // public assets & end-points
+                                        .requestMatchers("/actuator/health/**", "/actuator/info")
+                                        .permitAll()
+                                        .requestMatchers(HttpMethod.POST, "/api/readers")
+                                        .permitAll() // unregistered should be able to register
+                                        // Our private endpoints
 
-                // Admin has access to all endpoints
-                .requestMatchers("/**")
-                .hasRole(Role.ADMIN)
-                .anyRequest()
-                .authenticated()
+                                        // Admin has access to all endpoints
+                                        .requestMatchers("/**")
+                                        .hasRole(Role.ADMIN)
+                                        .anyRequest()
+                                        .authenticated())
                 // Set up oauth2 resource server
-                .and()
                 .httpBasic(Customizer.withDefaults())
-                .oauth2ResourceServer()
-                .jwt();
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
 
         return http.build();
     }

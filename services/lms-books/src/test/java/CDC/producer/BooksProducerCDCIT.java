@@ -9,7 +9,6 @@ import au.com.dius.pact.provider.junit5.PactVerificationContext;
 import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvider;
 import au.com.dius.pact.provider.junitsupport.Provider;
 import au.com.dius.pact.provider.junitsupport.loader.PactFolder;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -22,9 +21,9 @@ import org.springframework.amqp.core.DirectExchange;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.messaging.Message;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import pt.psoft.g1.psoftg1.TestConfig;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQP;
@@ -34,6 +33,7 @@ import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.bookmanagement.publishers.BookEventsPublisher;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
 import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
+import tools.jackson.core.JacksonException;
 
 @Import(TestConfig.class)
 @SpringBootTest(
@@ -53,9 +53,9 @@ public class BooksProducerCDCIT {
 
     @Autowired BookViewAMQPMapperImpl bookViewAMQPMapper;
 
-    @MockBean RabbitTemplate template;
+    @MockitoBean RabbitTemplate template;
 
-    @MockBean DirectExchange direct;
+    @MockitoBean DirectExchange direct;
 
     @TestTemplate
     @ExtendWith(PactVerificationInvocationContextProvider.class)
@@ -69,7 +69,7 @@ public class BooksProducerCDCIT {
     }
 
     @PactVerifyProvider("a book created event")
-    public MessageAndMetadata bookCreated() throws JsonProcessingException {
+    public MessageAndMetadata bookCreated() throws JacksonException {
 
         Genre genre = new Genre("Infantil");
 
@@ -87,7 +87,7 @@ public class BooksProducerCDCIT {
     }
 
     @PactVerifyProvider("a book updated event")
-    public MessageAndMetadata bookUpdated() throws JsonProcessingException {
+    public MessageAndMetadata bookUpdated() throws JacksonException {
 
         Genre genre = new Genre("Infantil");
 

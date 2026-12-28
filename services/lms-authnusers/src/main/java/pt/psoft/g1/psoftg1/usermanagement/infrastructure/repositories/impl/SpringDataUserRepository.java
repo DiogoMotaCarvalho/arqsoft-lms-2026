@@ -21,17 +21,18 @@
 package pt.psoft.g1.psoftg1.usermanagement.infrastructure.repositories.impl;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.orm.jpa.SharedEntityManagerCreator;
 import org.springframework.stereotype.Repository;
 import org.springframework.util.StringUtils;
 import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
@@ -102,12 +103,13 @@ interface UserRepoCustom {
  *
  * @see https://www.baeldung.com/hibernate-criteria-queries
  */
-@RequiredArgsConstructor
 class UserRepoCustomImpl implements UserRepoCustom {
 
-    // get the underlying JPA Entity Manager via spring thru constructor dependency
-    // injection
     private final EntityManager em;
+
+    UserRepoCustomImpl(final EntityManagerFactory entityManagerFactory) {
+        this.em = SharedEntityManagerCreator.createSharedEntityManager(entityManagerFactory);
+    }
 
     @Override
     public List<User> searchUsers(final Page page, final SearchUsersQuery query) {

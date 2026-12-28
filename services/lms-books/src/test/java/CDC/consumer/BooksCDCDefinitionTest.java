@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookRabbitmqController;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
 
@@ -32,7 +32,7 @@ import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
         pactVersion = PactSpecVersion.V4)
 public class BooksCDCDefinitionTest {
 
-    @MockBean BookService bookService;
+    @MockitoBean BookService bookService;
 
     @Autowired BookRabbitmqController listener;
 

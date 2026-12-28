@@ -20,6 +20,7 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -84,7 +85,19 @@ public class SecurityConfig {
                                         .accessDeniedHandler(new BearerTokenAccessDeniedHandler()));
 
         // Set permissions on endpoints
-        http.authorizeHttpRequests()
+        http.authorizeHttpRequests(this::authorizeEndpoints)
+                // Set up oauth2 resource server
+                .httpBasic(Customizer.withDefaults())
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
+
+        return http.build();
+    }
+
+    private void authorizeEndpoints(
+            final AuthorizeHttpRequestsConfigurer<HttpSecurity>
+                            .AuthorizationManagerRequestMatcherRegistry
+                    auth) {
+        auth
                 // Swagger endpoints must be publicly accessible
                 .requestMatchers("/")
                 .permitAll()
@@ -129,12 +142,14 @@ public class SecurityConfig {
                 .hasAnyRole(Role.LIBRARIAN, Role.READER)
                 .requestMatchers(HttpMethod.GET, "/api/books/{isbn}")
                 .hasAnyRole(Role.READER, Role.LIBRARIAN)
-                // .requestMatchers(HttpMethod.GET, "/api/books/top5").hasRole(Role.LIBRARIAN)
+                // .requestMatchers(HttpMethod.GET,
+                // "/api/books/top5").hasRole(Role.LIBRARIAN)
                 .requestMatchers(HttpMethod.GET, "/api/books/{isbn}/photo")
                 .hasAnyRole(Role.LIBRARIAN, Role.READER)
                 .requestMatchers(HttpMethod.DELETE, "/api/books/{isbn}/photo")
                 .hasRole(Role.LIBRARIAN)
-                // .requestMatchers(HttpMethod.GET, "/api/books/suggestions").hasRole(Role.READER)
+                // .requestMatchers(HttpMethod.GET,
+                // "/api/books/suggestions").hasRole(Role.READER)
                 .requestMatchers(HttpMethod.POST, "/api/books/search")
                 .hasAnyRole(Role.LIBRARIAN, Role.READER)
                 // endBooks
@@ -153,14 +168,7 @@ public class SecurityConfig {
                 // Admin has access to all endpoints
                 // .requestMatchers("/**").hasRole(Role.ADMIN).anyRequest().authenticated()
                 .anyRequest()
-                .authenticated()
-                // Set up oauth2 resource server
-                .and()
-                .httpBasic(Customizer.withDefaults())
-                .oauth2ResourceServer()
-                .jwt();
-
-        return http.build();
+                .authenticated();
     }
 
     // Used by JwtAuthenticationProvider to generate JWT tokens

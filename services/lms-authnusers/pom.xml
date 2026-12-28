@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.2.5</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>pt.ipp.isep</groupId>
@@ -30,8 +30,8 @@
 		<spotless.ratchetFrom>origin/main</spotless.ratchetFrom>
 
 		<!-- mutation testing (PIT) on domain model classes -->
-		<pitest.version>1.20.0</pitest.version>
-		<pitest.junit5.version>1.2.1</pitest.junit5.version>
+		<pitest.version>1.31.1</pitest.version>
+		<pitest.junit5.version>1.2.3</pitest.junit5.version>
 		<release.commit>local</release.commit>
 		<pitest.mutationThreshold>66</pitest.mutationThreshold>
 	</properties>
@@ -48,6 +48,11 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
 
@@ -89,7 +94,7 @@
 		<dependency>
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-			<version>2.3.0</version>
+			<version>3.3.1</version>
 		</dependency>
 
 		<!-- validation of requests -->
@@ -130,6 +135,11 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webflux</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
 	</dependencies>
 

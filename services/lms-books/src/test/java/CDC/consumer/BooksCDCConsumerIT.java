@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookRabbitmqController;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQP;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
@@ -24,7 +24,7 @@ import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
         classes = {BookRabbitmqController.class, BookService.class})
 public class BooksCDCConsumerIT {
 
-    @MockBean BookService bookService;
+    @MockitoBean BookService bookService;
 
     @Autowired BookRabbitmqController listener;
 

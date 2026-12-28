@@ -1,6 +1,5 @@
 package pt.psoft.g1.psoftg1.bookmanagement.api;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.core.Message;
@@ -8,6 +7,7 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
+import tools.jackson.databind.ObjectMapper;
 
 @Service
 @RequiredArgsConstructor

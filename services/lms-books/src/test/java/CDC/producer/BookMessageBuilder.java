@@ -1,10 +1,10 @@
 package CDC.producer;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQP;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 public class BookMessageBuilder {
     private ObjectMapper mapper = new ObjectMapper();
@@ -15,7 +15,7 @@ public class BookMessageBuilder {
         return this;
     }
 
-    public Message<String> build() throws JsonProcessingException {
+    public Message<String> build() throws JacksonException {
         return MessageBuilder.withPayload(this.mapper.writeValueAsString(this.bookViewAMQP))
                 .setHeader("Content-Type", "application/json; charset=utf-8")
                 .build();
