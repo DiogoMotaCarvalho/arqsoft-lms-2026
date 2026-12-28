@@ -83,7 +83,22 @@ security find-certificate -c "Zscaler Root CA" -p /Library/Keychains/System.keyc
 docker compose up -d --build
 ```
 
-Jenkins runs at `http://localhost:8080`. A webhook cannot reach `localhost`, so each job checks GitHub for new commits every 2 minutes. `docker compose down -v` followed by `up -d --build` recreates everything from scratch.
+A webhook cannot reach `localhost`, so each job checks GitHub for new commits every 2 minutes. `docker compose down -v` followed by `up -d --build` recreates everything from scratch.
+
+### Opening Jenkins in the browser
+
+| | |
+|---|---|
+| URL | `http://localhost:8080` |
+| User | `admin` (the `JENKINS_ADMIN_ID` in `infra/jenkins/.env`) |
+| Password | The `JENKINS_ADMIN_PASSWORD` in `infra/jenkins/.env`. Show it with `grep PASSWORD infra/jenkins/.env`. |
+| Jobs | `http://localhost:8080/job/lms-books-ci/` and `http://localhost:8080/job/lms-authnusers-ci/` |
+
+The container must be running: check with `docker ps --filter name=lms-p2-jenkins`. Start it with `docker compose up -d` and stop it with `docker compose down`, both from `infra/jenkins/`. Stopping it keeps the jobs and build history in the `jenkins_home` volume. Only `down -v` deletes them.
+
+Jenkins listens on port 8080 of the machine that runs Docker. Other machines on the same network can open `http://<that machine's IP>:8080`. It is not reachable from the internet.
+
+`.env` is not versioned, so each person who sets up Jenkins gets their own password. To change it, edit `.env` and run `docker compose up -d` again. The admin user is created from `.env` at every start.
 
 To move the jobs to the team Jenkins, it needs JDK 21 as the default `java`, the plugins in `plugins.txt`, and two Multibranch Pipeline jobs with the same names. The script paths are `services/<svc>/Jenkinsfile`. The job names matter, because each branch compares its issues with `<job>/main`.
 
