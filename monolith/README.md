@@ -52,8 +52,8 @@ Server and Jenkins setup: [`deploy/README.md`](deploy/README.md).
 
 ## Documentation
 
-- **Architecture:** [`docs/architecture`](docs/architecture). It holds the C4 views of the base and the
+- **Architecture:** [`docs/p1/architecture`](../docs/p1/architecture). It holds the C4 views of the base and the
   current project, and the ADD record (`add.md`).
 - **State of the base project and of the current project:**
-  [`docs/lmRedesign`](docs/lmRedesign).
-- **Testing strategy and mutation testing:** [`docs/testing`](docs/testing).
+  [`docs/p1/lmRedesign`](../docs/p1/lmRedesign).
+- **Testing strategy and mutation testing:** [`docs/p1/testing`](../docs/p1/testing).

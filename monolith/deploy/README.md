@@ -7,9 +7,9 @@ push → psoft-g1-ci ──(main only)──> DEV ──> psoft-g1-pp ──(acc
 
 | Jenkins job | Script Path | Started by |
 |---|---|---|
-| psoft-g1-ci | jenkins/Jenkinsfile.ci | push (webhook) |
-| psoft-g1-pp | jenkins/Jenkinsfile.pp | psoft-g1-ci, with `CI_BUILD` |
-| psoft-g1-prod | jenkins/Jenkinsfile.prod | psoft-g1-pp, with `PP_BUILD` |
+| psoft-g1-ci | monolith/jenkins/Jenkinsfile.ci | push (webhook) |
+| psoft-g1-pp | monolith/jenkins/Jenkinsfile.pp | psoft-g1-ci, with `CI_BUILD` |
+| psoft-g1-prod | monolith/jenkins/Jenkinsfile.prod | psoft-g1-pp, with `PP_BUILD` |
 
 1. **CI** runs static analysis, unit tests, integration tests, the coverage gate and the PIT gate on every branch, and publishes the test, Checkstyle, coverage and mutation reports. On `main` it packages the JAR with the commit embedded, deploys it to DEV, smoke-tests it, archives it as `validated/` and starts PP.
 2. **PP** (pre-production) copies the JAR of that exact CI build, deploys it, and waits up to 7 days for a `release-managers` member to accept it. It then re-checks that PP still runs that deployment, archives the JAR with the approver as `accepted/`, and starts PROD.

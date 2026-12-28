@@ -28,9 +28,14 @@ Rubric text in S5/S6 is in Portuguese; it is translated/paraphrased here.
 - **P2 driver:** the organization expects occasional demand peaks. Selected capabilities must scale
   and evolve independently. The current architecture must be assessed for **bottlenecks, failure
   propagation and limits to independent deployment**.
-- **Starting point (S3):** both courses start from **two supplied functional microservices**
-  (provided by faculty — not necessarily this monolith repo). Confirm with the user which codebase
-  is the base before changing code.
+- **Starting point (S3):** both courses start from **two supplied functional microservices**,
+  imported with full history (tag `p2-supplied-baseline`):
+  - `services/lms-books` — books, authors, genres (from `bitbucket.org/nunopsilva/lms-books`, commit `53be580`)
+  - `services/lms-authnusers` — authentication, users (from `bitbucket.org/nunopsilva/lms-authnusers`, commit `baec33b`)
+  - `monolith/` — our P1 LMS. It still holds **readers, lendings and notifications**, which no
+    supplied service covers. ARQSOFT extracts them into new services (needed by the P2 user stories).
+  - The "monolith / Strangler Fig / >= 3 services" wording exists only in the ARQSOFT xlsx
+    "Grelha P2" sheet, not in the 2026 statements, C1 or C2. Confirm with faculty (see §9).
 - **Two courses, two lenses on the same system:**
 
 ```mermaid
