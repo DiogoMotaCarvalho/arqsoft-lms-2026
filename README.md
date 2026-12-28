@@ -44,6 +44,10 @@ Compare any change with the baseline: `git diff p2-supplied-baseline -- services
 | `services/lms-authnusers` | 21 | `cd services/lms-authnusers && ./mvnw package` |
 
 The `.mvn/` wrapper folder in each service was added on top of the supplied code (Maven 3.9.6).
+Plugin and library versions come from the Spring Boot 3.2.5 parent; only libraries outside its BOM
+(Pact, MapStruct, springdoc, sanitizer) pin a version. Pact broker credentials are read from the
+`PACT_BROKER_USERNAME` and `PACT_BROKER_PASSWORD` environment variables; override the broker
+with `-DPACT_BROKER_URL=...`.
 If your global `~/.m2/settings.xml` points to a private mirror, build with
 `./mvnw -s ~/.m2/settings-central.xml ...` (a file containing only `<settings/>`). Runtime setup
 (Postgres, RabbitMQ) is in each service's `README.txt` and compose files.

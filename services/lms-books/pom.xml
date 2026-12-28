@@ -16,9 +16,7 @@
 
 	<properties>
 		<java.version>21</java.version>
-		<maven.compiler.source>21</maven.compiler.source>
-		<maven.compiler.target>21</maven.compiler.target>
-		<maven.compiler.release>21</maven.compiler.release>
+		<mapstruct.version>1.5.5.Final</mapstruct.version>
 
 		<skipTests>false</skipTests>
 		<skipIT>false</skipIT>
@@ -26,13 +24,10 @@
 		<!-- automatically run annotation processors within the incremental compilation -->
 		<m2e.apt.activation>jdt_apt</m2e.apt.activation>
 
-		<spring-cloud-contract.version>4.1.4</spring-cloud-contract.version>
-
-
-		<PACT_FOLDER>./target/pacts</PACT_FOLDER>
-
-        <PACT_BROKER_URL>http://localhost:9292</PACT_BROKER_URL>
-        <PACT_BROKER_TOKEN></PACT_BROKER_TOKEN>
+		<pact.version>4.6.15</pact.version>
+		<PACT_BROKER_URL>http://localhost:9292</PACT_BROKER_URL>
+		<PACT_BROKER_USERNAME>${env.PACT_BROKER_USERNAME}</PACT_BROKER_USERNAME>
+		<PACT_BROKER_PASSWORD>${env.PACT_BROKER_PASSWORD}</PACT_BROKER_PASSWORD>
         <skipITs>true</skipITs>
 	</properties>
 
@@ -61,7 +56,6 @@
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
-			<version>42.6.0</version> <!-- Use the latest version available -->
 		</dependency>
 
 		<!-- security, authentication & authorization -->
@@ -103,15 +97,8 @@
 		<dependency>
 			<groupId>org.mapstruct</groupId>
 			<artifactId>mapstruct</artifactId>
-			<version>1.5.5.Final</version>
+			<version>${mapstruct.version}</version>
 		</dependency>
-
-        <dependency>
-            <groupId>org.mapstruct</groupId>
-            <artifactId>mapstruct-processor</artifactId>
-            <version>1.5.5.Final</version>
-            <scope>provided</scope>
-        </dependency>
 
 		<!-- https://mvnrepository.com/artifact/com.googlecode.owasp-java-html-sanitizer/owasp-java-html-sanitizer -->
 		<!-- HTML sanitizer -->
@@ -122,30 +109,15 @@
 		</dependency>
 
 		<!-- Testing framework-->
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <scope>test</scope>
-        </dependency>
-
 		<dependency>
 			<groupId>org.mockito</groupId>
 			<artifactId>mockito-core</artifactId>
-			<version>5.0.0</version> <!-- Check for the latest version -->
-			<scope>test</scope>
-		</dependency>
-
-		<dependency>
-			<groupId>org.mockito</groupId>
-			<artifactId>mockito-inline</artifactId>
-			<version>5.0.0</version> <!-- Check for the latest version -->
 			<scope>test</scope>
 		</dependency>
 
 		<dependency>
 			<groupId>org.mockito</groupId>
 			<artifactId>mockito-junit-jupiter</artifactId>
-			<version>5.0.0</version> <!-- Check for the latest version -->
 			<scope>test</scope>
 		</dependency>
 
@@ -170,14 +142,12 @@
 		<dependency>
 			<groupId>org.testcontainers</groupId>
 			<artifactId>junit-jupiter</artifactId>
-			<version>1.17.1</version>
 			<scope>test</scope>
 		</dependency>
 
 		<dependency>
 			<groupId>org.testcontainers</groupId>
 			<artifactId>rabbitmq</artifactId>
-			<version>1.17.2</version>
 			<scope>test</scope>
 		</dependency>
 
@@ -188,18 +158,19 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- spring cloud contract test dependencies -->
-
+		<!-- Pact consumer-driven contract tests -->
 		<dependency>
 			<groupId>au.com.dius.pact.provider</groupId>
 			<artifactId>junit5</artifactId>
-			<version>4.6.15</version> <!-- Use the latest version -->
+			<version>${pact.version}</version>
+			<scope>test</scope>
 		</dependency>
 
 		<dependency>
 			<groupId>au.com.dius.pact.consumer</groupId>
 			<artifactId>junit5</artifactId>
-			<version>4.6.15</version> <!-- Use the latest version -->
+			<version>${pact.version}</version>
+			<scope>test</scope>
 		</dependency>
 
 
@@ -223,7 +194,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.1.2</version>
                         <configuration>
                             <includes>
                                 <include>**/*CDCDefinitionTest.java</include>
@@ -252,7 +222,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.1.2</version>
                         <configuration>
                             <includes>
                                 <include>**/${testToRun}.java</include>
@@ -264,7 +233,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-failsafe-plugin</artifactId>
-                        <version>3.0.0-M9</version>
                         <configuration>
                             <skipTests>${skipITs}</skipTests>
                         </configuration>
@@ -274,7 +242,7 @@
                     <plugin>
                         <groupId>au.com.dius.pact.provider</groupId>
                         <artifactId>maven</artifactId>
-                        <version>4.6.15</version>
+                        <version>${pact.version}</version>
                         <executions>
                             <execution>
                                 <id>publish-pacts-exec</id>
@@ -339,7 +307,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-surefire-plugin</artifactId>
-                        <version>3.1.2</version>
                         <configuration>
                             <includes>
                                 <include>${consumerTests}</include>
@@ -351,7 +318,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-failsafe-plugin</artifactId>
-                        <version>3.0.0-M9</version>
                         <configuration>
                             <skipTests>${skipITs}</skipTests>
                         </configuration>
@@ -388,7 +354,6 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-failsafe-plugin</artifactId>
-                        <version>3.0.0-M9</version>
                         <configuration>
                             <skipTests>${skipIT}</skipTests>
                             <includes>
@@ -412,13 +377,18 @@
 					<mainClass>pt.psoft.g1.psoftg1.LMSBooks</mainClass>
 					<layout>ZIP</layout>
 				</configuration>
-
+				<executions>
+					<execution>
+						<goals>
+							<goal>build-info</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-jar-plugin</artifactId>
-				<version>3.2.0</version>
 				<configuration>
 					<archive>
 						<manifest>
@@ -431,20 +401,18 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.8.1</version>
 				<configuration>
-					<release>21</release>
 					<annotationProcessorPaths>
 						<path>
 							<groupId>org.projectlombok</groupId>
 							<artifactId>lombok</artifactId>
-							<version>1.18.30</version>
+							<version>${lombok.version}</version>
 						</path>
 						<!-- Mapper library to automate model transformations DTO: <-> Model -->
 						<path>
 							<groupId>org.mapstruct</groupId>
 							<artifactId>mapstruct-processor</artifactId>
-							<version>1.5.5.Final</version>
+							<version>${mapstruct.version}</version>
 						</path>
 						<!-- additional annotation processor required as of Lombok 1.18.16 -->
 						<path>
@@ -459,7 +427,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.0.0-M9</version>
                 <configuration>
                     <skipTests>${skipTests}</skipTests>
                 </configuration>
@@ -468,7 +435,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
-                <version>3.0.0-M9</version>
                 <configuration>
                     <skipTests>${skipIT}</skipTests>
                 </configuration>
@@ -487,15 +453,13 @@
             <plugin>
                 <groupId>au.com.dius.pact.provider</groupId>
                 <artifactId>maven</artifactId>
-                <version>4.6.15</version>
+                <version>${pact.version}</version>
 
                 <configuration>
-                    <!-- URL of your local broker -->
-                    <pactBrokerUrl>http://localhost:9292</pactBrokerUrl>
-
-                    <!-- Optional, if your broker has auth -->
-                    <pactBrokerUsername>admin</pactBrokerUsername>
-                    <pactBrokerPassword>admin</pactBrokerPassword>
+                    <!-- Override with -DPACT_BROKER_URL=...; credentials come from the environment -->
+                    <pactBrokerUrl>${PACT_BROKER_URL}</pactBrokerUrl>
+                    <pactBrokerUsername>${PACT_BROKER_USERNAME}</pactBrokerUsername>
+                    <pactBrokerPassword>${PACT_BROKER_PASSWORD}</pactBrokerPassword>
 
                     <!-- The folder where pact JSON files are created -->
                     <pactDirectory>target/pacts</pactDirectory>
@@ -503,18 +467,6 @@
                     <!-- Version of the "consumer" (CDC repo) -->
                     <projectVersion>${project.version}</projectVersion>
                 </configuration>
-            </plugin>
-
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>build-info</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
 
 		</plugins>
