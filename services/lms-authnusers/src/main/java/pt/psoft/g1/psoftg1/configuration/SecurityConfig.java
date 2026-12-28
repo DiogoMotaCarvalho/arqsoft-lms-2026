@@ -23,6 +23,7 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -112,35 +113,40 @@ public class SecurityConfig {
                                         .accessDeniedHandler(new BearerTokenAccessDeniedHandler()));
 
         // Set permissions on endpoints
-        http.authorizeHttpRequests(
-                        auth ->
-                                auth
-                                        // Swagger endpoints must be publicly accessible
-                                        .requestMatchers("/")
-                                        .permitAll()
-                                        .requestMatchers(format("%s/**", restApiDocPath))
-                                        .permitAll()
-                                        .requestMatchers(format("%s/**", swaggerPath))
-                                        .permitAll()
-                                        // Our public endpoints
-                                        .requestMatchers("/api/public/**")
-                                        .permitAll() // public assets & end-points
-                                        .requestMatchers("/actuator/health/**", "/actuator/info")
-                                        .permitAll()
-                                        .requestMatchers(HttpMethod.POST, "/api/readers")
-                                        .permitAll() // unregistered should be able to register
-                                        // Our private endpoints
-
-                                        // Admin has access to all endpoints
-                                        .requestMatchers("/**")
-                                        .hasRole(Role.ADMIN)
-                                        .anyRequest()
-                                        .authenticated())
+        http.authorizeHttpRequests(this::authorizeEndpoints)
                 // Set up oauth2 resource server
                 .httpBasic(Customizer.withDefaults())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
 
         return http.build();
+    }
+
+    private void authorizeEndpoints(
+            final AuthorizeHttpRequestsConfigurer<HttpSecurity>
+                            .AuthorizationManagerRequestMatcherRegistry
+                    auth) {
+        auth
+                // Swagger endpoints must be publicly accessible
+                .requestMatchers("/")
+                .permitAll()
+                .requestMatchers(format("%s/**", restApiDocPath))
+                .permitAll()
+                .requestMatchers(format("%s/**", swaggerPath))
+                .permitAll()
+                // Our public endpoints
+                .requestMatchers("/api/public/**")
+                .permitAll() // public assets & end-points
+                .requestMatchers("/actuator/health/**", "/actuator/info")
+                .permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/readers")
+                .permitAll() // unregistered should be able to register
+                // Our private endpoints
+
+                // Admin has access to all endpoints
+                .requestMatchers("/**")
+                .hasRole(Role.ADMIN)
+                .anyRequest()
+                .authenticated();
     }
 
     // Used by JwtAuthenticationProvider to generate JWT tokens
