@@ -15,6 +15,23 @@ unclassified:
   location:
     url: "${JENKINS_URL:-http://localhost:8080/}"
 
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: "ghcr-push"
+              description: "GHCR push token (write:packages), CI publish only"
+              username: "${GHCR_PUSH_USER}"
+              password: "${ghcr_push_token}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "ghcr-pull"
+              description: "GHCR pull token (read:packages), verify and deploy targets"
+              username: "${GHCR_PULL_USER}"
+              password: "${ghcr_pull_token}"
+
 jobs:
   - script: |
       [

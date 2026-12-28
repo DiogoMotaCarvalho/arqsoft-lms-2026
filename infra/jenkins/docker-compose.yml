@@ -8,12 +8,23 @@ services:
     environment:
       JENKINS_ADMIN_ID: ${JENKINS_ADMIN_ID:-admin}
       JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?set JENKINS_ADMIN_PASSWORD in infra/jenkins/.env}
+      GHCR_PUSH_USER: ${GHCR_PUSH_USER:?set GHCR_PUSH_USER in infra/jenkins/.env}
+      GHCR_PULL_USER: ${GHCR_PULL_USER:?set GHCR_PULL_USER in infra/jenkins/.env}
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
+    secrets:
+      - ghcr_push_token
+      - ghcr_pull_token
     group_add:
       - ${DOCKER_GID:-0}
     restart: unless-stopped
 
 volumes:
   jenkins_home:
+
+secrets:
+  ghcr_push_token:
+    environment: GHCR_PUSH_TOKEN
+  ghcr_pull_token:
+    environment: GHCR_PULL_TOKEN
