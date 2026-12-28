@@ -1,0 +1,149 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-c6509a7889f938fb9d720fb3aeec2987/.git # timeout=10
+Setting origin to https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/ci-and-tests
+Seen branch in repository origin/main
+Seen branch in repository origin/system-as-is
+Seen 3 remote branches
+Obtained services/lms-books/Jenkinsfile from 39e37da343d68605b389383eb8eed9d5ad070ebe
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/lms-books-ci_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+Cloning the remote Git repository
+Cloning with configured refspecs honoured and without tags
+Cloning repository https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git init /var/jenkins_home/workspace/lms-books-ci_main # timeout=10
+Fetching upstream changes from https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 39e37da343d68605b389383eb8eed9d5ad070ebe (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 39e37da343d68605b389383eb8eed9d5ad070ebe # timeout=10
+Commit message: "Add per-service CI pipelines and local Jenkins: static analysis gate, unit and mutation tests for lms-books and lms-authnusers"
+First time build. Skipping changelog.
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 39e37da343d68605b389383eb8eed9d5ad070ebe^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[GitCheckoutListener] Recording commits of 'git https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git'
+[GitCheckoutListener] Found no previous build with recorded Git commits
+[GitCheckoutListener] -> Starting initial recording of commits
+[GitCheckoutListener] -> Single parent commit found - branch is already descendant of target branch head
+[GitCheckoutListener] -> Using head commit '39e37da' as starting point
+[GitCheckoutListener] -> Recorded 200 new commits
+[GitCheckoutListener] -> Git commit decorator successfully obtained 'hudson.plugins.git.browser.GithubWeb@77d8fe2e' to render commit links
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] echo
+Warning, empty changelog. Probably because this is the first build.
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw clean compile -Drelease.commit=39e37da343d68605b389383eb8eed9d5ad070ebe
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 62547  100 62547    0     0  90821      0 --:--:-- --:--:-- --:--:-- 90779
+Exception in thread "main" java.nio.file.NoSuchFileException: /var/jenkins_home/.m2/wrapper/dists/apache-maven-3.9.6-bin/3311e1d4/apache-maven-3.9.6-bin.zip.part
+	at java.base/sun.nio.fs.UnixException.translateToIOException(Unknown Source)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(Unknown Source)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(Unknown Source)
+	at java.base/sun.nio.fs.UnixFileSystem.move(Unknown Source)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.move(Unknown Source)
+	at java.base/java.nio.file.Files.move(Unknown Source)
+	at org.apache.maven.wrapper.Installer.createDist(Installer.java:85)
+	at org.apache.maven.wrapper.WrapperExecutor.execute(WrapperExecutor.java:160)
+	at org.apache.maven.wrapper.MavenWrapperMain.main(MavenWrapperMain.java:73)
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Static analysis)
+Stage "Static analysis" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+Stage "Quality gate" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests)
+Stage "Unit tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Mutation tests)
+Stage "Mutation tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+Post stage
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ REPORTS=target/ci-reports/39e37da343d68605b389383eb8eed9d5ad070ebe
++ mkdir -p target/ci-reports/39e37da343d68605b389383eb8eed9d5ad070ebe
++ [ -e target/checkstyle-result.xml ]
++ [ -e target/pmd.xml ]
++ [ -e target/surefire-reports ]
++ [ -e target/pit-reports ]
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

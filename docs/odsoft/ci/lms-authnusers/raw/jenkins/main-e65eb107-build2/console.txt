@@ -1,0 +1,312 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-c6509a7889f938fb9d720fb3aeec2987/.git # timeout=10
+Setting origin to https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/ci-and-tests
+Seen branch in repository origin/demo/ci-fail-mutation
+Seen branch in repository origin/demo/ci-fail-static
+Seen branch in repository origin/demo/ci-fail-unit
+Seen branch in repository origin/main
+Seen branch in repository origin/system-as-is
+Seen 6 remote branches
+Obtained services/lms-authnusers/Jenkinsfile from e65eb107d99b7be35e359b081d8aa9f533360af7
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Still waiting to schedule task
+Waiting for next available executor
+Running on Jenkins in /var/jenkins_home/workspace/lms-authnusers-ci_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/lms-authnusers-ci_main/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching without tags
+Fetching upstream changes from https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision e65eb107d99b7be35e359b081d8aa9f533360af7 (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f e65eb107d99b7be35e359b081d8aa9f533360af7 # timeout=10
+Commit message: "Format lms-books and lms-authnusers with Spotless (AOSP) so the static-analysis delta gate reports only new issues; lower total-issue limits"
+ > git rev-list --no-walk 39e37da343d68605b389383eb8eed9d5ad070ebe # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[GitCheckoutListener] Recording commits of 'git https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git'
+[GitCheckoutListener] Found previous build 'lms-authnusers-ci/main #1' that contains recorded Git commits
+[GitCheckoutListener] -> Starting recording of new commits since '39e37da'
+[GitCheckoutListener] -> Single parent commit found - branch is already descendant of target branch head
+[GitCheckoutListener] -> Using head commit 'e65eb10' as starting point
+[GitCheckoutListener] -> Recorded one new commit
+[GitCheckoutListener] -> Git commit decorator successfully obtained 'hudson.plugins.git.browser.GithubWeb@1ddc8364' to render commit links
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw clean compile -Drelease.commit=e65eb107d99b7be35e359b081d8aa9f533360af7
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ LMSUsers ---
+[INFO] Deleting /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target
+[INFO] 
+[INFO] --- spring-boot:3.2.5:build-info (default) @ LMSUsers ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ LMSUsers ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 47 source files with javac [debug release 21] to target/classes
+[WARNING] /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/EditUserMapper.java:[43,26] Unmapped target property: "enabled".
+[WARNING] /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/EditUserMapper.java:[49,26] Unmapped target property: "enabled".
+[WARNING] /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java:[115,13] authorizeHttpRequests() in org.springframework.security.config.annotation.web.builders.HttpSecurity has been deprecated and marked for removal
+[WARNING] /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java:[136,17] and() in org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer.AuthorizationManagerRequestMatcherRegistry has been deprecated and marked for removal
+[WARNING] /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java:[138,17] oauth2ResourceServer() in org.springframework.security.config.annotation.web.builders.HttpSecurity has been deprecated and marked for removal
+[WARNING] /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java:[139,17] jwt() in org.springframework.security.config.annotation.web.configurers.oauth2.server.resource.OAuth2ResourceServerConfigurer has been deprecated and marked for removal
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.042 s
+[INFO] Finished at: 2026-12-28T14:21:46Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Static analysis)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+[Pipeline] sh
++ ./mvnw spotless:check checkstyle:check pmd:check
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spotless:2.43.0:check (default-cli) @ LMSUsers ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ LMSUsers ---
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] >>> pmd:3.26.0:check (default-cli) > :pmd @ LMSUsers >>>
+[INFO] 
+[INFO] --- pmd:3.26.0:pmd (pmd) @ LMSUsers ---
+[INFO] PMD version: 7.7.0
+[WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< pmd:3.26.0:check (default-cli) < :pmd @ LMSUsers <<<
+[INFO] 
+[INFO] 
+[INFO] --- pmd:3.26.0:check (default-cli) @ LMSUsers ---
+[WARNING] PMD 7.7.0 has found 33 violations. For more details see: /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/pmd.xml
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.678 s
+[INFO] Finished at: 2026-12-28T14:21:51Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] discoverReferenceBuild
+[ReferenceFinder] Configured reference job: 'lms-authnusers-ci/main'
+[ReferenceFinder] Found last completed build '#1' of reference job 'main'
+[ReferenceFinder] -> Build '#1' has a result SUCCESS
+[Pipeline] recordIssues
+[CheckStyle] Searching for all files in '/var/jenkins_home/workspace/lms-authnusers-ci_main' that match the pattern 'services/lms-authnusers/target/checkstyle-result.xml'
+[CheckStyle] Traversing of symbolic links: enabled
+[CheckStyle] -> found 1 file
+[CheckStyle] Successfully parsed file /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/checkstyle-result.xml
+[CheckStyle] -> found 132 issues (skipped 0 duplicates)
+[CheckStyle] Successfully processed file 'services/lms-authnusers/target/checkstyle-result.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+[CheckStyle] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[CheckStyle] Creating SCM blamer to obtain author and commit information for affected files
+[CheckStyle] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[CheckStyle] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[CheckStyle] -> resolved paths in source directory (36 found, 0 not found)
+[CheckStyle] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[CheckStyle] -> resolved module names for 132 issues
+[CheckStyle] Resolving package names (or namespaces) by parsing the affected files
+[CheckStyle] -> resolved package names of 36 affected files
+[CheckStyle] No filter has been set, publishing all 132 issues
+[CheckStyle] Creating fingerprints for all affected code blocks to track issues over different builds
+[CheckStyle] -> created fingerprints for 132 issues (skipped 0 issues)
+[CheckStyle] Invoking Git blamer to create author and commit information for 36 affected files
+[CheckStyle] -> GIT_COMMIT env = 'e65eb107d99b7be35e359b081d8aa9f533360af7'
+[CheckStyle] -> Git commit ID = 'e65eb107d99b7be35e359b081d8aa9f533360af7'
+[CheckStyle] -> Git working tree = '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[CheckStyle] -> blamed authors of issues in 36 files
+[CheckStyle] Blaming of authors took 1 seconds
+[CheckStyle] Storing 36 source code files for 'warnings:checkstyle' (0 already stored)
+[CheckStyle] -> 36 files transferred, 0 already stored, 0 not found, 0 not permitted, 0 skipped
+[CheckStyle] Skipping cleaning of source code files in old builds
+[CheckStyle] Repository miner is not configured, skipping repository mining
+[PMD] Searching for all files in '/var/jenkins_home/workspace/lms-authnusers-ci_main' that match the pattern 'services/lms-authnusers/target/pmd.xml'
+[PMD] Traversing of symbolic links: enabled
+[PMD] -> found 1 file
+[PMD] Successfully parsed file /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/pmd.xml
+[PMD] -> found 33 issues (skipped 0 duplicates)
+[PMD] Successfully processed file 'services/lms-authnusers/target/pmd.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+[PMD] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[PMD] Creating SCM blamer to obtain author and commit information for affected files
+[PMD] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[PMD] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[PMD] -> resolved paths in source directory (13 found, 0 not found)
+[PMD] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[PMD] -> resolved module names for 33 issues
+[PMD] Resolving package names (or namespaces) by parsing the affected files
+[PMD] -> all affected files already have a valid package name
+[PMD] No filter has been set, publishing all 33 issues
+[PMD] Creating fingerprints for all affected code blocks to track issues over different builds
+[PMD] -> created fingerprints for 33 issues (skipped 0 issues)
+[PMD] Invoking Git blamer to create author and commit information for 13 affected files
+[PMD] -> GIT_COMMIT env = 'e65eb107d99b7be35e359b081d8aa9f533360af7'
+[PMD] -> Git commit ID = 'e65eb107d99b7be35e359b081d8aa9f533360af7'
+[PMD] -> Git working tree = '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[PMD] -> blamed authors of issues in 13 files
+[PMD] Blaming of authors took 1 seconds
+[PMD] Storing 13 source code files for 'warnings:pmd' (0 already stored)
+[PMD] -> 3 files transferred, 10 already stored, 0 not found, 0 not permitted, 0 skipped
+[PMD] Skipping cleaning of source code files in old builds
+[PMD] Repository miner is not configured, skipping repository mining
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Static analysis] Obtaining reference build from reference recorder
+[Static analysis] -> Found 'lms-authnusers CI » main #1'
+[Static analysis] Quality gate successful for reference build 'lms-authnusers CI » main #1', using this build as reference
+[Static analysis] Using reference build 'lms-authnusers-ci/main #1' to compute new, fixed, and outstanding issues
+[Static analysis] Issues delta (vs. reference build): outstanding: 60, new: 105, fixed: 327
+[Static analysis] Detect all issues that are part of modified code
+[Static analysis] -> Using commit 'e65eb10' as latest commit for build 'lms-authnusers CI » main #2'
+[Static analysis] -> Using commit '39e37da' as latest commit for build 'lms-authnusers CI » main #1'
+[Static analysis] -> Invoking Git delta calculator for determining the changes between commits 'e65eb10' and '39e37da' in repository '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[Static analysis] -> Start scanning for differences between commits...
+[Static analysis] -> 144 files contain changes
+[Static analysis] -> Creating the Git diff file
+[Static analysis] -> Git code delta successfully calculated
+[Static analysis] Issues in modified code: 36 (new: 33, outstanding: 3)
+[Static analysis] Evaluating quality gates
+[Static analysis] -> Some quality gates have been missed: overall result is FAILURE
+[Static analysis] -> Details for each quality gate:
+[Static analysis]    - [New (any severity)]: ≪Failed≫ - (Actual value: 105, Quality gate: 1.00)
+[Static analysis]    - [Total (any severity)]: ≪Success≫ - (Actual value: 165, Quality gate: 200.00)
+[Static analysis] Health report is disabled - skipping
+[Static analysis] Created analysis result for 165 issues (found 105 new issues, fixed 327 issues)
+[Static analysis] Attaching ResultAction with ID 'static-analysis' to build 'lms-authnusers-ci/main #2'.
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] error
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests)
+Stage "Unit tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Mutation tests)
+Stage "Mutation tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+Post stage
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ REPORTS=target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7
++ mkdir -p target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7
++ [ -e target/checkstyle-result.xml ]
++ cp -R target/checkstyle-result.xml target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7/
++ [ -e target/pmd.xml ]
++ cp -R target/pmd.xml target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7/
++ [ -e target/surefire-reports ]
++ [ -e target/pit-reports ]
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: Static-analysis quality gate failed
+Finished: FAILURE

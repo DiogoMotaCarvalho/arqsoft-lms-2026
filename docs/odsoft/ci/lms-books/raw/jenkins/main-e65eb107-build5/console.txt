@@ -1,0 +1,598 @@
+Started by user admin
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-c6509a7889f938fb9d720fb3aeec2987/.git # timeout=10
+Setting origin to https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/ci-and-tests
+Seen branch in repository origin/demo/ci-fail-mutation
+Seen branch in repository origin/demo/ci-fail-static
+Seen branch in repository origin/demo/ci-fail-unit
+Seen branch in repository origin/main
+Seen branch in repository origin/system-as-is
+Seen 6 remote branches
+Obtained services/lms-books/Jenkinsfile from e65eb107d99b7be35e359b081d8aa9f533360af7
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/lms-books-ci_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/lms-books-ci_main/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching without tags
+Fetching upstream changes from https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision e65eb107d99b7be35e359b081d8aa9f533360af7 (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f e65eb107d99b7be35e359b081d8aa9f533360af7 # timeout=10
+Commit message: "Format lms-books and lms-authnusers with Spotless (AOSP) so the static-analysis delta gate reports only new issues; lower total-issue limits"
+ > git rev-list --no-walk e65eb107d99b7be35e359b081d8aa9f533360af7 # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[GitCheckoutListener] Recording commits of 'git https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git'
+[GitCheckoutListener] Found previous build 'lms-books-ci/main #4' that contains recorded Git commits
+[GitCheckoutListener] -> Starting recording of new commits since 'e65eb10'
+[GitCheckoutListener] -> Single parent commit found - branch is already descendant of target branch head
+[GitCheckoutListener] -> Using head commit 'e65eb10' as starting point
+[GitCheckoutListener] -> No new commits found
+[GitCheckoutListener] -> Git commit decorator successfully obtained 'hudson.plugins.git.browser.GithubWeb@25a70c6c' to render commit links
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] echo
+Warning, empty changelog. Have you run checkout?
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw clean compile -Drelease.commit=e65eb107d99b7be35e359b081d8aa9f533360af7
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ LMSBooks ---
+[INFO] Deleting /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target
+[INFO] 
+[INFO] --- spring-boot:3.2.5:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ LMSBooks ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 89 source files with javac [debug release 21] to target/classes
+[WARNING] /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQPMapper.java:[20,34] Unmapped target property: "_links".
+[WARNING] /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java:[87,13] authorizeHttpRequests() in org.springframework.security.config.annotation.web.builders.HttpSecurity has been deprecated and marked for removal
+[WARNING] /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java:[158,17] and() in org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer.AuthorizationManagerRequestMatcherRegistry has been deprecated and marked for removal
+[WARNING] /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java:[160,17] oauth2ResourceServer() in org.springframework.security.config.annotation.web.builders.HttpSecurity has been deprecated and marked for removal
+[WARNING] /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java:[161,17] jwt() in org.springframework.security.config.annotation.web.configurers.oauth2.server.resource.OAuth2ResourceServerConfigurer has been deprecated and marked for removal
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.571 s
+[INFO] Finished at: 2026-12-28T14:23:03Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Static analysis)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+[Pipeline] sh
++ ./mvnw spotless:check checkstyle:check pmd:check
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spotless:2.43.0:check (default-cli) @ LMSBooks ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ LMSBooks ---
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] >>> pmd:3.26.0:check (default-cli) > :pmd @ LMSBooks >>>
+[INFO] 
+[INFO] --- pmd:3.26.0:pmd (pmd) @ LMSBooks ---
+[INFO] PMD version: 7.7.0
+[WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< pmd:3.26.0:check (default-cli) < :pmd @ LMSBooks <<<
+[INFO] 
+[INFO] 
+[INFO] --- pmd:3.26.0:check (default-cli) @ LMSBooks ---
+[WARNING] PMD 7.7.0 has found 127 violations. For more details see: /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/pmd.xml
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.085 s
+[INFO] Finished at: 2026-12-28T14:23:09Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] discoverReferenceBuild
+[ReferenceFinder] Configured reference job: 'lms-books-ci/main'
+[ReferenceFinder] Found last completed build '#4' of reference job 'main'
+[ReferenceFinder] -> Previous build '#2' has a result SUCCESS
+[Pipeline] recordIssues
+[CheckStyle] Searching for all files in '/var/jenkins_home/workspace/lms-books-ci_main' that match the pattern 'services/lms-books/target/checkstyle-result.xml'
+[CheckStyle] Traversing of symbolic links: enabled
+[CheckStyle] -> found 1 file
+[CheckStyle] Successfully parsed file /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/checkstyle-result.xml
+[CheckStyle] -> found 200 issues (skipped 0 duplicates)
+[CheckStyle] Successfully processed file 'services/lms-books/target/checkstyle-result.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+[CheckStyle] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[CheckStyle] Creating SCM blamer to obtain author and commit information for affected files
+[CheckStyle] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/lms-books-ci_main'
+[CheckStyle] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/lms-books-ci_main'
+[CheckStyle] -> resolved paths in source directory (53 found, 0 not found)
+[CheckStyle] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[CheckStyle] -> resolved module names for 200 issues
+[CheckStyle] Resolving package names (or namespaces) by parsing the affected files
+[CheckStyle] -> resolved package names of 53 affected files
+[CheckStyle] No filter has been set, publishing all 200 issues
+[CheckStyle] Creating fingerprints for all affected code blocks to track issues over different builds
+[CheckStyle] -> created fingerprints for 200 issues (skipped 0 issues)
+[CheckStyle] Invoking Git blamer to create author and commit information for 53 affected files
+[CheckStyle] -> GIT_COMMIT env = 'e65eb107d99b7be35e359b081d8aa9f533360af7'
+[CheckStyle] -> Git commit ID = 'e65eb107d99b7be35e359b081d8aa9f533360af7'
+[CheckStyle] -> Git working tree = '/var/jenkins_home/workspace/lms-books-ci_main'
+[CheckStyle] -> blamed authors of issues in 53 files
+[CheckStyle] Blaming of authors took 1 seconds
+[CheckStyle] Storing 53 source code files for 'warnings:checkstyle' (0 already stored)
+[CheckStyle] -> 53 files transferred, 0 already stored, 0 not found, 0 not permitted, 0 skipped
+[CheckStyle] Skipping cleaning of source code files in old builds
+[CheckStyle] Repository miner is not configured, skipping repository mining
+[PMD] Searching for all files in '/var/jenkins_home/workspace/lms-books-ci_main' that match the pattern 'services/lms-books/target/pmd.xml'
+[PMD] Traversing of symbolic links: enabled
+[PMD] -> found 1 file
+[PMD] Successfully parsed file /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/pmd.xml
+[PMD] -> found 127 issues (skipped 0 duplicates)
+[PMD] Successfully processed file 'services/lms-books/target/pmd.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+[PMD] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[PMD] Creating SCM blamer to obtain author and commit information for affected files
+[PMD] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/lms-books-ci_main'
+[PMD] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/lms-books-ci_main'
+[PMD] -> resolved paths in source directory (32 found, 0 not found)
+[PMD] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[PMD] -> resolved module names for 127 issues
+[PMD] Resolving package names (or namespaces) by parsing the affected files
+[PMD] -> all affected files already have a valid package name
+[PMD] No filter has been set, publishing all 127 issues
+[PMD] Creating fingerprints for all affected code blocks to track issues over different builds
+[PMD] -> created fingerprints for 127 issues (skipped 0 issues)
+[PMD] Invoking Git blamer to create author and commit information for 32 affected files
+[PMD] -> GIT_COMMIT env = 'e65eb107d99b7be35e359b081d8aa9f533360af7'
+[PMD] -> Git commit ID = 'e65eb107d99b7be35e359b081d8aa9f533360af7'
+[PMD] -> Git working tree = '/var/jenkins_home/workspace/lms-books-ci_main'
+[PMD] -> blamed authors of issues in 32 files
+[PMD] Blaming of authors took 1 seconds
+[PMD] Storing 32 source code files for 'warnings:pmd' (0 already stored)
+[PMD] -> 8 files transferred, 24 already stored, 0 not found, 0 not permitted, 0 skipped
+[PMD] Skipping cleaning of source code files in old builds
+[PMD] Repository miner is not configured, skipping repository mining
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Static analysis] Resetting reference build, ignoring quality gate result for one build
+[Static analysis] Using reference build 'lms-books CI » main #4' to compute new, fixed, and outstanding issues
+[Static analysis] Using reference build 'lms-books-ci/main #4' to compute new, fixed, and outstanding issues
+[Static analysis] Issues delta (vs. reference build): outstanding: 327, new: 0, fixed: 0
+[Static analysis] Detect all issues that are part of modified code
+[Static analysis] -> Using commit 'e65eb10' as latest commit for build 'lms-books CI » main #5'
+[Static analysis] -> Using commit 'e65eb10' as latest commit for build 'lms-books CI » main #4'
+[Static analysis] -> Invoking Git delta calculator for determining the changes between commits 'e65eb10' and 'e65eb10' in repository '/var/jenkins_home/workspace/lms-books-ci_main'
+[Static analysis] -> Start scanning for differences between commits...
+[Static analysis] -> 0 files contain changes
+[Static analysis] -> Creating the Git diff file
+[Static analysis] -> Git code delta successfully calculated
+[Static analysis] Issues in modified code: 0 (new: 0, outstanding: 0)
+[Static analysis] Evaluating quality gates
+[Static analysis] -> All quality gates have been passed
+[Static analysis] -> Details for each quality gate:
+[Static analysis]    - [New (any severity)]: ≪Success≫ - (Actual value: 0, Quality gate: 1.00)
+[Static analysis]    - [Total (any severity)]: ≪Success≫ - (Actual value: 327, Quality gate: 400.00)
+[Static analysis] Health report is disabled - skipping
+[Static analysis] Created analysis result for 327 issues (found 0 new issues, fixed 0 issues)
+[Static analysis] Attaching ResultAction with ID 'static-analysis' to build 'lms-books-ci/main #5'.
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Punit test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:3.2.5:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 19 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ LMSBooks ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.shared.model.NameTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in pt.psoft.g1.psoftg1.shared.model.NameTest
+[INFO] Running pt.psoft.g1.psoftg1.shared.model.PhotoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in pt.psoft.g1.psoftg1.shared.model.PhotoTest
+[INFO] Running pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest
+[INFO] Running pt.psoft.g1.psoftg1.authormanagement.model.BioTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in pt.psoft.g1.psoftg1.authormanagement.model.BioTest
+[INFO] Running pt.psoft.g1.psoftg1.genremanagement.model.GenreTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in pt.psoft.g1.psoftg1.genremanagement.model.GenreTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.IsbnTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.IsbnTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.DescriptionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.DescriptionTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.BookTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.BookTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.TitleTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.TitleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.089 s
+[INFO] Finished at: 2026-12-28T14:23:12Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Mutation tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw pitest:mutationCoverage
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- pitest:1.20.0:mutationCoverage (default-cli) @ LMSBooks ---
+[INFO] Root dir is : /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[INFO] Found plugin : Default csv report plugin
+[INFO] Found plugin : Default xml report plugin
+[INFO] Found plugin : Default html report plugin
+[INFO] Found plugin : Static initializer code detector plugin
+[INFO] Found plugin : Excluded annotations plugin
+[INFO] Found plugin : Try with resources filter
+[INFO] Found plugin : Inlined finally block filter plugin
+[INFO] Found plugin : Implicit null check filter
+[INFO] Found plugin : Method reference null check filter
+[INFO] Found plugin : For each loop filter
+[INFO] Found plugin : Enum junk filter
+[INFO] Found plugin : Record junk mutation filter
+[INFO] Found plugin : String switch filter
+[INFO] Found plugin : Assertions filter
+[INFO] Found plugin : Enum switch filter
+[INFO] Found plugin : Logging calls filter
+[INFO] Found plugin : Infinite for loop filter
+[INFO] Found plugin : Long running iterator loop filter
+[INFO] Found plugin : For loop counter filter
+[INFO] Found plugin : Kotlin junk mutations filter
+[INFO] Found plugin : Groovy junk mutations filter
+[INFO] Found plugin : Max mutations per class limit
+[INFO] Found plugin : Equals shortcut equivalent mutant filter
+[INFO] Found plugin : Trivial return vals equivalence filter
+[INFO] Found plugin : Filters mutants with line number <= 1
+[INFO] Found plugin : Division by one equivalent mutant filter
+[INFO] Found plugin : Lombok junk mutations filter
+[INFO] Found plugin : Filter mutations to defensive wrappers such as unmodifiableCollection on return or field write
+[INFO] Found plugin : Mutant export plugin
+[INFO] Found plugin : Auto add java.awt.headless=true to keep keyboard focus on Mac OS
+[INFO] Found plugin : Auto set number of threads based on machine
+[INFO] Found plugin : Automatically add -ea to launch args to enable assertions
+[INFO] Found plugin : Default build verifier
+[INFO] Found plugin : Detect missing JUnit5 plugin
+[INFO] Found plugin : Detect missing TestNG plugin
+[INFO] Found plugin : Detect missing kotlin plugin
+[INFO] Found plugin : Detect missing spring plugin
+[INFO] Found plugin : Default coverage exporter
+[INFO] Found plugin : Basic test statistics
+[INFO] Found shared classpath plugin : Default mutation engine
+[INFO] Found shared classpath plugin : JUnit 5 test framework support
+[INFO] Found shared classpath plugin : JUnit plugin
+[INFO] Found shared classpath plugin : Support for mocking frameworks using javassist
+[INFO] Found shared classpath plugin : Reset environment for javassist
+[INFO] Available mutators : EXPERIMENTAL_ARGUMENT_PROPAGATION,FALSE_RETURNS,TRUE_RETURNS,CONDITIONALS_BOUNDARY,CONSTRUCTOR_CALLS,EMPTY_RETURNS,INCREMENTS,INLINE_CONSTS,INVERT_NEGS,MATH,NEGATE_CONDITIONALS,NON_VOID_METHOD_CALLS,NULL_RETURNS,PRIMITIVE_RETURNS,REMOVE_CONDITIONALS_EQUAL_IF,REMOVE_CONDITIONALS_EQUAL_ELSE,REMOVE_CONDITIONALS_ORDER_IF,REMOVE_CONDITIONALS_ORDER_ELSE,VOID_METHOD_CALLS,EXPERIMENTAL_BIG_DECIMAL,EXPERIMENTAL_BIG_INTEGER,EXPERIMENTAL_MEMBER_VARIABLE,EXPERIMENTAL_NAKED_RECEIVER,REMOVE_INCREMENTS,EXPERIMENTAL_SWITCH
+[INFO] Adding org.pitest:pitest-junit5-plugin to SUT classpath
+[INFO] Adding org.pitest:pitest to SUT classpath
+[INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
+[INFO] Mutating from /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/classes
+2:23:14 PM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+2:23:14 PM PIT >> INFO : Created 14 mutation test units in pre scan
+2:23:14 PM PIT >> INFO : Sending 9 test classes to minion
+2:23:14 PM PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|2:23:14 PM PIT >> INFO : Calculated coverage in 0 seconds.
+2:23:14 PM PIT >> INFO : 0 tests took longer than 2000 ms
+2:23:14 PM PIT >> INFO : Slowest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest]/[method:testCreateAuthorWithoutPhoto()]) took 26 ms
+2:23:14 PM PIT >> INFO : Largest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.bookmanagement.model.BookTest]/[method:ensureDescriptionIsSet()]) covered 132 blocks
+2:23:14 PM PIT >> INFO : Created 12 mutation test units
+/-\|/-\|/-\|2:23:17 PM PIT >> INFO : Completed in 2 seconds
+================================================================================
+- Mutators
+================================================================================
+> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+>> Generated 6 Killed 6 (100%)
+> KILLED 6 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+>> Generated 26 Killed 16 (62%)
+> KILLED 16 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 10 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+>> Generated 7 Killed 5 (71%)
+> KILLED 5 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 2 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+>> Generated 1 Killed 0 (0%)
+> KILLED 0 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 1 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+>> Generated 13 Killed 13 (100%)
+> KILLED 13 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+>> Generated 2 Killed 2 (100%)
+> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+>> Generated 13 Killed 8 (62%)
+> KILLED 8 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 5 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator
+>> Generated 50 Killed 33 (66%)
+> KILLED 33 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 16 
+--------------------------------------------------------------------------------
+================================================================================
+- Timings
+================================================================================
+> pre-scan for mutations : < 1 second
+> scan classpath : < 1 second
+> coverage and dependency analysis : < 1 second
+> build mutation tests : < 1 second
+> run mutation analysis : 2 seconds
+--------------------------------------------------------------------------------
+> Total  : 2 seconds
+--------------------------------------------------------------------------------
+> 0 tests took longer than 2000 ms
+> Slowest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest]/[method:testCreateAuthorWithoutPhoto()]) took 26 ms
+> Largest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.bookmanagement.model.BookTest]/[method:ensureDescriptionIsSet()]) covered 132 blocks
+================================================================================
+- Statistics
+================================================================================
+>> Line Coverage (for mutated classes only): 133/198 (67%)
+>> 9 tests examined
+>> Generated 118 mutations Killed 83 (70%)
+>> Mutations with no coverage 34. Test strength 99%
+>> Ran 148 tests (1.25 tests per mutation)
+Enhanced functionality available at https://www.arcmutate.com/
+
+Build messages:- 
+* Project uses Spring, but the Arcmutate Spring plugin is not present. (https://docs.arcmutate.com/docs/spring.html)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.673 s
+[INFO] Finished at: 2026-12-28T14:23:17Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] recordCoverage
+[Coverage] Recording coverage results
+[Coverage] Creating parser for PIT Mutation Testing Reports
+[Coverage] Searching for all files in '/var/jenkins_home/workspace/lms-books-ci_main' that match the pattern 'services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] Traversing of symbolic links: enabled
+[Coverage] -> found 1 file
+[Coverage] Successfully parsed file '/var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] Module Coverage: 100.00% (1/1)
+[Coverage] Package Coverage: 100.00% (4/4)
+[Coverage] File Coverage: 91.67% (11/12)
+[Coverage] Class Coverage: 91.67% (11/12)
+[Coverage] Method Coverage: 74.36% (29/39)
+[Coverage] Line Coverage: 70.11% (61/87)
+[Coverage] Mutation Coverage: 70.34% (83/118)
+[Coverage] Test Strength: 98.81% (83/84)
+[Coverage] Lines of Code: 87
+[Coverage] Successfully processed file 'services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] [-ERROR-] Errors while resolving source files on agent:
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Isbn.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/authormanagement/model/Author.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/StringUtilsCustom.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/FileUtils.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/Photo.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Book.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/authormanagement/model/Bio.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Title.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/Name.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Description.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/genremanagement/model/Genre.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/EntityWithPhoto.java' not found
+[Coverage] Resolving source code files...
+[Coverage] Searching for source code files in '/var/jenkins_home/workspace/lms-books-ci_main/src/main/java'
+[Coverage] -> finished resolving of absolute paths (found: 0, not found: 12)
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse e65eb107d99b7be35e359b081d8aa9f533360af7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Checks API] No suitable checks publisher found.
+[Coverage] Obtaining result action of reference build
+[Coverage] Obtaining reference build from reference recorder
+[Coverage] -> Found 'lms-books CI » main #2'
+[Coverage] -> Using reference build 'lms-books-ci/main #2'
+[Coverage] Calculating the code delta...
+[Coverage] -> Git delta calculator successfully created for SCM 'hudson.plugins.git.GitSCM@4f4b90d0' in working tree '/var/jenkins_home/workspace/lms-books-ci_main'
+[Coverage] -> Using commit 'e65eb10' as latest commit for build 'lms-books CI » main #5'
+[Coverage] -> Using commit '39e37da' as latest commit for build 'lms-books CI » main #2'
+[Coverage] -> Invoking Git delta calculator for determining the changes between commits 'e65eb10' and '39e37da' in repository '/var/jenkins_home/workspace/lms-books-ci_main'
+[Coverage] -> Start scanning for differences between commits...
+[Coverage] -> 144 files contain changes
+[Coverage] -> Creating the Git diff file
+[Coverage] -> Git code delta successfully calculated
+[Coverage] Preprocessing code changes...
+[Coverage] Successfully mapped SCM paths to coverage report paths
+[Coverage] Successfully verified that the coverage data matches with the code delta
+[Coverage] Obtaining code changes for files...
+[Coverage] Obtaining indirect coverage changes...
+[Coverage] Obtaining coverage delta for files...
+[Coverage] Calculating coverage deltas...
+[Coverage] No quality gates have been set - skipping
+[Coverage] Storing source code files...
+[Coverage] Storing 12 source code files for 'coverage:mutation' (0 already stored)
+[Coverage] -> 0 files transferred, 0 already stored, 12 not found, 0 not permitted, 0 skipped
+[Coverage] Finished coverage processing - adding the action to the build...
+[Pipeline] }
+[Pipeline] // stage
+Post stage
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ REPORTS=target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7
++ mkdir -p target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7
++ [ -e target/checkstyle-result.xml ]
++ cp -R target/checkstyle-result.xml target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7/
++ [ -e target/pmd.xml ]
++ cp -R target/pmd.xml target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7/
++ [ -e target/surefire-reports ]
++ cp -R target/surefire-reports target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7/
++ [ -e target/pit-reports ]
++ cp -R target/pit-reports target/ci-reports/e65eb107d99b7be35e359b081d8aa9f533360af7/
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

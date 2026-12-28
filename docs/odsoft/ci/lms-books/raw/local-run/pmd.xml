@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.7.0" timestamp="2026-12-28T11:51:40.493">
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/LMSBooks.java">
+<violation beginline="7" endline="7" begincolumn="8" endcolumn="13" rule="UseUtilityClass" ruleset="Design" package="pt.psoft.g1.psoftg1" class="LMSBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#useutilityclass" priority="3">
+This utility class has a non-private constructor
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/authormanagement/api/AuthorController.java">
+<violation beginline="70" endline="70" begincolumn="18" endcolumn="45" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.api" class="AuthorController" method="partialUpdate" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="76" endline="76" begincolumn="63" endcolumn="90" rule="LiteralsFirstInComparisons" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.authormanagement.api" class="AuthorController" method="partialUpdate" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#literalsfirstincomparisons" priority="3">
+Position literals first in String comparisons
+</violation>
+<violation beginline="96" endline="96" begincolumn="16" endcolumn="43" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.api" class="AuthorController" method="findByAuthorNumber" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="151" endline="151" begincolumn="48" endcolumn="72" rule="LiteralsFirstInComparisons" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.authormanagement.api" class="AuthorController" method="getSpecificAuthorPhoto" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#literalsfirstincomparisons" priority="3">
+Position literals first in String comparisons
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/authormanagement/api/AuthorViewMapper.java">
+<violation beginline="29" endline="29" begincolumn="11" endcolumn="38" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.api" class="AuthorViewMapper" method="toBookShortView" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="33" endline="33" begincolumn="11" endcolumn="42" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.api" class="AuthorViewMapper" method="toBookShortView" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="39" endline="39" begincolumn="11" endcolumn="37" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.api" class="AuthorViewMapper" method="mapLinks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="62" endline="62" begincolumn="11" endcolumn="39" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.api" class="AuthorViewMapper" method="mapShortBookLink" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/authormanagement/infrastructure/repositories/impl/SpringDataAuthorRepository.java">
+<violation beginline="3" endline="3" begincolumn="1" endcolumn="45" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.infrastructure.repositories.impl" class="SpringDataAuthorRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Page'
+</violation>
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.infrastructure.repositories.impl" class="SpringDataAuthorRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Pageable'
+</violation>
+<violation beginline="7" endline="7" begincolumn="1" endcolumn="67" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.infrastructure.repositories.impl" class="SpringDataAuthorRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.authormanagement.api.AuthorLendingView'
+</violation>
+<violation beginline="21" endline="21" begincolumn="18" endcolumn="45" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.authormanagement.infrastructure.repositories.impl" class="SpringDataAuthorRepository" method="findCoAuthorsByAuthorNumber" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'findCoAuthorsByAuthorNumber(Long)' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/authormanagement/model/Author.java">
+<violation beginline="56" endline="56" begincolumn="13" endcolumn="115" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Author" method="applyPatch" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="58" endline="58" begincolumn="13" endcolumn="40" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Author" method="applyPatch" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="60" endline="60" begincolumn="13" endcolumn="38" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Author" method="applyPatch" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="62" endline="62" begincolumn="13" endcolumn="53" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Author" method="applyPatch" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/authormanagement/model/Bio.java">
+<violation beginline="13" endline="13" begincolumn="23" endcolumn="37" rule="FinalFieldCouldBeStatic" ruleset="Design" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Bio" variable="BIO_MAX_LENGTH" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#finalfieldcouldbestatic" priority="3">
+This final field could be made static
+</violation>
+<violation beginline="24" endline="24" begincolumn="15" endcolumn="18" rule="UncommentedEmptyConstructor" ruleset="Documentation" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Bio" method="Bio" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_documentation.html#uncommentedemptyconstructor" priority="3">
+Document empty constructor
+</violation>
+<violation beginline="29" endline="29" begincolumn="13" endcolumn="70" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Bio" method="setBio" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="31" endline="31" begincolumn="13" endcolumn="71" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Bio" method="setBio" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="33" endline="33" begincolumn="13" endcolumn="88" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.model" class="Bio" method="setBio" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/authormanagement/repositories/AuthorRepository.java">
+<violation beginline="3" endline="3" begincolumn="1" endcolumn="45" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.repositories" class="AuthorRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Page'
+</violation>
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.repositories" class="AuthorRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Pageable'
+</violation>
+<violation beginline="5" endline="5" begincolumn="1" endcolumn="67" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.repositories" class="AuthorRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.authormanagement.api.AuthorLendingView'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/authormanagement/services/AuthorService.java">
+<violation beginline="3" endline="3" begincolumn="1" endcolumn="67" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.services" class="AuthorService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.authormanagement.api.AuthorLendingView'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/authormanagement/services/AuthorServiceImpl.java">
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="52" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.services" class="AuthorServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.PageRequest'
+</violation>
+<violation beginline="5" endline="5" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.services" class="AuthorServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Pageable'
+</violation>
+<violation beginline="8" endline="8" begincolumn="1" endcolumn="67" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.authormanagement.services" class="AuthorServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.authormanagement.api.AuthorLendingView'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookController.java">
+<violation beginline="46" endline="46" begincolumn="16" endcolumn="35" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="create" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="75" endline="75" begincolumn="18" endcolumn="37" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="updateBook" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="80" endline="80" begincolumn="63" endcolumn="90" rule="LiteralsFirstInComparisons" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="updateBook" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#literalsfirstincomparisons" priority="3">
+Position literals first in String comparisons
+</violation>
+<violation beginline="99" endline="99" begincolumn="19" endcolumn="84" rule="PreserveStackTrace" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="updateBook" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#preservestacktrace" priority="3">
+Thrown exception does not preserve the stack trace of exception 'e' on all code paths
+</violation>
+<violation beginline="115" endline="115" begincolumn="13" endcolumn="59" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="findBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="119" endline="119" begincolumn="13" endcolumn="59" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="findBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="123" endline="123" begincolumn="13" endcolumn="74" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="findBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="127" endline="127" begincolumn="13" endcolumn="42" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="findBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="129" endline="129" begincolumn="13" endcolumn="42" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="findBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="131" endline="131" begincolumn="13" endcolumn="47" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="findBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="137" endline="137" begincolumn="13" endcolumn="86" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="findBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="143" endline="143" begincolumn="16" endcolumn="35" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="findByIsbn" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="174" endline="174" begincolumn="48" endcolumn="72" rule="LiteralsFirstInComparisons" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookController" method="getSpecificBookPhoto" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#literalsfirstincomparisons" priority="3">
+Position literals first in String comparisons
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQPMapper.java">
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="38" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookViewAMQPMapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.mapstruct.factory.Mappers'
+</violation>
+<violation beginline="6" endline="6" begincolumn="1" endcolumn="28" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookViewAMQPMapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.mapstruct.Named'
+</violation>
+<violation beginline="7" endline="7" begincolumn="1" endcolumn="76" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookViewAMQPMapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.web.servlet.support.ServletUriComponentsBuilder'
+</violation>
+<violation beginline="10" endline="10" begincolumn="1" endcolumn="65" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookViewAMQPMapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.BookCountDTO'
+</violation>
+<violation beginline="13" endline="13" begincolumn="1" endcolumn="26" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookViewAMQPMapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.HashMap'
+</violation>
+<violation beginline="15" endline="15" begincolumn="1" endcolumn="22" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookViewAMQPMapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.Map'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewMapper.java">
+<violation beginline="9" endline="9" begincolumn="1" endcolumn="65" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookViewMapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.BookCountDTO'
+</violation>
+<violation beginline="33" endline="33" begincolumn="11" endcolumn="35" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.api" class="BookViewMapper" method="mapLinks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/infrastructure/repositories/impl/SpringDataBookRepository.java">
+<violation beginline="7" endline="7" begincolumn="1" endcolumn="45" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.infrastructure.repositories.impl" class="SpringDataBookRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Page'
+</violation>
+<violation beginline="8" endline="8" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.infrastructure.repositories.impl" class="SpringDataBookRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Pageable'
+</violation>
+<violation beginline="15" endline="15" begincolumn="1" endcolumn="65" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.infrastructure.repositories.impl" class="SpringDataBookRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.BookCountDTO'
+</violation>
+<violation beginline="21" endline="21" begincolumn="1" endcolumn="28" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.infrastructure.repositories.impl" class="SpringDataBookRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.time.LocalDate'
+</violation>
+<violation beginline="29" endline="29" begincolumn="20" endcolumn="30" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.infrastructure.repositories.impl" class="SpringDataBookRepository" method="findByIsbn" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'findByIsbn(String)' is missing an @Override annotation.
+</violation>
+<violation beginline="86" endline="86" begincolumn="13" endcolumn="77" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.infrastructure.repositories.impl" class="BookRepoCustomImpl" method="searchBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="89" endline="89" begincolumn="13" endcolumn="69" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.infrastructure.repositories.impl" class="BookRepoCustomImpl" method="searchBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="92" endline="92" begincolumn="13" endcolumn="86" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.infrastructure.repositories.impl" class="BookRepoCustomImpl" method="searchBooks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/model/Book.java">
+<violation beginline="8" endline="8" begincolumn="1" endcolumn="70" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Book" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.UpdateBookRequest'
+</violation>
+<violation beginline="76" endline="76" begincolumn="13" endcolumn="41" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Book" method="Book" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="78" endline="78" begincolumn="13" endcolumn="72" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Book" method="Book" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="81" endline="81" begincolumn="13" endcolumn="71" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Book" method="Book" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="83" endline="83" begincolumn="13" endcolumn="72" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Book" method="Book" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="109" endline="109" begincolumn="13" endcolumn="105" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Book" method="applyPatch" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="128" endline="128" begincolumn="13" endcolumn="40" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Book" method="applyPatch" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/model/Description.java">
+<violation beginline="13" endline="13" begincolumn="23" endcolumn="38" rule="FinalFieldCouldBeStatic" ruleset="Design" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Description" variable="DESC_MAX_LENGTH" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#finalfieldcouldbestatic" priority="3">
+This final field could be made static
+</violation>
+<violation beginline="23" endline="23" begincolumn="15" endcolumn="26" rule="UncommentedEmptyConstructor" ruleset="Documentation" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Description" method="Description" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_documentation.html#uncommentedemptyconstructor" priority="3">
+Document empty constructor
+</violation>
+<violation beginline="36" endline="36" begincolumn="19" endcolumn="27" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Description" method="toString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'toString()' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/model/Isbn.java">
+<violation beginline="26" endline="26" begincolumn="15" endcolumn="19" rule="UncommentedEmptyConstructor" ruleset="Documentation" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Isbn" method="Isbn" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_documentation.html#uncommentedemptyconstructor" priority="3">
+Document empty constructor
+</violation>
+<violation beginline="27" endline="27" begincolumn="6" endcolumn="7" rule="UnnecessarySemicolon" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Isbn" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessarysemicolon" priority="3">
+Unnecessary semicolon
+</violation>
+<violation beginline="31" endline="31" begincolumn="13" endcolumn="71" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Isbn" method="isValidIsbn" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="71" endline="71" begincolumn="19" endcolumn="27" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Isbn" method="toString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'toString()' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/model/Title.java">
+<violation beginline="13" endline="13" begincolumn="23" endcolumn="39" rule="FinalFieldCouldBeStatic" ruleset="Design" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Title" variable="TITLE_MAX_LENGTH" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#finalfieldcouldbestatic" priority="3">
+This final field could be made static
+</violation>
+<violation beginline="20" endline="20" begincolumn="15" endcolumn="20" rule="UncommentedEmptyConstructor" ruleset="Documentation" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Title" method="Title" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_documentation.html#uncommentedemptyconstructor" priority="3">
+Document empty constructor
+</violation>
+<violation beginline="34" endline="34" begincolumn="13" endcolumn="72" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Title" method="setTitle" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="36" endline="36" begincolumn="13" endcolumn="73" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Title" method="setTitle" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="38" endline="38" begincolumn="13" endcolumn="110" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Title" method="setTitle" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="42" endline="42" begincolumn="19" endcolumn="27" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.model" class="Title" method="toString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'toString()' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/repositories/BookRepository.java">
+<violation beginline="3" endline="3" begincolumn="1" endcolumn="45" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.repositories" class="BookRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Page'
+</violation>
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.repositories" class="BookRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Pageable'
+</violation>
+<violation beginline="7" endline="7" begincolumn="1" endcolumn="65" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.repositories" class="BookRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.BookCountDTO'
+</violation>
+<violation beginline="10" endline="10" begincolumn="1" endcolumn="28" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.repositories" class="BookRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.time.LocalDate'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/services/BookService.java">
+<violation beginline="3" endline="3" begincolumn="1" endcolumn="56" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.api.BookView'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/services/BookServiceImpl.java">
+<violation beginline="69" endline="69" begincolumn="14" endcolumn="25" rule="UnnecessaryLocalBeforeReturn" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookServiceImpl" method="create" variable="bookCreated" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessarylocalbeforereturn" priority="3">
+Consider simply returning the value vs storing it in local variable 'bookCreated'
+</violation>
+<violation beginline="92" endline="92" begincolumn="14" endcolumn="23" rule="UnnecessaryLocalBeforeReturn" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookServiceImpl" method="create" variable="savedBook" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessarylocalbeforereturn" priority="3">
+Consider simply returning the value vs storing it in local variable 'savedBook'
+</violation>
+<violation beginline="135" endline="135" begincolumn="14" endcolumn="25" rule="UnnecessaryLocalBeforeReturn" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookServiceImpl" method="update" variable="bookUpdated" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessarylocalbeforereturn" priority="3">
+Consider simply returning the value vs storing it in local variable 'bookUpdated'
+</violation>
+<violation beginline="169" endline="169" begincolumn="13" endcolumn="28" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookServiceImpl" method="update" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="173" endline="173" begincolumn="14" endcolumn="25" rule="UnnecessaryLocalBeforeReturn" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookServiceImpl" method="update" variable="updatedBook" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessarylocalbeforereturn" priority="3">
+Consider simply returning the value vs storing it in local variable 'updatedBook'
+</violation>
+<violation beginline="185" endline="185" begincolumn="19" endcolumn="85" rule="PreserveStackTrace" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookServiceImpl" method="removeBookPhoto" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#preservestacktrace" priority="3">
+Thrown exception does not preserve the stack trace of exception 'e' on all code paths
+</violation>
+<violation beginline="204" endline="204" begincolumn="23" endcolumn="34" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookServiceImpl" method="findByTitle" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'findByTitle(String)' is missing an @Override annotation.
+</violation>
+<violation beginline="213" endline="213" begincolumn="17" endcolumn="27" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bookmanagement.services" class="BookServiceImpl" method="findByIsbn" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'findByIsbn(String)' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bootstrapping/Bootstrapper.java">
+<violation beginline="18" endline="18" begincolumn="1" endcolumn="47" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bootstrapping" class="Bootstrapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.shared.model.Photo'
+</violation>
+<violation beginline="22" endline="22" begincolumn="1" endcolumn="28" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.bootstrapping" class="Bootstrapper" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.time.LocalDate'
+</violation>
+<violation beginline="353" endline="353" begincolumn="18" endcolumn="32" rule="UnusedPrivateMethod" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bootstrapping" class="Bootstrapper" method="createLendings" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedprivatemethod" priority="3">
+Avoid unused private methods such as 'createLendings()'.
+</violation>
+<violation beginline="354" endline="354" begincolumn="13" endcolumn="14" rule="UnusedLocalVariable" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bootstrapping" class="Bootstrapper" method="createLendings" variable="i" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedlocalvariable" priority="3">
+Avoid unused local variables such as 'i'.
+</violation>
+<violation beginline="355" endline="355" begincolumn="13" endcolumn="16" rule="UnusedLocalVariable" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bootstrapping" class="Bootstrapper" method="createLendings" variable="seq" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedlocalvariable" priority="3">
+Avoid unused local variables such as 'seq'.
+</violation>
+<violation beginline="366" endline="366" begincolumn="20" endcolumn="25" rule="UnusedLocalVariable" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.bootstrapping" class="Bootstrapper" method="createLendings" variable="books" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedlocalvariable" priority="3">
+Avoid unused local variables such as 'books'.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/ApiNinjasConfig.java">
+<violation beginline="17" endline="17" begincolumn="26" endcolumn="33" rule="FinalFieldCouldBeStatic" ruleset="Design" package="pt.psoft.g1.psoftg1.configuration" class="ApiNinjasConfig" variable="VERSION" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#finalfieldcouldbestatic" priority="3">
+This final field could be made static
+</violation>
+<violation beginline="19" endline="19" begincolumn="26" endcolumn="32" rule="FinalFieldCouldBeStatic" ruleset="Design" package="pt.psoft.g1.psoftg1.configuration" class="ApiNinjasConfig" variable="HEADER" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#finalfieldcouldbestatic" priority="3">
+This final field could be made static
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/RabbitmqClientConfig.java">
+<violation beginline="21" endline="21" begincolumn="20" endcolumn="25" rule="ClassWithOnlyPrivateConstructorsShouldBeFinal" ruleset="Design" package="pt.psoft.g1.psoftg1.configuration" class="ReceiverConfig" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#classwithonlyprivateconstructorsshouldbefinal" priority="1">
+This class has only private constructors and may be final
+</violation>
+<violation beginline="24" endline="24" begincolumn="22" endcolumn="50" rule="MethodNamingConventions" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="ReceiverConfig" method="autoDeleteQueue_Book_Created" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#methodnamingconventions" priority="1">
+The instance method name 'autoDeleteQueue_Book_Created' doesn't match '[a-z][a-zA-Z0-9]*'
+</violation>
+<violation beginline="31" endline="31" begincolumn="22" endcolumn="50" rule="MethodNamingConventions" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="ReceiverConfig" method="autoDeleteQueue_Book_Updated" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#methodnamingconventions" priority="1">
+The instance method name 'autoDeleteQueue_Book_Updated' doesn't match '[a-z][a-zA-Z0-9]*'
+</violation>
+<violation beginline="36" endline="36" begincolumn="22" endcolumn="50" rule="MethodNamingConventions" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="ReceiverConfig" method="autoDeleteQueue_Book_Deleted" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#methodnamingconventions" priority="1">
+The instance method name 'autoDeleteQueue_Book_Deleted' doesn't match '[a-z][a-zA-Z0-9]*'
+</violation>
+<violation beginline="42" endline="42" begincolumn="82" endcolumn="110" rule="FormalParameterNamingConventions" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="ReceiverConfig" method="binding1" variable="autoDeleteQueue_Book_Created" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#formalparameternamingconventions" priority="1">
+The method parameter name 'autoDeleteQueue_Book_Created' doesn't match '[a-z][a-zA-Z0-9]*'
+</violation>
+<violation beginline="50" endline="50" begincolumn="39" endcolumn="67" rule="FormalParameterNamingConventions" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="ReceiverConfig" method="binding2" variable="autoDeleteQueue_Book_Updated" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#formalparameternamingconventions" priority="1">
+The method parameter name 'autoDeleteQueue_Book_Updated' doesn't match '[a-z][a-zA-Z0-9]*'
+</violation>
+<violation beginline="58" endline="58" begincolumn="39" endcolumn="67" rule="FormalParameterNamingConventions" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="ReceiverConfig" method="binding3" variable="autoDeleteQueue_Book_Deleted" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#formalparameternamingconventions" priority="1">
+The method parameter name 'autoDeleteQueue_Book_Deleted' doesn't match '[a-z][a-zA-Z0-9]*'
+</violation>
+<violation beginline="65" endline="65" begincolumn="122" endcolumn="150" rule="FormalParameterNamingConventions" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="ReceiverConfig" method="receiver" variable="autoDeleteQueue_Book_Created" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#formalparameternamingconventions" priority="1">
+The method parameter name 'autoDeleteQueue_Book_Created' doesn't match '[a-z][a-zA-Z0-9]*'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java">
+<violation beginline="13" endline="13" begincolumn="1" endcolumn="74" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="SecurityConfig" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.security.authentication.AuthenticationManager'
+</violation>
+<violation beginline="14" endline="14" begincolumn="1" endcolumn="68" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="SecurityConfig" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.security.authentication.ProviderManager'
+</violation>
+<violation beginline="15" endline="15" begincolumn="1" endcolumn="82" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="SecurityConfig" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.security.authentication.dao.DaoAuthenticationProvider'
+</violation>
+<violation beginline="21" endline="21" begincolumn="1" endcolumn="73" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="SecurityConfig" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.security.core.userdetails.UserDetailsService'
+</violation>
+<violation beginline="22" endline="22" begincolumn="1" endcolumn="80" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="SecurityConfig" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.security.core.userdetails.UsernameNotFoundException'
+</violation>
+<violation beginline="79" endline="79" begincolumn="58" endcolumn="80" rule="LambdaCanBeMethodReference" ruleset="Code Style" package="pt.psoft.g1.psoftg1.configuration" class="SecurityConfig" method="securityFilterChain" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#lambdacanbemethodreference" priority="3">
+Lambda expression could be written as a method reference: `AbstractHttpConfigurer::disable`
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/exceptions/GlobalExceptionHandler.java">
+<violation beginline="30" endline="30" begincolumn="1" endcolumn="46" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.apache.coyote.BadRequestException'
+</violation>
+<violation beginline="65" endline="65" begincolumn="22" endcolumn="106" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleConflict" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="68" endline="68" begincolumn="9" endcolumn="77" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleConflict" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="81" endline="81" begincolumn="9" endcolumn="88" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleConstraintViolation" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="96" endline="96" begincolumn="9" endcolumn="91" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleDataIntegrityViolation" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="109" endline="109" begincolumn="9" endcolumn="79" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleIllegalArgument" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="119" endline="119" begincolumn="9" endcolumn="77" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleNotFoundException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="129" endline="129" begincolumn="9" endcolumn="79" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleValidationException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="139" endline="139" begincolumn="9" endcolumn="101" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleMethodArgumentTypeMismatchException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="175" endline="175" begincolumn="9" endcolumn="87" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleAccessDeniedException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="185" endline="185" begincolumn="9" endcolumn="91" rule="GuardLogStatement" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.exceptions" class="GlobalExceptionHandler" method="handleLendingForbiddenException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/api/GenreView.java">
+<violation beginline="7" endline="7" begincolumn="1" endcolumn="23" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.api" class="GenreView" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.List'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/infrastructure/repositories/impl/SpringDataGenreRepository.java">
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="34" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="SpringDataGenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'jakarta.persistence.Tuple'
+</violation>
+<violation beginline="5" endline="5" begincolumn="1" endcolumn="39" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="SpringDataGenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'jakarta.persistence.TypedQuery'
+</violation>
+<violation beginline="6" endline="6" begincolumn="1" endcolumn="39" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="SpringDataGenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'jakarta.persistence.criteria.*'
+</violation>
+<violation beginline="9" endline="9" begincolumn="1" endcolumn="45" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="SpringDataGenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Page'
+</violation>
+<violation beginline="10" endline="10" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="SpringDataGenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Pageable'
+</violation>
+<violation beginline="14" endline="14" begincolumn="1" endcolumn="54" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="SpringDataGenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.model.Book'
+</violation>
+<violation beginline="15" endline="15" begincolumn="1" endcolumn="70" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="SpringDataGenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.GenreBookCountDTO'
+</violation>
+<violation beginline="21" endline="21" begincolumn="1" endcolumn="28" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="SpringDataGenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.time.LocalDate'
+</violation>
+<violation beginline="48" endline="48" begincolumn="44" endcolumn="72" rule="UnusedPrivateMethod" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.genremanagement.infrastructure.repositories.impl" class="GenreRepoCustomImpl" method="getGenreLendingsPerMonthDtos" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedprivatemethod" priority="3">
+Avoid unused private methods such as 'getGenreLendingsPerMonthDtos(Map&lt;Integer, Map&lt;Integer, List&lt;GenreLendingsDTO&gt;&gt;&gt;)'.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/model/Genre.java">
+<violation beginline="11" endline="11" begincolumn="23" endcolumn="39" rule="FinalFieldCouldBeStatic" ruleset="Design" package="pt.psoft.g1.psoftg1.genremanagement.model" class="Genre" variable="GENRE_MAX_LENGTH" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#finalfieldcouldbestatic" priority="3">
+This final field could be made static
+</violation>
+<violation beginline="21" endline="21" begincolumn="15" endcolumn="20" rule="UncommentedEmptyConstructor" ruleset="Documentation" package="pt.psoft.g1.psoftg1.genremanagement.model" class="Genre" method="Genre" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_documentation.html#uncommentedemptyconstructor" priority="3">
+Document empty constructor
+</violation>
+<violation beginline="30" endline="30" begincolumn="13" endcolumn="72" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.model" class="Genre" method="setGenre" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="32" endline="32" begincolumn="13" endcolumn="73" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.model" class="Genre" method="setGenre" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="34" endline="34" begincolumn="13" endcolumn="90" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.model" class="Genre" method="setGenre" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="38" endline="38" begincolumn="19" endcolumn="27" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.genremanagement.model" class="Genre" method="toString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'toString()' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/repositories/GenreRepository.java">
+<violation beginline="3" endline="3" begincolumn="1" endcolumn="45" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.repositories" class="GenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Page'
+</violation>
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.repositories" class="GenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Pageable'
+</violation>
+<violation beginline="5" endline="5" begincolumn="1" endcolumn="70" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.repositories" class="GenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.GenreBookCountDTO'
+</violation>
+<violation beginline="7" endline="7" begincolumn="1" endcolumn="70" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.repositories" class="GenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.genremanagement.services.GenreLendingsDTO'
+</violation>
+<violation beginline="8" endline="8" begincolumn="1" endcolumn="78" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.repositories" class="GenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.genremanagement.services.GenreLendingsPerMonthDTO'
+</violation>
+<violation beginline="10" endline="10" begincolumn="1" endcolumn="28" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.repositories" class="GenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.time.LocalDate'
+</violation>
+<violation beginline="11" endline="11" begincolumn="1" endcolumn="23" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.repositories" class="GenreRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.List'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/services/GenreService.java">
+<violation beginline="3" endline="3" begincolumn="1" endcolumn="70" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.GenreBookCountDTO'
+</violation>
+<violation beginline="5" endline="5" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.shared.services.Page'
+</violation>
+<violation beginline="7" endline="7" begincolumn="1" endcolumn="23" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.List'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/services/GenreServiceImpl.java">
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="52" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.PageRequest'
+</violation>
+<violation beginline="5" endline="5" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.domain.Pageable'
+</violation>
+<violation beginline="7" endline="7" begincolumn="1" endcolumn="70" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.bookmanagement.services.GenreBookCountDTO'
+</violation>
+<violation beginline="8" endline="8" begincolumn="1" endcolumn="57" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.exceptions.NotFoundException'
+</violation>
+<violation beginline="11" endline="11" begincolumn="1" endcolumn="49" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.shared.services.Page'
+</violation>
+<violation beginline="13" endline="13" begincolumn="1" endcolumn="28" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.time.LocalDate'
+</violation>
+<violation beginline="14" endline="14" begincolumn="1" endcolumn="48" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.time.format.DateTimeParseException'
+</violation>
+<violation beginline="15" endline="15" begincolumn="1" endcolumn="23" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.List'
+</violation>
+<violation beginline="24" endline="24" begincolumn="28" endcolumn="40" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GenreServiceImpl" method="findByString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'findByString(String)' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/services/GetAverageLendingsQuery.java">
+<violation beginline="14" endline="14" begincolumn="9" endcolumn="20" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GetAverageLendingsQuery" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="15" endline="15" begincolumn="9" endcolumn="21" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.genremanagement.services" class="GetAverageLendingsQuery" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/api/MapperInterface.java">
+<violation beginline="16" endline="16" begincolumn="13" endcolumn="25" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.api" class="MapperInterface" method="map" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="22" endline="22" begincolumn="13" endcolumn="40" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.api" class="MapperInterface" method="map" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="24" endline="24" begincolumn="13" endcolumn="37" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.api" class="MapperInterface" method="map" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="26" endline="26" begincolumn="13" endcolumn="38" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.api" class="MapperInterface" method="map" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="28" endline="28" begincolumn="13" endcolumn="70" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.api" class="MapperInterface" method="map" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="35" endline="35" begincolumn="11" endcolumn="31" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.api" class="MapperInterface" method="mapBookLink" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+<violation beginline="44" endline="44" begincolumn="11" endcolumn="33" rule="UnnecessaryAnnotationValueElement" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.api" class="MapperInterface" method="mapAuthorLink" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryannotationvalueelement" priority="3">
+Avoid the use of value in annotations when its the only element
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/infrastructure/repositories/impl/SpringDataForbiddenNameRepository.java">
+<violation beginline="15" endline="15" begincolumn="25" endcolumn="55" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.infrastructure.repositories.impl" class="SpringDataForbiddenNameRepository" method="findByForbiddenNameIsContained" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'findByForbiddenNameIsContained(String)' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/infrastructure/repositories/impl/SpringDataPhotoRepository.java">
+<violation beginline="6" endline="6" begincolumn="1" endcolumn="56" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.infrastructure.repositories.impl" class="SpringDataPhotoRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.repository.query.Param'
+</violation>
+<violation beginline="11" endline="11" begincolumn="1" endcolumn="23" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.infrastructure.repositories.impl" class="SpringDataPhotoRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.List'
+</violation>
+<violation beginline="12" endline="12" begincolumn="1" endcolumn="27" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.infrastructure.repositories.impl" class="SpringDataPhotoRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.Optional'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/model/BookEvents.java">
+<violation beginline="4" endline="4" begincolumn="25" endcolumn="37" rule="UnnecessaryModifier" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.model" class="BookEvents" variable="BOOK_CREATED" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifiers 'static final' on field 'BOOK_CREATED': the field is declared in an interface type
+</violation>
+<violation beginline="4" endline="4" begincolumn="25" endcolumn="37" rule="ConstantsInInterface" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.model" class="BookEvents" variable="BOOK_CREATED" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#constantsininterface" priority="3">
+Using constants in interfaces is a bad practice.
+</violation>
+<violation beginline="5" endline="5" begincolumn="25" endcolumn="37" rule="UnnecessaryModifier" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.model" class="BookEvents" variable="BOOK_UPDATED" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifiers 'static final' on field 'BOOK_UPDATED': the field is declared in an interface type
+</violation>
+<violation beginline="5" endline="5" begincolumn="25" endcolumn="37" rule="ConstantsInInterface" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.model" class="BookEvents" variable="BOOK_UPDATED" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#constantsininterface" priority="3">
+Using constants in interfaces is a bad practice.
+</violation>
+<violation beginline="6" endline="6" begincolumn="25" endcolumn="37" rule="UnnecessaryModifier" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.model" class="BookEvents" variable="BOOK_DELETED" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifiers 'static final' on field 'BOOK_DELETED': the field is declared in an interface type
+</violation>
+<violation beginline="6" endline="6" begincolumn="25" endcolumn="37" rule="ConstantsInInterface" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.model" class="BookEvents" variable="BOOK_DELETED" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#constantsininterface" priority="3">
+Using constants in interfaces is a bad practice.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/model/FileUtils.java">
+<violation beginline="8" endline="8" begincolumn="8" endcolumn="13" rule="UseUtilityClass" ruleset="Design" package="pt.psoft.g1.psoftg1.shared.model" class="FileUtils" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#useutilityclass" priority="3">
+This utility class has a non-private constructor
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/model/Name.java">
+<violation beginline="25" endline="25" begincolumn="13" endcolumn="71" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.model" class="Name" method="setName" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="27" endline="27" begincolumn="13" endcolumn="95" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.model" class="Name" method="setName" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="29" endline="29" begincolumn="13" endcolumn="97" rule="ControlStatementBraces" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.model" class="Name" method="setName" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#controlstatementbraces" priority="3">
+This statement should have braces
+</violation>
+<violation beginline="38" endline="38" begincolumn="19" endcolumn="27" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.model" class="Name" method="toString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'toString()' is missing an @Override annotation.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/model/Photo.java">
+<violation beginline="24" endline="24" begincolumn="15" endcolumn="20" rule="UncommentedEmptyConstructor" ruleset="Documentation" package="pt.psoft.g1.psoftg1.shared.model" class="Photo" method="Photo" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_documentation.html#uncommentedemptyconstructor" priority="3">
+Document empty constructor
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/model/StringUtilsCustom.java">
+<violation beginline="5" endline="5" begincolumn="1" endcolumn="45" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.model" class="StringUtilsCustom" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.util.StringUtils'
+</violation>
+<violation beginline="9" endline="9" begincolumn="8" endcolumn="13" rule="UseUtilityClass" ruleset="Design" package="pt.psoft.g1.psoftg1.shared.model" class="StringUtilsCustom" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#useutilityclass" priority="3">
+This utility class has a non-private constructor
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/repositories/PhotoRepository.java">
+<violation beginline="3" endline="3" begincolumn="1" endcolumn="56" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.repositories" class="PhotoRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'org.springframework.data.repository.query.Param'
+</violation>
+<violation beginline="4" endline="4" begincolumn="1" endcolumn="47" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.repositories" class="PhotoRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'pt.psoft.g1.psoftg1.shared.model.Photo'
+</violation>
+<violation beginline="5" endline="5" begincolumn="1" endcolumn="27" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.repositories" class="PhotoRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.Optional'
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/services/FileStorageService.java">
+<violation beginline="33" endline="33" begincolumn="1" endcolumn="39" rule="UnnecessaryImport" ruleset="Code Style" package="pt.psoft.g1.psoftg1.shared.services" class="FileStorageService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'lombok.RequiredArgsConstructor'
+</violation>
+<violation beginline="96" endline="96" begincolumn="19" endcolumn="110" rule="PreserveStackTrace" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.services" class="FileStorageService" method="deleteFile" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#preservestacktrace" priority="3">
+Thrown exception does not preserve the stack trace of exception 'e' on all code paths
+</violation>
+<violation beginline="107" endline="107" begincolumn="20" endcolumn="24" rule="ReturnEmptyCollectionRatherThanNull" ruleset="Error Prone" package="pt.psoft.g1.psoftg1.shared.services" class="FileStorageService" method="getFile" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#returnemptycollectionratherthannull" priority="1">
+Return an empty collection rather than null.
+</violation>
+<violation beginline="116" endline="116" begincolumn="28" endcolumn="30" rule="UnusedLocalVariable" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.services" class="FileStorageService" method="getRequestPhoto" variable="up" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedlocalvariable" priority="3">
+Avoid unused local variables such as 'up'.
+</violation>
+<violation beginline="135" endline="135" begincolumn="17" endcolumn="23" rule="AvoidBranchingStatementAsLastInLoop" ruleset="Error Prone" package="pt.psoft.g1.psoftg1.shared.services" class="FileStorageService" method="getRequestPhoto" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidbranchingstatementaslastinloop" priority="2">
+Avoid using a branching statement as the last in a loop.
+</violation>
+<violation beginline="160" endline="160" begincolumn="20" endcolumn="37" rule="UnusedPrivateMethod" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.services" class="FileStorageService" method="determineFileName" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#unusedprivatemethod" priority="3">
+Avoid unused private methods such as 'determineFileName(MultipartFile)'.
+</violation>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/shared/services/ForbiddenNameServiceImpl.java">
+<violation beginline="18" endline="18" begincolumn="17" endcolumn="33" rule="MissingOverride" ruleset="Best Practices" package="pt.psoft.g1.psoftg1.shared.services" class="ForbiddenNameServiceImpl" method="loadDataFromFile" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_bestpractices.html#missingoverride" priority="3">
+The method 'loadDataFromFile(String)' is missing an @Override annotation.
+</violation>
+</file>
+</pmd>

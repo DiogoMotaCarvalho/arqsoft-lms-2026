@@ -1,0 +1,12 @@
+diff --git a/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/genremanagement/model/GenreTest.java b/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/genremanagement/model/GenreTest.java
+index 5a7cd5e..c37ebbd 100644
+--- a/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/genremanagement/model/GenreTest.java
++++ b/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/genremanagement/model/GenreTest.java
+@@ -52,6 +52,6 @@ class GenreTest {
+     @Test
+     void ensureGenreIsSet() {
+         final var genre = new Genre("Some genre");
+-        assertEquals("Some genre", genre.toString());
++        assertEquals("Another genre", genre.toString());
+     }
+ }

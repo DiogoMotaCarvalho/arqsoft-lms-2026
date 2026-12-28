@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.23.1">
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/LMSUsers.java">
+<error line="7" column="14" severity="warning" message="Abbreviation in name &apos;LMSUsers&apos; must contain no more than &apos;1&apos; consecutive capital letters." source="com.puppycrawl.tools.checkstyle.checks.naming.AbbreviationAsWordInNameCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/configuration/SecurityConfig.java">
+<error line="8" column="1" severity="warning" message="Extra separation in import group before &apos;org.springframework.beans.factory.annotation.Value&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="38" column="1" severity="warning" message="Extra separation in import group before &apos;com.nimbusds.jose.jwk.JWK&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="38" column="1" severity="warning" message="Wrong lexicographical order for &apos;com.nimbusds.jose.jwk.JWK&apos; import. Should be before &apos;org.springframework.web.filter.CorsFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="39" column="1" severity="warning" message="Wrong lexicographical order for &apos;com.nimbusds.jose.jwk.JWKSet&apos; import. Should be before &apos;org.springframework.web.filter.CorsFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="40" column="1" severity="warning" message="Wrong lexicographical order for &apos;com.nimbusds.jose.jwk.RSAKey&apos; import. Should be before &apos;org.springframework.web.filter.CorsFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="41" column="1" severity="warning" message="Wrong lexicographical order for &apos;com.nimbusds.jose.jwk.source.ImmutableJWKSet&apos; import. Should be before &apos;org.springframework.web.filter.CorsFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="42" column="1" severity="warning" message="Wrong lexicographical order for &apos;com.nimbusds.jose.jwk.source.JWKSource&apos; import. Should be before &apos;org.springframework.web.filter.CorsFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="43" column="1" severity="warning" message="Wrong lexicographical order for &apos;com.nimbusds.jose.proc.SecurityContext&apos; import. Should be before &apos;org.springframework.web.filter.CorsFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="45" column="1" severity="warning" message="Extra separation in import group before &apos;pt.psoft.g1.psoftg1.usermanagement.model.Role&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="47" column="1" severity="warning" message="Extra separation in import group before &apos;lombok.RequiredArgsConstructor&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="47" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.RequiredArgsConstructor&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.model.Role&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="50" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="52" column="4" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="52" column="4" severity="warning" message="&lt;p&gt; tag should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="92" severity="warning" message="Line is longer than 100 characters (found 107)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="101" severity="warning" message="Line is longer than 100 characters (found 113)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="105" severity="warning" message="Line is longer than 100 characters (found 108)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="111" severity="warning" message="Line is longer than 100 characters (found 110)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="115" severity="warning" message="Line is longer than 100 characters (found 120)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="129" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="143" severity="warning" message="Line is longer than 100 characters (found 115)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="147" severity="warning" message="Line is longer than 100 characters (found 103)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="148" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/configuration/ApiNinjasConfig.java">
+<error line="10" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="17" column="26" severity="warning" message="Abbreviation in name &apos;VERSION&apos; must contain no more than &apos;1&apos; consecutive capital letters." source="com.puppycrawl.tools.checkstyle.checks.naming.AbbreviationAsWordInNameCheck"/>
+<error line="17" column="26" severity="warning" message="Member name &apos;VERSION&apos; must match pattern &apos;^[a-z][a-z0-9][a-zA-Z0-9]*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck"/>
+<error line="19" column="26" severity="warning" message="Abbreviation in name &apos;HEADER&apos; must contain no more than &apos;1&apos; consecutive capital letters." source="com.puppycrawl.tools.checkstyle.checks.naming.AbbreviationAsWordInNameCheck"/>
+<error line="19" column="26" severity="warning" message="Member name &apos;HEADER&apos; must match pattern &apos;^[a-z][a-z0-9][a-zA-Z0-9]*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/configuration/ApiConfig.java">
+<error line="8" column="1" severity="warning" message="Extra separation in import group before &apos;io.swagger.v3.oas.models.Components&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="8" column="1" severity="warning" message="Wrong lexicographical order for &apos;io.swagger.v3.oas.models.Components&apos; import. Should be before &apos;org.springframework.web.filter.ShallowEtagHeaderFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="9" column="1" severity="warning" message="Wrong lexicographical order for &apos;io.swagger.v3.oas.models.OpenAPI&apos; import. Should be before &apos;org.springframework.web.filter.ShallowEtagHeaderFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="10" column="1" severity="warning" message="Wrong lexicographical order for &apos;io.swagger.v3.oas.models.info.Contact&apos; import. Should be before &apos;org.springframework.web.filter.ShallowEtagHeaderFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="11" column="1" severity="warning" message="Wrong lexicographical order for &apos;io.swagger.v3.oas.models.info.Info&apos; import. Should be before &apos;org.springframework.web.filter.ShallowEtagHeaderFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="12" column="1" severity="warning" message="Wrong lexicographical order for &apos;io.swagger.v3.oas.models.info.License&apos; import. Should be before &apos;org.springframework.web.filter.ShallowEtagHeaderFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="13" column="1" severity="warning" message="Wrong lexicographical order for &apos;io.swagger.v3.oas.models.security.SecurityRequirement&apos; import. Should be before &apos;org.springframework.web.filter.ShallowEtagHeaderFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="14" column="1" severity="warning" message="Wrong lexicographical order for &apos;io.swagger.v3.oas.models.security.SecurityScheme&apos; import. Should be before &apos;org.springframework.web.filter.ShallowEtagHeaderFilter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="16" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="37" severity="warning" message="Line is longer than 100 characters (found 104)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="38" severity="warning" message="Line is longer than 100 characters (found 111)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="40" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="44" column="28" severity="warning" message="Abbreviation in name &apos;createAPIKeyScheme&apos; must contain no more than &apos;1&apos; consecutive capital letters." source="com.puppycrawl.tools.checkstyle.checks.naming.AbbreviationAsWordInNameCheck"/>
+<error line="45" severity="warning" message="Line is longer than 100 characters (found 104)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/configuration/JpaConfig.java">
+<error line="5" column="1" severity="warning" message="Extra separation in import group before &apos;org.springframework.context.annotation.Bean&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="14" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="24" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="25" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="27" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="31" severity="warning" message="Line is longer than 100 characters (found 116)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/repositories/UserRepository.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="26" column="1" severity="warning" message="Extra separation in import group before &apos;pt.psoft.g1.psoftg1.exceptions.NotFoundException&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="28" column="1" severity="warning" message="Wrong lexicographical order for &apos;pt.psoft.g1.psoftg1.shared.services.Page&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.model.User&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="31" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="45" severity="warning" message="Line is longer than 100 characters (found 106)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/model/User.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="27" column="1" severity="warning" message="Extra separation in import group before &apos;jakarta.persistence.*&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="27" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.persistence.*&apos; import. Should be before &apos;java.util.Set&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="27" column="27" severity="warning" message="Using the &apos;.*&apos; form of import should be avoided - jakarta.persistence.*." source="com.puppycrawl.tools.checkstyle.checks.imports.AvoidStarImportCheck"/>
+<error line="28" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.validation.constraints.Email&apos; import. Should be before &apos;java.util.Set&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="29" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.validation.constraints.NotBlank&apos; import. Should be before &apos;java.util.Set&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="30" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.validation.constraints.NotNull&apos; import. Should be before &apos;java.util.Set&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="32" column="1" severity="warning" message="Extra separation in import group before &apos;org.springframework.data.annotation.CreatedBy&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="42" column="1" severity="warning" message="Extra separation in import group before &apos;lombok.Getter&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="42" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.Getter&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.model.Name&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="43" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.Setter&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.model.Name&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="45" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="121" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="123" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="124" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="132" severity="warning" message="Line is longer than 100 characters (found 109)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="135" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="136" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="137" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="139" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="148" severity="warning" message="Line is longer than 100 characters (found 109)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="151" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="152" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="153" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="154" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="156" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="158" severity="warning" message="Line is longer than 100 characters (found 116)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/model/Reader.java">
+<error line="17" severity="warning" message="Line is longer than 100 characters (found 109)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="20" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="21" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="22" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="24" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="27" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/model/Role.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="25" column="1" severity="warning" message="Extra separation in import group before &apos;lombok.AllArgsConstructor&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="25" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.AllArgsConstructor&apos; import. Should be before &apos;org.springframework.security.core.GrantedAuthority&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="26" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.Value&apos; import. Should be before &apos;org.springframework.security.core.GrantedAuthority&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="28" column="1" severity="warning" message="Extra separation in import group before &apos;java.io.Serial&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="28" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.io.Serial&apos; import. Should be before &apos;org.springframework.security.core.GrantedAuthority&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="30" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/model/Librarian.java">
+<error line="17" severity="warning" message="Line is longer than 100 characters (found 109)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="20" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="21" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="22" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="24" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="27" severity="warning" message="Line is longer than 100 characters (found 107)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/model/Password.java">
+<error line="17" severity="warning" message="Line is longer than 100 characters (found 167)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/api/UserAdminApi.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="27" column="47" severity="warning" message="Using the &apos;.*&apos; form of import should be avoided - org.springframework.web.bind.annotation.*." source="com.puppycrawl.tools.checkstyle.checks.imports.AvoidStarImportCheck"/>
+<error line="37" column="1" severity="warning" message="Extra separation in import group before &apos;java.util.List&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="37" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.List&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.services.UserService&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="39" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="60" severity="warning" message="Line is longer than 100 characters (found 108)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="78" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="79" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/api/UserViewMapper.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="25" column="1" severity="warning" message="Extra separation in import group before &apos;org.mapstruct.Mapper&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="27" column="1" severity="warning" message="Extra separation in import group before &apos;org.mapstruct.Mapping&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="30" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/api/UserView.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="27" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/infrastructure/repositories/impl/SpringDataUserRepository.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="27" column="1" severity="warning" message="Extra separation in import group before &apos;jakarta.persistence.EntityManager&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="27" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.persistence.EntityManager&apos; import. Should be before &apos;java.util.Optional&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="28" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.persistence.TypedQuery&apos; import. Should be before &apos;java.util.Optional&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="29" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.persistence.criteria.*&apos; import. Should be before &apos;java.util.Optional&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="29" column="36" severity="warning" message="Using the &apos;.*&apos; form of import should be avoided - jakarta.persistence.criteria.*." source="com.puppycrawl.tools.checkstyle.checks.imports.AvoidStarImportCheck"/>
+<error line="31" column="1" severity="warning" message="Extra separation in import group before &apos;org.springframework.cache.annotation.CacheConfig&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="39" column="1" severity="warning" message="Extra separation in import group before &apos;pt.psoft.g1.psoftg1.exceptions.NotFoundException&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="42" column="1" severity="warning" message="Wrong lexicographical order for &apos;pt.psoft.g1.psoftg1.shared.services.Page&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="45" column="1" severity="warning" message="Extra separation in import group before &apos;lombok.RequiredArgsConstructor&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="45" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.RequiredArgsConstructor&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.services.SearchUsersQuery&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="47" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="53" severity="warning" message="Line is longer than 100 characters (found 110)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="64" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="71" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="72" severity="warning" message="Line is longer than 100 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="74" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="76" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="82" severity="warning" message="Line is longer than 100 characters (found 106)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="95" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.AtclauseOrderCheck"/>
+<error line="95" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="95" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagContinuationIndentationCheck"/>
+<error line="95" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="95" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.RequireEmptyLineBeforeBlockTagGroupCheck"/>
+<error line="95" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.SingleLineJavadocCheck"/>
+<error line="95" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="99" column="1" severity="warning" message="Top-level class UserRepoCustom has to reside in its own source file." source="com.puppycrawl.tools.checkstyle.checks.design.OneTopLevelClassCheck"/>
+<error line="107" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.AtclauseOrderCheck"/>
+<error line="107" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="107" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagContinuationIndentationCheck"/>
+<error line="107" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="107" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.RequireEmptyLineBeforeBlockTagGroupCheck"/>
+<error line="107" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.SingleLineJavadocCheck"/>
+<error line="107" severity="warning" message="Javadoc comment at column 14 has parse error. Details: mismatched input &apos;:&apos; expecting &lt;EOF&gt; while parsing JAVADOC" source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="110" column="1" severity="warning" message="Top-level class UserRepoCustomImpl has to reside in its own source file." source="com.puppycrawl.tools.checkstyle.checks.design.OneTopLevelClassCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/EditUserMapper.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="28" column="1" severity="warning" message="Extra separation in import group before &apos;org.mapstruct.BeanMapping&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="36" column="1" severity="warning" message="Extra separation in import group before &apos;pt.psoft.g1.psoftg1.shared.api.MapperInterface&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="40" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="50" severity="warning" message="Line is longer than 100 characters (found 148)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/UserService.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="42" column="1" severity="warning" message="Extra separation in import group before &apos;java.util.List&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="42" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.List&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="43" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.Optional&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="45" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="83" column="9" severity="warning" message="&apos;case&apos; child has incorrect indentation level 8, expected level should be 12." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="83" column="27" severity="warning" message="&apos;{&apos; at column 27 should be on a new line." source="LeftCurlyNl"/>
+<error line="84" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="84" column="13" severity="warning" message="&apos;block&apos; child has incorrect indentation level 12, expected level should be 16." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="85" column="13" severity="warning" message="&apos;block&apos; child has incorrect indentation level 12, expected level should be 16." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="86" column="9" severity="warning" message="&apos;block rcurly&apos; has incorrect indentation level 8, expected level should be 12." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="87" column="9" severity="warning" message="&apos;case&apos; child has incorrect indentation level 8, expected level should be 12." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="87" column="30" severity="warning" message="&apos;{&apos; at column 30 should be on a new line." source="LeftCurlyNl"/>
+<error line="88" severity="warning" message="Line is longer than 100 characters (found 107)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="88" column="13" severity="warning" message="&apos;block&apos; child has incorrect indentation level 12, expected level should be 16." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="89" column="13" severity="warning" message="&apos;block&apos; child has incorrect indentation level 12, expected level should be 16." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="90" column="9" severity="warning" message="&apos;block rcurly&apos; has incorrect indentation level 8, expected level should be 12." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="91" column="9" severity="warning" message="&apos;case&apos; child has incorrect indentation level 8, expected level should be 12." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="91" column="18" severity="warning" message="&apos;{&apos; at column 18 should be on a new line." source="LeftCurlyNl"/>
+<error line="92" column="13" severity="warning" message="&apos;block&apos; child has incorrect indentation level 12, expected level should be 16." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="93" column="9" severity="warning" message="&apos;block rcurly&apos; has incorrect indentation level 8, expected level should be 12." source="com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck"/>
+<error line="124" severity="warning" message="Line is longer than 100 characters (found 116)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/EditUserRequest.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="25" column="1" severity="warning" message="Extra separation in import group before &apos;jakarta.validation.constraints.NotBlank&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="25" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.validation.constraints.NotBlank&apos; import. Should be before &apos;java.util.Set&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="27" column="1" severity="warning" message="Extra separation in import group before &apos;lombok.AllArgsConstructor&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="31" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/CreateUserRequest.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="26" column="1" severity="warning" message="Extra separation in import group before &apos;jakarta.validation.constraints.Email&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="26" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.validation.constraints.Email&apos; import. Should be before &apos;java.util.Set&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="27" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.validation.constraints.NotBlank&apos; import. Should be before &apos;java.util.Set&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="29" column="1" severity="warning" message="Extra separation in import group before &apos;lombok.*&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="29" column="14" severity="warning" message="Using the &apos;.*&apos; form of import should be avoided - lombok.*." source="com.puppycrawl.tools.checkstyle.checks.imports.AvoidStarImportCheck"/>
+<error line="31" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/SearchUsersQuery.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="27" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/bootstrapping/UserBootstrapper.java">
+<error line="15" column="1" severity="warning" message="Extra separation in import group before &apos;java.time.LocalDate&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="15" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.time.LocalDate&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="16" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.time.LocalDateTime&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="17" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.time.LocalTime&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="18" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.time.format.DateTimeFormatter&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="19" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.ArrayList&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="20" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.List&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="21" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.Optional&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="44" severity="warning" message="Line is longer than 100 characters (found 119)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="52" severity="warning" message="Line is longer than 100 characters (found 110)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/auth/api/AuthApi.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="28" column="1" severity="warning" message="Extra separation in import group before &apos;org.springframework.http.HttpHeaders&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="44" column="1" severity="warning" message="Extra separation in import group before &apos;pt.psoft.g1.psoftg1.usermanagement.api.UserView&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="50" column="1" severity="warning" message="Extra separation in import group before &apos;io.swagger.v3.oas.annotations.tags.Tag&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="50" column="1" severity="warning" message="Wrong lexicographical order for &apos;io.swagger.v3.oas.annotations.tags.Tag&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.services.UserService&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="51" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.validation.Valid&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.services.UserService&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="52" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.RequiredArgsConstructor&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.usermanagement.services.UserService&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="54" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="76" severity="warning" message="Line is longer than 100 characters (found 107)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="83" severity="warning" message="Line is longer than 100 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="85" severity="warning" message="Line is longer than 100 characters (found 109)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="89" severity="warning" message="Line is longer than 100 characters (found 114)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="92" severity="warning" message="Line is longer than 100 characters (found 107)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="94" severity="warning" message="Line is longer than 100 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="100" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="103" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+<error line="105" severity="warning" message="At-clause should have a non-empty description." source="com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/auth/api/AuthRequest.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="26" column="1" severity="warning" message="Extra separation in import group before &apos;lombok.AllArgsConstructor&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="30" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/repositories/PhotoRepository.java">
+<error line="5" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.Optional&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.model.Photo&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/repositories/ForbiddenNameRepository.java">
+<error line="5" column="1" severity="warning" message="Extra separation in import group before &apos;java.util.List&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="5" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.List&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.model.ForbiddenName&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="6" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.Optional&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.model.ForbiddenName&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/model/ForbiddenName.java">
+<error line="3" column="27" severity="warning" message="Using the &apos;.*&apos; form of import should be avoided - jakarta.persistence.*." source="com.puppycrawl.tools.checkstyle.checks.imports.AvoidStarImportCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/model/Photo.java">
+<error line="11" column="1" severity="warning" message="Extra separation in import group before &apos;java.nio.file.Path&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="11" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.nio.file.Path&apos; import. Should be before &apos;lombok.Setter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/model/EntityWithPhoto.java">
+<error line="10" column="1" severity="warning" message="Extra separation in import group before &apos;java.nio.file.InvalidPathException&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="10" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.nio.file.InvalidPathException&apos; import. Should be before &apos;lombok.Getter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="11" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.nio.file.Path&apos; import. Should be before &apos;lombok.Getter&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="21" severity="warning" message="Line is longer than 100 characters (found 115)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="35" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/model/Name.java">
+<error line="24" column="9" severity="warning" message="&apos;if&apos; construct must use &apos;{}&apos;s." source="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
+<error line="26" column="9" severity="warning" message="&apos;if&apos; construct must use &apos;{}&apos;s." source="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
+<error line="28" column="9" severity="warning" message="&apos;if&apos; construct must use &apos;{}&apos;s." source="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
+<error line="32" severity="warning" message="Line is longer than 100 characters (found 105)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="33" severity="warning" message="Line is longer than 100 characters (found 109)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="42" column="5" severity="warning" message="Constructors should be grouped together. The last grouped constructor is declared at line &apos;19&apos;." source="com.puppycrawl.tools.checkstyle.checks.coding.ConstructorsDeclarationGroupingCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/model/StringUtilsCustom.java">
+<error line="7" column="1" severity="warning" message="Extra separation in import group before &apos;java.util.regex.Pattern&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="7" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.regex.Pattern&apos; import. Should be before &apos;org.springframework.util.StringUtils&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="10" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="16" severity="warning" message="Line is longer than 100 characters (found 111)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="17" column="8" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="17" column="8" severity="warning" message="&lt;p&gt; tag should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="20" column="8" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="21" severity="warning" message="Line is longer than 100 characters (found 119)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="22" column="8" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="22" column="8" severity="warning" message="&lt;p&gt; tag should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="24" column="8" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="24" column="8" severity="warning" message="&lt;p&gt; tag should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="26" column="8" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="26" column="8" severity="warning" message="&lt;p&gt; tag should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="29" severity="warning" message="Javadoc tag &apos;@param&apos; should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.RequireEmptyLineBeforeBlockTagGroupCheck"/>
+<error line="42" severity="warning" message="Line is longer than 100 characters (found 116)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="44" column="8" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="44" column="8" severity="warning" message="&lt;p&gt; tag should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="45" severity="warning" message="Line is longer than 100 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="46" severity="warning" message="Line is longer than 100 characters (found 120)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="50" severity="warning" message="Javadoc tag &apos;@param&apos; should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.RequireEmptyLineBeforeBlockTagGroupCheck"/>
+<error line="53" severity="warning" message="Line is longer than 100 characters (found 113)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/api/ListResponse.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="25" column="1" severity="warning" message="Extra separation in import group before &apos;lombok.AllArgsConstructor&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="28" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/api/MapperInterface.java">
+<error line="6" column="1" severity="warning" message="Extra separation in import group before &apos;java.util.HashMap&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="6" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.HashMap&apos; import. Should be before &apos;org.springframework.web.servlet.support.ServletUriComponentsBuilder&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="7" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.Map&apos; import. Should be before &apos;org.springframework.web.servlet.support.ServletUriComponentsBuilder&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="8" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.Optional&apos; import. Should be before &apos;org.springframework.web.servlet.support.ServletUriComponentsBuilder&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="13" column="9" severity="warning" message="&apos;if&apos; construct must use &apos;{}&apos;s." source="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
+<error line="19" column="9" severity="warning" message="&apos;if&apos; construct must use &apos;{}&apos;s." source="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
+<error line="21" column="9" severity="warning" message="&apos;if&apos; construct must use &apos;{}&apos;s." source="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
+<error line="23" column="9" severity="warning" message="&apos;if&apos; construct must use &apos;{}&apos;s." source="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
+<error line="25" column="9" severity="warning" message="&apos;else&apos; construct must use &apos;{}&apos;s." source="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/api/UploadFileResponse.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="25" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="26" column="4" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="26" column="4" severity="warning" message="Redundant &lt;p&gt; tag." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="45" severity="warning" message="Line is longer than 100 characters (found 105)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/infrastructure/repositories/impl/SpringDataPhotoRepository.java">
+<error line="11" column="1" severity="warning" message="Extra separation in import group before &apos;java.util.List&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="11" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.List&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.repositories.PhotoRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="12" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.Optional&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.repositories.PhotoRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="18" severity="warning" message="Line is longer than 100 characters (found 120)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/infrastructure/repositories/impl/SpringDataForbiddenNameRepository.java">
+<error line="9" column="1" severity="warning" message="Extra separation in import group before &apos;java.util.List&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="9" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.List&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.repositories.ForbiddenNameRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="10" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.Optional&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.repositories.ForbiddenNameRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="14" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/services/Page.java">
+<error line="8" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/services/ConcurrencyService.java">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/services/ForbiddenNameServiceImpl.java">
+<error line="9" column="1" severity="warning" message="Extra separation in import group before &apos;java.io.BufferedReader&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="9" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.io.BufferedReader&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.repositories.ForbiddenNameRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="10" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.io.IOException&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.repositories.ForbiddenNameRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="11" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.io.InputStreamReader&apos; import. Should be before &apos;pt.psoft.g1.psoftg1.shared.repositories.ForbiddenNameRepository&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="21" severity="warning" message="Line is longer than 100 characters (found 112)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/services/SearchRequest.java">
+<error line="9" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/shared/services/ForbiddenNameService.java">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/exceptions/ConflictException.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="25" column="1" severity="warning" message="Extra separation in import group before &apos;org.springframework.http.HttpStatus&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="28" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="36" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/exceptions/GlobalExceptionHandler.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="30" column="1" severity="warning" message="Extra separation in import group before &apos;org.apache.coyote.BadRequestException&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="48" column="1" severity="warning" message="Extra separation in import group before &apos;jakarta.servlet.http.HttpServletRequest&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="48" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.servlet.http.HttpServletRequest&apos; import. Should be before &apos;org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="49" column="1" severity="warning" message="Wrong lexicographical order for &apos;jakarta.validation.ValidationException&apos; import. Should be before &apos;org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="50" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.AllArgsConstructor&apos; import. Should be before &apos;org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="51" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.Data&apos; import. Should be before &apos;org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="52" column="1" severity="warning" message="Wrong lexicographical order for &apos;lombok.NoArgsConstructor&apos; import. Should be before &apos;org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="54" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="56" column="4" severity="warning" message="&lt;p&gt; tag should be placed immediately before the first word, with no space after." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="56" column="4" severity="warning" message="&lt;p&gt; tag should be preceded with an empty line." source="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck"/>
+<error line="65" severity="warning" message="Line is longer than 100 characters (found 105)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="67" severity="warning" message="Line is longer than 100 characters (found 107)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="74" severity="warning" message="Line is longer than 100 characters (found 115)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="89" severity="warning" message="Line is longer than 100 characters (found 115)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="102" severity="warning" message="Line is longer than 100 characters (found 115)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="117" severity="warning" message="Line is longer than 100 characters (found 105)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="127" severity="warning" message="Line is longer than 100 characters (found 107)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="132" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="137" severity="warning" message="Line is longer than 100 characters (found 109)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="143" severity="warning" message="Line is longer than 100 characters (found 103)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="150" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="154" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="168" severity="warning" message="Line is longer than 100 characters (found 114)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="173" severity="warning" message="Line is longer than 100 characters (found 109)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="183" severity="warning" message="Line is longer than 100 characters (found 113)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/exceptions/FileStorageException.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="23" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="29" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/exceptions/LendingForbiddenException.java">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/exceptions/NotFoundException.java">
+<error line="21" column="1" severity="warning" message="&apos;package&apos; should be separated from previous line." source="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
+<error line="25" column="1" severity="warning" message="Extra separation in import group before &apos;org.springframework.http.HttpStatus&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="28" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+<error line="36" severity="warning" message="Summary javadoc is missing." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/external/service/ApiNinjasService.java">
+<error line="7" column="1" severity="warning" message="Extra separation in import group before &apos;java.util.List&apos;" source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="7" column="1" severity="warning" message="Wrong lexicographical order for &apos;java.util.List&apos; import. Should be before &apos;org.springframework.web.reactive.function.client.WebClient&apos;." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="9" severity="warning" message="First sentence of Javadoc is missing an ending period." source="com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck"/>
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/external/service/HistoricalEventsResponse.java">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/resources/application-instance2.properties">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/resources/config/library.properties">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/resources/application-bootstrap.properties">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/resources/application-instance1.properties">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/main/resources/application.properties">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/test/resources/application-integrationtest.properties">
+</file>
+<file name="/Users/diogo.carvalho/IdeaProjects/ISEP/ARQSOFT/psoft-project-2024-g1/services/lms-authnusers/src/test/resources/application.properties">
+</file>
+</checkstyle>

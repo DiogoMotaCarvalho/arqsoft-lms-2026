@@ -1,0 +1,12 @@
+diff --git a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/model/Genre.java b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/model/Genre.java
+index 6555c39..83cb445 100644
+--- a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/model/Genre.java
++++ b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/genremanagement/model/Genre.java
+@@ -36,6 +36,7 @@ public class Genre {
+     }
+ 
+     public String toString() {
++        String unused_value = genre;
+         return genre;
+     }
+ }

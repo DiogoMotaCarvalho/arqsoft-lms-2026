@@ -1,0 +1,71 @@
+diff --git a/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/BookTest.java b/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/BookTest.java
+index 3a5370d..3292a0d 100644
+--- a/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/BookTest.java
++++ b/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/BookTest.java
+@@ -1,11 +1,9 @@
+ package pt.psoft.g1.psoftg1.bookmanagement.model;
+ 
+ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+-import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+ 
+ import java.util.ArrayList;
+-import java.util.List;
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import pt.psoft.g1.psoftg1.authormanagement.model.Author;
+@@ -77,35 +75,4 @@ class BookTest {
+         authors.add(validAuthor2);
+         assertDoesNotThrow(() -> new Book(validIsbn, validTitle, null, validGenre, authors, null));
+     }
+-
+-    @Test
+-    void ensureGenreIsSet() {
+-        authors.add(validAuthor1);
+-        final var book = new Book(validIsbn, validTitle, null, validGenre, authors, null);
+-        assertEquals(validGenre, book.getGenre());
+-    }
+-
+-    @Test
+-    void ensureAuthorsAreSet() {
+-        authors.add(validAuthor1);
+-        authors.add(validAuthor2);
+-        final var book = new Book(validIsbn, validTitle, null, validGenre, authors, null);
+-        assertEquals(List.of(validAuthor1, validAuthor2), book.getAuthors());
+-    }
+-
+-    @Test
+-    void ensureDescriptionIsSet() {
+-        authors.add(validAuthor1);
+-        final var book =
+-                new Book(validIsbn, validTitle, "Short description", validGenre, authors, null);
+-        assertEquals("Short description", book.getDescription());
+-    }
+-
+-    @Test
+-    void ensurePhotoIsSet() {
+-        authors.add(validAuthor1);
+-        final var book =
+-                new Book(validIsbn, validTitle, null, validGenre, authors, "photos/cover.png");
+-        assertEquals("photos/cover.png", book.getPhoto().getPhotoFile());
+-    }
+ }
+diff --git a/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/IsbnTest.java b/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/IsbnTest.java
+index aee56f9..15190f1 100644
+--- a/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/IsbnTest.java
++++ b/services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/IsbnTest.java
+@@ -64,14 +64,4 @@ class IsbnTest {
+     void ensureChecksum10IsCorrect() {
+         assertThrows(IllegalArgumentException.class, () -> new Isbn("8175257667"));
+     }
+-
+-    @Test
+-    void ensureIsbn10WithNonZeroCheckDigitIsAccepted() {
+-        assertEquals("0306406152", new Isbn("0306406152").toString());
+-    }
+-
+-    @Test
+-    void ensureIsbn10WithXCheckDigitIsAccepted() {
+-        assertEquals("080442957X", new Isbn("080442957X").toString());
+-    }
+ }
