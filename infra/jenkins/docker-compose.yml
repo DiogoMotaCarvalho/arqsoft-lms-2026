@@ -1,0 +1,16 @@
+services:
+  jenkins:
+    build: .
+    image: lms-p2-jenkins:local
+    container_name: lms-p2-jenkins
+    ports:
+      - "8080:8080"
+    environment:
+      JENKINS_ADMIN_ID: ${JENKINS_ADMIN_ID:-admin}
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?set JENKINS_ADMIN_PASSWORD in infra/jenkins/.env}
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

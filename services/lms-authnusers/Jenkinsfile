@@ -1,0 +1,118 @@
+pipeline {
+  agent any
+
+  triggers {
+    pollSCM('H/5 * * * *')
+  }
+
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+    disableConcurrentBuilds()
+    timeout(time: 30, unit: 'MINUTES')
+  }
+
+  environment {
+    SERVICE_DIR = 'services/lms-authnusers'
+    MAVEN_ARGS = '-B -ntp'
+  }
+
+  stages {
+    stage('CI') {
+      when {
+        anyOf {
+          changeset 'services/lms-authnusers/**'
+          triggeredBy 'UserIdCause'
+          expression { currentBuild.previousBuild == null }
+        }
+      }
+      stages {
+        stage('Checkout') {
+          steps {
+            script {
+              currentBuild.description = "commit ${env.GIT_COMMIT}"
+            }
+          }
+        }
+        stage('Compile') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh './mvnw clean compile -Drelease.commit="$GIT_COMMIT"'
+            }
+          }
+        }
+        stage('Static analysis') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh 'git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main'
+              sh './mvnw spotless:check checkstyle:check pmd:check'
+            }
+          }
+          post {
+            always {
+              discoverReferenceBuild(referenceJob: env.JOB_NAME.substring(0, env.JOB_NAME.lastIndexOf('/')) + '/main')
+              recordIssues id: 'static-analysis', name: 'Static analysis', aggregatingResults: true,
+                tools: [
+                  checkStyle(pattern: "${env.SERVICE_DIR}/target/checkstyle-result.xml"),
+                  pmdParser(pattern: "${env.SERVICE_DIR}/target/pmd.xml")
+                ],
+                qualityGates: [
+                  [threshold: 1, type: 'NEW', criticality: 'FAILURE'],
+                  [threshold: 450, type: 'TOTAL', criticality: 'FAILURE']
+                ]
+            }
+          }
+        }
+        stage('Quality gate') {
+          steps {
+            script {
+              if (currentBuild.resultIsWorseOrEqualTo('FAILURE')) {
+                error('Static-analysis quality gate failed')
+              }
+            }
+          }
+        }
+        stage('Unit tests') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh './mvnw -Punit test'
+            }
+          }
+          post {
+            always {
+              junit "${env.SERVICE_DIR}/target/surefire-reports/*.xml"
+            }
+          }
+        }
+        stage('Mutation tests') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh './mvnw pitest:mutationCoverage'
+            }
+          }
+          post {
+            always {
+              recordCoverage id: 'mutation', name: 'Mutation coverage',
+                tools: [[parser: 'PIT', pattern: "${env.SERVICE_DIR}/target/pit-reports/mutations.xml"]]
+            }
+          }
+        }
+      }
+      post {
+        always {
+          dir(env.SERVICE_DIR) {
+            sh '''
+              REPORTS="target/ci-reports/${GIT_COMMIT}"
+              mkdir -p "$REPORTS"
+              for report in checkstyle-result.xml pmd.xml surefire-reports pit-reports; do
+                if [ -e "target/$report" ]; then
+                  cp -R "target/$report" "$REPORTS/"
+                fi
+              done
+            '''
+          }
+          archiveArtifacts artifacts: "${env.SERVICE_DIR}/target/ci-reports/**", allowEmptyArchive: true
+        }
+      }
+    }
+  }
+}

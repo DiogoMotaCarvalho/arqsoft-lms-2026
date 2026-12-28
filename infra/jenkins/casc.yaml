@@ -1,0 +1,55 @@
+jenkins:
+  systemMessage: "LMS P2 local CI (configured as code: infra/jenkins)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID:-admin}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "${JENKINS_URL:-http://localhost:8080/}"
+
+jobs:
+  - script: |
+      [
+        'lms-books',
+        'lms-authnusers'
+      ].each { service ->
+        multibranchPipelineJob(service + '-ci') {
+          displayName(service + ' CI')
+          branchSources {
+            branchSource {
+              source {
+                git {
+                  id(service + '-ci')
+                  remote('https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git')
+                  traits {
+                    gitBranchDiscovery()
+                  }
+                }
+              }
+            }
+          }
+          factory {
+            workflowBranchProjectFactory {
+              scriptPath('services/' + service + '/Jenkinsfile')
+            }
+          }
+          triggers {
+            periodicFolderTrigger {
+              interval('2m')
+            }
+          }
+          orphanedItemStrategy {
+            discardOldItems {
+              numToKeep(20)
+            }
+          }
+        }
+      }
