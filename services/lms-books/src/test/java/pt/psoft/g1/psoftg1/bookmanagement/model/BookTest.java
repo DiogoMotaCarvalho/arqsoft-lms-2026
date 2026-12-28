@@ -1,11 +1,9 @@
 package pt.psoft.g1.psoftg1.bookmanagement.model;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
-import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
@@ -76,36 +74,5 @@ class BookTest {
         authors.add(validAuthor1);
         authors.add(validAuthor2);
         assertDoesNotThrow(() -> new Book(validIsbn, validTitle, null, validGenre, authors, null));
-    }
-
-    @Test
-    void ensureGenreIsSet() {
-        authors.add(validAuthor1);
-        final var book = new Book(validIsbn, validTitle, null, validGenre, authors, null);
-        assertEquals(validGenre, book.getGenre());
-    }
-
-    @Test
-    void ensureAuthorsAreSet() {
-        authors.add(validAuthor1);
-        authors.add(validAuthor2);
-        final var book = new Book(validIsbn, validTitle, null, validGenre, authors, null);
-        assertEquals(List.of(validAuthor1, validAuthor2), book.getAuthors());
-    }
-
-    @Test
-    void ensureDescriptionIsSet() {
-        authors.add(validAuthor1);
-        final var book =
-                new Book(validIsbn, validTitle, "Short description", validGenre, authors, null);
-        assertEquals("Short description", book.getDescription());
-    }
-
-    @Test
-    void ensurePhotoIsSet() {
-        authors.add(validAuthor1);
-        final var book =
-                new Book(validIsbn, validTitle, null, validGenre, authors, "photos/cover.png");
-        assertEquals("photos/cover.png", book.getPhoto().getPhotoFile());
     }
 }

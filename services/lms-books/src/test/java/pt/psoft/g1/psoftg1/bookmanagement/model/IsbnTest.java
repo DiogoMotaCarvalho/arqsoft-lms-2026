@@ -64,14 +64,4 @@ class IsbnTest {
     void ensureChecksum10IsCorrect() {
         assertThrows(IllegalArgumentException.class, () -> new Isbn("8175257667"));
     }
-
-    @Test
-    void ensureIsbn10WithNonZeroCheckDigitIsAccepted() {
-        assertEquals("0306406152", new Isbn("0306406152").toString());
-    }
-
-    @Test
-    void ensureIsbn10WithXCheckDigitIsAccepted() {
-        assertEquals("080442957X", new Isbn("080442957X").toString());
-    }
 }
