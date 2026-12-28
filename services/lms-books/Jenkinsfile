@@ -124,6 +124,9 @@ pipeline {
           }
         }
         stage('Image scan') {
+          options {
+            lock('trivy-cache')
+          }
           steps {
             dir(env.SERVICE_DIR) {
               sh '''
