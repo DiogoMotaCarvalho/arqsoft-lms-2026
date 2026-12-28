@@ -14,7 +14,7 @@ pipeline {
   environment {
     SERVICE_DIR = 'services/lms-authnusers'
     MAVEN_ARGS = '-B -ntp'
-    IMAGE_NAME = 'ghcr.io/diogomotacarvalho/lms-authnusers'
+    IMAGE_NAME = "ghcr.io/${env.GHCR_NAMESPACE}/lms-authnusers"
   }
 
   stages {

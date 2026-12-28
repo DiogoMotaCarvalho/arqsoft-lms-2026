@@ -10,6 +10,11 @@ jenkins:
   authorizationStrategy:
     loggedInUsersCanDoAnything:
       allowAnonymousRead: false
+  globalNodeProperties:
+    - envVars:
+        env:
+          - key: "GHCR_NAMESPACE"
+            value: "${GHCR_NAMESPACE:-diogomotacarvalho}"
 
 unclassified:
   location:
@@ -31,6 +36,12 @@ credentials:
               description: "GHCR pull token (read:packages), verify and deploy targets"
               username: "${GHCR_PULL_USER}"
               password: "${ghcr_pull_token}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "ghcr-push-invalid"
+              description: "Invalid GHCR token, only for the invalid-credentials controlled failure"
+              username: "${GHCR_PUSH_USER}"
+              password: "invalid-ghcr-token-for-controlled-failure"
 
 jobs:
   - script: |
@@ -45,7 +56,7 @@ jobs:
               source {
                 git {
                   id(service + '-ci')
-                  remote('https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git')
+                  remote('${GIT_REPO_URL:-https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git}')
                   traits {
                     gitBranchDiscovery()
                   }

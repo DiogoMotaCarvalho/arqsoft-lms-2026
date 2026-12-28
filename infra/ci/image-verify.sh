@@ -11,9 +11,9 @@ IMAGE="${PUBLISHED_REF%@*}"
 
 docker image ls --format '{{.Repository}}:{{.Tag}}' "$IMAGE" | grep -v ':<none>$' | xargs -r docker image rm > /dev/null
 docker pull "$PUBLISHED_REF"
-PULLED_DIGEST="$(docker image inspect -f '{{.Id}}' "$PUBLISHED_REF")"
+PULLED_REFS="$(docker image inspect -f '{{range .RepoDigests}}{{println .}}{{end}}' "$PUBLISHED_REF")"
 echo "Pushed: $PUBLISHED_DIGEST"
-echo "Pulled: $PULLED_DIGEST"
-test "$PULLED_DIGEST" = "$PUBLISHED_DIGEST"
+echo "Pulled: $PULLED_REFS"
+echo "$PULLED_REFS" | grep -qx "$IMAGE@$PUBLISHED_DIGEST"
 
 "$(dirname "$0")/image-run-check.sh" "$PUBLISHED_REF" "$ENV_FILE" "$OUT_DIR"

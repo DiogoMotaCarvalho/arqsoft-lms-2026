@@ -10,6 +10,8 @@ services:
       JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?set JENKINS_ADMIN_PASSWORD in infra/jenkins/.env}
       GHCR_PUSH_USER: ${GHCR_PUSH_USER:?set GHCR_PUSH_USER in infra/jenkins/.env}
       GHCR_PULL_USER: ${GHCR_PULL_USER:?set GHCR_PULL_USER in infra/jenkins/.env}
+      GHCR_NAMESPACE: ${GHCR_NAMESPACE:-diogomotacarvalho}
+      GIT_REPO_URL: ${GIT_REPO_URL:-https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git}
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock

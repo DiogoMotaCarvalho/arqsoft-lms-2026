@@ -14,7 +14,7 @@ pipeline {
   environment {
     SERVICE_DIR = 'services/lms-books'
     MAVEN_ARGS = '-B -ntp'
-    IMAGE_NAME = 'ghcr.io/diogomotacarvalho/lms-books'
+    IMAGE_NAME = "ghcr.io/${env.GHCR_NAMESPACE}/lms-books"
   }
 
   stages {
