@@ -69,19 +69,14 @@ The team Jenkins (`https://vs-gate.dei.isep.ipp.pt:10818/`) did not respond, and
 
 | File | Content |
 |---|---|
-| `Dockerfile` | `jenkins/jenkins:lts-jdk21`, plugins, and optional extra CA certificates |
+| `Dockerfile` | `jenkins/jenkins:lts-jdk21`, plugins, Docker CLI, buildx, Trivy, and optional extra CA certificates |
 | `plugins.txt` | Configuration as Code, Job DSL, Pipeline, Multibranch, Git, Warnings NG, Git Forensics, Coverage, JUnit, Stage View |
-| `casc.yaml` | Admin user (password from `.env`), 2 executors, and the jobs `lms-books-ci` and `lms-authnusers-ci` |
-| `docker-compose.yml` | Port 8080 and the `jenkins_home` volume |
+| `casc.yaml` | Admin user (password from `.env`), 2 executors, the GHCR credentials, the global variable `GHCR_NAMESPACE`, and the jobs `lms-books-ci` and `lms-authnusers-ci` |
+| `docker-compose.yml` | Port 8080, the `jenkins_home` volume, the Docker socket, and the GHCR tokens as Compose secrets |
+| `.env.example` | All variables of the gitignored `.env`, with placeholder values |
 | `extra-ca-certs/` | `*.crt` files, not versioned. Only needed on networks that intercept TLS, such as Zscaler. |
 
-```bash
-cd infra/jenkins
-printf 'JENKINS_ADMIN_ID=admin\nJENKINS_ADMIN_PASSWORD=%s\n' "$(openssl rand -hex 12)" > .env
-# only behind Zscaler (macOS):
-security find-certificate -c "Zscaler Root CA" -p /Library/Keychains/System.keychain > extra-ca-certs/zscaler-root-ca.crt
-docker compose up -d --build
-```
+To install and start Jenkins on a new machine, follow the **Setup** section of the root [`README.md`](../../../README.md).
 
 A webhook cannot reach `localhost`, so each job checks GitHub for new commits every 2 minutes. `docker compose down -v` followed by `up -d --build` recreates everything from scratch.
 

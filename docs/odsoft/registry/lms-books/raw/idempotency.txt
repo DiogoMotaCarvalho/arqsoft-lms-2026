@@ -1,0 +1,14 @@
++ docker pull -q ghcr.io/diogomotacarvalho/lms-books@sha256:704d4b7075903d88c2e701decc299260d4df292a50c1b1f5be1ecc1ab0e3e10a
+ghcr.io/diogomotacarvalho/lms-books@sha256:704d4b7075903d88c2e701decc299260d4df292a50c1b1f5be1ecc1ab0e3e10a
++ docker tag ghcr.io/diogomotacarvalho/lms-books@sha256:704d4b7075903d88c2e701decc299260d4df292a50c1b1f5be1ecc1ab0e3e10a ghcr.io/diogomotacarvalho/lms-books:413325bf023a6abd32c4a020787a71b871d47099
++ sh /tmp/image-publish.sh ghcr.io/diogomotacarvalho/lms-books 413325bf023a6abd32c4a020787a71b871d47099 main /tmp/published.txt
+Commit tag 413325bf023a6abd32c4a020787a71b871d47099 already points to sha256:704d4b7075903d88c2e701decc299260d4df292a50c1b1f5be1ecc1ab0e3e10a, the same image: push skipped
+Published: ghcr.io/diogomotacarvalho/lms-books@sha256:704d4b7075903d88c2e701decc299260d4df292a50c1b1f5be1ecc1ab0e3e10a
++ echo exit=0
++ cat /tmp/published.txt
+exit=0
+ghcr.io/diogomotacarvalho/lms-books@sha256:704d4b7075903d88c2e701decc299260d4df292a50c1b1f5be1ecc1ab0e3e10a
++ docker logout ghcr.io
+Removing login credentials for ghcr.io
++ rm -rf /tmp/tmp.T8UMDVpG2P /tmp/image-publish.sh /tmp/published.txt
+rm: cannot remove '/tmp/image-publish.sh': Operation not permitted

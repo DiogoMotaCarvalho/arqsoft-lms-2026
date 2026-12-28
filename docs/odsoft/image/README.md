@@ -1,6 +1,6 @@
 # Versioned container image (rubric 1.5)
 
-Issue: #63 (part A of #51). Registry publication is #64.
+Issue: #63 (part A of #51). Registry publication is #64: `../registry/README.md`.
 
 Each service pipeline builds one image per commit, scans it, and starts it before the pipeline is green.
 
@@ -40,7 +40,7 @@ The demo patch is `../ci/demo/ci-fail-image-scan.patch`. It changes only the `BA
 | Image → tested JAR | The image copies the JAR that the same build compiled and tested. The `Package` stage only packages it (`-DskipTests`, tests already ran). |
 | Commit → build info | `release.commit` is written to `build-info.properties` in the JAR. |
 
-The image ID is the local config digest. The registry digest comes with the push in #64.
+The image ID is the local image ID. The registry digest is recorded by the publish stage of #64 (`../registry/README.md`).
 
 ## Dockerfile decisions
 
