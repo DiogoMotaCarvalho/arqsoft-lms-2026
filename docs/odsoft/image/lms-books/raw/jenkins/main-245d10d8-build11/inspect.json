@@ -1,0 +1,90 @@
+[
+    {
+        "Id": "sha256:42eb109d93eb952d04a8bd8ba94a8d6430f954e2db28473cab2143000de8d146",
+        "RepoTags": [
+            "ghcr.io/diogomotacarvalho/lms-books:245d10d80ee4752644c1ea1c5c6ac3aa4b56343e"
+        ],
+        "RepoDigests": [
+            "ghcr.io/diogomotacarvalho/lms-books@sha256:42eb109d93eb952d04a8bd8ba94a8d6430f954e2db28473cab2143000de8d146"
+        ],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-28T17:01:39.462131964Z",
+        "DockerVersion": "27.4.0",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "app",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "JAVA_HOME=/opt/java/openjdk",
+                "LANG=en_US.UTF-8",
+                "LANGUAGE=en_US:en",
+                "LC_ALL=en_US.UTF-8",
+                "JAVA_VERSION=jdk-21.0.13.1+2"
+            ],
+            "Cmd": null,
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"' || exit 1"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 3000000000,
+                "StartPeriod": 60000000000,
+                "Retries": 3
+            },
+            "Image": "",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": [
+                "java",
+                "org.springframework.boot.loader.launch.PropertiesLauncher"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "org.opencontainers.image.created": "2026-12-28T17:01:37Z",
+                "org.opencontainers.image.revision": "245d10d80ee4752644c1ea1c5c6ac3aa4b56343e",
+                "org.opencontainers.image.source": "https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026",
+                "org.opencontainers.image.title": "lms-books"
+            }
+        },
+        "Architecture": "arm64",
+        "Variant": "v8",
+        "Os": "linux",
+        "Size": 165124589,
+        "GraphDriver": {
+            "Data": null,
+            "Name": "overlayfs"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54",
+                "sha256:6acaa98748864aa46fa0104c2e7ed8065a805761de1844d0f948dda9a9fa8855",
+                "sha256:25b26743dcff5432558a64433b6ae5840b8a58367c9b689407488a78e8136826",
+                "sha256:c66231ea0aaa746b6880644e7780f9accd954838d80367ee1b39658377f02e59",
+                "sha256:a2efd8555d773982253b17c84073c576925dea5a61db6f0ce43c593bd19fc903",
+                "sha256:f93b6b6d126f4443911f782866ff3e96b232be734574b80a93cf7090dedce102",
+                "sha256:06abe43c7a1293d9658a3de41e0cc46f983dbd841de454a3978ed7ebf94b64e5",
+                "sha256:7fe8f21922e6783385f96ac202616ad6f55a00b62a615dcb622bd50f79f9e9e4",
+                "sha256:abdbda4138962a30a1c5d2d9231907a3451a77dff92e2e1ddfb20efdc3821d53",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:dc9cd2be1aac60d03cc1b8865edaba39dc5710f27e47604f26f6d5fb3b21af61"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-28T17:01:39.526852839Z"
+        }
+    }
+]
