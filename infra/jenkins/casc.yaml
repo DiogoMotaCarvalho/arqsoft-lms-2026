@@ -15,6 +15,10 @@ jenkins:
         env:
           - key: "GHCR_NAMESPACE"
             value: "${GHCR_NAMESPACE:-diogomotacarvalho}"
+          - key: "PACT_BROKER_URL"
+            value: "http://pact-broker:9292"
+          - key: "PACT_CI_NETWORK"
+            value: "lms-ci"
 
 unclassified:
   location:
@@ -42,6 +46,12 @@ credentials:
               description: "Invalid GHCR token, only for the invalid-credentials controlled failure"
               username: "${GHCR_PUSH_USER}"
               password: "invalid-ghcr-token-for-controlled-failure"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "pact-broker"
+              description: "Pact Broker basic auth, contract publish, verify and can-i-deploy"
+              username: "${PACT_BROKER_USERNAME}"
+              password: "${pact_broker_password}"
 
 jobs:
   - script: |

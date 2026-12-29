@@ -12,21 +12,71 @@ services:
       GHCR_PULL_USER: ${GHCR_PULL_USER:?set GHCR_PULL_USER in infra/jenkins/.env}
       GHCR_NAMESPACE: ${GHCR_NAMESPACE:-diogomotacarvalho}
       GIT_REPO_URL: ${GIT_REPO_URL:-https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git}
+      PACT_BROKER_USERNAME: ${PACT_BROKER_USERNAME:?set PACT_BROKER_USERNAME in infra/jenkins/.env}
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
     secrets:
       - ghcr_push_token
       - ghcr_pull_token
+      - pact_broker_password
     group_add:
       - ${DOCKER_GID:-0}
+    networks:
+      - ci
     restart: unless-stopped
+
+  pact-broker-db:
+    image: postgres:17.6-alpine
+    container_name: lms-p2-pact-broker-db
+    environment:
+      POSTGRES_USER: ${PACT_BROKER_DB_USER:-pactbroker}
+      POSTGRES_PASSWORD: ${PACT_BROKER_DB_PASSWORD:?set PACT_BROKER_DB_PASSWORD in infra/jenkins/.env}
+      POSTGRES_DB: pactbroker
+    volumes:
+      - pact_broker_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d pactbroker"]
+      interval: 5s
+      retries: 20
+      start_period: 5s
+    networks:
+      - ci
+    restart: unless-stopped
+
+  pact-broker:
+    image: pactfoundation/pact-broker:3.3.1-pactbroker2.125.0
+    container_name: lms-p2-pact-broker
+    ports:
+      - "9292:9292"
+    environment:
+      PACT_BROKER_DATABASE_HOST: pact-broker-db
+      PACT_BROKER_DATABASE_NAME: pactbroker
+      PACT_BROKER_DATABASE_USERNAME: ${PACT_BROKER_DB_USER:-pactbroker}
+      PACT_BROKER_DATABASE_PASSWORD: ${PACT_BROKER_DB_PASSWORD}
+      PACT_BROKER_BASIC_AUTH_USERNAME: ${PACT_BROKER_USERNAME}
+      PACT_BROKER_BASIC_AUTH_PASSWORD: ${PACT_BROKER_PASSWORD:?set PACT_BROKER_PASSWORD in infra/jenkins/.env}
+      PACT_BROKER_ALLOW_PUBLIC_READ: "false"
+      PACT_BROKER_LOG_LEVEL: INFO
+    depends_on:
+      pact-broker-db:
+        condition: service_healthy
+    networks:
+      - ci
+    restart: unless-stopped
+
+networks:
+  ci:
+    name: lms-ci
 
 volumes:
   jenkins_home:
+  pact_broker_db:
 
 secrets:
   ghcr_push_token:
     environment: GHCR_PUSH_TOKEN
   ghcr_pull_token:
     environment: GHCR_PULL_TOKEN
+  pact_broker_password:
+    environment: PACT_BROKER_PASSWORD
