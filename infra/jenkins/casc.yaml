@@ -109,3 +109,19 @@ jobs:
           }
         }
       }
+      pipelineJob('load-campaign') {
+        displayName('Load campaign')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('${GIT_REPO_URL:-https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git}')
+                }
+                branch('*/main')
+              }
+            }
+            scriptPath('performance/Jenkinsfile')
+          }
+        }
+      }
