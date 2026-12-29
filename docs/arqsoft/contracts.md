@@ -10,9 +10,9 @@ This document describes the consumer-driven contract (CDC) tests of `lms-arq`. T
 | Message contracts | Asynchronous message pacts (`MessagePactBuilder`) for every event and command of `messaging.md` §1 with a consumer among the services |
 | HTTP contracts | Synchronous HTTP pacts from `lms-gateway` to each system API, on paths that keep the v1 contract of the monolith |
 | Consumer side | The consumer test builds the expected envelope and hands the example message to the real listener (`ReplicaEventsListener`, `LendingEventsListener`, `AccountCommandsListener`) through the real `IdempotentConsumer` and `MessageCodec`; it then checks the effect on the mocked collaborator. The gateway test starts the real gateway with the route of the provider pointed at the Pact mock server and sends the request through it. |
-| Provider side, messages | `@PactVerifyProvider` methods drive the production code that writes the message (`BookCopyServiceImpl`, `ReaderServiceImpl`, `LendingEventsOutboxWriter`) with a real `Outbox` and `MessageCodec`, and return the envelope stored in the `outbox` row with its exchange and routing key as metadata. No envelope is assembled by hand. |
+| Provider side, messages | `@PactVerifyProvider` methods drive the production code that writes the message (`BookCopyServiceImpl`, `BookAnnouncer`, `GenreConsolidationServiceImpl`, `ReaderServiceImpl`, `GenreInterestServiceImpl`, `LendingEventsOutboxWriter`, `GenreConsolidationSaga`) with a real `Outbox` and `MessageCodec`, and return the envelope stored in the `outbox` row with its exchange and routing key as metadata. No envelope is assembled by hand. |
 | Provider side, HTTP | The provider test starts the service (`@SpringBootTest`, random port, messaging off) and replays the request; provider states stub the application service or create the data through it. The JWT decoder is replaced by a mock that returns a token with the role the path requires, because token validation is not part of the contract. |
-| Pacticipants | One per service, named after the service: `lms-gateway`, `lms-books`, `lms-readers`, `lms-lendings`, `lms-authnusers` |
+| Pacticipants | One per service, named after the service: `lms-gateway`, `lms-library-process`, `lms-books`, `lms-readers`, `lms-lendings`, `lms-authnusers` |
 | Pact files | Written by the consumer test into `services/<provider>/src/test/resources/pacts/` and versioned with the code, so that `./mvnw verify` of a provider verifies the current consumer pacts without a broker |
 | Broker | The existing Pact broker of #50 (`infra/jenkins/docker-compose.yml`, `http://localhost:9292` from the host) |
 | Version and branch | Consumer and provider version = full commit SHA; branch = Git branch; verification results are published |
@@ -47,6 +47,29 @@ flowchart LR
 | `CreateReaderAccount` | `lms.commands`, `users.account.create` | lms-readers | lms-authnusers (`authnusers.accounts`) | `a CreateReaderAccount command` | `AccountCommandsContractTest` | `ReaderServiceImpl.create` |
 | `LendingCreated` | `lms.events`, `lendings.lending.created` | lms-lendings | lms-books (`books.lendings`) | `a LendingCreated event` | `LendingEventsContractTest` | `LendingEventsOutboxWriter.on` |
 | `LendingReturned` | `lms.events`, `lendings.lending.returned` | lms-lendings | lms-books | `a LendingReturned event` | `LendingEventsContractTest` | `LendingEventsOutboxWriter.on` |
+
+| `BookCreated` | `lms.events`, `books.book.created` | lms-books | lms-lendings (`lendings.reports`) | `a BookCreated event` | `BookEventsContractTest` | `BookAnnouncer.created` |
+| `BookUpdated` | `lms.events`, `books.book.updated` | lms-books | lms-lendings | `a BookUpdated event` | `BookEventsContractTest` | `BookAnnouncer.updated` |
+| `GenreMerged` | `lms.events`, `books.genre.merged` | lms-books | lms-lendings | `a GenreMerged event` | `BookEventsContractTest` | `GenreConsolidationServiceImpl.finalizeMerge` |
+
+### 2.1 Genre consolidation saga (#41)
+
+Commands go from the orchestrator to the data owners on `lms.commands`; replies come back on `lms.commands` with routing key `process.replies`. The `correlationId` of every saga message is the saga id, so the pacts require a UUID there.
+
+| Message | Routing key | Provider | Consumer | Interaction | Consumer test | Provider code under test |
+|---|---|---|---|---|---|---|
+| `ConsolidateGenre` | `books.genre.consolidate` | lms-library-process | lms-books (`books.genres`) | `a ConsolidateGenre command` | `GenreCommandsContractTest` | `GenreConsolidationSaga.start` |
+| `ReplaceGenreInterest` | `readers.interest.replace-genre` | lms-library-process | lms-readers (`readers.interests`) | `a ReplaceGenreInterest command` | `GenreInterestCommandsContractTest` | `GenreConsolidationSaga.onReply` (`GenreConsolidated`) |
+| `FinalizeGenreMerge` | `books.genre.finalize-merge` | lms-library-process | lms-books | `a FinalizeGenreMerge command` | `GenreCommandsContractTest` | `GenreConsolidationSaga.onReply` (`GenreInterestReplaced`) |
+| `RevertGenreConsolidation` | `books.genre.revert-consolidation` | lms-library-process | lms-books | `a RevertGenreConsolidation command` | `GenreCommandsContractTest` | `GenreConsolidationSaga.onFailure` (compensation) |
+| `GenreConsolidated` | `process.replies` | lms-books | lms-library-process (`process.replies`) | `a GenreConsolidated reply` | `BooksRepliesContractTest` | `GenreConsolidationServiceImpl.consolidate` |
+| `GenreMergeFinalized` | `process.replies` | lms-books | lms-library-process | `a GenreMergeFinalized reply` | `BooksRepliesContractTest` | `GenreConsolidationServiceImpl.finalizeMerge` |
+| `GenreConsolidationReverted` | `process.replies` | lms-books | lms-library-process | `a GenreConsolidationReverted reply` | `BooksRepliesContractTest` | `GenreConsolidationServiceImpl.revert` |
+| `CommandRejected` (to `ConsolidateGenre`) | `process.replies` | lms-books | lms-library-process | `a CommandRejected reply to ConsolidateGenre` | `BooksRepliesContractTest` | `GenreConsolidationServiceImpl.consolidate` with an unknown genre |
+| `GenreInterestReplaced` | `process.replies` | lms-readers | lms-library-process | `a GenreInterestReplaced reply` | `ReadersRepliesContractTest` | `GenreInterestServiceImpl.replaceGenre` |
+| `CommandRejected` (to `ReplaceGenreInterest`) | `process.replies` | lms-readers | lms-library-process | `a CommandRejected reply to ReplaceGenreInterest` | `ReadersRepliesContractTest` | `GenreInterestServiceImpl.replaceGenre` with equal genres |
+
+The reply consumer tests pass each example through the real `SagaReplyListener`, `SagaReplyDispatcher` and `GenreConsolidationSaga`, with the saga stored at the matching step. They check the next step (the next command, `COMPLETED`, `COMPENSATING` or `COMPENSATED`) and the data read from the reply (`movedIsbns`, `readersUpdated`, the rejection reason). The `command` field of `CommandRejected` is an exact value, because the orchestrator compares it with the current step.
 
 Every message pact describes the whole envelope and the part of the payload that the consumer reads:
 
@@ -89,7 +112,7 @@ The break case also shows why the contract is needed: lms-lendings would read th
 |---|---|
 | `./mvnw verify` | Runs every `*ContractTest` with the other tests: consumer tests rewrite the pacts of their providers; provider tests verify the pacts in their own `src/test/resources/pacts` |
 | `./mvnw test -Dtest='**/contracts/*ContractTest'` | Contract tests only |
-| `infra/contracts/arq-pacts.sh [output-dir]` (from the repository root, with `PACT_BROKER_USERNAME` and `PACT_BROKER_PASSWORD` set, for example `set -a; . infra/jenkins/.env; set +a`) | Runs the contract tests of all five services, publishes every pact with version = commit SHA and branch = Git branch, runs `<Service>BrokerContractVerification` of each provider against the broker with `pact.verifier.publishResults=true`, and asks `can-i-deploy` for the five pacticipants at that SHA. Evidence goes to `docs/arqsoft/raw/44-contracts/<date>-<short-sha>/` |
+| `infra/contracts/arq-pacts.sh [output-dir]` (from the repository root, with `PACT_BROKER_USERNAME` and `PACT_BROKER_PASSWORD` set, for example `set -a; . infra/jenkins/.env; set +a`) | Runs the contract tests of all six services, publishes every pact with version = commit SHA and branch = Git branch, runs `<Service>BrokerContractVerification` of each provider against the broker with `pact.verifier.publishResults=true`, and asks `can-i-deploy` for the six pacticipants at that SHA. Evidence goes to `docs/arqsoft/raw/44-contracts/<date>-<short-sha>/` |
 
 `<Service>BrokerContractVerification` extends the provider test, replaces the pacts folder by the broker and selects the consumer versions `mainBranch`, `matchingBranch` and `deployedOrReleased`, like the ODSOFT provider tests. Its name does not match the default Surefire patterns, so it runs only when named, and `./mvnw verify` needs no broker.
 
@@ -101,6 +124,8 @@ The break case also shows why the contract is needed: lms-lendings would read th
 | `arq-pacts.sh` on `0b43922` (branch `child/44`) | Local contract tests pass; 8 pacts published with version = SHA; the 4 providers verify the broker pacts and publish the results; `can-i-deploy` for the 5 pacticipants at that SHA: yes | `docs/arqsoft/raw/44-contracts/2026-12-29-0b43922/` |
 | `arq-pacts.sh` on `a9fa160`, a throwaway local branch `demo/arq-contract-break` with `arq-contract-break.patch` applied | `BookCopyServiceImplTest` passes; `BooksContractTest` and `BooksBrokerContractVerification` fail on `a CopyCreated event` and `a CopyStatusChanged event` with `$.payload Actual map is missing the following keys: title`; the failed result is published; `can-i-deploy`: no, for `lms-lendings` → `lms-books` | `docs/arqsoft/raw/44-contracts/2026-12-29-a9fa160-contract-break/` |
 | Additive change (`arq-contract-additive.patch`) | `BooksContractTest` passes | Local run, §4 |
+| `./mvnw verify` after the merge of #41, on `e3963c7` | library-process 71, books 147, lendings 272 tests: no failure. readers 110 tests: `GenreInterestIntegrationTest` (#41) failed in the full suite twice on broker connection errors of its Testcontainers RabbitMQ and passed when run alone; no contract test failed | — |
+| `arq-pacts.sh` on `1f1d15d` (branch `child/44`, with the #41 contracts) | Local contract tests pass; 12 pacts published; the 5 providers (now including lms-library-process) verify the broker pacts and publish the results; `can-i-deploy` for the 6 pacticipants: yes | `docs/arqsoft/raw/44-contracts/2026-12-29-1f1d15d/` |
 
 The broker verification runs more interactions than the local one (for example 9 instead of 3 for lms-books), because the selectors also return the pacts of earlier versions on the same branch. The reports keep only the text output of Surefire: the XML reports list the system properties of the run, which include the broker credentials.
 
@@ -118,7 +143,11 @@ The broker verification runs more interactions than the local one (for example 9
 | Timing and staleness (event latency, convergence) | No | `services/lms-gateway/scripts/convergence.sh` (#39), read-model staleness in #40 |
 | Semantics of a value (for example, a correct title for the copy) | Only the type and format | Unit tests of the producers |
 | Authentication and authorization of the HTTP paths | No: the provider test replaces the JWT decoder | Controller integration tests of each service |
-| Saga commands and replies of lms-library-process (#41–#43) and `ReaderStatusChanged` | Not yet: their message types are added by those issues | The same pattern applies: a consumer test per command handler and per reply, a `@PactVerifyProvider` method per message |
+| Commands and replies of the genre consolidation saga (#41) | Yes, §2.1 | — |
+| Saga messages of #42 and #43 and `ReaderStatusChanged` | Added by those issues with the same pattern | — |
+| Saga behaviour across messages (step order, timeout, compensation after a lost reply) | No: each reply is checked against one saga state | `GenreConsolidationSagaTest`, `GenreConsolidationSagaIntegrationTest` |
+| `CommandFailed` replies (sent by the dead-letter recoverer after 3 attempts) | No: the reply is built by the messaging kit, not by a domain service, and has the same shape as `CommandRejected` | Integration tests of the recoverer (#41) |
+| Copy and lending events consumed by the report projection (`lendings.reports`, #40) | No: the replica pacts of §2 cover the same messages for lms-lendings, but with the payload classes of the replica listener | `ReportEventsListener` tests (#40) |
 | Lending events consumed by the monolith (`monolith.notifications`) | No: the monolith is outside the services of this issue | `LendingEventsConsumerIT` of the monolith |
 | `LendingRenewed`, `LendingOverdue` | No service consumer: only the monolith reads them | Same as above |
 
