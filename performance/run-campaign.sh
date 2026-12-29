@@ -50,8 +50,8 @@ k6() {
   STATUS=0
   docker start -a "$CONTAINER" > "$OUT_DIR/$NAME.log" 2>&1 || STATUS=$?
   docker cp "$CONTAINER:/tmp/summary.json" "$OUT_DIR/$NAME-summary.json" > /dev/null 2>&1 || true
-  if docker cp "$CONTAINER:/tmp/raw.json" "$OUT_DIR/$NAME-raw.json" > /dev/null 2>&1; then
-    gzip -f "$OUT_DIR/$NAME-raw.json"
+  if docker cp "$CONTAINER:/tmp/raw.json.gz" "$OUT_DIR/$NAME-raw.json.gz" > /dev/null 2>&1; then
+    "$PERF_DIR/compact-raw.sh" "$OUT_DIR/$NAME-raw.json.gz"
   else
     echo "k6 $NAME wrote no raw output"
   fi
@@ -77,10 +77,10 @@ instance_counts() {
 }
 
 follow_metrics() {
-  until docker exec "k6-$CAMPAIGN-$1-$$" test -f /tmp/raw.json > /dev/null 2>&1; do
+  until docker exec "k6-$CAMPAIGN-$1-$$" test -f /tmp/live.json > /dev/null 2>&1; do
     sleep 1
   done
-  docker exec "k6-$CAMPAIGN-$1-$$" tail -n +1 -f /tmp/raw.json > "$2" 2> /dev/null
+  docker exec "k6-$CAMPAIGN-$1-$$" sh -c 'tail -n +1 -f /tmp/live.json | grep --line-buffered -E "\"metric\":\"http_req(s|_duration)\""' > "$2" 2> /dev/null
 }
 
 start_scaler() {
@@ -110,7 +110,11 @@ measured_run() {
   instance_counts "before $RUN"
   sample_stats "$OUT_DIR/$RUN-stats.csv" &
   SAMPLER=$!
-  k6 "$WORKLOAD.js" "$RUN" "$PROFILE" run --summary-export /tmp/summary.json --out json=/tmp/raw.json
+  if [ -n "$SCALE_SERVICE" ]; then
+    k6 "$WORKLOAD.js" "$RUN" "$PROFILE" run --summary-export /tmp/summary.json --out json=/tmp/raw.json.gz --out json=/tmp/live.json
+  else
+    k6 "$WORKLOAD.js" "$RUN" "$PROFILE" run --summary-export /tmp/summary.json --out json=/tmp/raw.json.gz
+  fi
   kill "$SAMPLER"
   instance_counts "after $RUN"
   if [ -n "$SCALE_SERVICE" ]; then
