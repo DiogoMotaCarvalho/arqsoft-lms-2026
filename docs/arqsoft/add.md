@@ -1,0 +1,333 @@
+# Attribute-Driven Design of the Decomposition
+
+This document records the Attribute-Driven Design (ADD) process that leads from the monolith baseline to the microservice architecture of ARQSOFT Project 2 (rubric criteria 1.1 and 1.2). Each iteration states its drivers, the element it decomposes, the design concepts it considers, the elements it instantiates and an evaluation against the drivers. The document also compares the rejected decomposition alternatives, justifies the scope of the progressive migration and lists the residual risks.
+
+Inputs:
+
+- Quality scenarios and driver priority: `docs/arqsoft/quality-scenarios.md` (scenario identifiers QS-…, C-API-LED; priority in §3).
+- Assessment of the baseline: `docs/arqsoft/assessment.md` (findings B1–B9, failure propagation §3, deployment coupling §4).
+- Architectural decision records: ADR 0003 (Strangler Fig), 0004 (decomposition and database per service), 0005 (message broker and events), 0006 (transactional outbox), 0007 (orchestrated saga), 0008 (CQRS and MongoDB read model), 0009 (API-led connectivity), in `docs/adr/`.
+- Views: `docs/arqsoft/views/` (C4 and deployment views).
+
+Code references point to commit `fb7bae6` unless stated otherwise. The abbreviation `…/` stands for `monolith/src/main/java/pt/psoft/g1/psoftg1/`. Y is the capacity knee defined in quality-scenarios §1.2; it is used as a symbol until its measured value is recorded.
+
+## 1. Drivers
+
+| Kind | Driver | Source |
+|---|---|---|
+| Quality attribute (rank 1) | ASR-AVAIL: QS-AVAIL-01, QS-AVAIL-02, QS-AVAIL-03 | quality-scenarios §2.2 |
+| Quality attribute (rank 2) | ASR-PERF: QS-PERF-01, QS-PERF-02 | quality-scenarios §2.1 |
+| Quality attribute (rank 3) | ASR-COMPAT: QS-COMPAT-01, QS-COMPAT-02, QS-COMPAT-03 | quality-scenarios §2.4 |
+| Quality attribute (rank 4) | ASR-ELAST: QS-ELAST-01, QS-ELAST-02 | quality-scenarios §2.3 |
+| Constraint (rank 5) | C-API-LED: experience, process and system API layers | quality-scenarios §2.5 |
+| Constraint | Progressive migration (Strangler Fig); full feature replication not required | Project statement, rubric notes |
+| Constraint | Supplied services lms-books and lms-authnusers are reused | Project statement |
+| Constraint | One Docker Swarm host (stand-in host) for every environment | ADR 0001, ADR 0002 |
+| Functional | #41 genre consolidation, #42 membership closure, #43 lost book copy | quality-scenarios §1.6 |
+| Concern | Data ownership after the split of `Reader`/`User`, `Lending`→`Book`, `ReaderDetails`→`Genre` | assessment §4 |
+
+The iterations follow the priority of quality-scenarios §3. Availability and performance come first because they fix the service boundaries and the deployment model.
+
+## 2. Iteration 1: System-Level Decomposition and API-Led Layers
+
+**Goal.** Decompose the system into deployables and assign each to an API-led layer.
+
+**Element decomposed.** The whole system: the monolith (`monolith/`) and the supplied services (`services/lms-books`, `services/lms-authnusers`).
+
+**Drivers.** QS-AVAIL-01, QS-AVAIL-03, QS-PERF-01, QS-PERF-02, C-API-LED, the Strangler Fig constraint.
+
+### 2.1 Design Concepts Considered
+
+| Concept | Considered for | Outcome |
+|---|---|---|
+| Decomposition by bounded context | Service boundaries | Selected (ADR 0004). See §8 for the comparison. |
+| Decomposition by module (one service per top-level package) | Service boundaries | Rejected (§8). |
+| One circulation service (readers and lendings together) | Service boundaries | Rejected (§8). |
+| Strangler Fig with a routing façade | Migration | Selected (ADR 0003). |
+| Big-bang rewrite | Migration | Rejected: violates the progressive migration constraint and leaves no working baseline during the migration. |
+| API-led connectivity (experience, process, system) | Layering | Selected (ADR 0009). |
+| Backend for frontend per client | Experience layer | Rejected: the system has one client type (REST clients of the monolith). One gateway suffices. |
+
+### 2.2 Bounded Contexts in the Monolith
+
+The import analysis of assessment §4.1 and the JPA relations of assessment §4 give four contexts.
+
+| Context | Monolith packages | Evidence of cohesion | Cross-context references |
+|---|---|---|---|
+| Catalogue | `bookmanagement`, `authormanagement`, `genremanagement` | `author ↔ book`, `book ↔ genre` cycles (assessment §4.1); `Book` → `Genre`, `Author` (`…/bookmanagement/model/Book.java:43,45`) | None outgoing except `book → lending` and `book → reader` from reporting queries (B8) |
+| Identity | `usermanagement`, `auth` | `auth` imports only `user` (assessment §4.1) | `Reader extends User` (`…/usermanagement/model/Reader.java:6`) |
+| Readers | `readermanagement` | `ReaderDetails` aggregate | `ReaderDetails` → `Reader` (`…/readermanagement/model/ReaderDetails.java:29`), → `Genre` (`ReaderDetails.java:45`) |
+| Circulation | `lendingmanagement` | `Lending` aggregate, fines, policies | `Lending` → `Book`, `ReaderDetails` (`…/lendingmanagement/model/Lending.java:68-75`) |
+| Notifications | `notificationmanagement` | Depends only on `lending` (assessment §4.1) | Listens to `LendingEvent` (`…/notificationmanagement/services/LendingEventListener.java:30-31`) |
+
+Catalogue and Identity already exist as the supplied services lms-books and lms-authnusers. The supplied lms-authnusers keeps the same `Reader extends User` hierarchy (`services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/model/Reader.java:6`) and serves only accounts and authentication.
+
+### 2.3 Instantiated Elements
+
+| Layer | Deployable | Responsibility |
+|---|---|---|
+| Experience | `lms-gateway` (Spring Cloud Gateway) | Single entry point. Strangler routing: each path of the monolith is routed either to the monolith or to the system or process service that now owns it. The existing paths are served unchanged as version 1. |
+| Process | `lms-library-process` | Orchestrates the multi-service user stories #41, #42, #43 |
+| System | `lms-books` (supplied) | Books, authors, genres; book copies (iteration 2) |
+| System | `lms-authnusers` (supplied) | Accounts, authentication |
+| System | `lms-readers` (new, from `readermanagement`) | Reader details, membership status, genre interests |
+| System | `lms-lendings` (new, from `lendingmanagement`) | Lendings, fines, lending policies |
+| Legacy | `monolith` | Notifications; not yet migrated |
+
+Single-service read and write paths (for example `GET /api/books/{isbn}`) go from the gateway directly to the system API that owns them. Only operations that compose several system services enter through the process API. This applies the resolution of the conflict "API-led layering against performance" of quality-scenarios §4: the hot paths of QS-PERF-01 have one hop more than the monolith (the gateway), not two.
+
+### 2.4 Evaluation
+
+| Driver | Status after iteration 1 | Reason |
+|---|---|---|
+| C-API-LED | Satisfied by design | Every deployable has exactly one layer; the three multi-service stories enter through `lms-library-process`. |
+| QS-AVAIL-03 | Partially addressed | The shared process and the shared database of assessment §3.1 are split into one process per context. Failure isolation also depends on the interaction style (iteration 3) and on data ownership (iteration 2). |
+| QS-PERF-01, QS-PERF-02 | Partially addressed | lms-books scales independently of lendings; the analytical joins (B8) no longer share a connection pool with the catalogue reads. Instance counts follow in iteration 5. |
+| Strangler Fig | Satisfied by design | The gateway keeps the client-facing paths stable while ownership moves (ADR 0003). |
+| QS-AVAIL-01, QS-AVAIL-02, QS-ELAST-* | Not yet addressed | Iteration 5. |
+
+## 3. Iteration 2: Data Ownership, Book Copies, Reader/User Split and Replicas
+
+**Goal.** Give each system service exclusive ownership of its data and replace every cross-context object reference by an identifier reference.
+
+**Element decomposed.** The single PostgreSQL schema of the monolith (assessment §4, "One schema") and the cross-context references of §2.2.
+
+**Drivers.** QS-AVAIL-03, QS-COMPAT-02, QS-ELAST-01, functional drivers #41, #42, #43.
+
+### 3.1 Design Concepts Considered
+
+| Concept | Outcome |
+|---|---|
+| Database per service | Selected (ADR 0004). A shared database would keep the single point of failure of assessment §3.2 and the schema coupling of assessment §4. |
+| Shared database with one schema per service | Rejected: the database stays a single point of failure and a shared resource for the connection pools and buffers (B8). |
+| Identifier references across services | Selected. |
+| Local replica of data owned by another service, maintained from events | Selected for the data that a service needs to validate a command locally. |
+| Synchronous query of the owner at use time | Rejected: it couples the availability of the caller to the availability of the owner (QS-AVAIL-03) and adds latency to `POST /api/lendings` (QS-PERF-02). |
+
+### 3.2 Decisions
+
+| Concern | Monolith | Decision | Reason |
+|---|---|---|---|
+| Book copy | No copy concept; `Lending` references `Book` (quality-scenarios §1.5) | New `BookCopy` aggregate in lms-books: copy id, isbn, status `AVAILABLE`/`LENT`/`LOST` | A copy is a physical item of the catalogue, and its life cycle (acquired, lost) is managed by the library catalogue. #43 needs a copy that becomes `LOST`. Placing it in lms-lendings would make lms-lendings the owner of inventory that exists without any lending. |
+| Lending → book | `@ManyToOne Book` (`Lending.java:68`) | Lending holds `copyId` and `isbn` | Identifier reference; no foreign key across databases. |
+| Lending → reader | `@ManyToOne ReaderDetails` (`Lending.java:74`) | Lending holds the reader number | Identifier reference. |
+| Reader → user | `Reader extends User`; `ReaderDetails` `@OneToOne Reader` (`ReaderDetails.java:29`) | `ReaderDetails` in lms-readers holds `userId`; the account stays in lms-authnusers | Separates the account (credentials, enabled flag) from the library membership. #42 then disables the account in its owner and closes the membership in its owner. |
+| Membership status | Not modelled | `ReaderDetails.status`: `ACTIVE`/`CLOSED`/`BLOCKED` | #42 needs `CLOSED`; #43 needs `BLOCKED`. |
+| Reader → genres | `@ManyToMany Genre` (`ReaderDetails.java:45`) | Genre interests stored as genre ids | Identifier reference; #41 rewrites ids after a consolidation. |
+| Copy availability in lms-lendings | Join at query time | Local replica of copy status in lms-lendings, updated from lms-books events | `POST /api/lendings` validates availability without a call to lms-books (QS-AVAIL-03, QS-PERF-02). |
+| Reader status in lms-lendings | Join at query time | Local replica of reader status in lms-lendings, updated from lms-readers events | A lending for a `CLOSED` or `BLOCKED` reader is rejected locally. |
+| Lending policies and fines | `lendingmanagement` | Stay with lms-lendings; Project 1 behaviour preserved | Same bounded context. |
+| Reporting queries across contexts | B8 joins `lending`, `book`, `genre`, `reader_details` | Replaced by a read model (iteration 4) | No database contains all these tables after the split. |
+
+### 3.3 Instantiated Elements
+
+| Service | Database | Owned aggregates | Replicas held |
+|---|---|---|---|
+| lms-books | PostgreSQL | Book, Author, Genre, BookCopy | None |
+| lms-authnusers | PostgreSQL | User | None |
+| lms-readers | PostgreSQL | ReaderDetails | None (genre ids only) |
+| lms-lendings | PostgreSQL (write side) | Lending, Fine, LendingPolicy | Copy availability, reader status |
+| lms-library-process | PostgreSQL | Saga instances (iteration 3) | None |
+| monolith | Its existing schema | Notification records | Data carried by lending events |
+
+### 3.4 Evaluation
+
+| Driver | Status | Reason |
+|---|---|---|
+| QS-AVAIL-03 | Addressed for data | The stop of one database affects only its owner (compare assessment §3.2). lms-lendings validates a lending with its replicas while lms-books or lms-readers is unavailable. |
+| #41, #42, #43 | Enabled | Each step of each story now has exactly one data owner. The stories span several owners and therefore need coordination (iteration 3). |
+| QS-COMPAT-02 | Supported | Services exchange ids and event payloads, not entity classes; additive fields do not break consumers. |
+| New risk | Replicas are eventually consistent | A lending can be accepted for a copy that lms-books has just marked `LOST` (§10, R2). |
+
+## 4. Iteration 3: Interaction Style
+
+**Goal.** Define how services interact so that the stories of iteration 2 complete correctly without coupling the availability of the services.
+
+**Element decomposed.** The connectors between the deployables of iteration 1.
+
+**Drivers.** QS-AVAIL-03, QS-COMPAT-01, functional drivers #41, #42, #43.
+
+### 4.1 Design Concepts Considered
+
+| Concept | Outcome | Reason |
+|---|---|---|
+| Synchronous HTTP between services | Rejected for service-to-service traffic | A chain of synchronous calls fails when any callee fails, which repeats the failure propagation of the monolith across the network (QS-AVAIL-03). |
+| Message broker (RabbitMQ) for all service-to-service traffic | Selected (ADR 0005) | Messages wait in the broker while a consumer is down. lms-books already uses RabbitMQ (`services/lms-books/pom.xml:159`, `services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/RabbitmqClientConfig.java:17-18`), so no new technology is introduced. |
+| Events on a topic exchange | Selected | Exchange `lms.events`, routing key `<service>.<aggregate>.<event>`. Consumers bind by pattern; a new consumer does not change the publisher. |
+| Commands and replies on a direct exchange | Selected | Exchange `lms.commands`. A check is a command validated by the data owner, for example `SuspendLending` is rejected by lms-lendings when the reader has active loans. The owner keeps its invariant; no service reads another service's data to decide. |
+| Message envelope | Selected | `messageId`, `correlationId`, `type`, `version`, `occurredAt`, `payload`. `version` supports QS-COMPAT-03 for messages. |
+| Dead-letter queue after 3 retries | Selected | A poison message does not block a queue. |
+| Dual write (save, then publish) | Rejected | A crash between the commit and the publish loses the event, or a publish before the commit announces a change that never happened. |
+| Transactional outbox with a scheduled poller | Selected (ADR 0006) | The event is written in the same transaction as the state change and published afterwards; delivery is at least once. |
+| Idempotent consumers (`processed_message` table) | Selected | At-least-once delivery produces duplicates; the consumer records the `messageId` and ignores a repeat. |
+| Two-phase commit across services | Rejected | Not supported by RabbitMQ with the selected databases; blocks participants while the coordinator is down. |
+| Choreographed saga | Rejected | The three stories have ordered steps with compensations (#42: `SuspendLending` → `CloseMembership` → `DisableUser`). With choreography the order and the compensations are spread across four services and no element holds the state of the story. |
+| Orchestrated saga with explicit compensation | Selected (ADR 0007) | `lms-library-process` holds the saga state in its own PostgreSQL and sends the commands in order. |
+
+### 4.2 Sagas
+
+| Story | Process endpoint | Steps (owner) | Compensation |
+|---|---|---|---|
+| #41 | `POST /api/v1/genres/{id}/consolidation` | Mark genre `MERGED` (soft state) in lms-books → reassign books in lms-books → rewrite interests in lms-readers → finalize the merge in lms-books | Defined in the #41 spec; the soft state allows a revert before finalization. |
+| #42 | `POST /api/v1/readers/{n}/membership-closure` | `SuspendLending` (lms-lendings, rejected when loans are active) → `CloseMembership` (lms-readers) → `DisableUser` (lms-authnusers) | Defined in the #42 spec, in reverse order of the completed steps. |
+| #43 | `POST /api/v1/lendings/{n}/loss` | `CloseLendingAsLost` (lms-lendings) → `MarkCopyLost` (lms-books) → `BlockReader` (lms-readers) | Defined in the #43 spec. |
+
+The process API waits up to 5 s for the outcome of the saga. It answers 200 when the saga completes and 409 when a step is rejected and the compensations finish. Otherwise it answers 202 with `Location: /api/v1/operations/{id}`, which the client polls. The 5 s bound equals the longest interval without a successful response accepted by QS-AVAIL-01, so that a client never waits longer than the availability scenarios allow.
+
+### 4.3 Event Consumers
+
+| Event (examples) | Publisher | Consumers |
+|---|---|---|
+| `books.copy.*` (status changes) | lms-books | lms-lendings (copy replica) |
+| `readers.reader.*` (status changes) | lms-readers | lms-lendings (reader replica) |
+| `lendings.lending.*` | lms-lendings | monolith (notifications), lms-lendings read model (iteration 4) |
+| Saga replies | System services | lms-library-process |
+
+The monolith replaces its in-process `LendingEvent` source with a RabbitMQ consumer for lending events. Its listener already runs after commit and asynchronously (`…/notificationmanagement/services/LendingEventListener.java:30-31`), so the notification logic is unchanged.
+
+### 4.4 Evaluation
+
+| Driver | Status | Reason |
+|---|---|---|
+| QS-AVAIL-03 | Addressed by design | While a participant is down, its commands wait in its queue and the saga stays pending; after recovery the steps complete. The outbox and idempotent consumers prevent lost and duplicated effects. To be verified by #46. |
+| #41, #42, #43 | Addressed by design | Each story has an orchestrator, ordered steps and compensations. |
+| QS-COMPAT-01 | Addressed by design | Message contracts are verified with Pact message pacts (`docs/P2-ORCHESTRATION.md` §2, CDC). |
+| New risk | The broker becomes a shared dependency | §10, R1. |
+
+## 5. Iteration 4: Read-Heavy Queries
+
+**Goal.** Serve the reporting queries that joined several contexts in the monolith (B8) after the data is split, without load on the transactional stores.
+
+**Element decomposed.** lms-lendings (read side).
+
+**Drivers.** QS-PERF-02, ASR-PERF.
+
+### 5.1 Design Concepts Considered
+
+| Concept | Outcome | Reason |
+|---|---|---|
+| API composition (query several services and join in memory) | Rejected | Each report then depends on the availability of every service and performs several remote calls per request. |
+| Read replicas of the relational store | Rejected | They scale reads but do not solve the absence of book and genre data in the lendings database. |
+| CQRS with a denormalized read model built from events | Selected (ADR 0008) | Reports are precomputed from `lendings.*`, `books.*` and `readers.*` events and do not touch the write side. |
+| Read model in PostgreSQL | Rejected | A document per report row fits the denormalized report shape without joins; a separate engine also isolates analytical load from the transactional engine. |
+| Read model in MongoDB (polyglot persistence) | Selected | Document store matched to the report shape. |
+
+### 5.2 Instantiated Elements
+
+lms-lendings contains a projection component that consumes events and writes documents to MongoDB, and query endpoints that read only from MongoDB. Three reports are built (#40). The read model is eventually consistent; its staleness (time from the commit of the source event to the visibility in the report) is measured by #40.
+
+### 5.3 Evaluation
+
+| Driver | Status | Reason |
+|---|---|---|
+| QS-PERF-02 | Addressed by design | Writes go to PostgreSQL; reports read MongoDB. Analytical load no longer competes with the write path (B8). |
+| New risk | Stale reports; one more datastore to operate | §10, R4 and R5. |
+
+## 6. Iteration 5: Deployment
+
+**Goal.** Allocate the deployables to the runtime so that instance loss, updates and peaks are handled.
+
+**Element decomposed.** The runtime environment (Docker Swarm on the stand-in host).
+
+**Drivers.** QS-AVAIL-01, QS-AVAIL-02, QS-PERF-01, QS-ELAST-01, QS-ELAST-02.
+
+### 6.1 Design Concepts Considered
+
+| Concept | Outcome | Reason |
+|---|---|---|
+| Redundancy: at least 2 instances per stateless service | Selected | QS-AVAIL-01 and QS-AVAIL-02 require a surviving instance; quality-scenarios §4 sets the floor of two instances. |
+| Swarm rolling update with health checks and automatic rollback | Selected | QS-AVAIL-02; parameters in `docs/P2-ORCHESTRATION.md` §2 (Rollback). |
+| Script-driven scaling | Selected | Swarm has no autoscaler; thresholds of QS-ELAST-01 and QS-ELAST-02. |
+| Separate stack for the microservices | Selected | Stack `lms-arq` (`infra/stack/arqsoft.yml`), apart from the baseline stack `lms-mono` (`infra/stack/monolith.yml`) and from the ODSOFT stack, so that experiments do not interfere. |
+| Gateway load balancing over Swarm service names | Selected | The gateway resolves each service by its Swarm name; Swarm balances over the instances. |
+| Replicated databases and broker | Rejected for this project | One host gives no hardware redundancy; a cluster on one host adds resource use without removing the host as a single point of failure (§10, R1, R6). |
+
+### 6.2 Allocation
+
+| Element | Instances | Stateful |
+|---|---|---|
+| lms-gateway | 2 | No |
+| lms-library-process | 2 | No (saga state in its database) |
+| lms-books, lms-authnusers, lms-readers, lms-lendings | 2 (minimum), scaled by script | No |
+| monolith (notifications) | 1 | No; see §10, R7 |
+| PostgreSQL per service | 1 each | Yes |
+| MongoDB (lms-lendings read model) | 1 | Yes |
+| RabbitMQ | 1 | Yes |
+
+The outbox poller runs in every instance. Instances claim outbox rows with a row lock (`SELECT … FOR UPDATE SKIP LOCKED`), so that two instances do not publish the same row concurrently; a remaining duplicate is absorbed by the idempotent consumers. The lending number of B5 is generated from a database sequence in lms-lendings instead of a count, because two instances would otherwise collide more often than the single monolith instance.
+
+### 6.3 Evaluation
+
+| Driver | Status | Reason |
+|---|---|---|
+| QS-AVAIL-01, QS-AVAIL-02 | Addressed by design | Two instances, health checks, rolling update with rollback. To be verified by #46. |
+| QS-PERF-01 | Addressed by design | lms-books scales independently; the search path no longer shares resources with lendings. To be verified by #45 against 1.25 × the baseline at the knee. |
+| QS-ELAST-01, QS-ELAST-02 | Addressed by design | Scaling script with the thresholds of the scenarios. To be verified by #46. |
+| Conflict with parsimonious hardware | Accepted | The microservice stack runs more containers than the baseline; the overhead is measured and reported in #45 (quality-scenarios §4). |
+
+## 7. Iteration 6: Evaluation and Revision with Measured Results
+
+**Goal.** Compare the measured results with the response measures and revise decisions where a driver is not met.
+
+**Inputs.** #45 (monolith ×1, monolith ×2 and `lms-arq` ×2 under the peak profile), #46 (instance kill of lms-lendings, stop of lms-books, elasticity with the scaling script), #40 (read model staleness), and the value of Y from assessment §6.
+
+| Scenario | Response measure | Measured | Met | Revision |
+|---|---|---|---|---|
+| QS-PERF-01 | Throughput at the p95 limit ≥ 1.25 × baseline; p95 ≤ 500 ms and errors ≤ 1% at 1.5 × Y | pending #45 | pending | pending |
+| QS-PERF-02 | Read p95 with writes ≤ 1.25 × without | pending #45 | pending | pending |
+| QS-AVAIL-01 | Errors ≤ 1%; no gap > 5 s; healthy count ≤ 60 s | pending #46 | pending | pending |
+| QS-AVAIL-02 | As QS-AVAIL-01 during a rolling update | pending #46 | pending | pending |
+| QS-AVAIL-03 | Unrelated endpoints ≤ 1% errors; pending sagas complete after recovery | pending #46 | pending | pending |
+| QS-ELAST-01 | Scale-up after 1 min with p95 > 500 ms | pending #46 | pending | pending |
+| QS-ELAST-02 | Scale-down after 3 min below 0.5 × Y; resource release | pending #46 | pending | pending |
+| QS-COMPAT-01..03 | CI gate, additive changes, `/api/v2` | pending #39 and pipeline evidence | pending | pending |
+| C-API-LED | Layers identifiable | Satisfied by design (§2.4) | yes | none |
+
+Revision rules decided before the measurement, so that the results do not bias the choice:
+
+- If QS-PERF-01 is not met and the CPU of the host is saturated, the result is attributed to the single host (quality-scenarios §4) and reported; the decomposition is kept, and the instance count of lms-books is the parameter to revise.
+- If QS-PERF-01 is not met and the host is not saturated, the gateway hop and the lms-books search query (B1, B2 in the supplied code) are examined first.
+- If QS-AVAIL-03 shows lost or duplicated effects, the outbox and idempotency implementation is revised, not the interaction style.
+- If the read model staleness of #40 exceeds the 5 s bound of the process API, the reports are documented as eventually consistent with the measured bound.
+
+## 8. Comparison of Decomposition Alternatives
+
+| Criterion | A. One service per module (8) | B. One service per bounded context (chosen) | C. One circulation service |
+|---|---|---|---|
+| Services | books, authors, genres, users, readers, lendings, notifications, auth | lms-books, lms-authnusers, lms-readers, lms-lendings (+ monolith for notifications) | lms-books, lms-authnusers, one service for readers and lendings |
+| Cohesion | Low: `author ↔ book` and `book ↔ genre` cycles (assessment §4.1) become remote calls or events inside one context | High: cycles stay inside a service; only `book ↔ lending` and `lending ↔ reader` cross a boundary | High inside circulation |
+| Reuse of supplied services | Requires splitting lms-books into three | Reuses lms-books and lms-authnusers unchanged in scope | Reuses both |
+| Failure isolation (QS-AVAIL-03) | Highest count of isolated units, but most stories need several of them available | A lending failure does not affect reader registration and vice versa | A fault in lendings also stops reader management |
+| Independent scaling (QS-PERF-02, QS-ELAST-*) | Fine-grained | Lendings (write-heavy) and readers scale separately | Readers and lendings scale together |
+| Sagas for #41–#43 | More participants per saga (genre and book in different services for #41) | 2–3 participants per saga | #42 and #43 partly local, fewer sagas |
+| Resource use on one host | Highest: 8 services × 2 instances + 8 databases | Medium | Lowest |
+| Risk of the migration | Highest | Medium | Lowest |
+
+Alternative C is attractive because #42 and #43 then touch fewer services. It is rejected because readers and lendings have different load profiles (lendings are on the write hot path, readers are not) and different reasons to change, and because a single circulation service repeats on a smaller scale the failure coupling of assessment §3.1. Alternative A is rejected because it splits the catalogue, whose internal cycles show that it is one context, and because it multiplies the infrastructure on a single host, which conflicts with the parsimonious use of hardware (quality-scenarios §4).
+
+## 9. Migration Scope (Strangler Fig)
+
+| Capability | Phase | Reason |
+|---|---|---|
+| Books, authors, genres | Already served by lms-books | Supplied; the gateway routes these paths away from the monolith first. |
+| Accounts, authentication | Already served by lms-authnusers | Supplied. |
+| Readers | Moved first, to lms-readers | Needed by #42, #43 and #41 (genre interests). Its coupling to the user hierarchy (`Reader extends User`) is removed by the `userId` reference (iteration 2). |
+| Lendings, fines, policies | Moved first, to lms-lendings | On the write hot path (QS-PERF-02) and the source of the concurrency defect B5; needed by #42 and #43. |
+| Notifications | Stays in the monolith | Depends only on lending events (assessment §4.1), so it is reachable by an event consumer without code changes to its logic. None of #41–#43 needs it. Moving it adds a service without improving any driver. |
+| Reporting | Rebuilt as the read model of lms-lendings | The monolith queries (B8) cannot run after the data split. |
+
+After the migration, the gateway routes no client path to the monolith except those of notifications. The monolith reads no other service's data; it only consumes lending events. The next migration step, outside this project, is a notification service that consumes the same events, after which the monolith is removed.
+
+## 10. Residual Risks and Unmet Drivers
+
+| ID | Risk | Affected driver | Mitigation | Status |
+|---|---|---|---|---|
+| R1 | RabbitMQ is a single instance and a shared dependency of every saga and replica | QS-AVAIL-03 (its assumption: the broker stays available) | Outbox keeps events while the broker is down; publishers resume afterwards. No broker cluster on one host. | Accepted |
+| R2 | Replicas in lms-lendings lag behind their owners | Correctness of #43, lending creation | The owner validates the command (`MarkCopyLost`, `SuspendLending`); conflicts are rejected by the owner and compensated | Accepted, bounded by event latency |
+| R3 | A saga can stay pending while a participant is down; the client receives 202 | QS-AVAIL-03, usability | Operation resource `/api/v1/operations/{id}`; steps resume after recovery | Accepted |
+| R4 | Read model staleness | QS-PERF-02 reports | Measured by #40 | Pending measurement |
+| R5 | More containers and datastores than the baseline on one host | Parsimonious hardware, QS-PERF-01 | Overhead reported in #45; scale-down to two instances | Accepted |
+| R6 | One host for every element | QS-AVAIL-* | Out of scope (ADR 0001, ADR 0002); scenarios cover instance failure only | Accepted, unmet for host failure |
+| R7 | Notifications run in one monolith instance; the overdue scheduler is not safe for two instances (assessment §3.1) | QS-AVAIL-01 for notifications | Messages wait in the queue while the instance restarts | Accepted for the legacy part |
+| R8 | The gateway adds one hop to every request | QS-PERF-01 | Single-service paths bypass the process layer (§2.3) | To be verified by #45 |
+| R9 | Y is not yet measured | Every Y-relative scenario | Y is a symbol until assessment §6 records it | Pending |
