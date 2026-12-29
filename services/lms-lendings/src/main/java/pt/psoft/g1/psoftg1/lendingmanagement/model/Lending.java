@@ -2,6 +2,8 @@ package pt.psoft.g1.psoftg1.lendingmanagement.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -139,6 +141,11 @@ public class Lending {
      */
     @Getter private LocalDateTime overdueNotifiedAt;
 
+    @Getter
+    @Enumerated(EnumType.STRING)
+    @Column(length = 16)
+    private LendingOutcome outcome;
+
     /** Protected empty constructor for ORM only. */
     protected Lending() {}
 
@@ -234,6 +241,29 @@ public class Lending {
         this.renewalCount++;
         setDaysUntilReturn();
         setDaysOverdue();
+    }
+
+    public boolean isActive() {
+        return this.returnedDate == null;
+    }
+
+    public void closeAsLost() {
+        if (isActive()) {
+            this.returnedDate = LocalDate.now();
+            this.outcome = LendingOutcome.LOST;
+        } else {
+            throw new IllegalStateException("Lending " + getLendingNumber() + " is not active");
+        }
+    }
+
+    public void reopen() {
+        if (this.outcome == LendingOutcome.LOST) {
+            this.returnedDate = null;
+            this.outcome = null;
+        } else {
+            throw new IllegalStateException(
+                    "Lending " + getLendingNumber() + " was not closed as lost");
+        }
     }
 
     /**

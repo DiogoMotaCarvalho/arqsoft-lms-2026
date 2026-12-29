@@ -24,6 +24,8 @@ public class LendingView {
 
     private int renewalCount;
 
+    private String outcome;
+
     private Integer daysUntilReturn;
 
     private Integer daysOverdue;

@@ -311,4 +311,55 @@ class LendingTest {
         assertEquals(TODAY.plusDays(LENDING_DURATION), lending.getLimitDate());
         assertEquals(0, lending.getRenewalCount());
     }
+
+    @Test
+    void ensureNewLendingIsActiveWithoutOutcome() {
+        Lending lending = newLending();
+
+        assertTrue(lending.isActive());
+        assertNull(lending.getOutcome());
+    }
+
+    @Test
+    void ensureClosingAsLostEndsTheLendingTodayWithLostOutcomeAndKeepsItsLinks() {
+        Lending lending = newLending();
+
+        lending.closeAsLost();
+
+        assertFalse(lending.isActive());
+        assertEquals(LendingOutcome.LOST, lending.getOutcome());
+        assertEquals(TODAY, lending.getReturnedDate());
+        assertEquals("2026/1", lending.getReaderNumber());
+        assertEquals("9782826012092-1", lending.getCopyId());
+    }
+
+    @Test
+    void ensureReturnedLendingCannotBeClosedAsLost() {
+        Lending lending = newLending();
+        lending.setReturned(0, null);
+
+        assertThrows(IllegalStateException.class, lending::closeAsLost);
+        assertNull(lending.getOutcome());
+    }
+
+    @Test
+    void ensureReopeningALostLendingMakesItActiveAgain() {
+        Lending lending = newLending();
+        lending.closeAsLost();
+
+        lending.reopen();
+
+        assertTrue(lending.isActive());
+        assertNull(lending.getOutcome());
+        assertNull(lending.getReturnedDate());
+    }
+
+    @Test
+    void ensureOnlyALostLendingCanBeReopened() {
+        Lending lending = newLending();
+        lending.setReturned(0, null);
+
+        assertThrows(IllegalStateException.class, lending::reopen);
+        assertEquals(TODAY, lending.getReturnedDate());
+    }
 }

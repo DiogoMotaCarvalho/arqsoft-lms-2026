@@ -4,6 +4,7 @@ import java.util.List;
 import org.springframework.amqp.core.Declarables;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import pt.psoft.g1.psoftg1.lendingmanagement.services.LostLendingMessages;
 import pt.psoft.g1.psoftg1.reportmanagement.infrastructure.messaging.ReportEventsListener;
 import pt.psoft.g1.psoftg1.shared.messaging.Exchanges;
 import pt.psoft.g1.psoftg1.shared.messaging.MessagingConfig;
@@ -17,6 +18,16 @@ public class LendingsMessagingConfig {
                 ReplicaEventsListener.QUEUE,
                 Exchanges.EVENTS,
                 List.of("books.copy.*", "readers.reader.*"));
+    }
+
+    @Bean
+    public Declarables lostLendingCommandsQueue() {
+        return MessagingConfig.consumerQueue(
+                LostLendingCommandsListener.QUEUE,
+                Exchanges.COMMANDS,
+                List.of(
+                        LostLendingMessages.CLOSE_LENDING_AS_LOST_KEY,
+                        LostLendingMessages.REOPEN_LENDING_KEY));
     }
 
     @Bean
