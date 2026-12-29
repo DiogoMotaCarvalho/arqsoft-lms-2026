@@ -7,6 +7,7 @@ GATEWAY_URL="${GATEWAY_URL:-http://localhost:${ARQ_PORT:-8100}}"
 ISBN="${CONVERGENCE_ISBN:-9789720706386}"
 REPLICAS="${ARQ_REPLICAS:-2}"
 TIMEOUT_SECONDS="${CONVERGENCE_TIMEOUT_SECONDS:-300}"
+OUTAGE_HOLD_SECONDS="${OUTAGE_HOLD_SECONDS:-0}"
 OUT_DIR="${OUT_DIR:-$REPO_DIR/docs/arqsoft/raw/39-messaging/$(date -u +%Y-%m-%d)-$(git -C "$REPO_DIR" rev-parse --short HEAD)}"
 
 token() {
@@ -68,6 +69,7 @@ LENDING=$(curl -s -w '\n%{http_code}' -H "$LIBRARIAN" -H 'Content-Type: applicat
 echo "$LENDING" > "$OUT_DIR/lending-while-books-stopped.txt"
 LENDING_NUMBER=$(echo "$LENDING" | json_field lendingNumber)
 log "POST /api/lendings while lms-books is stopped -> $(echo "$LENDING" | tail -1) $LENDING_NUMBER"
+sleep "$OUTAGE_HOLD_SECONDS"
 
 log "scale ${STACK}_lms-books to $REPLICAS"
 docker service scale --detach=true "${STACK}_lms-books=$REPLICAS" > /dev/null
