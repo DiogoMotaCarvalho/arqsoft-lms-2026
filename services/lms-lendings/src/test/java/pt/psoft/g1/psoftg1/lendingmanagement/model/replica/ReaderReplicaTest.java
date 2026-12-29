@@ -81,6 +81,37 @@ class ReaderReplicaTest {
         assertEquals(5L, reader.getSourceVersion());
     }
 
+    @Test
+    void ensureSuspendedReaderCannotBorrow() {
+        ReaderReplica reader = reader(MembershipStatus.ACTIVE);
+
+        reader.suspendLending();
+
+        assertTrue(reader.isLendingSuspended());
+        assertFalse(reader.canBorrow());
+    }
+
+    @Test
+    void ensureResumedReaderCanBorrowAgain() {
+        ReaderReplica reader = reader(MembershipStatus.ACTIVE);
+        reader.suspendLending();
+
+        reader.resumeLending();
+
+        assertFalse(reader.isLendingSuspended());
+        assertTrue(reader.canBorrow());
+    }
+
+    @Test
+    void ensureSourceStateKeepsTheSuspension() {
+        ReaderReplica reader = reader(MembershipStatus.ACTIVE);
+        reader.suspendLending();
+
+        reader.refresh("manuel@gmail.com", "919191919", MembershipStatus.ACTIVE, 3L);
+
+        assertTrue(reader.isLendingSuspended());
+    }
+
     private static ReaderReplica reader(MembershipStatus status) {
         return new ReaderReplica("2026/1", "manuel@gmail.com", "919191919", status);
     }

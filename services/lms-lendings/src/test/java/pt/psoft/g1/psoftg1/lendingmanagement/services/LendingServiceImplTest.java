@@ -251,6 +251,13 @@ class LendingServiceImplTest {
     }
 
     @Test
+    void ensureSuspendedReaderCannotBorrow() {
+        reader.suspendLending();
+
+        assertThrows(LendingForbiddenException.class, this::lend);
+    }
+
+    @Test
     void ensureReturningMakesTheCopyAvailableAgain() {
         Lending lending = lend();
 
