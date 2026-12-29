@@ -133,9 +133,13 @@ services:
       SPRING_PROFILES_ACTIVE: ${ARQ_DATA_PROFILES:-bootstrap}
       SPRING_DATASOURCE_URL: "jdbc:postgresql://readers-db:5432/readers"
       FILE_UPLOAD_DIR: /tmp/uploads
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: lms
     secrets:
       - source: readers_db_password
         target: spring.datasource.password
+      - source: rabbitmq_password
+        target: spring.rabbitmq.password
       - source: jwt_public_key
         target: jwt-public.pem
     volumes:
@@ -153,9 +157,13 @@ services:
       <<: *app-environment
       SPRING_PROFILES_ACTIVE: ${ARQ_DATA_PROFILES:-bootstrap}
       SPRING_DATASOURCE_URL: "jdbc:postgresql://lendings-db:5432/lendings"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: lms
     secrets:
       - source: lendings_db_password
         target: spring.datasource.password
+      - source: rabbitmq_password
+        target: spring.rabbitmq.password
       - source: jwt_public_key
         target: jwt-public.pem
     networks:
@@ -179,11 +187,16 @@ services:
       JWT_PRIVATE_KEY: "file:/run/secrets/jwt-private.pem"
       JWT_PUBLIC_KEY: "file:/run/secrets/jwt-public.pem"
       APP_ENVIRONMENT: arq-legacy
+      LMS_MESSAGING_ENABLED: "true"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: lms
       SERVER_FORWARD_HEADERS_STRATEGY: framework
       JAVA_TOOL_OPTIONS: "-XX:-UsePerfData -XX:MaxRAMPercentage=60"
     secrets:
       - source: mono_db_password
         target: spring.datasource.password
+      - source: rabbitmq_password
+        target: spring.rabbitmq.password
       - source: jwt_private_key
         target: jwt-private.pem
       - source: jwt_public_key

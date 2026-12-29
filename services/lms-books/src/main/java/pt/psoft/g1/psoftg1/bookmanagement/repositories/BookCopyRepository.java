@@ -13,4 +13,6 @@ public interface BookCopyRepository {
     int countByIsbn(String isbn);
 
     BookCopy save(BookCopy copy);
+
+    BookCopy saveAndFlush(BookCopy copy);
 }

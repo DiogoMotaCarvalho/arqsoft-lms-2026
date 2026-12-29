@@ -31,18 +31,39 @@ public class CopyReplica {
     @Column(nullable = false, length = 16)
     private CopyStatus status;
 
+    @Column(name = "source_version")
+    private Long sourceVersion;
+
     @Version private Long version;
 
     public CopyReplica(String copyId, String isbn, String title, CopyStatus status) {
+        this(copyId, isbn, title, status, null);
+    }
+
+    public CopyReplica(
+            String copyId, String isbn, String title, CopyStatus status, Long sourceVersion) {
         if (copyId != null && isbn != null && title != null && status != null) {
             this.copyId = copyId;
             this.isbn = isbn;
             this.title = title;
             this.status = status;
+            this.sourceVersion = sourceVersion;
         } else {
             throw new IllegalArgumentException(
                     "A copy replica needs its id, isbn, title and status");
         }
+    }
+
+    public void refresh(String title, CopyStatus status, long sourceVersion) {
+        if (isNotOlder(sourceVersion)) {
+            this.title = title;
+            this.status = status;
+            this.sourceVersion = sourceVersion;
+        }
+    }
+
+    private boolean isNotOlder(long candidate) {
+        return this.sourceVersion == null || candidate >= this.sourceVersion;
     }
 
     public boolean isAvailable() {

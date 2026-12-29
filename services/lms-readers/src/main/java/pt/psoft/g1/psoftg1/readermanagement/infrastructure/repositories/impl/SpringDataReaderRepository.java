@@ -2,14 +2,14 @@ package pt.psoft.g1.psoftg1.readermanagement.infrastructure.repositories.impl;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
 import pt.psoft.g1.psoftg1.readermanagement.model.ReaderDetails;
 import pt.psoft.g1.psoftg1.readermanagement.repositories.ReaderRepository;
 
 public interface SpringDataReaderRepository
-        extends ReaderRepository, ReaderDetailsRepoCustom, CrudRepository<ReaderDetails, Long> {
+        extends ReaderRepository, ReaderDetailsRepoCustom, JpaRepository<ReaderDetails, Long> {
 
     @Override
     @Query("SELECT r FROM ReaderDetails r WHERE r.readerNumber.readerNumber = :readerNumber")

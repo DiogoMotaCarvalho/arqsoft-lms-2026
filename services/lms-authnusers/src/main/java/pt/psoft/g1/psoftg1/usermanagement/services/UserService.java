@@ -108,6 +108,12 @@ public class UserService implements UserDetailsService {
     }
 
     @Transactional
+    public User createReaderAccount(
+            final String username, final String password, final String name) {
+        return userRepo.save(Reader.newReader(username, password, name));
+    }
+
+    @Transactional
     public User update(final Long id, final EditUserRequest request) {
         final User user = userRepo.getById(id);
         userEditMapper.update(request, user);

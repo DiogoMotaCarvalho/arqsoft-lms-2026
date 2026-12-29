@@ -20,6 +20,8 @@ public interface ReaderRepository {
 
     ReaderDetails save(ReaderDetails readerDetails);
 
+    ReaderDetails saveAndFlush(ReaderDetails readerDetails);
+
     Iterable<ReaderDetails> findAll();
 
     List<ReaderDetails> searchReaderDetails(Page page, SearchReadersQuery query);
