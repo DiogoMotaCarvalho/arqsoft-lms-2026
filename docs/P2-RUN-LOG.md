@@ -10,6 +10,7 @@
 - 2026-12-29: Lane worktrees created under `~/.local/share/opencode/worktree/040b2d/` on branches `lane/odsoft-delivery`, `lane/odsoft-measure`, `lane/arqsoft`.
 - 2026-12-29: Wave 1 dispatched: #53 (delivery lane), #48 (measurement lane), #33 (ARQSOFT lane).
 - 2026-12-29: #33 merged (`e830ae2`) and closed. #34 dispatched.
+- 2026-12-29: #48 merged (`2fd6cc8`) and closed. #61 dispatched.
 
 ## Issue status
 
@@ -17,22 +18,24 @@
 |---|---|---|---|
 | 33 | arqsoft | closed | `661a2d3`, `docs/arqsoft/quality-scenarios.md` |
 | 34 | arqsoft | in progress | |
-| 48 | odsoft-measure | in progress | |
+| 48 | odsoft-measure | closed | `20793b8`, `b010d7a`, `677f612`; `docs/odsoft/protocol/README.md` |
+| 61 | odsoft-measure | in progress (lock needed later) | |
 | 53 | odsoft-delivery | in progress | |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
 
 - Holder: #53 (Jenkins deploy evidence).
-- Queue: #48 (if a measured run is needed).
+- Queue: #61 campaigns (Y on staging), #34 monolith Y if needed.
 
 ## Secrets created
 
-- (none yet)
+- `SEED_PASSWORD`: `performance/.seed.env` (git-ignored, created on first campaign run).
 
 ## Decisions taken without the user
 
 - #33: template field "PO agreement" replaced by "Rationale"; normal load = 0.5 × Y; unversioned paths count as `/api/v1`; QS-PERF-02 read p95 with writes ≤ 1.25 × without; driver ranking AVAIL > PERF > COMPAT > ELAST > API-LED; process APIs only for multi-service stories.
+- #48: seed uses 5 genres (no genre API) and no lendings; request mix 80% by ISBN / 20% by title; raw k6 output gzipped; gap metric left to #62.
 
 ## Problems and workarounds
 
