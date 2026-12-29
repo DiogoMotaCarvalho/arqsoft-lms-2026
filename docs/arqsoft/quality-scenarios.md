@@ -49,7 +49,7 @@ The two book reads are the most frequent operations of a library catalogue and a
 
 ### 1.5 Decomposition Hypothesis
 
-The initial decomposition, which issue #35 may revise during the ADD iterations, contains four services.
+The initial decomposition, which issue #35 may revise during the ADD iterations, contains four services. The ADD iterations and the final architecture are in `docs/arqsoft/add.md`.
 
 | Service | Origin | Responsibility |
 |---|---|---|
