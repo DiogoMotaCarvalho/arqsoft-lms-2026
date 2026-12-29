@@ -87,7 +87,7 @@ class ReaderEventsContractTest {
                 .withMetadata(
                         EnvelopeContract.route(
                                 EnvelopeContract.EVENTS, "readers.reader.status-changed"))
-                .withContent(reader("ReaderStatusChanged", 1, "BLOCKED"))
+                .withContent(reader("ReaderStatusChanged", 2))
                 .toPact();
     }
 
@@ -113,26 +113,22 @@ class ReaderEventsContractTest {
 
     @Test
     @PactTestFor(pactMethod = "readerStatusChanged")
-    void ensureReaderStatusChangedBlocksTheReaderReplica(
+    void ensureReaderStatusChangedRefreshesTheReaderReplica(
             List<V4Interaction.AsynchronousMessage> messages) {
         listener.onMessage(amqpMessage(messages));
 
         verify(replicaUpdater)
-                .applyReader(new ReaderPayload(READER_NUMBER, USER_ID, PHONE_NUMBER, "BLOCKED", 1));
+                .applyReader(new ReaderPayload(READER_NUMBER, USER_ID, PHONE_NUMBER, "ACTIVE", 2));
     }
 
     private static DslPart reader(String type, long version) {
-        return reader(type, version, "ACTIVE");
-    }
-
-    private static DslPart reader(String type, long version, String status) {
         return EnvelopeContract.envelope(
                 type,
                 payload ->
                         payload.stringMatcher("readerNumber", "\\d{4}/\\d+", READER_NUMBER)
                                 .stringType("userId", USER_ID)
                                 .stringType("phoneNumber", PHONE_NUMBER)
-                                .stringMatcher("status", "ACTIVE|CLOSED|BLOCKED", status)
+                                .stringMatcher("status", "ACTIVE|CLOSED|BLOCKED", "ACTIVE")
                                 .integerType("version", version));
     }
 

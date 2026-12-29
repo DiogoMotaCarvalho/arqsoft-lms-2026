@@ -80,10 +80,10 @@ The reply consumer tests pass each example through the real `SagaReplyListener`,
 | `BlockReader` | `readers.reader.block` | lms-library-process | lms-readers (`readers.blocks`) | `a BlockReader command` | `ReaderBlockCommandsContractTest` | `LostCopySaga.onReply` (`CopyMarkedLost`) |
 | `RestoreLostCopy` | `books.copy.restore-lost` | lms-library-process | lms-books | `a RestoreLostCopy command` | `CopyLossCommandsContractTest` | `LostCopySaga.onFailure` (`BlockReader`) |
 | `ReopenLending` | `lendings.lending.reopen` | lms-library-process | lms-lendings | `a ReopenLending command` | `LostLendingCommandsContractTest` | `LostCopySaga.onFailure` (`MarkCopyLost`) |
-| `LendingClosedAsLost`, `LendingReopened`, `CommandRejected` (to `CloseLendingAsLost`) | `process.replies` | lms-lendings | lms-library-process | `a LendingClosedAsLost reply`, `a LendingReopened reply`, `a CommandRejected reply to CloseLendingAsLost` | `LendingRepliesContractTest` | `LostLendingServiceImpl` |
+| `LendingClosedAsLost`, `LendingReopened`, `CommandRejected` (to `CloseLendingAsLost`) | `process.replies` | lms-lendings | lms-library-process | `a LendingClosedAsLost reply`, `a LendingReopened reply`, `a CommandRejected reply to CloseLendingAsLost` | `LostLendingRepliesContractTest` | `LostLendingServiceImpl` |
 | `CopyMarkedLost`, `LostCopyRestored` | `process.replies` | lms-books | lms-library-process | `a CopyMarkedLost reply`, `a LostCopyRestored reply` | `CopyRepliesContractTest` | `CopyLossServiceImpl` |
 | `ReaderBlocked` | `process.replies` | lms-readers | lms-library-process | `a ReaderBlocked reply` | `ReaderRepliesContractTest` | `ReaderBlockServiceImpl.block` |
-| `ReaderStatusChanged` | `lms.events`, `readers.reader.status-changed` | lms-readers | lms-lendings (`lendings.replicas`) | `a ReaderStatusChanged event` | `ReaderEventsContractTest` | `ReaderBlockServiceImpl.block` |
+| `ReaderStatusChanged` | `lms.events`, `readers.reader.status-changed` | lms-readers | lms-lendings (`lendings.replicas`) | `a ReaderStatusChanged event` | `ReaderEventsContractTest` | `ReaderBlockServiceImpl.block` and `MembershipServiceImpl` (#42) |
 
 The reply consumer tests use the real `SagaReplyListener`, `SagaReplyDispatcher` and `LostCopySaga` (fixture `LostCopyReplies`), as in §2.1.
 
@@ -143,6 +143,7 @@ The break case also shows why the contract is needed: lms-lendings would read th
 | Additive change (`arq-contract-additive.patch`) | `BooksContractTest` passes | Local run, §4 |
 | `./mvnw verify` after the merge of #41, on `e3963c7` | library-process 71, books 147, lendings 272 tests: no failure. readers 110 tests: `GenreInterestIntegrationTest` (#41) failed in the full suite twice on broker connection errors of its Testcontainers RabbitMQ and passed when run alone; no contract test failed | — |
 | `arq-pacts.sh` on `1f1d15d` (branch `child/44`, with the #41 contracts) | Local contract tests pass; 12 pacts published; the 5 providers (now including lms-library-process) verify the broker pacts and publish the results; `can-i-deploy` for the 6 pacticipants: yes | `docs/arqsoft/raw/44-contracts/2026-12-29-1f1d15d/` |
+| `./mvnw verify` on `child/43` after the merge of `main` (#41, #42, #44 contracts) | library-process 130, books 162, readers 136, lendings 311, gateway 53 tests: no failure; pact files regenerated from the consumer tests with the union of the #41, #42 and #43 interactions | — |
 
 The broker verification runs more interactions than the local one (for example 9 instead of 3 for lms-books), because the selectors also return the pacts of earlier versions on the same branch. The reports keep only the text output of Surefire: the XML reports list the system properties of the run, which include the broker credentials.
 

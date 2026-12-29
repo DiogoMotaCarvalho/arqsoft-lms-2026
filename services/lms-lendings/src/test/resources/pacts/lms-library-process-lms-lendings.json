@@ -5,7 +5,7 @@
   "interactions": [
     {
       "comments": {
-        "testname": "pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureRejectedClosureEndsTheSagaCompensated(List)"
+        "testname": "pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureRejectedClosureEndsTheSagaCompensated(List)"
       },
       "contents": {
         "content": {
@@ -81,7 +81,7 @@
     },
     {
       "comments": {
-        "testname": "pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureClosedLendingLeadsToMarkCopyLost(List)"
+        "testname": "pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureClosedLendingLeadsToMarkCopyLost(List)"
       },
       "contents": {
         "content": {
@@ -185,7 +185,7 @@
     },
     {
       "comments": {
-        "testname": "pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureReopenedLendingEndsTheSagaCompensated(List)"
+        "testname": "pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureReopenedLendingEndsTheSagaCompensated(List)"
       },
       "contents": {
         "content": {
@@ -238,6 +238,232 @@
               {
                 "match": "regex",
                 "regex": "\\d{4}/\\d+"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.commands",
+        "routingKey": "process.replies"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingResumedEndsCompensated(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+
+          },
+          "type": "LendingResumed",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a LendingResumed reply",
+      "key": "69c5dcf4",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.commands",
+        "routingKey": "process.replies"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspendedClosesTheMembership(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+
+          },
+          "type": "LendingSuspended",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a LendingSuspended reply",
+      "key": "f5e29ef8",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.commands",
+        "routingKey": "process.replies"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspensionRejectedEndsCompensatedWithTheLoans(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "activeLoans": [
+              "2026/10"
+            ],
+            "reason": "Reader 2026/7 has active loans"
+          },
+          "type": "LendingSuspensionRejected",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a LendingSuspensionRejected reply",
+      "key": "85c7e2c0",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.activeLoans": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.activeLoans[*]": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}/\\d+"
+              }
+            ]
+          },
+          "$.payload.reason": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
               }
             ]
           },

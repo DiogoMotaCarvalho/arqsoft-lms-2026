@@ -108,7 +108,7 @@ The pacts follow `docs/arqsoft/contracts.md`. `lms-library-process` becomes a si
 | `a CloseLendingAsLost command`, `a ReopenLending command` | lms-lendings → lms-library-process | `LostLendingCommandsContractTest` (real `LostLendingCommandsListener`) | `LostCopySaga` with a real `SagaMessaging` and `Outbox` (`LibraryProcessMessages`) |
 | `a MarkCopyLost command`, `a RestoreLostCopy command` | lms-books → lms-library-process | `CopyLossCommandsContractTest` | idem |
 | `a BlockReader command` | lms-readers → lms-library-process | `ReaderBlockCommandsContractTest` | idem |
-| `a LendingClosedAsLost reply`, `a LendingReopened reply`, `a CommandRejected reply to CloseLendingAsLost` | lms-library-process → lms-lendings | `LendingRepliesContractTest` (real `SagaReplyListener`, `SagaReplyDispatcher` and `LostCopySaga`) | `LostLendingServiceImpl` (`LendingsMessages`) |
+| `a LendingClosedAsLost reply`, `a LendingReopened reply`, `a CommandRejected reply to CloseLendingAsLost` | lms-library-process → lms-lendings | `LostLendingRepliesContractTest` (real `SagaReplyListener`, `SagaReplyDispatcher` and `LostCopySaga`) | `LostLendingServiceImpl` (`LendingsMessages`) |
 | `a CopyMarkedLost reply`, `a LostCopyRestored reply` | lms-library-process → lms-books | `CopyRepliesContractTest` | `CopyLossServiceImpl` (`BooksMessages`) |
 | `a ReaderBlocked reply` | lms-library-process → lms-readers | `ReaderRepliesContractTest` | `ReaderBlockServiceImpl` (`ReadersMessages`) |
 | `a ReaderStatusChanged event` | lms-lendings → lms-readers | `ReaderEventsContractTest` (real `ReplicaEventsListener`) | `ReaderBlockServiceImpl` |
@@ -127,7 +127,7 @@ The pacts follow `docs/arqsoft/contracts.md`. `lms-library-process` becomes a si
 | Contracts | `services/*/src/test/java/pt/psoft/g1/psoftg1/contracts/` (§4); pact files in `services/*/src/test/resources/pacts/` |
 | System-level demonstration on `lms-arq`: rejection, happy path with a refused new lending and the history, compensation with the readers database paused | `services/lms-gateway/scripts/lost-copy.sh`; results in `docs/arqsoft/raw/stories/43/<date>-<sha>/` |
 
-Run of `./mvnw verify` on `child/43` (Testcontainers PostgreSQL and RabbitMQ): lms-library-process 92, lms-lendings 288, lms-books 150, lms-readers 116, lms-gateway 53 tests, no failure. A RabbitMQ Testcontainer sometimes did not start within 60 s while other containers ran on the same host; the affected class (`GenreConsolidationIntegrationTest`, `ReadModelIntegrationTest`) then passed when run again alone. lms-books keeps its ODSOFT gates: PMD 128 and Checkstyle 201 violations (unchanged), PIT mutation score 74 % (threshold 70 %).
+Run of `./mvnw verify` on `child/43` (Testcontainers PostgreSQL and RabbitMQ): lms-library-process 92, lms-lendings 288, lms-books 150, lms-readers 116, lms-gateway 53 tests, no failure. After the merge of `main` with #41, #42 and #44: lms-library-process 130, lms-books 162, lms-readers 136, lms-lendings 311, lms-gateway 53 tests, no failure. A RabbitMQ Testcontainer sometimes did not start within 60 s while other containers ran on the same host; the affected class (`GenreConsolidationIntegrationTest`, `ReadModelIntegrationTest`) then passed when run again alone. lms-books keeps its ODSOFT gates: PMD 128 and Checkstyle 201 violations (unchanged), PIT mutation score 74 % (threshold 70 %).
 
 ## 6. Decisions
 

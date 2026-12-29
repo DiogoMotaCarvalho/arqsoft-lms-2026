@@ -23,6 +23,8 @@ import pt.psoft.g1.psoftg1.readermanagement.repositories.ReaderRepository;
 import pt.psoft.g1.psoftg1.readermanagement.services.CreateReaderRequest;
 import pt.psoft.g1.psoftg1.readermanagement.services.GenreInterestCommand;
 import pt.psoft.g1.psoftg1.readermanagement.services.GenreInterestServiceImpl;
+import pt.psoft.g1.psoftg1.readermanagement.services.MembershipCommand;
+import pt.psoft.g1.psoftg1.readermanagement.services.MembershipServiceImpl;
 import pt.psoft.g1.psoftg1.readermanagement.services.ReaderBlockCommand;
 import pt.psoft.g1.psoftg1.readermanagement.services.ReaderBlockServiceImpl;
 import pt.psoft.g1.psoftg1.readermanagement.services.ReaderServiceImpl;
@@ -41,6 +43,7 @@ public class ReadersMessages {
 
     private static final String USERNAME = "manuel@gmail.com";
 
+    private static final String READER_NUMBER = "2026/7";
     private static final String SAGA_ID = "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d";
 
     private final ReaderRepository readerRepository = mock(ReaderRepository.class);
@@ -59,6 +62,9 @@ public class ReadersMessages {
                     mock(ForbiddenNameRepository.class),
                     mock(PhotoRepository.class),
                     outbox);
+
+    private final MembershipServiceImpl membershipService =
+            new MembershipServiceImpl(readerRepository, outbox);
 
     private final ReaderBlockServiceImpl readerBlockService =
             new ReaderBlockServiceImpl(readerRepository, outbox);
@@ -92,6 +98,33 @@ public class ReadersMessages {
         return publishedMessage("ReaderUpdated");
     }
 
+    @PactVerifyProvider("a ReaderStatusChanged event")
+    public MessageAndMetadata readerStatusChanged() {
+        knownReader(1L);
+
+        membershipService.close("saga-1", new MembershipCommand(READER_NUMBER));
+
+        return publishedMessage("ReaderStatusChanged");
+    }
+
+    @PactVerifyProvider("a MembershipClosed reply")
+    public MessageAndMetadata membershipClosed() {
+        knownReader(1L);
+
+        membershipService.close("saga-1", new MembershipCommand(READER_NUMBER));
+
+        return publishedMessage("MembershipClosed");
+    }
+
+    @PactVerifyProvider("a MembershipReopened reply")
+    public MessageAndMetadata membershipReopened() {
+        knownReader(2L).closeMembership();
+
+        membershipService.reopen("saga-1", new MembershipCommand(READER_NUMBER));
+
+        return publishedMessage("MembershipReopened");
+    }
+
     @PactVerifyProvider("a GenreInterestReplaced reply")
     public MessageAndMetadata genreInterestReplaced() {
         when(readerRepository.findByInterestGenreId("Romance"))
@@ -109,19 +142,7 @@ public class ReadersMessages {
         return publishedMessage("CommandRejected");
     }
 
-    @PactVerifyProvider("a ReaderBlocked reply")
-    public MessageAndMetadata readerBlocked() {
-        block();
-        return publishedMessage("ReaderBlocked");
-    }
-
-    @PactVerifyProvider("a ReaderStatusChanged event")
-    public MessageAndMetadata readerStatusChanged() {
-        block();
-        return publishedMessage("ReaderStatusChanged");
-    }
-
-    private void block() {
+    private ReaderDetails knownReader(long version) {
         ReaderDetails reader =
                 new ReaderDetails(
                         new ReaderNumber(2026, 7),
@@ -134,11 +155,19 @@ public class ReadersMessages {
                         false,
                         null,
                         null);
-        ReflectionTestUtils.setField(reader, "version", 1L);
-        when(readerRepository.findByReaderNumber("2026/7")).thenReturn(Optional.of(reader));
+        ReflectionTestUtils.setField(reader, "version", version);
+        when(readerRepository.findByReaderNumber(READER_NUMBER)).thenReturn(Optional.of(reader));
         when(readerRepository.saveAndFlush(reader)).thenReturn(reader);
+        return reader;
+    }
 
-        readerBlockService.block(SAGA_ID, new ReaderBlockCommand("2026/7"));
+    @PactVerifyProvider("a ReaderBlocked reply")
+    public MessageAndMetadata readerBlocked() {
+        knownReader(1L);
+
+        readerBlockService.block(SAGA_ID, new ReaderBlockCommand(READER_NUMBER));
+
+        return publishedMessage("ReaderBlocked");
     }
 
     private void register() {

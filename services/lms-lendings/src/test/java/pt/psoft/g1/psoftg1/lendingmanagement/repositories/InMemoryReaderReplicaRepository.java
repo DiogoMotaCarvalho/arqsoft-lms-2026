@@ -15,6 +15,11 @@ public class InMemoryReaderReplicaRepository implements ReaderReplicaRepository 
     }
 
     @Override
+    public Optional<ReaderReplica> findByReaderNumberForUpdate(String readerNumber) {
+        return findByReaderNumber(readerNumber);
+    }
+
+    @Override
     public Optional<ReaderReplica> findByUserId(String userId) {
         return readers.stream().filter(r -> r.getUserId().equals(userId)).findFirst();
     }

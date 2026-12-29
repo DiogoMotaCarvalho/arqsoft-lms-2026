@@ -7,6 +7,8 @@ public interface ReaderReplicaRepository {
 
     Optional<ReaderReplica> findByReaderNumber(String readerNumber);
 
+    Optional<ReaderReplica> findByReaderNumberForUpdate(String readerNumber);
+
     Optional<ReaderReplica> findByUserId(String userId);
 
     ReaderReplica save(ReaderReplica reader);

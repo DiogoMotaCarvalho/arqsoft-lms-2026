@@ -11,6 +11,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.mockito.ArgumentCaptor;
@@ -23,6 +24,9 @@ import pt.psoft.g1.psoftg1.lendingmanagement.model.replica.CopyStatus;
 import pt.psoft.g1.psoftg1.lendingmanagement.model.replica.MembershipStatus;
 import pt.psoft.g1.psoftg1.lendingmanagement.model.replica.ReaderReplica;
 import pt.psoft.g1.psoftg1.lendingmanagement.repositories.LendingRepository;
+import pt.psoft.g1.psoftg1.lendingmanagement.repositories.ReaderReplicaRepository;
+import pt.psoft.g1.psoftg1.lendingmanagement.services.LendingSuspensionCommand;
+import pt.psoft.g1.psoftg1.lendingmanagement.services.LendingSuspensionServiceImpl;
 import pt.psoft.g1.psoftg1.lendingmanagement.services.LostLendingCommand;
 import pt.psoft.g1.psoftg1.lendingmanagement.services.LostLendingServiceImpl;
 import pt.psoft.g1.psoftg1.shared.messaging.MessageCodec;
@@ -35,11 +39,16 @@ public class LendingsMessages {
 
     static final String PACKAGE = "pt.psoft.g1.psoftg1.contracts";
 
-    private static final String SAGA_ID = "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d";
-
     private static final LocalDate START = LocalDate.of(2026, 12, 1);
 
+    private static final String READER_NUMBER = "2026/7";
+
+    private static final String SAGA_ID = "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d";
+
     private final OutboxRepository outboxRepository = mock(OutboxRepository.class);
+
+    private final ReaderReplicaRepository readerReplicaRepository =
+            mock(ReaderReplicaRepository.class);
 
     private final LendingRepository lendingRepository = mock(LendingRepository.class);
 
@@ -50,6 +59,9 @@ public class LendingsMessages {
                     Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC));
 
     private final LendingEventsOutboxWriter writer = new LendingEventsOutboxWriter(outbox);
+
+    private final LendingSuspensionServiceImpl suspensions =
+            new LendingSuspensionServiceImpl(readerReplicaRepository, lendingRepository, outbox);
 
     private final LostLendingServiceImpl lostLendingService =
             new LostLendingServiceImpl(lendingRepository, outbox);
@@ -64,6 +76,63 @@ public class LendingsMessages {
     public MessageAndMetadata lendingReturned() {
         writer.on(event(LendingEventType.RETURNED, START.plusDays(10)));
         return publishedMessage();
+    }
+
+    @PactVerifyProvider("a LendingSuspended reply")
+    public MessageAndMetadata lendingSuspended() {
+        knownReader();
+        when(lendingRepository.listOutstandingByReaderNumber(READER_NUMBER)).thenReturn(List.of());
+
+        suspensions.suspend("saga-1", new LendingSuspensionCommand(READER_NUMBER));
+
+        return publishedMessage();
+    }
+
+    @PactVerifyProvider("a LendingSuspensionRejected reply")
+    public MessageAndMetadata lendingSuspensionRejected() {
+        knownReader();
+        Lending lending = mock(Lending.class);
+        when(lending.getLendingNumber()).thenReturn("2026/10");
+        when(lendingRepository.listOutstandingByReaderNumber(READER_NUMBER))
+                .thenReturn(List.of(lending));
+
+        suspensions.suspend("saga-1", new LendingSuspensionCommand(READER_NUMBER));
+
+        return publishedMessage();
+    }
+
+    @PactVerifyProvider("a LendingResumed reply")
+    public MessageAndMetadata lendingResumed() {
+        knownReader();
+
+        suspensions.resume("saga-1", new LendingSuspensionCommand(READER_NUMBER));
+
+        return publishedMessage();
+    }
+
+    private void knownReader() {
+        when(readerReplicaRepository.findByReaderNumberForUpdate(READER_NUMBER))
+                .thenReturn(
+                        Optional.of(
+                                new ReaderReplica(
+                                        READER_NUMBER,
+                                        "manuel@gmail.com",
+                                        "919191919",
+                                        MembershipStatus.ACTIVE)));
+    }
+
+    private static LendingEvent event(LendingEventType type, LocalDate returnedDate) {
+        return new LendingEvent(
+                type,
+                "2026/1",
+                "manuel@gmail.com",
+                "919191919",
+                "2026/5",
+                "9782826012092-1",
+                "9782826012092",
+                START,
+                START.plusDays(15),
+                returnedDate);
     }
 
     @PactVerifyProvider("a LendingClosedAsLost reply")
@@ -111,20 +180,6 @@ public class LendingsMessages {
                 null,
                 15,
                 200);
-    }
-
-    private static LendingEvent event(LendingEventType type, LocalDate returnedDate) {
-        return new LendingEvent(
-                type,
-                "2026/1",
-                "manuel@gmail.com",
-                "919191919",
-                "2026/5",
-                "9782826012092-1",
-                "9782826012092",
-                START,
-                START.plusDays(15),
-                returnedDate);
     }
 
     private MessageAndMetadata publishedMessage() {

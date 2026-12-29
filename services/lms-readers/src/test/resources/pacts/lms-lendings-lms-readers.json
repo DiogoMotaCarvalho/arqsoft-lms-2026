@@ -117,7 +117,7 @@
     },
     {
       "comments": {
-        "testname": "pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderStatusChangedBlocksTheReaderReplica(List)"
+        "testname": "pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderStatusChangedRefreshesTheReaderReplica(List)"
       },
       "contents": {
         "content": {
@@ -127,9 +127,9 @@
           "payload": {
             "phoneNumber": "919191919",
             "readerNumber": "2026/7",
-            "status": "BLOCKED",
+            "status": "ACTIVE",
             "userId": "manuel@gmail.com",
-            "version": 1
+            "version": 2
           },
           "type": "ReaderStatusChanged",
           "version": 1

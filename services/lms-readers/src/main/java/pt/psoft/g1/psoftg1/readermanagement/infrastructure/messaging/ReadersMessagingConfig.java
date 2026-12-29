@@ -5,6 +5,7 @@ import org.springframework.amqp.core.Declarables;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import pt.psoft.g1.psoftg1.readermanagement.services.GenreInterestMessages;
+import pt.psoft.g1.psoftg1.readermanagement.services.MembershipMessages;
 import pt.psoft.g1.psoftg1.readermanagement.services.ReaderBlockMessages;
 import pt.psoft.g1.psoftg1.shared.messaging.Exchanges;
 import pt.psoft.g1.psoftg1.shared.messaging.MessagingConfig;
@@ -26,5 +27,15 @@ public class ReadersMessagingConfig {
                 ReaderBlockCommandsListener.QUEUE,
                 Exchanges.COMMANDS,
                 List.of(ReaderBlockMessages.BLOCK_READER_KEY));
+    }
+
+    @Bean
+    public Declarables membershipCommandsQueue() {
+        return MessagingConfig.consumerQueue(
+                MembershipCommandsListener.QUEUE,
+                Exchanges.COMMANDS,
+                List.of(
+                        MembershipMessages.CLOSE_MEMBERSHIP_KEY,
+                        MembershipMessages.REOPEN_MEMBERSHIP_KEY));
     }
 }

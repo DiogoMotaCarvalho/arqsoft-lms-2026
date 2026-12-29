@@ -131,4 +131,5 @@ In `lms-arq` the host, user and password come from `SPRING_RABBITMQ_HOST`, `SPRI
 - The copy replica can be stale for the event latency. A lending created on a copy that lms-books has meanwhile marked `LOST` cannot be applied by lms-books and ends in `books.lendings.dlq`; no compensation is sent. The checks through commands validated by the data owner belong to the sagas (#41–#43).
 - lms-library-process uses the kit since #41; the saga commands, replies and the `books.book.*` and `books.genre.merged` events are listed in `docs/arqsoft/saga-41-genre-consolidation.md`.
 - The commands and replies of the lost copy saga (#43) and the `ReaderStatusChanged` event are listed in `docs/arqsoft/saga-43-lost-copy.md`.
+- The commands, replies and the `ReaderStatusChanged` event of the membership closure saga (#42), and the outbox added to lms-authnusers for its replies, are listed in `docs/arqsoft/saga-42-membership-closure.md`.
 - The kit is copied in each service (`shared.messaging`), as the issue asks; a change must be repeated in every copy.

@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import pt.psoft.g1.psoftg1.genreconsolidation.services.GenreConsolidationSaga;
 import pt.psoft.g1.psoftg1.lostcopy.services.LostCopySaga;
+import pt.psoft.g1.psoftg1.membershipclosure.services.MembershipClosureSaga;
 import pt.psoft.g1.psoftg1.sagamanagement.model.SagaInstance;
 import pt.psoft.g1.psoftg1.sagamanagement.repositories.SagaInstanceRepository;
 import pt.psoft.g1.psoftg1.sagamanagement.services.CommandFailure;
@@ -33,6 +34,8 @@ public class LibraryProcessMessages {
 
     private static final Instant NOW = Instant.parse("2026-12-29T10:15:30Z");
 
+    private static final String READER_NUMBER = "2026/7";
+
     private final OutboxRepository outboxRepository = mock(OutboxRepository.class);
 
     private final SagaInstanceRepository sagaRepository = mock(SagaInstanceRepository.class);
@@ -49,6 +52,14 @@ public class LibraryProcessMessages {
 
     private final LostCopySaga lostCopy =
             new LostCopySaga(
+                    new SagaMessaging(
+                            new Outbox(outboxRepository, codec, Clock.fixed(NOW, ZoneOffset.UTC))),
+                    sagaRepository,
+                    new SagaDataMapper(JsonMapper.builder().build()),
+                    codec);
+
+    private final MembershipClosureSaga closure =
+            new MembershipClosureSaga(
                     new SagaMessaging(
                             new Outbox(outboxRepository, codec, Clock.fixed(NOW, ZoneOffset.UTC))),
                     sagaRepository,
@@ -84,6 +95,45 @@ public class LibraryProcessMessages {
         consolidation.onFailure(
                 saga, new CommandFailure(REPLACE_GENRE_INTEREST, "Readers could not be updated"));
         return PublishedMessage.of(outboxRepository, REVERT_GENRE_CONSOLIDATION);
+    }
+
+    @PactVerifyProvider("a SuspendLending command")
+    public MessageAndMetadata suspendLending() {
+        startClosure();
+        return PublishedMessage.of(outboxRepository, "SuspendLending");
+    }
+
+    @PactVerifyProvider("a CloseMembership command")
+    public MessageAndMetadata closeMembership() {
+        SagaInstance saga = startClosure();
+        closure.onReply(saga, reply(saga, "LendingSuspended", Map.of()));
+        return PublishedMessage.of(outboxRepository, "CloseMembership");
+    }
+
+    @PactVerifyProvider("a DisableUser command")
+    public MessageAndMetadata disableUser() {
+        closedMembership();
+        return PublishedMessage.of(outboxRepository, "DisableUser");
+    }
+
+    @PactVerifyProvider("a ReopenMembership command")
+    public MessageAndMetadata reopenMembership() {
+        SagaInstance saga = closedMembership();
+        closure.onFailure(saga, new CommandFailure("DisableUser", "database down"));
+        return PublishedMessage.of(outboxRepository, "ReopenMembership");
+    }
+
+    @PactVerifyProvider("a ResumeLending command")
+    public MessageAndMetadata resumeLending() {
+        SagaInstance saga = startClosure();
+        closure.onReply(saga, reply(saga, "LendingSuspended", Map.of()));
+        closure.onFailure(saga, new CommandFailure("CloseMembership", "database down"));
+        return PublishedMessage.of(outboxRepository, "ResumeLending");
+    }
+
+    private SagaInstance start() {
+        when(sagaRepository.save(any())).thenAnswer(call -> call.getArgument(0));
+        return consolidation.start("Romance", "Thriller");
     }
 
     @PactVerifyProvider("a CloseLendingAsLost command")
@@ -140,13 +190,25 @@ public class LibraryProcessMessages {
         return saga;
     }
 
-    private SagaInstance start() {
-        when(sagaRepository.save(any())).thenAnswer(call -> call.getArgument(0));
-        return consolidation.start("Romance", "Thriller");
-    }
-
     private MessageEnvelope reply(SagaInstance saga, String type, Map<String, Object> payload) {
         return codec.envelope(type, saga.getSagaId(), payload, NOW);
+    }
+
+    private SagaInstance startClosure() {
+        when(sagaRepository.save(any())).thenAnswer(call -> call.getArgument(0));
+        return closure.start(READER_NUMBER);
+    }
+
+    private SagaInstance closedMembership() {
+        SagaInstance saga = startClosure();
+        closure.onReply(saga, reply(saga, "LendingSuspended", Map.of()));
+        closure.onReply(
+                saga,
+                reply(
+                        saga,
+                        "MembershipClosed",
+                        Map.of("readerNumber", READER_NUMBER, "userId", "manuel@gmail.com")));
+        return saga;
     }
 
     private static List<String> isbns() {

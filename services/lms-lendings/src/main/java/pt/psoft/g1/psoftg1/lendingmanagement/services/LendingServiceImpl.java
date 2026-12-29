@@ -104,12 +104,20 @@ public class LendingServiceImpl implements LendingService {
     private ReaderReplica borrowingReader(String readerNumber) {
         final ReaderReplica reader =
                 readerReplicaRepository
-                        .findByReaderNumber(readerNumber)
+                        .findByReaderNumberForUpdate(readerNumber)
                         .orElseThrow(() -> new NotFoundException("Reader not found"));
         if (reader.canBorrow()) {
             return reader;
         } else {
-            throw new LendingForbiddenException("Reader membership is " + reader.getStatus());
+            throw new LendingForbiddenException(borrowingRefusal(reader));
+        }
+    }
+
+    private static String borrowingRefusal(ReaderReplica reader) {
+        if (reader.isLendingSuspended()) {
+            return "Lending is suspended for reader " + reader.getReaderNumber();
+        } else {
+            return "Reader membership is " + reader.getStatus();
         }
     }
 

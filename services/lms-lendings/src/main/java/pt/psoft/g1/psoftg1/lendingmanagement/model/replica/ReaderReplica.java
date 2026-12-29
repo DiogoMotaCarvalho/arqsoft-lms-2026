@@ -10,6 +10,7 @@ import jakarta.persistence.Version;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.ColumnDefault;
 
 @Entity
 @Table(name = "READER_REPLICA")
@@ -32,6 +33,10 @@ public class ReaderReplica {
 
     @Column(name = "source_version")
     private Long sourceVersion;
+
+    @ColumnDefault("false")
+    @Column(name = "lending_suspended", nullable = false)
+    private boolean lendingSuspended;
 
     @Version private Long version;
 
@@ -73,6 +78,14 @@ public class ReaderReplica {
     }
 
     public boolean canBorrow() {
-        return this.status == MembershipStatus.ACTIVE;
+        return this.status == MembershipStatus.ACTIVE && !this.lendingSuspended;
+    }
+
+    public void suspendLending() {
+        this.lendingSuspended = true;
+    }
+
+    public void resumeLending() {
+        this.lendingSuspended = false;
     }
 }

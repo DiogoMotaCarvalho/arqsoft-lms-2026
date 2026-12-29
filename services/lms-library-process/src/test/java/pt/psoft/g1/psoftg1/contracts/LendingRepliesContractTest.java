@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 
 import au.com.dius.pact.consumer.MessagePactBuilder;
+import au.com.dius.pact.consumer.dsl.PactDslJsonRootValue;
 import au.com.dius.pact.consumer.junit5.PactConsumerTestExt;
 import au.com.dius.pact.consumer.junit5.PactTestFor;
 import au.com.dius.pact.consumer.junit5.ProviderType;
@@ -15,8 +16,8 @@ import au.com.dius.pact.core.model.annotations.PactDirectory;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import pt.psoft.g1.psoftg1.lostcopy.services.CopyCommand;
-import pt.psoft.g1.psoftg1.lostcopy.services.LostCopyMessages;
+import pt.psoft.g1.psoftg1.membershipclosure.services.MembershipClosureData;
+import pt.psoft.g1.psoftg1.membershipclosure.services.ReaderCommand;
 import pt.psoft.g1.psoftg1.sagamanagement.model.SagaInstance;
 import pt.psoft.g1.psoftg1.sagamanagement.model.SagaStatus;
 
@@ -28,99 +29,79 @@ import pt.psoft.g1.psoftg1.sagamanagement.model.SagaStatus;
 @PactDirectory("../lms-lendings/src/test/resources/pacts")
 class LendingRepliesContractTest {
 
-    private static final String NUMBER = "\\d{4}/\\d+";
-
-    private final LostCopyReplies replies = new LostCopyReplies();
+    private final ClosureReplyConsumer consumer = new ClosureReplyConsumer();
 
     @Pact(consumer = "lms-library-process")
-    V4Pact lendingClosedAsLost(MessagePactBuilder builder) {
-        return builder.expectsToReceive("a LendingClosedAsLost reply")
-                .withMetadata(
-                        EnvelopeContract.route(
-                                EnvelopeContract.COMMANDS, EnvelopeContract.REPLIES_KEY))
-                .withContent(
-                        EnvelopeContract.sagaEnvelope(
-                                "LendingClosedAsLost",
-                                payload ->
-                                        payload.stringMatcher(
-                                                        "lendingNumber",
-                                                        NUMBER,
-                                                        LostCopyReplies.LENDING)
-                                                .stringType("copyId", LostCopyReplies.COPY)
-                                                .stringType("isbn", LostCopyReplies.ISBN)
-                                                .stringMatcher(
-                                                        "readerNumber",
-                                                        NUMBER,
-                                                        LostCopyReplies.READER)))
+    V4Pact lendingSuspended(MessagePactBuilder builder) {
+        return builder.expectsToReceive("a LendingSuspended reply")
+                .withMetadata(EnvelopeContract.route(EnvelopeContract.COMMANDS, "process.replies"))
+                .withContent(EnvelopeContract.envelope("LendingSuspended", payload -> {}))
                 .toPact();
     }
 
     @Pact(consumer = "lms-library-process")
-    V4Pact lendingReopened(MessagePactBuilder builder) {
-        return builder.expectsToReceive("a LendingReopened reply")
-                .withMetadata(
-                        EnvelopeContract.route(
-                                EnvelopeContract.COMMANDS, EnvelopeContract.REPLIES_KEY))
+    V4Pact lendingSuspensionRejected(MessagePactBuilder builder) {
+        return builder.expectsToReceive("a LendingSuspensionRejected reply")
+                .withMetadata(EnvelopeContract.route(EnvelopeContract.COMMANDS, "process.replies"))
                 .withContent(
-                        EnvelopeContract.sagaEnvelope(
-                                "LendingReopened",
+                        EnvelopeContract.envelope(
+                                "LendingSuspensionRejected",
                                 payload ->
-                                        payload.stringMatcher(
-                                                "lendingNumber", NUMBER, LostCopyReplies.LENDING)))
+                                        payload.stringType(
+                                                        "reason", "Reader 2026/7 has active loans")
+                                                .eachLike(
+                                                        "activeLoans",
+                                                        PactDslJsonRootValue.stringMatcher(
+                                                                "\\d{4}/\\d+", "2026/10"),
+                                                        1)))
                 .toPact();
     }
 
     @Pact(consumer = "lms-library-process")
-    V4Pact closeLendingAsLostRejected(MessagePactBuilder builder) {
-        return builder.expectsToReceive("a CommandRejected reply to CloseLendingAsLost")
-                .withMetadata(
-                        EnvelopeContract.route(
-                                EnvelopeContract.COMMANDS, EnvelopeContract.REPLIES_KEY))
-                .withContent(
-                        EnvelopeContract.sagaEnvelope(
-                                "CommandRejected",
-                                payload ->
-                                        payload.stringValue("command", "CloseLendingAsLost")
-                                                .stringType(
-                                                        "reason", "Lending 2025/7 is not active")))
+    V4Pact lendingResumed(MessagePactBuilder builder) {
+        return builder.expectsToReceive("a LendingResumed reply")
+                .withMetadata(EnvelopeContract.route(EnvelopeContract.COMMANDS, "process.replies"))
+                .withContent(EnvelopeContract.envelope("LendingResumed", payload -> {}))
                 .toPact();
     }
 
     @Test
-    @PactTestFor(pactMethod = "lendingClosedAsLost")
-    void ensureClosedLendingLeadsToMarkCopyLost(List<V4Interaction.AsynchronousMessage> messages) {
-        SagaInstance saga = replies.sagaAt(LostCopyMessages.CLOSE_LENDING_AS_LOST);
+    @PactTestFor(pactMethod = "lendingSuspended")
+    void ensureLendingSuspendedClosesTheMembership(
+            List<V4Interaction.AsynchronousMessage> messages) {
+        SagaInstance saga = consumer.sagaAt("SuspendLending", null);
 
-        replies.deliver(messages);
+        consumer.deliver(messages);
 
-        verify(replies.messaging)
+        verify(consumer.messaging())
                 .send(
                         saga,
-                        LostCopyMessages.MARK_COPY_LOST,
-                        LostCopyMessages.MARK_COPY_LOST_KEY,
-                        new CopyCommand(LostCopyReplies.COPY));
+                        "CloseMembership",
+                        "readers.membership.close",
+                        new ReaderCommand(ClosureReplyConsumer.READER_NUMBER));
     }
 
     @Test
-    @PactTestFor(pactMethod = "lendingReopened")
-    void ensureReopenedLendingEndsTheSagaCompensated(
+    @PactTestFor(pactMethod = "lendingSuspensionRejected")
+    void ensureLendingSuspensionRejectedEndsCompensatedWithTheLoans(
             List<V4Interaction.AsynchronousMessage> messages) {
-        SagaInstance saga = replies.compensatingAt(LostCopyMessages.REOPEN_LENDING);
+        SagaInstance saga = consumer.sagaAt("SuspendLending", null);
 
-        replies.deliver(messages);
+        consumer.deliver(messages);
 
         assertThat(saga.getStatus()).isEqualTo(SagaStatus.COMPENSATED);
+        assertThat(saga.getFailureReason()).isEqualTo("Reader 2026/7 has active loans");
+        assertThat(consumer.dataMapper().read(saga, MembershipClosureData.class).activeLoans())
+                .hasSize(1);
     }
 
     @Test
-    @PactTestFor(pactMethod = "closeLendingAsLostRejected")
-    void ensureRejectedClosureEndsTheSagaCompensated(
-            List<V4Interaction.AsynchronousMessage> messages) {
-        SagaInstance saga = replies.sagaAt(LostCopyMessages.CLOSE_LENDING_AS_LOST);
+    @PactTestFor(pactMethod = "lendingResumed")
+    void ensureLendingResumedEndsCompensated(List<V4Interaction.AsynchronousMessage> messages) {
+        SagaInstance saga = consumer.compensatingAt("ResumeLending");
 
-        replies.deliver(messages);
+        consumer.deliver(messages);
 
         assertThat(saga.getStatus()).isEqualTo(SagaStatus.COMPENSATED);
-        assertThat(saga.getFailureReason()).isEqualTo("Lending 2025/7 is not active");
     }
 }
