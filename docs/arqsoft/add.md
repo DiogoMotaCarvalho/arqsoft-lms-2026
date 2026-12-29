@@ -8,6 +8,7 @@ Inputs:
 - Assessment of the baseline: `docs/arqsoft/assessment.md` (findings B1–B9, failure propagation §3, deployment coupling §4).
 - Architectural decision records: ADR 0003 (Strangler Fig), 0004 (decomposition and database per service), 0005 (message broker and events), 0006 (transactional outbox), 0007 (orchestrated saga), 0008 (CQRS and MongoDB read model), 0009 (API-led connectivity), in `docs/adr/`.
 - Views: `docs/arqsoft/views/` (C4 and deployment views).
+- Pattern complementarity and combined limits: `docs/arqsoft/patterns.md`.
 
 Code references point to commit `fb7bae6` unless stated otherwise. The abbreviation `…/` stands for `monolith/src/main/java/pt/psoft/g1/psoftg1/`. Y is the capacity knee defined in quality-scenarios §1.2; it is used as a symbol until its measured value is recorded.
 
