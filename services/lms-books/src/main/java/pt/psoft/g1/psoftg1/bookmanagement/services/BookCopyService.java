@@ -8,4 +8,8 @@ public interface BookCopyService {
     BookCopy create(String isbn);
 
     List<BookCopy> findByIsbn(String isbn);
+
+    void lend(String copyId);
+
+    void giveBack(String copyId);
 }
