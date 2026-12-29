@@ -2,22 +2,22 @@ Get:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease [256 kB]
 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
-Get:5 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
-Get:6 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
-Get:7 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
-Get:8 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+Get:5 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
+Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+Get:7 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
+Get:8 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
 Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [117 kB]
-Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3897 kB]
-Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [2052 kB]
-Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [2327 kB]
-Get:13 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [78.1 kB]
-Get:14 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [40.8 kB]
+Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [2052 kB]
+Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [2327 kB]
+Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3897 kB]
+Get:13 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [40.8 kB]
+Get:14 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [78.1 kB]
 Get:15 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Packages [669 B]
-Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1711 kB]
-Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1760 kB]
-Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [122 kB]
-Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3649 kB]
-Fetched 37.6 MB in 25s (1516 kB/s)
+Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [122 kB]
+Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3649 kB]
+Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1760 kB]
+Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1711 kB]
+Fetched 37.6 MB in 48s (776 kB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -51,7 +51,7 @@ Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 curl arm64 
 Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libldap-common all 2.6.10+dfsg-0ubuntu0.24.04.1 [32.9 kB]
 Get:13 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libsasl2-modules arm64 2.1.28+dfsg1-5ubuntu3.2 [69.7 kB]
 debconf: delaying package configuration, since apt-utils is not installed
-Fetched 1787 kB in 43s (41.6 kB/s)
+Fetched 1787 kB in 10s (179 kB/s)
 Selecting previously unselected package libnghttp2-14:arm64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5364 files and directories currently installed.)
 Preparing to unpack .../00-libnghttp2-14_1.59.0-1ubuntu0.5_arm64.deb ...
@@ -107,12 +107,12 @@ Setting up libcurl4t64:arm64 (8.5.0-2ubuntu10.18) ...
 Setting up curl (8.5.0-2ubuntu10.18) ...
 Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
 Get:1 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
-Get:2 https://download.docker.com/linux/ubuntu noble/stable arm64 Packages [90.3 kB]
-Hit:3 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+Hit:2 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+Get:3 https://download.docker.com/linux/ubuntu noble/stable arm64 Packages [90.3 kB]
 Hit:4 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease
 Hit:5 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease
 Hit:6 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease
-Fetched 139 kB in 8s (17.0 kB/s)
+Fetched 139 kB in 1s (116 kB/s)
 Reading package lists...
 Reading package lists...
 Building dependency tree...
@@ -166,20 +166,20 @@ The following packages will be upgraded:
 Need to get 127 MB of archives.
 After this operation, 559 MB of additional disk space will be used.
 Get:1 https://download.docker.com/linux/ubuntu noble/stable arm64 containerd.io arm64 2.4.3-1~ubuntu.24.04~noble [19.6 MB]
-Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 perl-base arm64 5.38.2-3.2ubuntu0.9 [1782 kB]
-Get:3 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce-cli arm64 5:29.10.2-1~ubuntu.24.04~noble [7417 kB]
-Get:4 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce arm64 5:29.10.2-1~ubuntu.24.04~noble [21.4 MB]
-Get:5 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-minimal arm64 3.12.3-1ubuntu0.19 [842 kB]
-Get:6 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libexpat1 arm64 2.6.1-2ubuntu0.10 [94.6 kB]
-Get:7 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3.12-minimal arm64 3.12.3-1ubuntu0.19 [2234 kB]
-Get:8 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-buildx-plugin arm64 0.39.1-1~ubuntu.24.04~noble [15.4 MB]
-Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3-minimal arm64 3.12.3-0ubuntu2.1 [27.4 kB]
-Get:10 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 media-types all 10.1.0 [27.5 kB]
-Get:11 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 netbase all 6.4 [13.1 kB]
-Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 tzdata all 2026f-0ubuntu0.24.04.1 [283 kB]
-Get:13 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 readline-common all 8.2-4build1 [56.5 kB]
-Get:14 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce-rootless-extras arm64 5:29.10.2-1~ubuntu.24.04~noble [9698 kB]
-Get:15 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-compose-plugin arm64 5.8.1-1~ubuntu.24.04~noble [7251 kB]
+Get:2 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce-cli arm64 5:29.10.2-1~ubuntu.24.04~noble [7417 kB]
+Get:3 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce arm64 5:29.10.2-1~ubuntu.24.04~noble [21.4 MB]
+Get:4 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 perl-base arm64 5.38.2-3.2ubuntu0.9 [1782 kB]
+Get:5 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-buildx-plugin arm64 0.39.1-1~ubuntu.24.04~noble [15.4 MB]
+Get:6 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-ce-rootless-extras arm64 5:29.10.2-1~ubuntu.24.04~noble [9698 kB]
+Get:7 https://download.docker.com/linux/ubuntu noble/stable arm64 docker-compose-plugin arm64 5.8.1-1~ubuntu.24.04~noble [7251 kB]
+Get:8 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-minimal arm64 3.12.3-1ubuntu0.19 [842 kB]
+Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libexpat1 arm64 2.6.1-2ubuntu0.10 [94.6 kB]
+Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3.12-minimal arm64 3.12.3-1ubuntu0.19 [2234 kB]
+Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 python3-minimal arm64 3.12.3-0ubuntu2.1 [27.4 kB]
+Get:12 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 media-types all 10.1.0 [27.5 kB]
+Get:13 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 netbase all 6.4 [13.1 kB]
+Get:14 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 tzdata all 2026f-0ubuntu0.24.04.1 [283 kB]
+Get:15 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 readline-common all 8.2-4build1 [56.5 kB]
 Get:16 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libreadline8t64 arm64 8.2-4build1 [153 kB]
 Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 libsqlite3-0 arm64 3.45.1-1ubuntu2.15 [707 kB]
 Get:18 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libpython3.12-stdlib arm64 3.12.3-1ubuntu0.19 [2040 kB]
@@ -244,7 +244,7 @@ Get:76 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 git-man all
 Get:77 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 git arm64 1:2.43.0-1ubuntu7.5 [3786 kB]
 Get:78 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 patch arm64 2.7.6-7ubuntu0.24.04.2 [102 kB]
 debconf: delaying package configuration, since apt-utils is not installed
-Fetched 127 MB in 3min 12s (661 kB/s)
+Fetched 127 MB in 2min 31s (844 kB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5476 files and directories currently installed.)
 Preparing to unpack .../perl-base_5.38.2-3.2ubuntu0.9_arm64.deb ...
 Unpacking perl-base (5.38.2-3.2ubuntu0.9) over (5.38.2-3.2ubuntu0.7) ...
@@ -551,8 +551,8 @@ Geographic area:
 Use of uninitialized value $_[1] in join or string at /usr/share/perl5/Debconf/DbDriver/Stack.pm line 112.
 
 Current default time zone: '/UTC'
-Local time is now:      Tue Dec 29 15:54:29 UTC 2026.
-Universal Time is now:  Tue Dec 29 15:54:29 UTC 2026.
+Local time is now:      Tue Dec 29 16:06:17 UTC 2026.
+Universal Time is now:  Tue Dec 29 16:06:17 UTC 2026.
 Run 'dpkg-reconfigure tzdata' if you wish to change it.
 
 Use of uninitialized value $val in substitution (s///) at /usr/share/perl5/Debconf/Format/822.pm line 84, <GEN6> line 4.
@@ -664,11 +664,11 @@ Docker installed
  * Starting Docker: docker
    ...done.
 Docker 29.10.2 is running
-Swarm initialized: current node (ff50dggsibvnxwpzmn7i2xmip) is now a manager.
+Swarm initialized: current node (o7y0kke81vsbncylut3z0asz3) is now a manager.
 
 To add a worker to this swarm, run the following command:
 
-    docker swarm join --token SWMTKN-1-5lmpdvvsd3ycc4r1qkn992jho9tce6be9cjwct3ue9jjeqrkc8-29pntw0132pdzc3zq13nusceu 172.17.0.1:2377
+    docker swarm join --token SWMTKN-1-23z97j9xxkr0og3bvmsg25n2m9hue19qukwg452ao53g68h0tn-c3ntjvh1tituzm37vbp60xiv5 172.17.0.1:2377
 
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
 User deploy created with a locked password

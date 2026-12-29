@@ -1,0 +1,18 @@
+ Container lms-p2-remote  Stopping
+ Container lms-p2-remote  Stopped
+Going to remove lms-p2-remote
+ Container lms-p2-remote  Removing
+ Container lms-p2-remote  Removed
+jenkins_remote_docker
+ Volume "jenkins_remote_docker"  Creating
+ Volume "jenkins_remote_docker"  Created
+ Container lms-p2-remote  Creating
+ Container lms-p2-remote  Created
+ Container lms-p2-remote  Starting
+ Container lms-p2-remote  Started
+$ DOCKER_HOST=ssh://lms-remote docker info (before bootstrap)
+
+error during connect: Get "http://docker.example.com/v1.47/version": command [ssh -o ConnectTimeout=30 -T -- lms-remote docker system dial-stdio] has exited with exit status 255, make sure the URL is valid, and Docker 18.09 or later is installed on the remote host: stderr=Permission denied, please try again.
+Permission denied, please try again.
+deploy@127.0.0.1: Permission denied (publickey,password).
+

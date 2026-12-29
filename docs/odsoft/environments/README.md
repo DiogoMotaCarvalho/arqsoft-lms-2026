@@ -1,8 +1,8 @@
 # Environments as code (rubric 2.1)
 
-Issue: #65 (part A of #52). Part B (remote host, hosting comparison) is #66. Decision record: `docs/adr/0001-single-swarm-host-for-all-environments.md`.
+Issue: #65 (part A of #52). Part B is #66: the stacks run on a **stand-in host** reached over SSH, see [`remote-host.md`](remote-host.md). Decision records: `docs/adr/0001-single-swarm-host-for-all-environments.md`, `docs/adr/0002-stand-in-host-instead-of-a-remote-host.md`.
 
-Each **environment** (dev, staging, prod) is one Docker Swarm stack. All three stacks come from the same stack file. Only a small parameter file differs per environment. Part A runs on a local single-node Swarm (Docker Desktop). Part B runs the same files on the **remote host**.
+Each **environment** (dev, staging, prod) is one Docker Swarm stack. All three stacks come from the same stack file. Only a small parameter file differs per environment. Part A runs on a local single-node Swarm (Docker Desktop). Part B runs the same files on the stand-in host.
 
 ```mermaid
 flowchart LR
@@ -77,6 +77,8 @@ Why this design:
 
 ```mermaid
 flowchart TD
+  H{Docker host answers<br/>on DOCKER_HOST?} -- no --> F0[Fail: Cannot reach the Docker host …]
+  H -- yes --> A
   A[Read env/&lt;env&gt;.env] --> R{Commit tag in GHCR<br/>for both services?}
   R -- no --> F1[Fail: Commit tag … not found<br/>stack unchanged]
   R -- yes --> S{All secrets of the<br/>stack file exist?}
@@ -91,7 +93,7 @@ flowchart TD
 
 - The digest is the SHA-256 of the raw manifest from GHCR, the same method as `infra/ci/image-publish.sh`. The lookup uses the same `retry` (`infra/ci/retry.sh`): 3 attempts, 10 s apart. A "not found" answer is final and is not retried.
 - The script needs a `docker login ghcr.io` with the read-only `ghcr-pull` token. `--with-registry-auth` passes it to the Swarm nodes.
-- `DOCKER_HOST` selects the Swarm (part B: `ssh://…`). `DEPLOY_HOST` selects the host for the endpoint check (default `localhost`). `DEPLOY_TIMEOUT_SECONDS` changes the wait (default 300).
+- `DOCKER_HOST` selects the Swarm (part B: `ssh://…`, see `remote-host.md`). `DEPLOY_HOST` selects the host for the endpoint check (default `localhost`, also in `deploy-test.sh`). `DEPLOY_TIMEOUT_SECONDS` changes the wait (default 300).
 
 Run by hand:
 
