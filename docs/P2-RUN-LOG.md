@@ -41,7 +41,7 @@
 | 41 | main (local) | code merged (`92ccca7`); demo needs lms-arq | `docs/arqsoft/saga-41-genre-consolidation.md` |
 | 42 | arqsoft-42 (child) | in progress | |
 | 43 | arqsoft-43 (child) | in progress | |
-| 44 | main (local) + child/44 | contracts merged (`9271ebb`); adding #41 pacts; #42/#43 add their own | `docs/arqsoft/contracts.md` |
+| 44 | main (local) + child/44 | contracts incl. #41 merged locally; 12 pacts verified, can-i-deploy yes at `1f1d15d`; #42/#43 add their own | `docs/arqsoft/contracts.md` |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | odsoft-delivery | code merged into lane (prod.env conflict with #57 resolved); push and prod rollback evidence wait until the #61 campaigns end | |
@@ -89,6 +89,8 @@
 
 ## Problems and workarounds
 
+- #41 code was not Spotless-formatted; the lms-books CI format check would fail. Orchestrator formatted it (`7619a7f`).
+- lms-readers `GenreInterestIntegrationTest` (#41) fails intermittently with RabbitMQ connection errors in full `verify` runs; passes alone. Open for follow-up.
 - Disk full during #61 stopped Docker Desktop. Workaround: build cache pruned, k6 raw output must be compressed while it is written, stale `docker.pid` removed in `infra/remote/entrypoint.sh` so the stand-in host survives an engine restart. Unrelated `supabase_*` containers stopped (not removed) to free resources; restart them with `docker start` if needed.
 - #39 found that the existing `UserService.create` in lms-authnusers encodes passwords twice (accounts from `POST /api/admin/users` cannot log in). Out of scope; listed for human review.
 - #61 campaigns did not start: #38 runs `lms-arq` (15 services) on the same Docker engine, which violates the no-concurrent-stacks rule and would bias Y. #38 told to remove `lms-arq` after its smoke test.
