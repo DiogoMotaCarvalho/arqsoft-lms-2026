@@ -1,13 +1,13 @@
 diff --git a/infra/ci/smoke.sh b/infra/ci/smoke.sh
-index 14d01ea..d04f220 100644
+index 14d01ea..340cd85 100644
 --- a/infra/ci/smoke.sh
 +++ b/infra/ci/smoke.sh
-@@ -9,7 +9,7 @@ STACK_DIR="$(cd "$(dirname "$0")/../stack" && pwd)"
- ENV_FILE="$STACK_DIR/env/$ENV_NAME.env"
+@@ -10,7 +10,7 @@ ENV_FILE="$STACK_DIR/env/$ENV_NAME.env"
  SMOKE_HOST="${DEPLOY_HOST:-localhost}"
  SMOKE_USER="${SMOKE_USER:-maria@gmail.com}"
--SMOKE_PASSWORD="${SMOKE_PASSWORD:-Mariaroberta!123}"
-+SMOKE_PASSWORD="${SMOKE_PASSWORD:-Mariaroberta!124}"
- SMOKE_ISBN="${SMOKE_ISBN:-9789720706386}"
+ SMOKE_PASSWORD="${SMOKE_PASSWORD:-Mariaroberta!123}"
+-SMOKE_ISBN="${SMOKE_ISBN:-9789720706386}"
++SMOKE_ISBN="${SMOKE_ISBN:-9789720706387}"
  
  WORK_DIR="$(mktemp -d)"
+ trap 'rm -rf "$WORK_DIR"' EXIT

@@ -1,0 +1,1723 @@
+Started by user admin
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-c6509a7889f938fb9d720fb3aeec2987/.git # timeout=10
+Setting origin to https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/ci-and-tests
+Seen branch in repository origin/demo/ci-fail-contract
+Seen branch in repository origin/demo/ci-fail-image-scan
+Seen branch in repository origin/demo/ci-fail-mutation
+Seen branch in repository origin/demo/ci-fail-registry-auth
+Seen branch in repository origin/demo/ci-fail-static
+Seen branch in repository origin/demo/ci-fail-unit
+Seen branch in repository origin/main
+Seen branch in repository origin/system-as-is
+Seen 9 remote branches
+Obtained services/lms-authnusers/Jenkinsfile from be0e086aa051177e2bd391e31f202cbb3c076cac
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/lms-authnusers-ci_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/lms-authnusers-ci_main/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching without tags
+Fetching upstream changes from https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision be0e086aa051177e2bd391e31f202cbb3c076cac (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f be0e086aa051177e2bd391e31f202cbb3c076cac # timeout=10
+Commit message: "Revert the smoke-failure demo: the lms-books smoke test requests the seeded ISBN 9789720706386 again"
+ > git rev-list --no-walk be0e086aa051177e2bd391e31f202cbb3c076cac # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse be0e086aa051177e2bd391e31f202cbb3c076cac^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[GitCheckoutListener] Recording commits of 'git https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git'
+[GitCheckoutListener] Found previous build 'lms-authnusers-ci/main #55' that contains recorded Git commits
+[GitCheckoutListener] -> Starting recording of new commits since 'be0e086'
+[GitCheckoutListener] -> Single parent commit found - branch is already descendant of target branch head
+[GitCheckoutListener] -> Using head commit 'be0e086' as starting point
+[GitCheckoutListener] -> No new commits found
+[GitCheckoutListener] -> Git commit decorator successfully obtained 'hudson.plugins.git.browser.GithubWeb@777469b' to render commit links
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 1 hr 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] echo
+Warning, empty changelog. Have you run checkout?
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw clean compile -Drelease.commit=be0e086aa051177e2bd391e31f202cbb3c076cac
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ LMSUsers ---
+[INFO] Deleting /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSUsers ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSUsers ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 47 source files with javac [debug parameters release 21] to target/classes
+[WARNING] /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/EditUserMapper.java:[43,26] Unmapped target property: "enabled".
+[WARNING] /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/src/main/java/pt/psoft/g1/psoftg1/usermanagement/services/EditUserMapper.java:[49,26] Unmapped target property: "enabled".
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.439 s
+[INFO] Finished at: 2026-12-29T19:06:49Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Static analysis)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+[Pipeline] sh
++ ./mvnw spotless:check checkstyle:check pmd:check
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spotless:2.43.0:check (default-cli) @ LMSUsers ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ LMSUsers ---
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] >>> pmd:3.26.0:check (default-cli) > :pmd @ LMSUsers >>>
+[INFO] 
+[INFO] --- pmd:3.26.0:pmd (pmd) @ LMSUsers ---
+[INFO] PMD version: 7.7.0
+[WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< pmd:3.26.0:check (default-cli) < :pmd @ LMSUsers <<<
+[INFO] 
+[INFO] 
+[INFO] --- pmd:3.26.0:check (default-cli) @ LMSUsers ---
+[WARNING] PMD 7.7.0 has found 33 violations. For more details see: /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/pmd.xml
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.874 s
+[INFO] Finished at: 2026-12-29T19:06:57Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] discoverReferenceBuild
+[ReferenceFinder] Configured reference job: 'lms-authnusers-ci/main'
+[ReferenceFinder] Found last completed build '#55' of reference job 'main'
+[ReferenceFinder] -> Build '#55' has a result SUCCESS
+[Pipeline] recordIssues
+[CheckStyle] Searching for all files in '/var/jenkins_home/workspace/lms-authnusers-ci_main' that match the pattern 'services/lms-authnusers/target/checkstyle-result.xml'
+[CheckStyle] Traversing of symbolic links: enabled
+[CheckStyle] -> found 1 file
+[CheckStyle] Successfully parsed file /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/checkstyle-result.xml
+[CheckStyle] -> found 132 issues (skipped 0 duplicates)
+[CheckStyle] Successfully processed file 'services/lms-authnusers/target/checkstyle-result.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse be0e086aa051177e2bd391e31f202cbb3c076cac^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse be0e086aa051177e2bd391e31f202cbb3c076cac^{commit} # timeout=10
+[CheckStyle] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[CheckStyle] Creating SCM blamer to obtain author and commit information for affected files
+[CheckStyle] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[CheckStyle] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[CheckStyle] -> resolved paths in source directory (36 found, 0 not found)
+[CheckStyle] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[CheckStyle] -> resolved module names for 132 issues
+[CheckStyle] Resolving package names (or namespaces) by parsing the affected files
+[CheckStyle] -> resolved package names of 36 affected files
+[CheckStyle] No filter has been set, publishing all 132 issues
+[CheckStyle] Creating fingerprints for all affected code blocks to track issues over different builds
+[CheckStyle] -> created fingerprints for 132 issues (skipped 0 issues)
+[CheckStyle] Invoking Git blamer to create author and commit information for 36 affected files
+[CheckStyle] -> GIT_COMMIT env = 'be0e086aa051177e2bd391e31f202cbb3c076cac'
+[CheckStyle] -> Git commit ID = 'be0e086aa051177e2bd391e31f202cbb3c076cac'
+[CheckStyle] -> Git working tree = '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[CheckStyle] -> blamed authors of issues in 36 files
+[CheckStyle] Blaming of authors took 1 seconds
+[CheckStyle] Storing 36 source code files for 'warnings:checkstyle' (0 already stored)
+[CheckStyle] -> 36 files transferred, 0 already stored, 0 not found, 0 not permitted, 0 skipped
+[CheckStyle] Skipping cleaning of source code files in old builds
+[CheckStyle] Repository miner is not configured, skipping repository mining
+[PMD] Searching for all files in '/var/jenkins_home/workspace/lms-authnusers-ci_main' that match the pattern 'services/lms-authnusers/target/pmd.xml'
+[PMD] Traversing of symbolic links: enabled
+[PMD] -> found 1 file
+[PMD] Successfully parsed file /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/pmd.xml
+[PMD] -> found 33 issues (skipped 0 duplicates)
+[PMD] Successfully processed file 'services/lms-authnusers/target/pmd.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse be0e086aa051177e2bd391e31f202cbb3c076cac^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse be0e086aa051177e2bd391e31f202cbb3c076cac^{commit} # timeout=10
+[PMD] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[PMD] Creating SCM blamer to obtain author and commit information for affected files
+[PMD] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[PMD] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[PMD] -> resolved paths in source directory (13 found, 0 not found)
+[PMD] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[PMD] -> resolved module names for 33 issues
+[PMD] Resolving package names (or namespaces) by parsing the affected files
+[PMD] -> all affected files already have a valid package name
+[PMD] No filter has been set, publishing all 33 issues
+[PMD] Creating fingerprints for all affected code blocks to track issues over different builds
+[PMD] -> created fingerprints for 33 issues (skipped 0 issues)
+[PMD] Invoking Git blamer to create author and commit information for 13 affected files
+[PMD] -> GIT_COMMIT env = 'be0e086aa051177e2bd391e31f202cbb3c076cac'
+[PMD] -> Git commit ID = 'be0e086aa051177e2bd391e31f202cbb3c076cac'
+[PMD] -> Git working tree = '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[PMD] -> blamed authors of issues in 13 files
+[PMD] Blaming of authors took 1 seconds
+[PMD] Storing 13 source code files for 'warnings:pmd' (0 already stored)
+[PMD] -> 3 files transferred, 10 already stored, 0 not found, 0 not permitted, 0 skipped
+[PMD] Skipping cleaning of source code files in old builds
+[PMD] Repository miner is not configured, skipping repository mining
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse be0e086aa051177e2bd391e31f202cbb3c076cac^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Static analysis] Obtaining reference build from reference recorder
+[Static analysis] -> Found 'lms-authnusers CI » main #55'
+[Static analysis] Reference build 'lms-authnusers CI » main #55' does not contain a result action, analyzing previous builds
+[Static analysis] Quality gate successful for reference build 'lms-authnusers CI » main #50', using this build as reference
+[Static analysis] Using reference build 'lms-authnusers-ci/main #50' to compute new, fixed, and outstanding issues
+[Static analysis] Issues delta (vs. reference build): outstanding: 165, new: 0, fixed: 0
+[Static analysis] Detect all issues that are part of modified code
+[Static analysis] -> Using commit 'be0e086' as latest commit for build 'lms-authnusers CI » main #56'
+[Static analysis] -> Using commit 'feb26c2' as latest commit for build 'lms-authnusers CI » main #50'
+[Static analysis] -> Invoking Git delta calculator for determining the changes between commits 'be0e086' and 'feb26c2' in repository '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[Static analysis] -> Start scanning for differences between commits...
+[Static analysis] -> 0 files contain changes
+[Static analysis] -> Creating the Git diff file
+[Static analysis] -> Git code delta successfully calculated
+[Static analysis] Issues in modified code: 0 (new: 0, outstanding: 0)
+[Static analysis] Evaluating quality gates
+[Static analysis] -> All quality gates have been passed
+[Static analysis] -> Details for each quality gate:
+[Static analysis]    - [New (any severity)]: ≪Success≫ - (Actual value: 0, Quality gate: 1.00)
+[Static analysis]    - [Total (any severity)]: ≪Success≫ - (Actual value: 165, Quality gate: 200.00)
+[Static analysis] Health report is disabled - skipping
+[Static analysis] Created analysis result for 165 issues (found 0 new issues, fixed 0 issues)
+[Static analysis] Attaching ResultAction with ID 'static-analysis' to build 'lms-authnusers-ci/main #56'.
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Punit test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSUsers ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSUsers ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSUsers ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSUsers ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.shared.model.NameTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in pt.psoft.g1.psoftg1.shared.model.NameTest
+[INFO] Running pt.psoft.g1.psoftg1.shared.model.PhotoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in pt.psoft.g1.psoftg1.shared.model.PhotoTest
+[INFO] Running pt.psoft.g1.psoftg1.usermanagement.model.PasswordTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in pt.psoft.g1.psoftg1.usermanagement.model.PasswordTest
+[INFO] Running pt.psoft.g1.psoftg1.usermanagement.model.UserTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.721 s -- in pt.psoft.g1.psoftg1.usermanagement.model.UserTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 38, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.661 s
+[INFO] Finished at: 2026-12-29T19:07:04Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Mutation tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw pitest:mutationCoverage
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- pitest:1.31.1:mutationCoverage (default-cli) @ LMSUsers ---
+[INFO] Root dir is : /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[INFO] Found plugin : Default csv report plugin
+[INFO] Found plugin : Default xml report plugin
+[INFO] Found plugin : Log progress during mutation analysis
+[INFO] Found plugin : Default html report plugin
+[INFO] Found plugin : Static initializer code detector plugin
+[INFO] Found plugin : Excluded annotations plugin
+[INFO] Found plugin : Try with resources filter
+[INFO] Found plugin : Inlined finally block filter plugin
+[INFO] Found plugin : Implicit null check filter
+[INFO] Found plugin : Method reference null check filter
+[INFO] Found plugin : For each loop filter
+[INFO] Found plugin : Enum junk filter
+[INFO] Found plugin : Record junk mutation filter
+[INFO] Found plugin : String switch filter
+[INFO] Found plugin : Assertions filter
+[INFO] Found plugin : Enum switch filter
+[INFO] Found plugin : Logging calls filter
+[INFO] Found plugin : Infinite for loop filter
+[INFO] Found plugin : Long running iterator loop filter
+[INFO] Found plugin : For loop counter filter
+[INFO] Found plugin : Kotlin junk mutations filter
+[INFO] Found plugin : Groovy junk mutations filter
+[INFO] Found plugin : Max mutations per class limit
+[INFO] Found plugin : Equals shortcut equivalent mutant filter
+[INFO] Found plugin : Trivial return vals equivalence filter
+[INFO] Found plugin : Filters mutants with line number <= 1
+[INFO] Found plugin : Division by one equivalent mutant filter
+[INFO] Found plugin : Lombok junk mutations filter
+[INFO] Found plugin : Filter mutations to defensive wrappers such as unmodifiableCollection on return or field write
+[INFO] Found plugin : JSpecify nullness filter
+[INFO] Found plugin : Final field null assignment equivalent mutant filter
+[INFO] Found plugin : Mutant export plugin
+[INFO] Found plugin : Auto add java.awt.headless=true to keep keyboard focus on Mac OS
+[INFO] Found plugin : Auto set number of threads based on machine
+[INFO] Found plugin : Automatically add -ea to launch args to enable assertions
+[INFO] Found plugin : Default build verifier
+[INFO] Found plugin : Detect missing JUnit5 plugin
+[INFO] Found plugin : Detect missing TestNG plugin
+[INFO] Found plugin : Detect missing kotlin plugin
+[INFO] Found plugin : Detect missing spring plugin
+[INFO] Found plugin : Default coverage exporter
+[INFO] Found plugin : Basic test statistics
+[INFO] Found shared classpath plugin : Default mutation engine
+[INFO] Found shared classpath plugin : JUnit 5 test framework support
+[INFO] Found shared classpath plugin : JUnit plugin
+[INFO] Found shared classpath plugin : Support for mocking frameworks using javassist
+[INFO] Found shared classpath plugin : Disable JaCoCo
+[INFO] Found shared classpath plugin : Normalise record attributes
+[INFO] Found shared classpath plugin : Reset environment for javassist
+[INFO] Available mutators : EXPERIMENTAL_ARGUMENT_PROPAGATION,FALSE_RETURNS,TRUE_RETURNS,CONDITIONALS_BOUNDARY,CONSTRUCTOR_CALLS,EMPTY_RETURNS,INCREMENTS,INLINE_CONSTS,INVERT_NEGS,MATH,NEGATE_CONDITIONALS,NON_VOID_METHOD_CALLS,NULL_RETURNS,PRIMITIVE_RETURNS,REMOVE_CONDITIONALS_EQUAL_IF,REMOVE_CONDITIONALS_EQUAL_ELSE,REMOVE_CONDITIONALS_ORDER_IF,REMOVE_CONDITIONALS_ORDER_ELSE,VOID_METHOD_CALLS,EXPERIMENTAL_BIG_DECIMAL,EXPERIMENTAL_BIG_INTEGER,EXPERIMENTAL_MEMBER_VARIABLE,EXPERIMENTAL_NAKED_RECEIVER,REMOVE_INCREMENTS,EXPERIMENTAL_SWITCH
+[INFO] Adding org.pitest:pitest-junit5-plugin to SUT classpath
+[INFO] Adding org.pitest:pitest to SUT classpath
+[INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:6.1.3 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
+[INFO] Mutating from /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/classes
+7:07:06 PM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+7:07:07 PM PIT >> INFO : Created 10 mutation test units in pre scan
+7:07:07 PM PIT >> INFO : Sending 4 test classes to minion
+7:07:07 PM PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-7:07:10 PM PIT >> INFO : Calculated coverage in 3 seconds.
+7:07:10 PM PIT >> INFO : 0 tests took longer than 2000 ms
+7:07:10 PM PIT >> INFO : Slowest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.usermanagement.model.UserTest]/[method:ensureChangedPasswordReplacesOldPassword()]) took 237 ms
+7:07:10 PM PIT >> INFO : Largest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.usermanagement.model.UserTest]/[method:ensureFactoryWithRoleAddsAuthority()]) covered 61 blocks
+7:07:10 PM PIT >> INFO : Created 8 mutation test units
+/-\|/-\|7:07:15 PM PIT >> INFO : Completed in 8 seconds
+================================================================================
+- Mutators
+================================================================================
+> org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+>> Generated 12 Killed 7 (58%)
+> KILLED 7 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 5 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+>> Generated 5 Killed 4 (80%)
+> KILLED 4 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 1 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+>> Generated 4 Killed 2 (50%)
+> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 2 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+>> Generated 4 Killed 4 (100%)
+> KILLED 4 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+>> Generated 2 Killed 1 (50%)
+> KILLED 1 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 1 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator
+>> Generated 9 Killed 6 (67%)
+> KILLED 6 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 3 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+================================================================================
+- Timings
+================================================================================
+> pre-scan for mutations : < 1 second
+> scan classpath : < 1 second
+> coverage and dependency analysis : 3 seconds
+> build mutation tests : < 1 second
+> run mutation analysis : 5 seconds
+--------------------------------------------------------------------------------
+> Total  : 8 seconds
+--------------------------------------------------------------------------------
+> 0 tests took longer than 2000 ms
+> Slowest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.usermanagement.model.UserTest]/[method:ensureChangedPasswordReplacesOldPassword()]) took 237 ms
+> Largest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.usermanagement.model.UserTest]/[method:ensureFactoryWithRoleAddsAuthority()]) covered 61 blocks
+================================================================================
+- Statistics
+================================================================================
+>> Line Coverage (for mutated classes only): 53/94 (56%)
+>> 4 tests examined
+>> Generated 36 mutations Killed 24 (67%)
+>> Mutations with no coverage 12. Test strength 100%
+>> Ran 35 tests (0.97 tests per mutation)
+Enhanced functionality available at https://www.arcmutate.com/
+
+Build messages:- 
+* Project uses Spring, but the Arcmutate Spring plugin is not present. (https://docs.arcmutate.com/docs/spring.html)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.090 s
+[INFO] Finished at: 2026-12-29T19:07:15Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] recordCoverage
+[Coverage] Recording coverage results
+[Coverage] Creating parser for PIT Mutation Testing Reports
+[Coverage] Searching for all files in '/var/jenkins_home/workspace/lms-authnusers-ci_main' that match the pattern 'services/lms-authnusers/target/pit-reports/mutations.xml'
+[Coverage] Traversing of symbolic links: enabled
+[Coverage] -> found 1 file
+[Coverage] Successfully parsed file '/var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/pit-reports/mutations.xml'
+[Coverage] Module Coverage: 100.00% (1/1)
+[Coverage] Package Coverage: 100.00% (2/2)
+[Coverage] File Coverage: 62.50% (5/8)
+[Coverage] Class Coverage: 62.50% (5/8)
+[Coverage] Method Coverage: 65.00% (13/20)
+[Coverage] Line Coverage: 64.29% (18/28)
+[Coverage] Mutation Coverage: 66.67% (24/36)
+[Coverage] Test Strength: 100.00% (24/24)
+[Coverage] Lines of Code: 28
+[Coverage] Successfully processed file 'services/lms-authnusers/target/pit-reports/mutations.xml'
+[Coverage] [-ERROR-] Errors while resolving source files on agent:
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/usermanagement/model/User.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/usermanagement/model/Reader.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/StringUtilsCustom.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/usermanagement/model/Password.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/Photo.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/Name.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/usermanagement/model/Librarian.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/EntityWithPhoto.java' not found
+[Coverage] Resolving source code files...
+[Coverage] Searching for source code files in '/var/jenkins_home/workspace/lms-authnusers-ci_main/src/main/java'
+[Coverage] -> finished resolving of absolute paths (found: 0, not found: 8)
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse be0e086aa051177e2bd391e31f202cbb3c076cac^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Checks API] No suitable checks publisher found.
+[Coverage] Obtaining result action of reference build
+[Coverage] Obtaining reference build from reference recorder
+[Coverage] -> Found 'lms-authnusers CI » main #55'
+[Coverage] -> Using reference build 'lms-authnusers-ci/main #55'
+[Coverage] -> Reference build has no action for ID 'mutation'
+[Coverage] -> Reference build information adjusted to 'lms-authnusers-ci/main #54'
+[Coverage] Calculating the code delta...
+[Coverage] -> Git delta calculator successfully created for SCM 'hudson.plugins.git.GitSCM@7f4c422a' in working tree '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[Coverage] -> Using commit 'be0e086' as latest commit for build 'lms-authnusers CI » main #56'
+[Coverage] -> Using commit '0e612b0' as latest commit for build 'lms-authnusers CI » main #54'
+[Coverage] -> Invoking Git delta calculator for determining the changes between commits 'be0e086' and '0e612b0' in repository '/var/jenkins_home/workspace/lms-authnusers-ci_main'
+[Coverage] -> Start scanning for differences between commits...
+[Coverage] -> 1 files contain changes
+[Coverage] -> Creating the Git diff file
+[Coverage] -> Git code delta successfully calculated
+[Coverage] Preprocessing code changes...
+[Coverage] Successfully mapped SCM paths to coverage report paths
+[Coverage] Successfully verified that the coverage data matches with the code delta
+[Coverage] Obtaining code changes for files...
+[Coverage] Obtaining indirect coverage changes...
+[Coverage] Obtaining coverage delta for files...
+[Coverage] Calculating coverage deltas...
+[Coverage] No quality gates have been set - skipping
+[Coverage] Storing source code files...
+[Coverage] Storing 8 source code files for 'coverage:mutation' (0 already stored)
+[Coverage] -> 0 files transferred, 0 already stored, 8 not found, 0 not permitted, 0 skipped
+[Coverage] Finished coverage processing - adding the action to the build...
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Contract tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Ppact-tests test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSUsers ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSUsers ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSUsers ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSUsers ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.567 s
+[INFO] Finished at: 2026-12-29T19:07:19Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+No test report files were found. Configuration error?
+None of the test reports contained any result
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Publish pacts)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ ls target/pacts/*.json
++ echo No consumer pacts in target/pacts, nothing to publish.
+No consumer pacts in target/pacts, nothing to publish.
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Provider verification)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Ppact-producer-tests verify -Dpact.verifier.publishResults=true -DPACT_BROKER_URL=http://pact-broker:9292 -Dpact.participant.version=be0e086aa051177e2bd391e31f202cbb3c076cac -Dpact.participant.branch=main
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSUsers ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSUsers ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSUsers ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSUsers ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ LMSUsers ---
+[INFO] Building jar: /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/LMSUsers-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ LMSUsers ---
+[INFO] Replacing main artifact /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/LMSUsers-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/LMSUsers-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- failsafe:3.6.1:integration-test (default) @ LMSUsers ---
+[INFO] 
+[INFO] --- failsafe:3.6.1:verify (default) @ LMSUsers ---
+[INFO] No tests to run.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.679 s
+[INFO] Finished at: 2026-12-29T19:07:23Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+No test report files were found. Configuration error?
+None of the test reports contained any result
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (can-i-deploy)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/ci/pact-broker.sh can-i-deploy lms-authnusers be0e086aa051177e2bd391e31f202cbb3c076cac dev target/pact-broker
+No pacticipants named lms-authnusers-* in the broker: lms-authnusers has no contracts, nothing to can-i-deploy.
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw package -DskipTests -Drelease.commit=be0e086aa051177e2bd391e31f202cbb3c076cac
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSUsers ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSUsers ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSUsers ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSUsers ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ LMSUsers ---
+[INFO] Building jar: /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/LMSUsers-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ LMSUsers ---
+[INFO] Replacing main artifact /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/LMSUsers-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers/target/LMSUsers-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.756 s
+[INFO] Finished at: 2026-12-29T19:07:29Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image build)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ date -u +%Y-%m-%dT%H:%M:%SZ
++ docker build --build-arg GIT_COMMIT=be0e086aa051177e2bd391e31f202cbb3c076cac --build-arg BUILD_DATE=2026-12-29T19:07:29Z -t ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.21kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#2 DONE 1.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 56B 0.0s done
+#3 DONE 0.3s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [layers 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#5 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 92.78MB 1.4s done
+#4 DONE 1.4s
+
+#6 [layers 2/4] WORKDIR /layers
+#6 CACHED
+
+#7 [layers 3/4] COPY target/LMSUsers-*.jar app.jar
+#7 DONE 0.4s
+
+#8 [layers 4/4] RUN java -Djarmode=tools -jar app.jar extract --layers --launcher --destination /layers/extracted
+#8 DONE 1.0s
+
+#9 [stage-1 5/7] COPY --from=layers /layers/extracted/spring-boot-loader/ ./
+#9 CACHED
+
+#10 [stage-1 2/7] RUN addgroup -S app && adduser -S -G app app
+#10 CACHED
+
+#11 [stage-1 3/7] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 4/7] COPY --from=layers /layers/extracted/dependencies/ ./
+#12 CACHED
+
+#13 [stage-1 6/7] COPY --from=layers /layers/extracted/snapshot-dependencies/ ./
+#13 CACHED
+
+#14 [stage-1 7/7] COPY --from=layers /layers/extracted/application/ ./
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers 0.1s done
+#15 exporting manifest sha256:1905a6dfeceb471378f9cb600becfaa6fdb22aca0aa12cdec37ba4589b55db6f
+#15 exporting manifest sha256:1905a6dfeceb471378f9cb600becfaa6fdb22aca0aa12cdec37ba4589b55db6f 0.0s done
+#15 exporting config sha256:86109ac1e31098c0811ff005e043ba11b5a9db6d926c176c0539f323708ddcc9 0.0s done
+#15 exporting attestation manifest sha256:bee58f6444646d8f80b1c84cfc83575f08f804ad76b7d9d447dfbfd29c9bc186 0.0s done
+#15 exporting manifest list sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb done
+#15 naming to ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac done
+#15 unpacking to ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac 0.0s done
+#15 DONE 0.2s
++ mkdir -p target/image
++ docker image inspect ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac
++ docker image inspect -f {{index .Config.Labels "org.opencontainers.image.revision"}} ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac
++ test be0e086aa051177e2bd391e31f202cbb3c076cac = be0e086aa051177e2bd391e31f202cbb3c076cac
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
++ docker image inspect -f {{.Id}} ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image scan)
+[Pipeline] lock
+Trying to acquire lock on [Resource: trivy-cache]
+Resource [trivy-cache] did not exist. Created.
+Lock acquired on [Resource: trivy-cache] at 2026-12-29T19:07:35+0000 after 0:00:00, resources: [trivy-cache]
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ trivy image --quiet --scanners vuln,secret --format json --output target/image/trivy.json ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac
++ trivy convert --quiet --format table --output target/image/trivy.txt target/image/trivy.json
++ trivy image --quiet --scanners vuln --severity CRITICAL --ignore-unfixed --ignorefile .trivyignore --exit-code 1 ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────┬─────────────────┐
+│                                      Target                                      │  Type  │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076c- │ alpine │        0        │
+│ ac (alpine 3.24.4)                                                               │        │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/HdrHistogram-2.2.2.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/HikariCP-7.1.0.jar                                              │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/angus-activation-2.0.3.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/antlr4-runtime-4.13.2.jar                                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/aspectjweaver-1.9.27.jar                                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/byte-buddy-1.18.17.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/checker-qual-3.55.1.jar                                         │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/classmate-1.8.0.jar                                             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/commons-lang3-3.21.0.jar                                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/commons-logging-1.4.0.jar                                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/error_prone_annotations-2.3.4.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/failureaccess-1.0.1.jar                                         │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/guava-30.1-jre.jar                                              │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/h2-2.5.252.jar                                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/hibernate-core-7.4.18.Final.jar                                 │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/hibernate-models-1.1.2.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/hibernate-validator-9.1.6.Final.jar                             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/istack-commons-runtime-4.1.2.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/j2objc-annotations-1.3.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jackson-annotations-2.21.jar                                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jackson-core-3.1.9.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jackson-databind-3.1.9.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jackson-dataformat-yaml-3.1.9.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.activation-api-2.1.4.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.annotation-api-3.0.0.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.inject-api-2.0.1.jar                                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.persistence-api-3.2.0.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.transaction-api-2.0.1.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.validation-api-3.1.1.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.xml.bind-api-4.0.5.jar                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jaxb-core-4.0.9.jar                                             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jaxb-runtime-4.0.9.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jboss-logging-3.6.3.Final.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jspecify-1.0.1.jar                                              │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jsr305-3.0.2.jar                                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jul-to-slf4j-2.0.20.jar                                         │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/log4j-api-2.26.1.jar                                            │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/log4j-to-slf4j-2.26.1.jar                                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/logback-classic-1.6.8.jar                                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/logback-core-1.6.8.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/mapstruct-1.5.5.Final.jar                                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-commons-1.18.1.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-core-1.18.1.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-jakarta9-1.18.1.jar                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-observation-1.18.1.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-buffer-4.2.22.Final.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-base-4.2.22.Final.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-classes-quic-4.2.22.Final.jar                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-compression-4.2.22.Final.jar                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-dns-4.2.22.Final.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-http-4.2.22.Final.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-http2-4.2.22.Final.jar                              │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-http3-4.2.22.Final.jar                              │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-linux-aarch_64.jar         │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-linux-x86_64.jar           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-osx-aarch_64.jar           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-osx-x86_64.jar             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-windows-x86_64.jar         │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-socks-4.2.22.Final.jar                              │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-common-4.2.22.Final.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-handler-4.2.22.Final.jar                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-handler-proxy-4.2.22.Final.jar                            │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-resolver-4.2.22.Final.jar                                 │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-resolver-dns-4.2.22.Final.jar                             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-resolver-dns-classes-macos-4.2.22.Final.jar               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-resolver-dns-native-macos-4.2.22.Final-osx-x86_64.jar     │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-transport-4.2.22.Final.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-transport-classes-epoll-4.2.22.Final.jar                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-transport-native-epoll-4.2.22.Final-linux-x86_64.jar      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-transport-native-unix-common-4.2.22.Final.jar             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/nimbus-jose-jwt-10.9.1.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/owasp-java-html-sanitizer-20220608.1.jar                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/postgresql-42.7.15.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/reactive-streams-1.0.4.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/reactor-core-3.9.1.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/reactor-netty-core-1.4.1.jar                                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/reactor-netty-http-1.4.1.jar                                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/slf4j-api-2.0.20.jar                                            │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/snakeyaml-2.7.jar                                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/snakeyaml-engine-3.0.1.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-aop-7.1.1.jar                                            │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-aspects-7.1.1.jar                                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-beans-7.1.1.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-4.2.1.jar                                           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-actuator-4.2.1.jar                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-actuator-autoconfigure-4.2.1.jar                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-autoconfigure-4.2.1.jar                             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-data-commons-4.2.1.jar                              │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-data-jpa-4.2.1.jar                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-health-4.2.1.jar                                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-hibernate-4.2.1.jar                                 │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-http-codec-4.2.1.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-http-converter-4.2.1.jar                            │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-jackson-4.2.1.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-jarmode-tools-4.2.1.jar                             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-jdbc-4.2.1.jar                                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-jpa-4.2.1.jar                                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-micrometer-metrics-4.2.1.jar                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-micrometer-observation-4.2.1.jar                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-netty-4.2.1.jar                                     │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-persistence-4.2.1.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-reactor-4.2.1.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-reactor-netty-4.2.1.jar                             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-security-4.2.1.jar                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-security-oauth2-resource-server-4.2.1.jar           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-servlet-4.2.1.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-sql-4.2.1.jar                                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-tomcat-4.2.1.jar                                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-transaction-4.2.1.jar                               │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-validation-4.2.1.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-web-server-4.2.1.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-webflux-4.2.1.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-webmvc-4.2.1.jar                                    │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-context-7.1.1.jar                                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-core-7.1.1.jar                                           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-data-commons-4.2.1.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-data-jpa-4.2.1.jar                                       │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-expression-7.1.1.jar                                     │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-jdbc-7.1.1.jar                                           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-orm-7.1.1.jar                                            │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-config-7.2.1.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-core-7.2.1.jar                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-crypto-7.2.1.jar                                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-oauth2-core-7.2.1.jar                           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-oauth2-jose-7.2.1.jar                           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-oauth2-resource-server-7.2.1.jar                │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-web-7.2.1.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-tx-7.1.1.jar                                             │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-web-7.1.1.jar                                            │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-webflux-7.1.1.jar                                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-webmvc-7.1.1.jar                                         │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-common-3.3.1.jar                      │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-webmvc-api-3.3.1.jar                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-webmvc-ui-3.3.1.jar                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/swagger-annotations-3.0.0.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/swagger-core-3.0.0.jar                                          │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/swagger-models-3.0.0.jar                                        │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/swagger-ui-5.36.0.jar                                           │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/tomcat-embed-core-11.0.30.jar                                   │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/tomcat-embed-el-11.0.30.jar                                     │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/tomcat-embed-websocket-11.0.30.jar                              │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/txw2-4.0.9.jar                                                  │  jar   │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/webjars-locator-lite-1.1.5.jar                                  │  jar   │        0        │
+└──────────────────────────────────────────────────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+Lock released on resource [Resource: trivy-cache] at 2026-12-29T19:07:41+0000, resources: [trivy-cache]
+[Pipeline] // lock
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image run check)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/ci/image-run-check.sh ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac image-check.env target/image
+Container health: healthy
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image publish)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ export DOCKER_CONFIG=/var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-push
++ trap docker logout ghcr.io; rm -rf "$DOCKER_CONFIG" EXIT
++ printf %s ****
++ docker login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-push/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
++ /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/ci/image-publish.sh ghcr.io/diogomotacarvalho/lms-authnusers be0e086aa051177e2bd391e31f202cbb3c076cac main target/image/published.txt
+ERROR: failed to do request: Head "https://ghcr.io/v2/diogomotacarvalho/lms-authnusers/manifests/be0e086aa051177e2bd391e31f202cbb3c076cac": net/http: TLS handshake timeout
+Attempt 1 of 3 failed: lookup ghcr.io/diogomotacarvalho/lms-authnusers:be0e086aa051177e2bd391e31f202cbb3c076cac. Retrying in 10 s.
+Commit tag be0e086aa051177e2bd391e31f202cbb3c076cac is new: pushing local image sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
+The push refers to repository [ghcr.io/diogomotacarvalho/lms-authnusers]
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+55300390558f: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+4ed690956a70: Waiting
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+4f4fb700ef54: Waiting
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+a407a5d9a27d: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+9c2bb13a6791: Waiting
+98016c459e6d: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Layer already exists
+4f4fb700ef54: Layer already exists
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+ec2174687010: Waiting
+98016c459e6d: Layer already exists
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+4ed690956a70: Waiting
+9c2bb13a6791: Waiting
+4ed690956a70: Waiting
+9c2bb13a6791: Waiting
+a407a5d9a27d: Waiting
+953baae83342: Waiting
+83320cf8f755: Layer already exists
+ccb8c60fe8a9: Waiting
+b90627b8f429: Layer already exists
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+9f9d44839bb7: Layer already exists
+ccb8c60fe8a9: Layer already exists
+ec2174687010: Waiting
+a407a5d9a27d: Layer already exists
+953baae83342: Layer already exists
+4ed690956a70: Layer already exists
+9c2bb13a6791: Waiting
+ec2174687010: Waiting
+9c2bb13a6791: Waiting
+9c2bb13a6791: Waiting
+ec2174687010: Waiting
+ec2174687010: Waiting
+9c2bb13a6791: Waiting
+9c2bb13a6791: Waiting
+ec2174687010: Pushed
+9c2bb13a6791: Pushed
+be0e086aa051177e2bd391e31f202cbb3c076cac: digest: sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb size: 856
+The push refers to repository [ghcr.io/diogomotacarvalho/lms-authnusers]
+9c2bb13a6791: Waiting
+953baae83342: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+9c2bb13a6791: Waiting
+953baae83342: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+9c2bb13a6791: Waiting
+953baae83342: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+953baae83342: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+9c2bb13a6791: Waiting
+9f9d44839bb7: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+ec2174687010: Waiting
+953baae83342: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+9c2bb13a6791: Waiting
+9f9d44839bb7: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+ec2174687010: Waiting
+9c2bb13a6791: Waiting
+953baae83342: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+9c2bb13a6791: Waiting
+953baae83342: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+9c2bb13a6791: Waiting
+953baae83342: Waiting
+98016c459e6d: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+ec2174687010: Waiting
+9f9d44839bb7: Waiting
+55300390558f: Waiting
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+9c2bb13a6791: Waiting
+953baae83342: Waiting
+4f4fb700ef54: Waiting
+b90627b8f429: Layer already exists
+83320cf8f755: Waiting
+ec2174687010: Already exists
+9f9d44839bb7: Waiting
+98016c459e6d: Layer already exists
+a407a5d9a27d: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+9c2bb13a6791: Waiting
+953baae83342: Waiting
+55300390558f: Waiting
+9f9d44839bb7: Layer already exists
+4f4fb700ef54: Waiting
+83320cf8f755: Layer already exists
+9c2bb13a6791: Layer already exists
+953baae83342: Layer already exists
+55300390558f: Layer already exists
+a407a5d9a27d: Layer already exists
+4ed690956a70: Layer already exists
+ccb8c60fe8a9: Waiting
+4f4fb700ef54: Layer already exists
+ccb8c60fe8a9: Layer already exists
+main: digest: sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb size: 856
+Published: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
++ docker logout ghcr.io
+Removing login credentials for ghcr.io
++ rm -rf /var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-push
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] script
+[Pipeline] {
+[Pipeline] readFile
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image verify)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ export DOCKER_CONFIG=/var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-pull
++ trap docker logout ghcr.io; rm -rf "$DOCKER_CONFIG" EXIT
++ printf %s ****
++ docker login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-pull/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
++ /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/ci/image-verify.sh target/image/published.txt image-check.env target/image/verify
+ghcr.io/diogomotacarvalho/lms-authnusers@sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb: Pulling from diogomotacarvalho/lms-authnusers
+9c2bb13a6791: Pulling fs layer
+9c2bb13a6791: Already exists
+Digest: sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
+Status: Downloaded newer image for ghcr.io/diogomotacarvalho/lms-authnusers@sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
+ghcr.io/diogomotacarvalho/lms-authnusers@sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
+Pushed: sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
+Pulled: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
+Container health: healthy
++ docker logout ghcr.io
+Removing login credentials for ghcr.io
++ rm -rf /var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-pull
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Record deployment)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/ci/pact-broker.sh record-deployment lms-authnusers be0e086aa051177e2bd391e31f202cbb3c076cac dev target/pact-broker
+No pacticipants named lms-authnusers-* in the broker: lms-authnusers has no contracts, nothing to record-deployment.
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deliver to dev and staging)
+[Pipeline] lock
+Trying to acquire lock on [Resource: stand-in-host]
+The resource [stand-in-host] is locked by build lms-books CI » main #56 #56 since 2026-12-29T19:08:41+0000.
+[Resource: stand-in-host] is not free, waiting for execution ...
+[Required resources: [stand-in-host]] added into queue at position 0 since 2026-12-29T19:08:53+0000
+Lock acquired on [Resource: stand-in-host] at 2026-12-29T19:09:59+0000 after 0:01:06, resources: [stand-in-host]
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Deploy dev)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $REMOTE_KEY or $REMOTE_KNOWN_HOSTS or $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/remote/ssh-setup.sh lms-remote lms-remote 22 deploy **** ****
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ printf %s ****
++ docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-deploy/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+[Pipeline] sh
++ DEPLOY_SERVICE=lms-authnusers sh /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/ci/deploy.sh dev be0e086aa051177e2bd391e31f202cbb3c076cac target/deploy/dev
+Docker host ssh://deploy@lms-remote is reachable
+lms-books keeps the running image ghcr.io/diogomotacarvalho/lms-books@sha256:d3ba45336de01cc6b35898e34ba6d0e09f3341063475182b3c99bcd024e1893d
+Secret lms-dev-books-db-password exists
+Secret lms-dev-jwt-private-key exists
+Secret lms-dev-jwt-public-key exists
+Secret lms-dev-rabbitmq-conf exists
+Secret lms-dev-rabbitmq-password exists
+Secret lms-dev-users-db-password exists
+Updating service lms-dev_books-db (id: 9iq2vowgiax0k9a6h3a115mdo)
+Updating service lms-dev_users-db (id: mulj5yv2dt5jif9gq2alzgnc5)
+Updating service lms-dev_rabbitmq (id: 4lm1f14sgsm7avakbnboicwos)
+Updating service lms-dev_lms-books (id: xqjoqsvkwcr0k3jzjv2fv8qww)
+Updating service lms-dev_lms-authnusers (id: 1rhdhnxq8bev6chzd0yx6r4pn)
+All 1 instances of each application service run the resolved images after 10s
+lms-dev_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:d3ba45336de01cc6b35898e34ba6d0e09f3341063475182b3c99bcd024e1893d
+lms-dev_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:d3ba45336de01cc6b35898e34ba6d0e09f3341063475182b3c99bcd024e1893d
+lms-dev_lms-books runs the resolved digest
+lms-dev_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
+lms-dev_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:2032dc8a0dc399c1a40af45e7f22a45f66ad3595af55431aecdedf9b188543cb
+lms-dev_lms-authnusers runs the resolved digest
+http://lms-remote:10081/actuator/health is UP
+http://lms-remote:10082/actuator/health is UP
+Deployed commit be0e086aa051177e2bd391e31f202cbb3c076cac to lms-dev
+[Pipeline] sh
++ rm -rf /var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-deploy
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke dev)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/ci/smoke.sh dev lms-authnusers
+Smoke test of lms-authnusers in dev (full): only requests that change no state
+PASS: http://lms-remote:10082/actuator/health is UP
+PASS: POST http://lms-remote:10082/api/public/login as maria@gmail.com returned 200 and a token
+Smoke test of lms-authnusers in dev passed
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy staging)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $REMOTE_KEY or $REMOTE_KNOWN_HOSTS or $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-authnusers-ci_main/infra/remote/ssh-setup.sh lms-remote lms-remote 22 deploy **** ****
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ printf %s ****
++ docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+Error response from daemon: Get "https://ghcr.io/v2/": net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+[Pipeline] sh
++ rm -rf /var/jenkins_home/workspace/lms-authnusers-ci_main/.docker-ghcr-deploy
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke staging)
+Stage "Smoke staging" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+Lock released on resource [Resource: stand-in-host] at 2026-12-29T19:10:44+0000, resources: [stand-in-host]
+[Pipeline] // lock
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Notify)
+Stage "Notify" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approval)
+Stage "Approval" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deliver to prod)
+Stage "Deliver to prod" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] stage
+[Pipeline] { (Deploy prod)
+Stage "Deliver to prod" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke prod)
+Stage "Deliver to prod" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // stage
+Post stage
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-authnusers-ci_main/services/lms-authnusers
+[Pipeline] {
+[Pipeline] sh
++ REPORTS=target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac
++ mkdir -p target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac
++ [ -e target/checkstyle-result.xml ]
++ cp -R target/checkstyle-result.xml target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac/
++ [ -e target/pmd.xml ]
++ cp -R target/pmd.xml target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac/
++ [ -e target/surefire-reports ]
++ cp -R target/surefire-reports target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac/
++ [ -e target/failsafe-reports ]
++ [ -e target/pit-reports ]
++ cp -R target/pit-reports target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac/
++ [ -e target/pacts ]
++ [ -e target/pact-broker ]
++ cp -R target/pact-broker target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac/
++ [ -e target/image ]
++ cp -R target/image target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac/
++ [ -e target/deploy ]
++ cp -R target/deploy target/ci-reports/be0e086aa051177e2bd391e31f202cbb3c076cac/
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

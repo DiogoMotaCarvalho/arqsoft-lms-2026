@@ -1,0 +1,9 @@
+Build lms-authnusers-ci/main #54, input 48a819ed32e8fc17be02826f6e297037, 2026-12-29T19:05:20Z
+developer POST proceedEmpty: HTTP 400
+  message: ['You need to be approver to submit this.']
+developer POST abort: HTTP 400
+  message: ["You need to be 'approver' (or have Job/Cancel permissions) to cancel this."]
+developer POST stop: HTTP 403
+build state after the developer requests:
+{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowRun","building":true,"description":"commit 0e612b03b4a7bbb2f6c14abf4513a3d84d1d9499 image ghcr.io/diogomotacarvalho/lms-authnusers@sha256:ab1b65310c6f7dd7295fbb57f78b3c3e22f464597ef63a4cc9db085b75714521","result":null}
+approver POST abort: HTTP 200
