@@ -1,0 +1,7 @@
+$ docker service inspect (DOCKER_HOST=ssh://lms-remote) 2026-12-29T19:21:14Z
+$ docker service inspect (DOCKER_HOST=ssh://lms-remote) 2026-12-29T19:25:29Z
+lms-prod_books-db version=1228 updated=2026-12-29 19:24:19.140613511 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+lms-prod_lms-authnusers version=1220 updated=2026-12-29 19:24:18.040299719 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-authnusers@sha256:da2e51deb69e9a9e5f91f95da60b59ea05178a80661a6871caf1e457915b579a
+lms-prod_lms-books version=1211 updated=2026-12-29 19:24:17.153027677 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-books@sha256:6ca700246e723b5ec60eda91ad41abe7586ad5f0bb5b7ebb08a423940698771a
+lms-prod_rabbitmq version=1270 updated=2026-12-29 19:24:30.26425946 +0000 UTC image=rabbitmq:3-management-alpine
+lms-prod_users-db version=1234 updated=2026-12-29 19:24:20.245044887 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
