@@ -1,0 +1,186 @@
+{
+  "consumer": {
+    "name": "lms-books"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingCreatedLendsTheCopy(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "copyId": "9782826012092-1",
+            "lendingNumber": "2026/5"
+          },
+          "type": "LendingCreated",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a LendingCreated event",
+      "key": "a70eacf5",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.copyId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.lendingNumber": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}/\\d+"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "lendings.lending.created"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingReturnedGivesTheCopyBack(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "copyId": "9782826012092-1",
+            "lendingNumber": "2026/5"
+          },
+          "type": "LendingReturned",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a LendingReturned event",
+      "key": "bb9c8ec4",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.copyId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.lendingNumber": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}/\\d+"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "lendings.lending.returned"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.15"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "lms-lendings"
+  }
+}
