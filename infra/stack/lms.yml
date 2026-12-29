@@ -1,0 +1,166 @@
+x-app-healthcheck: &app-healthcheck
+  test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+  interval: 10s
+  timeout: 3s
+  retries: 3
+  start_period: 90s
+
+x-app-deploy: &app-deploy
+  replicas: ${APP_REPLICAS}
+  update_config:
+    parallelism: 1
+    order: start-first
+    monitor: 30s
+  restart_policy:
+    condition: any
+    delay: 5s
+
+x-app-environment: &app-environment
+  SPRING_PROFILES_ACTIVE: bootstrap
+  SPRING_JPA_HIBERNATE_DDL_AUTO: update
+  SPRING_CONFIG_IMPORT: "configtree:/run/secrets/"
+  SPRING_DATASOURCE_USERNAME: lms
+  SPRING_RABBITMQ_HOST: rabbitmq
+  SPRING_RABBITMQ_USERNAME: lms
+  JWT_PRIVATE_KEY: "file:/run/secrets/jwt-private.pem"
+  JWT_PUBLIC_KEY: "file:/run/secrets/jwt-public.pem"
+  LMS_ENVIRONMENT: ${ENV_NAME}
+
+x-db-healthcheck: &db-healthcheck
+  test: ["CMD-SHELL", "pg_isready -U lms"]
+  interval: 10s
+  timeout: 3s
+  retries: 5
+
+services:
+  lms-books:
+    image: ${BOOKS_IMAGE}
+    environment:
+      <<: *app-environment
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://books-db:5432/books"
+      FILE_UPLOAD_DIR: /tmp/uploads
+    secrets:
+      - source: books_db_password
+        target: spring.datasource.password
+      - source: rabbitmq_password
+        target: spring.rabbitmq.password
+      - source: jwt_private_key
+        target: jwt-private.pem
+      - source: jwt_public_key
+        target: jwt-public.pem
+    volumes:
+      - books-uploads:/tmp
+    ports:
+      - "${BOOKS_PORT}:8080"
+    networks:
+      - books-data
+      - messaging
+    healthcheck: *app-healthcheck
+    deploy: *app-deploy
+
+  lms-authnusers:
+    image: ${USERS_IMAGE}
+    environment:
+      <<: *app-environment
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://users-db:5432/users"
+    secrets:
+      - source: users_db_password
+        target: spring.datasource.password
+      - source: rabbitmq_password
+        target: spring.rabbitmq.password
+      - source: jwt_private_key
+        target: jwt-private.pem
+      - source: jwt_public_key
+        target: jwt-public.pem
+    ports:
+      - "${USERS_PORT}:8080"
+    networks:
+      - users-data
+      - messaging
+    healthcheck: *app-healthcheck
+    deploy: *app-deploy
+
+  books-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: books
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: books_db_password
+        target: db_password
+    volumes:
+      - books-db-data:/var/lib/postgresql/data
+    networks:
+      - books-data
+    healthcheck: *db-healthcheck
+    deploy:
+      replicas: 1
+
+  users-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: users
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: users_db_password
+        target: db_password
+    volumes:
+      - users-db-data:/var/lib/postgresql/data
+    networks:
+      - users-data
+    healthcheck: *db-healthcheck
+    deploy:
+      replicas: 1
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    secrets:
+      - source: rabbitmq_conf
+        target: /etc/rabbitmq/conf.d/20-lms.conf
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - messaging
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      replicas: 1
+
+networks:
+  books-data:
+    driver: overlay
+  users-data:
+    driver: overlay
+  messaging:
+    driver: overlay
+
+volumes:
+  books-uploads:
+  books-db-data:
+  users-db-data:
+  rabbitmq-data:
+
+secrets:
+  books_db_password:
+    external: true
+    name: lms-${ENV_NAME}-books-db-password
+  users_db_password:
+    external: true
+    name: lms-${ENV_NAME}-users-db-password
+  rabbitmq_password:
+    external: true
+    name: lms-${ENV_NAME}-rabbitmq-password
+  rabbitmq_conf:
+    external: true
+    name: lms-${ENV_NAME}-rabbitmq-conf
+  jwt_private_key:
+    external: true
+    name: lms-${ENV_NAME}-jwt-private-key
+  jwt_public_key:
+    external: true
+    name: lms-${ENV_NAME}-jwt-public-key
