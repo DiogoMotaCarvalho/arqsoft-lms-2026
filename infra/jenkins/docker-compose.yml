@@ -65,6 +65,30 @@ services:
       - ci
     restart: unless-stopped
 
+  lms-remote:
+    build:
+      context: ..
+      dockerfile: remote/Dockerfile
+    image: lms-p2-remote:local
+    container_name: lms-p2-remote
+    hostname: lms-remote
+    privileged: true
+    ports:
+      - "127.0.0.1:2222:22"
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8082:8082"
+      - "127.0.0.1:9081:9081"
+      - "127.0.0.1:9082:9082"
+      - "127.0.0.1:10081:10081"
+      - "127.0.0.1:10082:10082"
+    volumes:
+      - remote_docker:/var/lib/docker
+    secrets:
+      - admin_public_key
+    networks:
+      - ci
+    restart: unless-stopped
+
 networks:
   ci:
     name: lms-ci
@@ -72,6 +96,7 @@ networks:
 volumes:
   jenkins_home:
   pact_broker_db:
+  remote_docker:
 
 secrets:
   ghcr_push_token:
@@ -80,3 +105,5 @@ secrets:
     environment: GHCR_PULL_TOKEN
   pact_broker_password:
     environment: PACT_BROKER_PASSWORD
+  admin_public_key:
+    file: ../remote/keys/admin.pub
