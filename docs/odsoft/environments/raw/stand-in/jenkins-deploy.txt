@@ -1,0 +1,80 @@
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+$ whoami; hostname
+jenkins
+956831a2bf02
+
+$ DOCKER_HOST=ssh://deploy@lms-remote DEPLOY_HOST=lms-remote deploy.sh dev 51364979dd811f5b271c0ebece13f56941b66b2e
+Docker host ssh://deploy@lms-remote is reachable
+Secret lms-dev-books-db-password exists
+Secret lms-dev-jwt-private-key exists
+Secret lms-dev-jwt-public-key exists
+Secret lms-dev-rabbitmq-conf exists
+Secret lms-dev-rabbitmq-password exists
+Secret lms-dev-users-db-password exists
+Updating service lms-dev_rabbitmq (id: xibjl2lvlkupnp3276b5qxhcl)
+Updating service lms-dev_lms-books (id: 8dt05rz83f8sn7j5p6prb2o7n)
+Updating service lms-dev_lms-authnusers (id: qjtp3gw39i8siur052gzqhejy)
+Updating service lms-dev_books-db (id: nx5y9zzdouat5946w7ounzypf)
+Updating service lms-dev_users-db (id: 9v8voje0qdythhzthz806ljly)
+All 1 instances of each application service run the resolved images after 0s
+lms-dev_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-books runs the resolved digest
+lms-dev_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-dev_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-dev_lms-authnusers runs the resolved digest
+http://lms-remote:10081/actuator/health is UP
+http://lms-remote:10082/actuator/health is UP
+Deployed commit 51364979dd811f5b271c0ebece13f56941b66b2e to lms-dev
+
+$ DOCKER_HOST=ssh://deploy@lms-remote DEPLOY_HOST=lms-remote deploy.sh staging 51364979dd811f5b271c0ebece13f56941b66b2e
+Docker host ssh://deploy@lms-remote is reachable
+Secret lms-staging-books-db-password exists
+Secret lms-staging-jwt-private-key exists
+Secret lms-staging-jwt-public-key exists
+Secret lms-staging-rabbitmq-conf exists
+Secret lms-staging-rabbitmq-password exists
+Secret lms-staging-users-db-password exists
+Creating network lms-staging_messaging
+Creating network lms-staging_books-data
+Creating network lms-staging_users-data
+Creating service lms-staging_users-db
+Creating service lms-staging_rabbitmq
+Creating service lms-staging_lms-books
+Creating service lms-staging_lms-authnusers
+Creating service lms-staging_books-db
+All 2 instances of each application service run the resolved images after 35s
+lms-staging_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-staging_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-staging_lms-books runs the resolved digest
+lms-staging_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-staging_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-staging_lms-authnusers runs the resolved digest
+http://lms-remote:9081/actuator/health is UP
+http://lms-remote:9082/actuator/health is UP
+Deployed commit 51364979dd811f5b271c0ebece13f56941b66b2e to lms-staging
+
+$ DOCKER_HOST=ssh://deploy@lms-remote DEPLOY_HOST=lms-remote deploy.sh prod 51364979dd811f5b271c0ebece13f56941b66b2e
+Docker host ssh://deploy@lms-remote is reachable
+Secret lms-prod-books-db-password exists
+Secret lms-prod-jwt-private-key exists
+Secret lms-prod-jwt-public-key exists
+Secret lms-prod-rabbitmq-conf exists
+Secret lms-prod-rabbitmq-password exists
+Secret lms-prod-users-db-password exists
+Updating service lms-prod_users-db (id: w7u61jz73wr554zg36gfo0ev5)
+Updating service lms-prod_rabbitmq (id: hwgh743p5191rf8fvn4kgb813)
+Updating service lms-prod_lms-books (id: vpkf79egstywhfc3zu233l8q8)
+Updating service lms-prod_lms-authnusers (id: 4tdd6utlw5lj7antqdbai9w0p)
+Updating service lms-prod_books-db (id: q23udhtoy85ruudmgmzzcjil2)
+All 2 instances of each application service run the resolved images after 0s
+lms-prod_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-prod_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-prod_lms-books runs the resolved digest
+lms-prod_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-prod_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-prod_lms-authnusers runs the resolved digest
+http://lms-remote:8081/actuator/health is UP
+http://lms-remote:8082/actuator/health is UP
+Deployed commit 51364979dd811f5b271c0ebece13f56941b66b2e to lms-prod

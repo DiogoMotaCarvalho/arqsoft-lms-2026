@@ -5,15 +5,15 @@ Secret lms-staging-jwt-public-key exists
 Secret lms-staging-rabbitmq-conf exists
 Secret lms-staging-rabbitmq-password exists
 Secret lms-staging-users-db-password exists
-Creating network lms-staging_users-data
 Creating network lms-staging_messaging
 Creating network lms-staging_books-data
-Creating service lms-staging_books-db
+Creating network lms-staging_users-data
 Creating service lms-staging_users-db
 Creating service lms-staging_rabbitmq
 Creating service lms-staging_lms-books
 Creating service lms-staging_lms-authnusers
-All 2 instances of each application service run the resolved images after 35s
+Creating service lms-staging_books-db
+All 2 instances of each application service run the resolved images after 45s
 lms-staging_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
 lms-staging_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
 lms-staging_lms-books runs the resolved digest

@@ -1,7 +1,4 @@
-$ DOCKER_HOST=ssh://lms-remote docker info
-Name=lms-remote OS=Ubuntu 24.04.5 LTS Docker=29.10.2 Swarm=active Manager=true
-
-$ docker service ls
+$ DOCKER_HOST=ssh://lms-remote docker service ls
 NAME                         REPLICAS   IMAGE                                                                                                              PORTS
 lms-dev_books-db             1/1        postgres:16-alpine                                                                                                 
 lms-dev_lms-authnusers       1/1        ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6   *:10082->8080/tcp

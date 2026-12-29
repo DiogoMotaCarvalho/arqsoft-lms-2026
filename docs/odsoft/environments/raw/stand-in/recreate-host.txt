@@ -1,3 +1,8 @@
+
+=== 2026-12-29T16:23:51Z Docker Desktop Swarm (52-A stacks removed: no Swarm, no lms-* stack)
+Swarm=inactive
+
+=== 2026-12-29T16:23:51Z Remove the stand-in host and its Docker volume
  Container lms-p2-remote  Stopping
  Container lms-p2-remote  Stopped
 Going to remove lms-p2-remote
@@ -10,9 +15,84 @@ jenkins_remote_docker
  Container lms-p2-remote  Created
  Container lms-p2-remote  Starting
  Container lms-p2-remote  Started
-$ DOCKER_HOST=ssh://lms-remote docker info (before bootstrap)
+
+=== 2026-12-29T16:23:58Z Before bootstrap: the deploy user does not exist
 
 error during connect: Get "http://docker.example.com/v1.47/version": command [ssh -o ConnectTimeout=30 -T -- lms-remote docker system dial-stdio] has exited with exit status 255, make sure the URL is valid, and Docker 18.09 or later is installed on the remote host: stderr=Permission denied, please try again.
 Permission denied, please try again.
 deploy@127.0.0.1: Permission denied (publickey,password).
 
+
+=== 2026-12-29T16:23:58Z Bootstrap test (runs bootstrap.sh twice)
+PASS: first bootstrap exits 0
+PASS: second bootstrap exits 0
+PASS: second bootstrap changed nothing
+PASS: second bootstrap: Docker is installed: kept
+PASS: second bootstrap: Docker is running: kept
+PASS: second bootstrap: Node is a Swarm manager: kept
+PASS: second bootstrap: User deploy exists: kept
+PASS: second bootstrap: authorized_keys: kept
+PASS: second bootstrap: sshd accepts keys only: kept
+PASS: deploy user: DOCKER_HOST=ssh://lms-remote is a Swarm manager
+PASS: password login refused: only publickey is offered
+Failures: 0
+exit code: 0
+
+=== 2026-12-29T16:29:56Z Docker host identity over SSH
+Name=lms-remote OS=Ubuntu 24.04.5 LTS Docker=29.10.2 Swarm=active Manager=true
+
+=== 2026-12-29T16:29:56Z Deploy test over SSH
+PASS: unknown-commit
+PASS: unknown-commit: lms-staging unchanged
+PASS: unreachable-host
+PASS: missing-secret
+PASS: staging: recreated from nothing
+PASS: lms-staging_lms-books: 2/2 instances
+PASS: lms-staging_lms-books: container f005183ac873 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-staging_lms-books: container 2e8fa0949aca runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-staging_lms-authnusers: 2/2 instances
+PASS: lms-staging_lms-authnusers: container d2509960fea0 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-staging_lms-authnusers: container 7cfedd963a81 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: port 9081: health UP
+PASS: port 9082: health UP
+PASS: dev: recreated from nothing
+PASS: lms-dev_lms-books: 1/1 instances
+PASS: lms-dev_lms-books: container cd6d6d86abd2 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-dev_lms-authnusers: 1/1 instances
+PASS: lms-dev_lms-authnusers: container 87e73301b343 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: port 10081: health UP
+PASS: port 10082: health UP
+PASS: prod: recreated from nothing
+PASS: lms-prod_lms-books: 2/2 instances
+PASS: lms-prod_lms-books: container 51c16bb8ac3d runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-books: container d9bd0af1ce43 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-authnusers: 2/2 instances
+PASS: lms-prod_lms-authnusers: container a523a0d4ccd2 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-authnusers: container 15e1c7ed53c5 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: port 8081: health UP
+PASS: port 8082: health UP
+PASS: lms-prod_lms-books: 2/2 instances
+PASS: lms-prod_lms-books: container 51c16bb8ac3d runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-books: container d9bd0af1ce43 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-authnusers: 2/2 instances
+PASS: lms-prod_lms-authnusers: container a523a0d4ccd2 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-authnusers: container 15e1c7ed53c5 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: port 8081: health UP
+PASS: port 8082: health UP
+PASS: jwt: lms-books accepts the token from lms-authnusers (200)
+PASS: jwt: lms-books rejects the same claims signed with the committed key (401)
+Failures: 0
+exit code: 0
+
+=== 2026-12-29T16:33:12Z Staging secrets again (the deploy test removes staging at the end)
+Secret lms-staging-books-db-password created
+Secret lms-staging-users-db-password created
+Secret lms-staging-rabbitmq-password created
+Secret lms-staging-rabbitmq-conf created
+Secret lms-staging-jwt-private-key created
+Secret lms-staging-jwt-public-key created
+
+=== 2026-12-29T16:33:15Z Deploy dev, staging and prod from inside the Jenkins container
+exit code: 0 (log: jenkins-deploy.txt)
+
+=== 2026-12-29T16:34:30Z Final state
