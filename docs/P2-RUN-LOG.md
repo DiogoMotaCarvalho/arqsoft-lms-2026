@@ -79,6 +79,7 @@
 - #54: new moving `prod` tag promoted after the prod smoke test, used as the fallback image in prod (fixes the #53 limitation); demo patch reports DOWN only when `LMS_ENVIRONMENT=prod`; email on any prod deploy failure; `deploy.sh` follows a rollout only when the image changes.
 - #39: `CreateReaderAccount` carries the password in clear text on `lms.commands` only (risk listed in messaging.md §8); RabbitMQ health check off; monolith consumer off by default, lms-arq builds the monolith from HEAD; shared messaging code copied per service.
 - Orchestrator: wave 4 code work (#40, #41, #44) started before #39 closed, because only the convergence run is missing; sub-agents run only light tests until the campaigns end, to limit noise on the shared machine. #42/#43 start after #41 to reuse its saga framework.
+- Orchestrator: after the Docker crash, ARQSOFT sub-agents may run their Testcontainers verification during the remaining #61 campaigns (one module at a time), to keep the schedule. The #61 report must state this as a measurement threat if runs overlap.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
