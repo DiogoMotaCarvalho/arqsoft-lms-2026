@@ -19,6 +19,11 @@ public class InMemoryLendingRepository implements LendingRepository {
     }
 
     @Override
+    public List<Lending> listAll() {
+        return List.copyOf(lendings);
+    }
+
+    @Override
     public Optional<Lending> findByLendingNumber(String lendingNumber) {
         return lendings.stream()
                 .filter(l -> l.getLendingNumber().equals(lendingNumber))

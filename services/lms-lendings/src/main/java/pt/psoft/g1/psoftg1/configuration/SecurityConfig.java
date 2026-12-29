@@ -68,6 +68,12 @@ public class SecurityConfig {
                 .hasRole(Role.READER)
                 .requestMatchers(HttpMethod.POST, "/api/lendings/search")
                 .hasRole(Role.LIBRARIAN)
+                .requestMatchers(
+                        HttpMethod.GET,
+                        "/api/books/top5",
+                        "/api/genres/lendingsPerMonthLastTwelveMonths",
+                        "/api/genres/lendingsAverageDurationPerMonth")
+                .hasRole(Role.LIBRARIAN)
                 .requestMatchers("/**")
                 .hasRole(Role.ADMIN)
                 .anyRequest()
