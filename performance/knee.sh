@@ -2,7 +2,9 @@
 set -eu
 
 OUT_DIR="$1"
+STEP_START="$(sed -n 's/.* STEP_START=\([0-9][0-9]*\) .*/\1/p' "$OUT_DIR/command.txt")"
 STEP_START="${STEP_START:-10}"
+STEP_INCREMENT="$(sed -n 's/.* STEP_INCREMENT=\([0-9][0-9]*\) .*/\1/p' "$OUT_DIR/command.txt")"
 STEP_INCREMENT="${STEP_INCREMENT:-10}"
 STEP_SECONDS="${STEP_SECONDS:-70}"
 P95_LIMIT_MS=500
