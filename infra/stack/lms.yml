@@ -24,6 +24,8 @@ x-app-environment: &app-environment
   SPRING_RABBITMQ_USERNAME: lms
   JWT_PRIVATE_KEY: "file:/run/secrets/jwt-private.pem"
   JWT_PUBLIC_KEY: "file:/run/secrets/jwt-public.pem"
+  SPRINGDOC_API_DOCS_PATH: /api-docs
+  SPRINGDOC_SWAGGER_UI_PATH: /swagger-ui
   LMS_ENVIRONMENT: ${ENV_NAME}
 
 x-db-healthcheck: &db-healthcheck

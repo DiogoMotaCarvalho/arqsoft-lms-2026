@@ -61,8 +61,62 @@ test_missing_secret_fails_and_names_it() {
   expect_failure missing-secret "Missing secret lms-dev-" "$CI_DIR/deploy.sh" dev "$COMMIT"
 }
 
+expect_service() {
+  SERVICE="$1"
+  EXPECTED_REPLICAS="$2"
+  ACTUAL_REPLICAS="$(docker service ls --filter "name=$SERVICE" --format '{{.Replicas}}')"
+  if [ "$ACTUAL_REPLICAS" = "$EXPECTED_REPLICAS" ]; then
+    pass "$SERVICE: $ACTUAL_REPLICAS instances"
+  else
+    fail "$SERVICE: '$ACTUAL_REPLICAS' instances, expected $EXPECTED_REPLICAS"
+  fi
+  for CONTAINER in $(docker ps -q --filter "label=com.docker.swarm.service.name=$SERVICE"); do
+    REVISION="$(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$CONTAINER")"
+    if [ "$REVISION" = "$COMMIT" ]; then
+      pass "$SERVICE: container $CONTAINER runs commit $REVISION"
+    else
+      fail "$SERVICE: container $CONTAINER runs commit '$REVISION'"
+    fi
+  done
+}
+
+expect_healthy_endpoint() {
+  if curl -fsS "http://localhost:$1/actuator/health" | grep -q '"status":"UP"'; then
+    pass "port $1: health UP"
+  else
+    fail "port $1: health not UP"
+  fi
+}
+
+expect_environment() {
+  ENV_NAME="$1"
+  REPLICAS="$2"
+  BOOKS_PORT="$3"
+  USERS_PORT="$4"
+  expect_service "lms-$ENV_NAME"_lms-books "$REPLICAS"
+  expect_service "lms-$ENV_NAME"_lms-authnusers "$REPLICAS"
+  expect_healthy_endpoint "$BOOKS_PORT"
+  expect_healthy_endpoint "$USERS_PORT"
+}
+
+deploy_from_nothing() {
+  remove_environment "$1"
+  if "$CI_DIR/stack-secrets.sh" "$1" "$SECRETS_FILE" > "$OUT_DIR/$1-secrets.log" 2>&1 \
+    && "$CI_DIR/deploy.sh" "$1" "$COMMIT" > "$OUT_DIR/$1-deploy.log" 2>&1; then
+    pass "$1: recreated from nothing"
+  else
+    fail "$1: recreate failed, see $OUT_DIR"
+  fi
+}
+
+test_staging_is_recreated_from_nothing() {
+  deploy_from_nothing staging
+  expect_environment staging 2/2 9081 9082
+}
+
 test_unknown_commit_fails_and_leaves_stack_unchanged
 test_missing_secret_fails_and_names_it
+test_staging_is_recreated_from_nothing
 
 echo "Failures: $FAILURES"
 test "$FAILURES" -eq 0

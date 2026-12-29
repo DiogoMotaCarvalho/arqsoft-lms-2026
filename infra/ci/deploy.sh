@@ -3,10 +3,14 @@ set -eu
 
 ENV_NAME="$1"
 COMMIT="$2"
+OUT_DIR="${3:-target/deploy/$ENV_NAME}"
 
+STACK="lms-$ENV_NAME"
 STACK_DIR="$(cd "$(dirname "$0")/../stack" && pwd)"
 ENV_FILE="$STACK_DIR/env/$ENV_NAME.env"
 REGISTRY="ghcr.io/${GHCR_NAMESPACE:-diogomotacarvalho}"
+DEPLOY_HOST="${DEPLOY_HOST:-localhost}"
+TIMEOUT_SECONDS="${DEPLOY_TIMEOUT_SECONDS:-300}"
 
 if [ -f "$ENV_FILE" ]; then
   set -a
@@ -39,10 +43,58 @@ check_secrets() {
 }
 
 resolve() {
-  if DIGEST="$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' "$REGISTRY/$1:$COMMIT" 2>&1)"; then
-    echo "$REGISTRY/$1@$DIGEST"
+  if DIGEST="$(docker buildx imagetools inspect --format '{{json .Manifest.Digest}}' "$REGISTRY/$1:$COMMIT" 2>&1)"; then
+    echo "$REGISTRY/$1@$(echo "$DIGEST" | tr -d '"')"
   else
     echo "Commit tag $COMMIT not found for $REGISTRY/$1: $DIGEST" >&2
+    return 1
+  fi
+}
+
+running_tasks() {
+  docker service ps "${STACK}_$1" --no-trunc --filter desired-state=running --format '{{.Image}} {{.CurrentState}}'
+}
+
+is_converged() {
+  READY="$(running_tasks "$1" | grep -c "^$2 Running" || true)"
+  TOTAL="$(running_tasks "$1" | grep -c . || true)"
+  test "$READY" -eq "$APP_REPLICAS" && test "$TOTAL" -eq "$APP_REPLICAS"
+}
+
+all_converged() {
+  is_converged lms-books "$BOOKS_IMAGE" && is_converged lms-authnusers "$USERS_IMAGE"
+}
+
+wait_for_instances() {
+  ELAPSED=0
+  while ! all_converged && [ "$ELAPSED" -lt "$TIMEOUT_SECONDS" ]; do
+    sleep 5
+    ELAPSED=$((ELAPSED + 5))
+  done
+  if all_converged; then
+    echo "All $APP_REPLICAS instances of each application service run the resolved images after ${ELAPSED}s"
+  else
+    echo "Instances did not converge within ${TIMEOUT_SECONDS}s"
+    docker stack ps "$STACK" --no-trunc
+    return 1
+  fi
+}
+
+verify_service() {
+  SERVICE="${STACK}_$1"
+  RUNNING_IMAGE="$(docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' "$SERVICE")"
+  echo "$SERVICE expected: $2"
+  echo "$SERVICE running:  $RUNNING_IMAGE"
+  test "$RUNNING_IMAGE" = "$2"
+  echo "$SERVICE $RUNNING_IMAGE" >> "$OUT_DIR/deployed.txt"
+}
+
+verify_endpoint() {
+  URL="http://$DEPLOY_HOST:$1/actuator/health"
+  if curl -fsS --max-time 10 "$URL" | grep -q '"status":"UP"'; then
+    echo "$URL is UP"
+  else
+    echo "$URL is not UP"
     return 1
   fi
 }
@@ -51,3 +103,14 @@ BOOKS_IMAGE="$(resolve lms-books)"
 USERS_IMAGE="$(resolve lms-authnusers)"
 export BOOKS_IMAGE USERS_IMAGE
 check_secrets
+
+docker stack deploy --with-registry-auth --detach=true -c "$STACK_DIR/lms.yml" "$STACK"
+wait_for_instances
+
+mkdir -p "$OUT_DIR"
+: > "$OUT_DIR/deployed.txt"
+verify_service lms-books "$BOOKS_IMAGE"
+verify_service lms-authnusers "$USERS_IMAGE"
+verify_endpoint "$BOOKS_PORT"
+verify_endpoint "$USERS_PORT"
+echo "Deployed commit $COMMIT to $STACK"
