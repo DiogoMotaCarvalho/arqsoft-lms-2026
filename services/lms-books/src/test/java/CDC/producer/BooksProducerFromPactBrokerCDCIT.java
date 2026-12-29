@@ -9,7 +9,8 @@ import au.com.dius.pact.provider.junit5.PactVerificationContext;
 import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvider;
 import au.com.dius.pact.provider.junitsupport.Provider;
 import au.com.dius.pact.provider.junitsupport.loader.PactBroker;
-import au.com.dius.pact.provider.junitsupport.loader.PactBrokerAuth;
+import au.com.dius.pact.provider.junitsupport.loader.PactBrokerConsumerVersionSelectors;
+import au.com.dius.pact.provider.junitsupport.loader.SelectorBuilder;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -45,10 +46,8 @@ import tools.jackson.core.JacksonException;
             BookViewAMQPMapperImpl.class
         },
         properties = {"stubrunner.amqp.mockConnection=true", "spring.profiles.active=test"})
-@Provider("book_event-producer")
-@PactBroker(
-        url = "http://localhost:9292",
-        authentication = @PactBrokerAuth(username = "admin", password = "admin"))
+@Provider("lms-books-book-events-provider")
+@PactBroker
 public class BooksProducerFromPactBrokerCDCIT {
     private static final Logger LOGGER =
             LoggerFactory.getLogger(BooksProducerFromPactBrokerCDCIT.class);
@@ -60,6 +59,11 @@ public class BooksProducerFromPactBrokerCDCIT {
     @MockitoBean RabbitTemplate template;
 
     @MockitoBean DirectExchange direct;
+
+    @PactBrokerConsumerVersionSelectors
+    public static SelectorBuilder consumerVersionSelectors() {
+        return new SelectorBuilder().mainBranch().matchingBranch().deployedOrReleased();
+    }
 
     @TestTemplate
     @ExtendWith(PactVerificationInvocationContextProvider.class)

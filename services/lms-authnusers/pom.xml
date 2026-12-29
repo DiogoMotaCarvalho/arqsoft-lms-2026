@@ -34,6 +34,14 @@
 		<pitest.junit5.version>1.2.3</pitest.junit5.version>
 		<release.commit>local</release.commit>
 		<pitest.mutationThreshold>66</pitest.mutationThreshold>
+
+		<pact.version>4.6.15</pact.version>
+		<PACT_BROKER_URL>http://localhost:9292</PACT_BROKER_URL>
+		<PACT_BROKER_USERNAME>${env.PACT_BROKER_USERNAME}</PACT_BROKER_USERNAME>
+		<PACT_BROKER_PASSWORD>${env.PACT_BROKER_PASSWORD}</PACT_BROKER_PASSWORD>
+		<pact.participant.version>${project.version}</pact.participant.version>
+		<pact.participant.branch>local</pact.participant.branch>
+		<pact.verifier.publishResults>false</pact.verifier.publishResults>
 	</properties>
 
 	<dependencies>
@@ -287,6 +295,21 @@
 				</configuration>
 			</plugin>
 
+			<plugin>
+				<groupId>au.com.dius.pact.provider</groupId>
+				<artifactId>maven</artifactId>
+				<version>${pact.version}</version>
+				<configuration>
+					<pactBrokerUrl>${PACT_BROKER_URL}</pactBrokerUrl>
+					<pactBrokerUsername>${PACT_BROKER_USERNAME}</pactBrokerUsername>
+					<pactBrokerPassword>${PACT_BROKER_PASSWORD}</pactBrokerPassword>
+					<pactDirectory>target/pacts</pactDirectory>
+					<!-- CI sets -Dpact.participant.version=<commit SHA> and -Dpact.participant.branch=<git branch> -->
+					<projectVersion>${pact.participant.version}</projectVersion>
+					<branchName>${pact.participant.branch}</branchName>
+				</configuration>
+			</plugin>
+
 		</plugins>
 	</build>
 
@@ -304,6 +327,66 @@
 								<include>pt/psoft/g1/psoftg1/**/model/*Test.java</include>
 							</includes>
 						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+		<!-- CI contract-test stage: consumer pact definitions, they write target/pacts -->
+		<profile>
+			<id>pact-tests</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<includes>
+								<include>**/*CDCDefinitionTest.java</include>
+							</includes>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+		<!-- CI provider-verification stage: *CDCIT verify the pacts fetched from the broker -->
+		<profile>
+			<id>pact-producer-tests</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<skipTests>true</skipTests>
+						</configuration>
+					</plugin>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-failsafe-plugin</artifactId>
+						<configuration>
+							<includes>
+								<include>**/*CDCIT.java</include>
+							</includes>
+							<systemPropertyVariables>
+								<pactbroker.url>${PACT_BROKER_URL}</pactbroker.url>
+								<pactbroker.auth.username>${PACT_BROKER_USERNAME}</pactbroker.auth.username>
+								<pactbroker.auth.password>${PACT_BROKER_PASSWORD}</pactbroker.auth.password>
+								<pactbroker.providerBranch>${pact.participant.branch}</pactbroker.providerBranch>
+								<pact.provider.version>${pact.participant.version}</pact.provider.version>
+								<pact.provider.branch>${pact.participant.branch}</pact.provider.branch>
+								<pact.verifier.publishResults>${pact.verifier.publishResults}</pact.verifier.publishResults>
+							</systemPropertyVariables>
+						</configuration>
+						<executions>
+							<execution>
+								<goals>
+									<goal>integration-test</goal>
+									<goal>verify</goal>
+								</goals>
+							</execution>
+						</executions>
 					</plugin>
 				</plugins>
 			</build>

@@ -27,7 +27,7 @@ import pt.psoft.g1.psoftg1.bookmanagement.services.BookService;
         classes = {BookRabbitmqController.class, BookService.class})
 @PactConsumerTest
 @PactTestFor(
-        providerName = "book_event-producer",
+        providerName = "lms-books-book-events-provider",
         providerType = ProviderType.ASYNCH,
         pactVersion = PactSpecVersion.V4)
 public class BooksCDCDefinitionTest {
@@ -36,7 +36,7 @@ public class BooksCDCDefinitionTest {
 
     @Autowired BookRabbitmqController listener;
 
-    @Pact(consumer = "book_created-consumer")
+    @Pact(consumer = "lms-books-book-events-consumer")
     V4Pact createBookCreatedPact(MessagePactBuilder builder) {
         PactDslJsonBody body = new PactDslJsonBody();
         body.stringType("isbn", "6475803429671");
@@ -55,7 +55,7 @@ public class BooksCDCDefinitionTest {
                 .toPact();
     }
 
-    @Pact(consumer = "book_updated-consumer")
+    @Pact(consumer = "lms-books-book-events-consumer")
     V4Pact createBookUpdatedPact(MessagePactBuilder builder) {
         PactDslJsonBody body =
                 new PactDslJsonBody()
