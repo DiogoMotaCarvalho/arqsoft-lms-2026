@@ -1,0 +1,130 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSUsers >------------------------
+[INFO] Building LMSUsers 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSUsers ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSUsers ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSUsers ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSUsers ---
+[INFO] Copying 5 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSUsers ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSUsers ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.AccountCommandsContractTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+22:56:44.872 [Thread-1] WARN au.com.dius.pact.core.support.Metrics -- 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+22:56:44.878 [main] INFO au.com.dius.pact.consumer.junit5.PactConsumerTestExt$Companion -- Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.223 s -- in pt.psoft.g1.psoftg1.contracts.AccountCommandsContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.AuthnUsersContractTest
+22:56:45.166 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.AuthnUsersContractTest]: AuthnUsersContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:56:45.262 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSUsers for test class pt.psoft.g1.psoftg1.contracts.AuthnUsersContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T22:56:45.548Z  WARN 10777 --- [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-29T22:56:45.563Z  INFO 10777 --- [           main] p.p.g.p.c.AuthnUsersContractTest         : Starting AuthnUsersContractTest using Java 21.0.4 with PID 10777 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-authnusers)
+2026-12-29T22:56:45.565Z  INFO 10777 --- [           main] p.p.g.p.c.AuthnUsersContractTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T22:56:46.248Z  INFO 10777 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T22:56:46.350Z  INFO 10777 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 96 ms. Found 4 JPA repository interfaces.
+2026-12-29T22:56:46.718Z  INFO 10777 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-29T22:56:46.726Z  INFO 10777 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T22:56:46.726Z  INFO 10777 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-29T22:56:46.753Z  INFO 10777 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1073 ms
+2026-12-29T22:56:46.865Z  INFO 10777 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T22:56:46.893Z  INFO 10777 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-29T22:56:47.009Z  INFO 10777 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T22:56:47.024Z  INFO 10777 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T22:56:47.109Z  INFO 10777 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=MYSQLUSER
+2026-12-29T22:56:47.110Z  INFO 10777 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T22:56:47.120Z  WARN 10777 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-29T22:56:47.129Z  INFO 10777 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:testdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: TESTDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T22:56:47.584Z  INFO 10777 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T22:56:47.607Z  INFO 10777 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T22:56:47.638Z  INFO 10777 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T22:56:48.302Z  WARN 10777 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-29T22:56:48.327Z  WARN 10777 --- [           main] itializeUserDetailsBeanManagerConfigurer : Found 2 UserDetailsService beans, with names [userService, userDetailsService]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-12-29T22:56:48.781Z  INFO 10777 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-29T22:56:48.834Z  INFO 10777 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52620 (http) with context path '/'
+2026-12-29T22:56:48.844Z  INFO 10777 --- [           main] p.p.g.p.c.AuthnUsersContractTest         : Started AuthnUsersContractTest in 3.461 seconds (process running for 5.39)
+2026-12-29T22:56:48.891Z  WARN 10777 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-29T22:56:48.903Z  INFO 10777 --- [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the reader account manuel@gmail.com exists':SETUP
+
+Verifying a pact between lms-gateway and lms-authnusers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-authnusers/target/test-classes/pacts/lms-gateway-lms-authnusers.json]
+  Given the reader account manuel@gmail.com exists
+  a login with valid credentials
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.AuthnUsersApiContractTest.ensureGatewayKeepsTheV1LoginPath(MockServer)
+
+  Comments:
+
+2026-12-29T22:56:49.227Z  INFO 10777 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-29T22:56:49.227Z  INFO 10777 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-29T22:56:49.228Z  INFO 10777 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-29T22:56:49.586Z  WARN 10777 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.494 s -- in pt.psoft.g1.psoftg1.contracts.AuthnUsersContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.564 s
+[INFO] Finished at: 2026-12-29T22:56:49Z
+[INFO] ------------------------------------------------------------------------

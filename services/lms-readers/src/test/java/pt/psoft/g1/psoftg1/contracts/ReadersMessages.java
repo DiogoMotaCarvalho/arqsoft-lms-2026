@@ -12,6 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.mockito.ArgumentCaptor;
@@ -20,6 +21,8 @@ import pt.psoft.g1.psoftg1.readermanagement.model.ReaderDetails;
 import pt.psoft.g1.psoftg1.readermanagement.model.ReaderNumber;
 import pt.psoft.g1.psoftg1.readermanagement.repositories.ReaderRepository;
 import pt.psoft.g1.psoftg1.readermanagement.services.CreateReaderRequest;
+import pt.psoft.g1.psoftg1.readermanagement.services.GenreInterestCommand;
+import pt.psoft.g1.psoftg1.readermanagement.services.GenreInterestServiceImpl;
 import pt.psoft.g1.psoftg1.readermanagement.services.MembershipCommand;
 import pt.psoft.g1.psoftg1.readermanagement.services.MembershipServiceImpl;
 import pt.psoft.g1.psoftg1.readermanagement.services.ReaderServiceImpl;
@@ -39,6 +42,7 @@ public class ReadersMessages {
     private static final String USERNAME = "manuel@gmail.com";
 
     private static final String READER_NUMBER = "2026/7";
+    private static final String SAGA_ID = "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d";
 
     private final ReaderRepository readerRepository = mock(ReaderRepository.class);
 
@@ -59,6 +63,8 @@ public class ReadersMessages {
 
     private final MembershipServiceImpl membershipService =
             new MembershipServiceImpl(readerRepository, outbox);
+    private final GenreInterestServiceImpl genreInterestService =
+            new GenreInterestServiceImpl(readerRepository, outbox);
 
     @PactVerifyProvider("a ReaderRegistered event")
     public MessageAndMetadata readerRegistered() {
@@ -74,18 +80,7 @@ public class ReadersMessages {
 
     @PactVerifyProvider("a ReaderUpdated event")
     public MessageAndMetadata readerUpdated() {
-        ReaderDetails reader =
-                new ReaderDetails(
-                        new ReaderNumber(7),
-                        USERNAME,
-                        "Manuel Coives",
-                        "2000-01-01",
-                        "919191919",
-                        true,
-                        false,
-                        false,
-                        null,
-                        null);
+        ReaderDetails reader = reader(null);
         ReflectionTestUtils.setField(reader, "version", 1L);
         when(readerRepository.findByUserId(USERNAME)).thenReturn(Optional.of(reader));
         when(readerRepository.saveAndFlush(reader)).thenReturn(reader);
@@ -124,6 +119,23 @@ public class ReadersMessages {
         return publishedMessage("MembershipReopened");
     }
 
+    @PactVerifyProvider("a GenreInterestReplaced reply")
+    public MessageAndMetadata genreInterestReplaced() {
+        when(readerRepository.findByInterestGenreId("Romance"))
+                .thenReturn(List.of(reader(List.of("Romance"))));
+
+        genreInterestService.replaceGenre(SAGA_ID, new GenreInterestCommand("Romance", "Thriller"));
+
+        return publishedMessage("GenreInterestReplaced");
+    }
+
+    @PactVerifyProvider("a CommandRejected reply to ReplaceGenreInterest")
+    public MessageAndMetadata replaceGenreInterestRejected() {
+        genreInterestService.replaceGenre(SAGA_ID, new GenreInterestCommand("Romance", "Romance"));
+
+        return publishedMessage("CommandRejected");
+    }
+
     private ReaderDetails knownReader(long version) {
         ReaderDetails reader =
                 new ReaderDetails(
@@ -157,6 +169,20 @@ public class ReadersMessages {
         request.setGdpr(true);
 
         readerService.create(request, null);
+    }
+
+    private static ReaderDetails reader(List<String> interests) {
+        return new ReaderDetails(
+                new ReaderNumber(7),
+                USERNAME,
+                "Manuel Coives",
+                "2000-01-01",
+                "919191919",
+                true,
+                false,
+                false,
+                null,
+                interests);
     }
 
     private MessageAndMetadata publishedMessage(String type) {

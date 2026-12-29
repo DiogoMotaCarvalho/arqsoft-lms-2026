@@ -1,0 +1,33 @@
+[32mComputer says yes \o/ [0m
+
+CONSUMER            | C.VERSION  | PROVIDER            | P.VERSION  | SUCCESS? | RESULT#
+--------------------|------------|---------------------|------------|----------|--------
+lms-authnusers      | 1f1d15d... | lms-readers         | 1f1d15d... | true     | 1      
+lms-books           | 1f1d15d... | lms-lendings        | 1f1d15d... | true     | 2      
+lms-books           | 1f1d15d... | lms-library-process | 1f1d15d... | true     | 3      
+lms-gateway         | 1f1d15d... | lms-authnusers      | 1f1d15d... | true     | 4      
+lms-gateway         | 1f1d15d... | lms-books           | 1f1d15d... | true     | 5      
+lms-gateway         | 1f1d15d... | lms-lendings        | 1f1d15d... | true     | 6      
+lms-gateway         | 1f1d15d... | lms-readers         | 1f1d15d... | true     | 7      
+lms-lendings        | 1f1d15d... | lms-books           | 1f1d15d... | true     | 8      
+lms-lendings        | 1f1d15d... | lms-readers         | 1f1d15d... | true     | 9      
+lms-library-process | 1f1d15d... | lms-books           | 1f1d15d... | true     | 10     
+lms-library-process | 1f1d15d... | lms-readers         | 1f1d15d... | true     | 11     
+lms-readers         | 1f1d15d... | lms-library-process | 1f1d15d... | true     | 12     
+
+VERIFICATION RESULTS
+--------------------
+1. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-authnusers/pact-version/2ee31c74c5c05151b38267faa99462a79ff78609/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/238 (success)
+2. http://pact-broker:9292/pacts/provider/lms-lendings/consumer/lms-books/pact-version/fcaa9cca6bfcf00588fa3bbf1c2c1ea256e78b19/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/242 (success)
+3. http://pact-broker:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/1920662e6a647965a8b3f734eed05000a613e8e4/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/245 (success)
+4. http://pact-broker:9292/pacts/provider/lms-authnusers/consumer/lms-gateway/pact-version/5866cbde9f409bf0064df45c5db284e67235e9d8/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/244 (success)
+5. http://pact-broker:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/b1661db02855fc8f072ee0b195bd6ac8ba867a7f/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/235 (success)
+6. http://pact-broker:9292/pacts/provider/lms-lendings/consumer/lms-gateway/pact-version/55fbc17972f5211b2760382a91ea640b3f57753d/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/243 (success)
+7. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-gateway/pact-version/258c898491fa664cce11c440b69241efa8d5022a/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/239 (success)
+8. http://pact-broker:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/236 (success)
+9. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/7d1b925fb7f82bb6424c9f81cdc33c40a1ae7725/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/240 (success)
+10. http://pact-broker:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/a390de21817822f8439ba5bbadb1da39eea3ea7a/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/237 (success)
+11. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/9fe5beb3ff97fd1e8deb8d5d50b93cae86e9c806/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/241 (success)
+12. http://pact-broker:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d0fc2f072b9a97b8e42318bb193a22d1826d6d1d/metadata/Y3ZuPTFmMWQxNWRhNmRlMzczOTczMjhmMTJiNmIwZjA5NWNiYjU3MzdmNTc/verification-results/246 (success)
+
+[32mAll required verification results are published and successful[0m
