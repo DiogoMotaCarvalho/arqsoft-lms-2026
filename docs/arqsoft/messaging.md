@@ -1,0 +1,133 @@
+# Messaging, outbox and replicas (issue #39)
+
+This document describes how the services of `lms-arq` exchange domain events and commands through RabbitMQ (ADR 0005), how a message leaves a service in the same transaction as the business change (ADR 0006), and how the first replicas are fed. Saga logic (#41–#43), message contract tests (#44) and the read model (#40) build on it.
+
+## 1. Topology
+
+| Exchange | Type | Use |
+|---|---|---|
+| `lms.events` | topic | Domain events. Routing key `<service>.<aggregate>.<event>` |
+| `lms.commands` | direct | Commands. One queue per command handler; one reply queue per orchestrator (from #41) |
+| `lms.dead-letters` | direct | Dead letters. Routing key = name of the consumer queue |
+
+Every consumer queue is durable, has the dead-letter exchange `lms.dead-letters` with its own name as dead-letter routing key, and has a durable dead-letter queue `<queue>.dlq`. Each service declares its queues and the three exchanges itself (`MessagingConfig.consumerQueue`), so no start order between services is required.
+
+| Message | Exchange, routing key | Type | Publisher | Consumer queue |
+|---|---|---|---|---|
+| Copy created | `lms.events`, `books.copy.created` | `CopyCreated` | lms-books | `lendings.replicas` |
+| Copy status changed | `lms.events`, `books.copy.status-changed` | `CopyStatusChanged` | lms-books | `lendings.replicas` |
+| Reader registered | `lms.events`, `readers.reader.registered` | `ReaderRegistered` | lms-readers | `lendings.replicas` |
+| Reader updated | `lms.events`, `readers.reader.updated` | `ReaderUpdated` | lms-readers | `lendings.replicas` |
+| Reader status changed | `lms.events`, `readers.reader.status-changed` | `ReaderStatusChanged` | lms-readers (from #42, #43) | `lendings.replicas` |
+| Lending created, renewed, returned, overdue | `lms.events`, `lendings.lending.{created,renewed,returned,overdue}` | `Lending{Created,Renewed,Returned,Overdue}` | lms-lendings | `books.lendings` (created, returned), `monolith.notifications` (all) |
+| Create reader account | `lms.commands`, `users.account.create` | `CreateReaderAccount` | lms-readers | `authnusers.accounts` |
+
+```mermaid
+flowchart LR
+  subgraph readers[lms-readers]
+    RO[(outbox)]
+  end
+  subgraph books[lms-books]
+    BO[(outbox)]
+    BP[(processed_message)]
+  end
+  subgraph lendings[lms-lendings]
+    LO[(outbox)]
+    LP[(processed_message)]
+  end
+  subgraph users[lms-authnusers]
+    UP[(processed_message)]
+  end
+  subgraph mono[monolith]
+    MP[(processed_message)]
+  end
+  E{{lms.events}}
+  C{{lms.commands}}
+  RO -- readers.reader.* --> E
+  RO -- users.account.create --> C
+  BO -- books.copy.* --> E
+  LO -- lendings.lending.* --> E
+  E -- books.copy.*, readers.reader.* --> Q1[lendings.replicas] --> LP
+  E -- lendings.lending.created, returned --> Q2[books.lendings] --> BP
+  E -- lendings.lending.* --> Q3[monolith.notifications] --> MP
+  C -- users.account.create --> Q4[authnusers.accounts] --> UP
+```
+
+## 2. Envelope
+
+Every message body is a JSON envelope. The same values are copied to the AMQP properties `message_id`, `correlation_id` and `type`.
+
+| Field | Content |
+|---|---|
+| `messageId` | UUID created when the message is written to the outbox |
+| `correlationId` | Saga id for saga messages; the `messageId` of the causing event for a command it triggers (the `CreateReaderAccount` command carries the `messageId` of its `ReaderRegistered` event); the own `messageId` for a plain event |
+| `type` | Message type, for example `CopyStatusChanged` |
+| `version` | Contract version of the payload, currently `1` |
+| `occurredAt` | UTC instant of the business change |
+| `payload` | Message-specific JSON object |
+
+## 3. Transactional outbox
+
+`Outbox.publishEvent` and `Outbox.sendCommand` write a row to the table `outbox` (`message_id`, `exchange`, `routing_key`, `correlation_id`, `type`, `envelope`, `created_at`, `published_at`). Both methods use `Propagation.MANDATORY`: a call outside a transaction fails, so a message cannot be written apart from its business change. A rollback removes the row with the change.
+
+| Publisher | Where the row is written |
+|---|---|
+| lms-books | `BookCopyServiceImpl.create`, `lend`, `giveBack` |
+| lms-readers | `ReaderServiceImpl.create` (event and command), `update` |
+| lms-lendings | `LendingEventsOutboxWriter`, a synchronous `@EventListener` of the existing `LendingEvent`; it runs inside the transaction of `LendingServiceImpl` and of the overdue sweep |
+
+`OutboxPoller` runs with a fixed delay in every instance and calls `OutboxRelay.relayBatch` in a transaction:
+
+1. `SELECT … WHERE published_at IS NULL ORDER BY created_at LIMIT n FOR UPDATE SKIP LOCKED` claims a batch; a second instance skips the claimed rows.
+2. The batch is sent on one channel with publisher confirms (`waitForConfirmsOrDie`). Messages are persistent.
+3. The rows are marked with `published_at` and the transaction commits.
+
+When the broker is down or does not confirm, the transaction rolls back and the rows stay pending. A crash between the confirm and the commit publishes the batch again; the consumers absorb the duplicates.
+
+## 4. Idempotent consumers and dead letters
+
+`IdempotentConsumer.consume` reads the envelope and, in one transaction, checks the table `processed_message` (`message_id`, `type`, `processed_at`), applies the handler and stores the id. A known id is acknowledged without effect. A concurrent duplicate fails on the primary key and is retried, then ignored.
+
+The listener containers use the Spring AMQP retry interceptor: 3 attempts, initial interval 1 s, multiplier 2, then `RejectAndDontRequeueRecoverer`, so the broker moves the message to `<queue>.dlq`. An envelope that cannot be read or a handler that fails 3 times ends in the dead-letter queue.
+
+## 5. Replicas and account creation
+
+| Consumer | Effect |
+|---|---|
+| lms-lendings `lendings.replicas` | Inserts or refreshes `COPY_REPLICA` and `READER_REPLICA`. Each event carries the `@Version` of the source aggregate; the replica stores it as `source_version` and ignores an event older than the state it holds. The local change made by `POST /api/lendings` (`AVAILABLE` → `LENT`) is later confirmed by the `CopyStatusChanged` event with a higher source version. |
+| lms-books `books.lendings` | `LendingCreated` lends the copy, `LendingReturned` gives it back; a copy already in the target status is left unchanged and no event is sent. Each change is announced as `CopyStatusChanged`. |
+| lms-authnusers `authnusers.accounts` | `CreateReaderAccount` creates a `READER` account with the given username, password and name, unless the username exists. A password that the account rules reject ends in the dead-letter queue. |
+| monolith `monolith.notifications` | Maps each `Lending*` event to the monolith `LendingEvent` and hands the rendered notification to the existing `Notifier`. Active only when `lms.messaging.enabled=true`, which `lms-arq` sets; the monolith of `lms-mono` keeps its in-process listener and needs no broker. |
+
+## 6. Configuration
+
+| Property | Default | Meaning |
+|---|---|---|
+| `lms.messaging.enabled` | `true` (`false` in the monolith) | Starts the outbox poller and the listener containers |
+| `lms.messaging.outbox.poll-delay-ms` | `500` | Fixed delay between two poller runs |
+| `lms.messaging.outbox.batch-size` | `100` | Rows claimed per run |
+| `lms.messaging.outbox.confirm-timeout-ms` | `5000` | Wait for the publisher confirms of a batch |
+| `spring.rabbitmq.listener.simple.retry.*` | 3 attempts, 1 s, × 2 | Retry before dead-lettering |
+| `management.health.rabbit.enabled` | `false` | A broker outage does not make an instance unhealthy, so Swarm does not restart instances that can still serve requests (QS-AVAIL-03) |
+
+In `lms-arq` the host, user and password come from `SPRING_RABBITMQ_HOST`, `SPRING_RABBITMQ_USERNAME` and the existing secret `lms-arq-rabbitmq-password`; no new secret is needed.
+
+## 7. Evidence
+
+| Item | Location |
+|---|---|
+| Envelope mapping, outbox write, idempotent consumer (unit) | `MessageCodecTest`, `OutboxTest`, `IdempotentConsumerTest` in each service |
+| Outbox in the transaction, rollback, refusal outside a transaction, relay with confirms, replica feeding, duplicate delivery, dead-letter queue (Testcontainers PostgreSQL and RabbitMQ) | `services/lms-lendings/src/test/java/pt/psoft/g1/psoftg1/messaging/MessagingIntegrationTest.java` |
+| Copy status follows the lending events, dead-letter queue | `services/lms-books/src/test/java/pt/psoft/g1/psoftg1/messaging/MessagingIntegrationTest.java` |
+| Registration publishes the reader event and the account command | `services/lms-readers/src/test/java/pt/psoft/g1/psoftg1/messaging/MessagingIntegrationTest.java` |
+| Account command creates an account that can log in, dead-letter queue | `services/lms-authnusers/src/test/java/pt/psoft/g1/psoftg1/messaging/MessagingIntegrationTest.java` |
+| Notification sent once for a lending of lms-lendings, dead-letter queue | `monolith/src/test/java/pt/psoft/g1/psoftg1/notificationmanagement/infrastructure/messaging/LendingEventsConsumerIT.java` |
+| Experiment: stop lms-books, create a lending, restart lms-books, measure the convergence of the copy status | `services/lms-gateway/scripts/convergence.sh`; results in `docs/arqsoft/raw/39-messaging/<date>-<sha>/` |
+
+## 8. Known limits
+
+- The `CreateReaderAccount` payload carries the password in clear text, because lms-authnusers validates the password rules on the clear value. The row stays in the `outbox` table of lms-readers and the message crosses the internal `messaging` network. Published outbox rows are not deleted yet.
+- Ordering holds per publisher and per queue only (ADR 0006); the replicas rely on the source version, not on arrival order.
+- The copy replica can be stale for the event latency. A lending created on a copy that lms-books has meanwhile marked `LOST` cannot be applied by lms-books and ends in `books.lendings.dlq`; no compensation is sent. The checks through commands validated by the data owner belong to the sagas (#41–#43).
+- lms-library-process does not use the kit yet; it is added with the first saga (#41).
+- The kit is copied in each service (`shared.messaging`), as the issue asks; a change must be repeated in every copy.
