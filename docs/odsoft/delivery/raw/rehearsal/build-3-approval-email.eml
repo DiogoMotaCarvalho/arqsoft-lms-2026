@@ -1,0 +1,29 @@
+Return-Path: <jenkins@lms.local>
+Received: from ce4eb6cce855 (lms-p2-jenkins.lms-ci. [172.24.0.6])
+        by ba097cd1a625 (Mailpit) with SMTP
+        for <developer@lms.local>; Tue, 29 Dec 2026 18:30:25 +0000 (UTC)
+Date: Tue, 29 Dec 2026 18:30:25 +0000 (UTC)
+From: jenkins@lms.local
+To: developer@lms.local
+Message-ID: <574558181.1.1798569025030@ce4eb6cce855>
+In-Reply-To: <613708663.1.1798568794704@0c2f4745e4c1>
+References: <613708663.1.1798568794704@0c2f4745e4c1>
+Subject: Approval needed: lms-authnusers
+ 51364979dd811f5b271c0ebece13f56941b66b2e to prod
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_0_919938698.1798569025014"
+X-Jenkins-Job: delivery-rehearsal
+
+------=_Part_0_919938698.1798569025014
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+lms-authnusers commit 51364979dd811f5b271c0ebece13f56941b66b2e passed the staging smoke test.
+
+Image: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+Staging: http://localhost:9082/actuator/health
+Approve or reject (members of approver only): http://localhost:8080/job/delivery-rehearsal/3/input/
+Build: http://localhost:8080/job/delivery-rehearsal/3/
+The request expires after 2 minutes; prod is then left unchanged.
+------=_Part_0_919938698.1798569025014--

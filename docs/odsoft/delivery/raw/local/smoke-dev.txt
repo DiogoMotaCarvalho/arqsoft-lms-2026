@@ -1,0 +1,48 @@
+$ smoke.sh dev lms-books
+Smoke test of lms-books in dev (full): only requests that change no state
+PASS: http://localhost:10081/actuator/health is UP
+PASS: POST http://localhost:10082/api/public/login as maria@gmail.com returned 200 and a token
+PASS: GET http://localhost:10081/api/books/9789720706386 returned 200 and the seeded book
+Smoke test of lms-books in dev passed
+exit 0
+$ smoke.sh dev lms-books --read-only
+Smoke test of lms-books in dev (--read-only): only requests that change no state
+PASS: http://localhost:10081/actuator/health is UP
+PASS: POST http://localhost:10082/api/public/login as maria@gmail.com returned 200 and a token
+PASS: GET http://localhost:10081/api/books/9789720706386 returned 200 and the seeded book
+Smoke test of lms-books in dev passed
+exit 0
+$ smoke.sh dev lms-authnusers
+Smoke test of lms-authnusers in dev (full): only requests that change no state
+PASS: http://localhost:10082/actuator/health is UP
+PASS: POST http://localhost:10082/api/public/login as maria@gmail.com returned 200 and a token
+Smoke test of lms-authnusers in dev passed
+exit 0
+$ smoke.sh dev lms-authnusers --read-only
+Smoke test of lms-authnusers in dev (--read-only): only requests that change no state
+PASS: http://localhost:10082/actuator/health is UP
+PASS: POST http://localhost:10082/api/public/login as maria@gmail.com returned 200 and a token
+Smoke test of lms-authnusers in dev passed
+exit 0
+$ SMOKE_ISBN=0000000000000 smoke.sh dev lms-books
+Smoke test of lms-books in dev (full): only requests that change no state
+PASS: http://localhost:10081/actuator/health is UP
+PASS: POST http://localhost:10082/api/public/login as maria@gmail.com returned 200 and a token
+FAIL: GET http://localhost:10081/api/books/0000000000000 returned 404
+exit 1
+$ smoke.sh dev lms-unknown
+Smoke test of lms-unknown in dev (full): only requests that change no state
+FAIL: Unknown service lms-unknown
+exit 1
+$ digest-check.sh dev lms-books published.txt (published.txt = 3578fd98 ref)
+lms-dev_lms-books published: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-books service:   ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-books tasks:     ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+PASS: lms-dev_lms-books runs the published digest
+exit 0
+$ digest-check.sh dev lms-authnusers published.txt (lms-books ref, mismatch)
+lms-dev_lms-authnusers published: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-authnusers service:   ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-dev_lms-authnusers tasks:     ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+FAIL: lms-dev_lms-authnusers does not run the published digest
+exit 1

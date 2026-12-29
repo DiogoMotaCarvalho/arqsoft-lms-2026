@@ -1,0 +1,220 @@
+Started by user Developer
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/delivery-rehearsal
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Deliver to dev and staging)
+[Pipeline] lock
+Trying to acquire lock on [Resource: stand-in-host]
+Resource [stand-in-host] did not exist. Created.
+Lock acquired on [Resource: stand-in-host] at 2026-12-29T18:31:58+0000 after 0:00:00, resources: [stand-in-host]
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Deploy dev)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/delivery-rehearsal/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $REMOTE_KEY or $REMOTE_KNOWN_HOSTS or $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/delivery-rehearsal/infra/remote/ssh-setup.sh lms-remote lms-remote 22 deploy **** ****
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ printf %s ****
++ docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/delivery-rehearsal/.docker-ghcr-deploy/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+[Pipeline] sh
++ DEPLOY_SERVICE=lms-authnusers sh /var/jenkins_home/workspace/delivery-rehearsal/infra/ci/deploy.sh dev 51364979dd811f5b271c0ebece13f56941b66b2e target/deploy/dev
+Docker host ssh://deploy@lms-remote is reachable
+lms-books keeps the running image ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+Secret lms-dev-books-db-password exists
+Secret lms-dev-jwt-private-key exists
+Secret lms-dev-jwt-public-key exists
+Secret lms-dev-rabbitmq-conf exists
+Secret lms-dev-rabbitmq-password exists
+Secret lms-dev-users-db-password exists
+Updating service lms-dev_books-db (id: 9iq2vowgiax0k9a6h3a115mdo)
+Updating service lms-dev_users-db (id: mulj5yv2dt5jif9gq2alzgnc5)
+Updating service lms-dev_rabbitmq (id: 4lm1f14sgsm7avakbnboicwos)
+Updating service lms-dev_lms-books (id: xqjoqsvkwcr0k3jzjv2fv8qww)
+Updating service lms-dev_lms-authnusers (id: 1rhdhnxq8bev6chzd0yx6r4pn)
+All 1 instances of each application service run the resolved images after 0s
+lms-dev_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-books runs the resolved digest
+lms-dev_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-dev_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-dev_lms-authnusers runs the resolved digest
+http://lms-remote:10081/actuator/health is UP
+http://lms-remote:10082/actuator/health is UP
+Deployed commit 51364979dd811f5b271c0ebece13f56941b66b2e to lms-dev
+[Pipeline] sh
++ rm -rf /var/jenkins_home/workspace/delivery-rehearsal/.docker-ghcr-deploy
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke dev)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/delivery-rehearsal/infra/ci/smoke.sh dev lms-authnusers
+Smoke test of lms-authnusers in dev (full): only requests that change no state
+PASS: http://lms-remote:10082/actuator/health is UP
+PASS: POST http://lms-remote:10082/api/public/login as maria@gmail.com returned 200 and a token
+Smoke test of lms-authnusers in dev passed
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy staging)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/delivery-rehearsal/services/lms-authnusers
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $REMOTE_KEY or $REMOTE_KNOWN_HOSTS or $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/delivery-rehearsal/infra/remote/ssh-setup.sh lms-remote lms-remote 22 deploy **** ****
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ printf %s ****
++ docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/delivery-rehearsal/.docker-ghcr-deploy/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+[Pipeline] sh
++ DEPLOY_SERVICE=lms-authnusers sh /var/jenkins_home/workspace/delivery-rehearsal/infra/ci/deploy.sh staging 51364979dd811f5b271c0ebece13f56941b66b2e target/deploy/staging
+Docker host ssh://deploy@lms-remote is reachable
+lms-books keeps the running image ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+Secret lms-staging-books-db-password exists
+Secret lms-staging-jwt-private-key exists
+Secret lms-staging-jwt-public-key exists
+Secret lms-staging-rabbitmq-conf exists
+Secret lms-staging-rabbitmq-password exists
+Secret lms-staging-users-db-password exists
+Updating service lms-staging_users-db (id: 4s7cxsyoggbvyujyv5isr6nub)
+Updating service lms-staging_rabbitmq (id: q6096v8yjamlhc6196ur4je9k)
+Updating service lms-staging_lms-books (id: gesjp1g653lfvm2qggfoz8u23)
+Updating service lms-staging_lms-authnusers (id: lvcel7ms6p9u5jsd1l1jf3a5t)
+Updating service lms-staging_books-db (id: ppdpu1fcsqb7haho8tabm5fcw)
+All 2 instances of each application service run the resolved images after 0s
+lms-staging_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-staging_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-staging_lms-books runs the resolved digest
+lms-staging_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-staging_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-staging_lms-authnusers runs the resolved digest
+http://lms-remote:9081/actuator/health is UP
+http://lms-remote:9082/actuator/health is UP
+Deployed commit 51364979dd811f5b271c0ebece13f56941b66b2e to lms-staging
+[Pipeline] sh
++ rm -rf /var/jenkins_home/workspace/delivery-rehearsal/.docker-ghcr-deploy
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke staging)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/delivery-rehearsal/infra/ci/smoke.sh staging lms-authnusers
+Smoke test of lms-authnusers in staging (full): only requests that change no state
+PASS: http://lms-remote:9082/actuator/health is UP
+PASS: POST http://lms-remote:9082/api/public/login as maria@gmail.com returned 200 and a token
+Smoke test of lms-authnusers in staging passed
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+Lock released on resource [Resource: stand-in-host] at 2026-12-29T18:32:22+0000, resources: [stand-in-host]
+[Pipeline] // lock
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Notify)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
++ . infra/stack/env/staging.env
++ APP_REPLICAS=2
++ BOOKS_PORT=9081
++ USERS_PORT=9082
++ echo 9082
+[Pipeline] readFile
+[Pipeline] emailext
+Sending email to: developer@lms.local
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approval)
+[Pipeline] timeout
+Timeout set to expire in 2 min 0 sec
+[Pipeline] {
+[Pipeline] script
+[Pipeline] {
+[Pipeline] input
+Deploy lms-authnusers 51364979dd811f5b271c0ebece13f56941b66b2e to prod?
+Approve or Abort
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deliver to prod)
+Stage "Deliver to prod" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] stage
+[Pipeline] { (Deploy prod)
+Stage "Deliver to prod" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke prod)
+Stage "Deliver to prod" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Rejected by Release approver
+org.jenkinsci.plugins.workflow.actions.ErrorAction$ErrorId: 71d30e40-5d91-4813-a0c8-a6402bd4ffff
+Finished: ABORTED
