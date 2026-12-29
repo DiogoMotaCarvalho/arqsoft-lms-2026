@@ -7,9 +7,39 @@ jenkins:
       users:
         - id: "${JENKINS_ADMIN_ID:-admin}"
           password: "${JENKINS_ADMIN_PASSWORD}"
+        - id: "approver"
+          name: "Release approver"
+          password: "${JENKINS_APPROVER_PASSWORD}"
+          properties:
+            - mailer:
+                emailAddress: "approver@lms.local"
+        - id: "developer"
+          name: "Developer"
+          password: "${JENKINS_DEVELOPER_PASSWORD}"
+          properties:
+            - mailer:
+                emailAddress: "developer@lms.local"
   authorizationStrategy:
-    loggedInUsersCanDoAnything:
-      allowAnonymousRead: false
+    globalMatrix:
+      entries:
+        - user:
+            name: "${JENKINS_ADMIN_ID:-admin}"
+            permissions:
+              - "Overall/Administer"
+        - user:
+            name: "approver"
+            permissions:
+              - "Overall/Read"
+              - "Job/Read"
+              - "Job/Build"
+              - "Job/Cancel"
+        - user:
+            name: "developer"
+            permissions:
+              - "Overall/Read"
+              - "Job/Read"
+              - "Job/Build"
+              - "Job/Cancel"
   globalNodeProperties:
     - envVars:
         env:
@@ -23,10 +53,25 @@ jenkins:
             value: "${REMOTE_HOST:-lms-remote}"
           - key: "REMOTE_USER"
             value: "${REMOTE_USER:-deploy}"
+          - key: "RELEASE_APPROVERS"
+            value: "approver"
+          - key: "ENVIRONMENT_PUBLIC_HOST"
+            value: "localhost"
 
 unclassified:
   location:
     url: "${JENKINS_URL:-http://localhost:8080/}"
+    adminAddress: "jenkins@lms.local"
+  mailer:
+    smtpHost: "mailpit"
+    smtpPort: "1025"
+    defaultSuffix: "@lms.local"
+  email-ext:
+    mailAccount:
+      smtpHost: "mailpit"
+      smtpPort: "1025"
+    defaultSuffix: "@lms.local"
+    defaultContentType: "text/plain"
 
 credentials:
   system:
