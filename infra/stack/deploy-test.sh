@@ -28,9 +28,9 @@ expect_failure() {
   NAME="$1"
   EXPECTED_MESSAGE="$2"
   shift 2
-  if "$@" > "$OUT_DIR/$NAME.log" 2>&1; then
+  if "$@" > "$OUT_DIR/$NAME.txt" 2>&1; then
     fail "$NAME: deploy exited 0"
-  elif grep -q "$EXPECTED_MESSAGE" "$OUT_DIR/$NAME.log"; then
+  elif grep -q "$EXPECTED_MESSAGE" "$OUT_DIR/$NAME.txt"; then
     pass "$NAME"
   else
     fail "$NAME: message '$EXPECTED_MESSAGE' missing"
@@ -101,8 +101,8 @@ expect_environment() {
 
 deploy_from_nothing() {
   remove_environment "$1"
-  if "$CI_DIR/stack-secrets.sh" "$1" "$SECRETS_FILE" > "$OUT_DIR/$1-secrets.log" 2>&1 \
-    && "$CI_DIR/deploy.sh" "$1" "$COMMIT" > "$OUT_DIR/$1-deploy.log" 2>&1; then
+  if "$CI_DIR/stack-secrets.sh" "$1" "$SECRETS_FILE" > "$OUT_DIR/$1-secrets.txt" 2>&1 \
+    && "$CI_DIR/deploy.sh" "$1" "$COMMIT" > "$OUT_DIR/$1-deploy.txt" 2>&1; then
     pass "$1: recreated from nothing"
   else
     fail "$1: recreate failed, see $OUT_DIR"

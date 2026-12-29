@@ -1,6 +1,6 @@
+JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=/home/app -XX:-UsePerfData
 JWT_PRIVATE_KEY=file:/run/secrets/jwt-private.pem
 JWT_PUBLIC_KEY=file:/run/secrets/jwt-public.pem
-LMS_ENVIRONMENT=prod
 SPRINGDOC_API_DOCS_PATH=/api-docs
 SPRINGDOC_SWAGGER_UI_PATH=/swagger-ui
 SPRING_CONFIG_IMPORT=configtree:/run/secrets/
@@ -10,3 +10,5 @@ SPRING_JPA_HIBERNATE_DDL_AUTO=update
 SPRING_PROFILES_ACTIVE=bootstrap
 SPRING_RABBITMQ_HOST=rabbitmq
 SPRING_RABBITMQ_USERNAME=lms
+JAVA_HOME=/opt/java/openjdk
+JAVA_VERSION=jdk-21.0.13.1+2

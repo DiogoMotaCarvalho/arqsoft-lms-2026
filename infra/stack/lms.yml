@@ -26,7 +26,6 @@ x-app-environment: &app-environment
   JWT_PUBLIC_KEY: "file:/run/secrets/jwt-public.pem"
   SPRINGDOC_API_DOCS_PATH: /api-docs
   SPRINGDOC_SWAGGER_UI_PATH: /swagger-ui
-  LMS_ENVIRONMENT: ${ENV_NAME}
 
 x-db-healthcheck: &db-healthcheck
   test: ["CMD-SHELL", "pg_isready -U lms"]
@@ -41,6 +40,7 @@ services:
       <<: *app-environment
       SPRING_DATASOURCE_URL: "jdbc:postgresql://books-db:5432/books"
       FILE_UPLOAD_DIR: /tmp/uploads
+      JAVA_TOOL_OPTIONS: "-Djava.io.tmpdir=/home/app -XX:-UsePerfData"
     secrets:
       - source: books_db_password
         target: spring.datasource.password

@@ -19,6 +19,7 @@ if [ -f "$ENV_FILE" ]; then
   set -a
   . "$ENV_FILE"
   set +a
+  export ENV_NAME
 else
   echo "Unknown environment $ENV_NAME: $ENV_FILE does not exist"
   exit 1
@@ -48,8 +49,11 @@ check_secrets() {
 resolve() {
   if docker buildx imagetools inspect --raw "$REGISTRY/$1:$COMMIT" > "$WORK_DIR/manifest.json" 2> "$WORK_DIR/lookup.err"; then
     echo "$REGISTRY/$1@sha256:$(sha256sum "$WORK_DIR/manifest.json" | cut -d ' ' -f 1)"
+  elif grep -q "not found" "$WORK_DIR/lookup.err"; then
+    echo "Commit tag $COMMIT not found for $REGISTRY/$1" >&2
+    return 1
   else
-    echo "Commit tag $COMMIT not found for $REGISTRY/$1: $(cat "$WORK_DIR/lookup.err")" >&2
+    echo "Registry lookup failed for $REGISTRY/$1:$COMMIT: $(cat "$WORK_DIR/lookup.err")" >&2
     return 1
   fi
 }
@@ -88,8 +92,13 @@ verify_service() {
   RUNNING_IMAGE="$(docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' "$SERVICE")"
   echo "$SERVICE expected: $2"
   echo "$SERVICE running:  $RUNNING_IMAGE"
-  test "$RUNNING_IMAGE" = "$2"
   echo "$SERVICE $RUNNING_IMAGE" >> "$OUT_DIR/deployed.txt"
+  if [ "$RUNNING_IMAGE" = "$2" ]; then
+    echo "$SERVICE runs the resolved digest"
+  else
+    echo "$SERVICE does not run the resolved digest"
+    return 1
+  fi
 }
 
 verify_endpoint() {

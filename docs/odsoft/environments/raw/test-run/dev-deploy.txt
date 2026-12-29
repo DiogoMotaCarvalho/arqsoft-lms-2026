@@ -1,0 +1,24 @@
+Secret lms-dev-books-db-password exists
+Secret lms-dev-jwt-private-key exists
+Secret lms-dev-jwt-public-key exists
+Secret lms-dev-rabbitmq-conf exists
+Secret lms-dev-rabbitmq-password exists
+Secret lms-dev-users-db-password exists
+Creating network lms-dev_users-data
+Creating network lms-dev_messaging
+Creating network lms-dev_books-data
+Creating service lms-dev_users-db
+Creating service lms-dev_rabbitmq
+Creating service lms-dev_lms-books
+Creating service lms-dev_lms-authnusers
+Creating service lms-dev_books-db
+All 1 instances of each application service run the resolved images after 35s
+lms-dev_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-dev_lms-books runs the resolved digest
+lms-dev_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-dev_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-dev_lms-authnusers runs the resolved digest
+http://localhost:10081/actuator/health is UP
+http://localhost:10082/actuator/health is UP
+Deployed commit 51364979dd811f5b271c0ebece13f56941b66b2e to lms-dev
