@@ -12,6 +12,8 @@
 - 2026-12-29: #33 merged (`e830ae2`) and closed. #34 dispatched.
 - 2026-12-29: #48 merged (`2fd6cc8`) and closed. #61 dispatched.
 - 2026-12-29: #34 analysis merged (`fb7bae6`), tag pushed; measured part queued. #35 dispatched.
+- 2026-12-29: #35 iterations 1–5 merged; #36 and #37 started. draw.io desktop installed in `~/Applications` for PNG export.
+- 2026-12-29: #61 tooling merged; `load-campaign` job registered in `infra/jenkins/casc.yaml`.
 
 ## Issue status
 
@@ -19,9 +21,11 @@
 |---|---|---|---|
 | 33 | arqsoft | closed | `661a2d3`, `docs/arqsoft/quality-scenarios.md` |
 | 34 | arqsoft | open: analysis merged (`fb7bae6`), Y + db-stop runs queued for the lock | tag `p2-arqsoft-baseline` → `6a3b13c` |
-| 35 | arqsoft | in progress | |
 | 48 | odsoft-measure | closed | `20793b8`, `b010d7a`, `677f612`; `docs/odsoft/protocol/README.md` |
-| 61 | odsoft-measure | in progress (lock needed later) | |
+| 61 | odsoft-measure | tooling merged (`202d1cd`); campaigns (~2 h 45 min) queued for the lock | |
+| 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
+| 36 | arqsoft | in progress | |
+| 37 | main checkout | in progress (orchestrator, drawn via sub-agent with draw.io CLI) | |
 | 53 | odsoft-delivery | in progress | |
 | others | – | waiting for blockers | |
 
@@ -40,6 +44,9 @@
 - #33: template field "PO agreement" replaced by "Rationale"; normal load = 0.5 × Y; unversioned paths count as `/api/v1`; QS-PERF-02 read p95 with writes ≤ 1.25 × without; driver ranking AVAIL > PERF > COMPAT > ELAST > API-LED; process APIs only for multi-service stories.
 - #48: seed uses 5 genres (no genre API) and no lendings; request mix 80% by ISBN / 20% by title; raw k6 output gzipped; gap metric left to #62.
 - #34: monolith given a PostgreSQL driver and a multi-stage Dockerfile; stack `lms-mono` in `infra/stack/monolith.yml`; enrichment off in the stack; own knee step profile (5→200 req/s, 45/45/10 mix); policy-refused lendings count as handled.
+- #35: lending number from a DB sequence; outbox pollers use `FOR UPDATE SKIP LOCKED`; monolith notifications 1 instance; gateway and process 2 instances.
+- Orchestrator: #36 and #37 started while #35 stays open for iteration 6 (measurements); the design itself is complete.
+- #61: scaler max 4 instances, 10 s evaluation, 60 s window; scale-down on request rate < 0.5 × Y; one ES-SCALE-01 campaign covers up and down.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
