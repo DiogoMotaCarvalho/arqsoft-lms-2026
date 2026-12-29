@@ -1,0 +1,20 @@
+$ DOCKER_HOST=ssh://lms-remote docker info
+Name=lms-remote OS=Ubuntu 24.04.5 LTS Docker=29.10.2 Swarm=active Manager=true
+
+$ docker service ls
+NAME                         REPLICAS   IMAGE                                                                                                              PORTS
+lms-dev_books-db             1/1        postgres:16-alpine                                                                                                 
+lms-dev_lms-authnusers       1/1        ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6   *:10082->8080/tcp
+lms-dev_lms-books            1/1        ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904        *:10081->8080/tcp
+lms-dev_rabbitmq             1/1        rabbitmq:3-management-alpine                                                                                       
+lms-dev_users-db             1/1        postgres:16-alpine                                                                                                 
+lms-prod_books-db            1/1        postgres:16-alpine                                                                                                 
+lms-prod_lms-authnusers      2/2        ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6   *:8082->8080/tcp
+lms-prod_lms-books           2/2        ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904        *:8081->8080/tcp
+lms-prod_rabbitmq            1/1        rabbitmq:3-management-alpine                                                                                       
+lms-prod_users-db            1/1        postgres:16-alpine                                                                                                 
+lms-staging_books-db         1/1        postgres:16-alpine                                                                                                 
+lms-staging_lms-authnusers   2/2        ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6   *:9082->8080/tcp
+lms-staging_lms-books        2/2        ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904        *:9081->8080/tcp
+lms-staging_rabbitmq         1/1        rabbitmq:3-management-alpine                                                                                       
+lms-staging_users-db         1/1        postgres:16-alpine                                                                                                 

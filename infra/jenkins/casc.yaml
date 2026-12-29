@@ -19,6 +19,10 @@ jenkins:
             value: "http://pact-broker:9292"
           - key: "PACT_CI_NETWORK"
             value: "lms-ci"
+          - key: "REMOTE_HOST"
+            value: "${REMOTE_HOST:-lms-remote}"
+          - key: "REMOTE_USER"
+            value: "${REMOTE_USER:-deploy}"
 
 unclassified:
   location:
@@ -52,6 +56,20 @@ credentials:
               description: "Pact Broker basic auth, contract publish, verify and can-i-deploy"
               username: "${PACT_BROKER_USERNAME}"
               password: "${pact_broker_password}"
+          - basicSSHUserPrivateKey:
+              scope: GLOBAL
+              id: "remote-ssh"
+              description: "SSH key of the deploy user on the Docker host (stand-in host until a remote host exists)"
+              username: "${REMOTE_USER:-deploy}"
+              privateKeySource:
+                directEntry:
+                  privateKey: "${readFile:/run/secrets/remote_ssh_key}"
+          - file:
+              scope: GLOBAL
+              id: "remote-known-hosts"
+              description: "Pinned SSH host key of the Docker host"
+              fileName: "known_hosts"
+              secretBytes: "${readFileBase64:/run/secrets/remote_known_hosts}"
 
 jobs:
   - script: |

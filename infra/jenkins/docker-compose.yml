@@ -13,6 +13,8 @@ services:
       GHCR_NAMESPACE: ${GHCR_NAMESPACE:-diogomotacarvalho}
       GIT_REPO_URL: ${GIT_REPO_URL:-https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git}
       PACT_BROKER_USERNAME: ${PACT_BROKER_USERNAME:?set PACT_BROKER_USERNAME in infra/jenkins/.env}
+      REMOTE_HOST: ${REMOTE_HOST:-lms-remote}
+      REMOTE_USER: ${REMOTE_USER:-deploy}
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
@@ -20,6 +22,8 @@ services:
       - ghcr_push_token
       - ghcr_pull_token
       - pact_broker_password
+      - remote_ssh_key
+      - remote_known_hosts
     group_add:
       - ${DOCKER_GID:-0}
     networks:
@@ -107,3 +111,7 @@ secrets:
     environment: PACT_BROKER_PASSWORD
   admin_public_key:
     file: ../remote/keys/admin.pub
+  remote_ssh_key:
+    file: ../remote/keys/deploy
+  remote_known_hosts:
+    file: ../remote/keys/known_hosts
