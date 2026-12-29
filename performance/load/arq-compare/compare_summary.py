@@ -1,0 +1,173 @@
+import csv
+import gzip
+import json
+import re
+import statistics
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+P95_LIMIT_MS = 500.0
+ERROR_LIMIT = 0.01
+PATHS = ['book_by_isbn', 'books_by_title', 'login', 'create_lending', 'return_lending']
+UNITS = {'B': 1, 'KiB': 1024, 'MiB': 1024 ** 2, 'GiB': 1024 ** 3, 'kB': 1000, 'MB': 1000 ** 2, 'GB': 1000 ** 3}
+
+
+def main(campaign_dir, mode):
+    runs = sorted(run for run in Path(campaign_dir).glob('run-*') if run.is_dir())
+    print(f'# {Path(campaign_dir).parent.name}/{Path(campaign_dir).name}')
+    print()
+    print(f'Runs: {len(runs)}. Warm-up requests are excluded. Values: median (min to max) over the runs.')
+    print()
+    if mode == 'knee':
+        print_knee(runs)
+    else:
+        print_peak(runs)
+    print_stats(runs)
+
+
+def read_points(raw_path):
+    with gzip.open(raw_path, 'rt') as raw:
+        for line in raw:
+            entry = json.loads(line)
+            if entry.get('type') == 'Point' and entry['data'].get('tags', {}).get('phase') == 'load':
+                yield entry
+
+
+def run_metrics(run_dir):
+    durations = defaultdict(list)
+    failures = defaultdict(lambda: [0, 0])
+    rejected = [0, 0]
+    times = []
+    for entry in read_points(run_dir / 'raw.json.gz'):
+        tags = entry['data']['tags']
+        value = entry['data']['value']
+        path = tags.get('path')
+        keys = ('all', path, step_key(tags))
+        if entry['metric'] == 'http_req_duration' and path in PATHS:
+            times.append(entry['data']['time'])
+            for key in keys:
+                durations[key].append(value)
+            durations[(step_key(tags), path)].append(value)
+        elif entry['metric'] == 'lms_failed':
+            for key in keys:
+                failures[key][0] += int(value)
+                failures[key][1] += 1
+        elif entry['metric'] == 'lms_lending_rejected':
+            rejected[0] += int(value)
+            rejected[1] += 1
+        else:
+            pass
+    return durations, failures, rejected, elapsed_seconds(times)
+
+
+def step_key(tags):
+    return (tags.get('step'), tags.get('target_rate'))
+
+
+def elapsed_seconds(times):
+    if times:
+        stamps = sorted(datetime.fromisoformat(re.sub(r'(\.\d{6})\d*', r'\1', t).replace('Z', '+00:00')) for t in times)
+        return max(1.0, (stamps[-1] - stamps[0]).total_seconds())
+    else:
+        return float('nan')
+
+
+def percentile(values, fraction):
+    if values:
+        ordered = sorted(values)
+        return ordered[min(len(ordered) - 1, int(round(fraction * (len(ordered) - 1))))]
+    else:
+        return float('nan')
+
+
+def rate(bucket):
+    return bucket[0] / bucket[1] if bucket[1] else float('nan')
+
+
+def spread(values, digits=1):
+    clean = [v for v in values if v == v]
+    if clean:
+        return f'{statistics.median(clean):.{digits}f} ({min(clean):.{digits}f} to {max(clean):.{digits}f})'
+    else:
+        return 'n/a'
+
+
+def print_peak(runs):
+    metrics = [run_metrics(run) for run in runs]
+    print('| Path | Requests (median) | p50 ms | p95 ms | p99 ms | Errors % |')
+    print('|---|---|---|---|---|---|')
+    for path in ['all'] + PATHS:
+        print(f'| {path} | {spread([len(m[0][path]) for m in metrics], 0)} '
+              f'| {spread([percentile(m[0][path], 0.50) for m in metrics])} '
+              f'| {spread([percentile(m[0][path], 0.95) for m in metrics])} '
+              f'| {spread([percentile(m[0][path], 0.99) for m in metrics])} '
+              f'| {spread([100 * rate(m[1][path]) for m in metrics], 2)} |')
+    print()
+    print(f'Throughput (requests per second over the load phase): {spread([len(m[0]["all"]) / m[3] for m in metrics])}')
+    print()
+    print(f'Lendings rejected by a business rule (%, counted as served): {spread([100 * rate(m[2]) for m in metrics], 2)}')
+    print()
+
+
+def print_knee(runs):
+    knees = []
+    for run in runs:
+        durations, failures, _, _ = run_metrics(run)
+        steps = sorted((key for key in durations if is_step(key)), key=lambda k: int(k[0]))
+        knee = None
+        print(f'## {run.name}')
+        print()
+        print('| Step | Target rps | Requests | p95 ms | Errors % | Over the limits |')
+        print('|---|---|---|---|---|---|')
+        for key in steps:
+            over = percentile(durations[key], 0.95) > P95_LIMIT_MS or rate(failures[key]) > ERROR_LIMIT
+            if over and knee is None:
+                knee = int(key[1])
+            else:
+                pass
+            print(f'| {key[0]} | {key[1]} | {len(durations[key])} | {percentile(durations[key], 0.95):.0f} '
+                  f'| {100 * rate(failures[key]):.2f} | {"yes" if over else "no"} |')
+        print()
+        knees.append(knee)
+    reached = [k for k in knees if k is not None]
+    print(f'Knee per run: {", ".join(str(k) if k is not None else "not reached" for k in knees)}')
+    print()
+    print(f'Y (median knee): {statistics.median(reached) if len(reached) == len(knees) and reached else "not reached in every run"}')
+    print()
+
+
+def is_step(key):
+    return isinstance(key, tuple) and len(key) == 2 and isinstance(key[0], str) and key[0].isdigit() and isinstance(key[1], str) and key[1].isdigit()
+
+
+def print_stats(runs):
+    cpu = defaultdict(list)
+    memory = defaultdict(list)
+    for run in runs:
+        stats_path = run / 'stats.csv'
+        if stats_path.exists():
+            with open(stats_path) as stats:
+                for row in csv.DictReader(stats):
+                    service = row['container'].split('.')[0]
+                    cpu[service].append(float(row['cpu_percent'].rstrip('%') or 0))
+                    memory[service].append(to_mib(row['mem_usage'].split('/')[0].strip()))
+        else:
+            print(f'No stats.csv in {run.name}')
+    print('| Service | Samples | Mean CPU % | Max CPU % | Mean memory MiB | Max memory MiB |')
+    print('|---|---|---|---|---|---|')
+    for service in sorted(cpu):
+        print(f'| {service} | {len(cpu[service])} | {statistics.mean(cpu[service]):.1f} | {max(cpu[service]):.1f} '
+              f'| {statistics.mean(memory[service]):.0f} | {max(memory[service]):.0f} |')
+    print()
+    print(f'Total of the mean CPU % over the services: {sum(statistics.mean(v) for v in cpu.values()):.1f}')
+
+
+def to_mib(text):
+    match = re.match(r'([\d.]+)\s*([A-Za-z]+)', text)
+    return float(match.group(1)) * UNITS.get(match.group(2), 1) / 1024 ** 2 if match else float('nan')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'peak')
