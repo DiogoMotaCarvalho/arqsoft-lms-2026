@@ -58,7 +58,11 @@ public class Book extends EntityWithPhoto {
     }
 
     public String getDescription() {
-        return this.description.toString();
+        if (this.description != null) {
+            return this.description.toString();
+        } else {
+            return null;
+        }
     }
 
     public Book(
@@ -122,6 +126,14 @@ public class Book extends EntityWithPhoto {
         }
 
         if (photoURI != null) setPhotoInternal(photoURI);
+    }
+
+    public void reclassify(Genre target) {
+        if (target != null) {
+            setGenre(target);
+        } else {
+            throw new IllegalArgumentException("Genre cannot be null");
+        }
     }
 
     public String getIsbn() {

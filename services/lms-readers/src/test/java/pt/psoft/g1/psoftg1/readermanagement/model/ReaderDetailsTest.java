@@ -257,6 +257,36 @@ class ReaderDetailsTest {
         assertThrows(ConflictException.class, readerDetails::closeMembership);
     }
 
+    @Test
+    void ensureInterestIsReplacedInPlace() {
+        ReaderDetails details =
+                newDetails("2000-01-01", "919191919", true, null, List.of("Romance", "Fantasia"));
+
+        assertTrue(details.replaceInterest("Romance", "Thriller"));
+
+        assertEquals(List.of("Thriller", "Fantasia"), details.getInterestGenreIds());
+    }
+
+    @Test
+    void ensureReplacedInterestIsNotDuplicated() {
+        ReaderDetails details =
+                newDetails("2000-01-01", "919191919", true, null, List.of("Romance", "Thriller"));
+
+        assertTrue(details.replaceInterest("Romance", "Thriller"));
+
+        assertEquals(List.of("Thriller"), details.getInterestGenreIds());
+    }
+
+    @Test
+    void ensureMissingInterestIsNotReplaced() {
+        ReaderDetails details =
+                newDetails("2000-01-01", "919191919", true, null, List.of("Fantasia"));
+
+        assertFalse(details.replaceInterest("Romance", "Thriller"));
+
+        assertEquals(List.of("Fantasia"), details.getInterestGenreIds());
+    }
+
     private ReaderDetails newDetails(
             String birthDate, String phone, boolean gdpr, String photo, List<String> interests) {
         return new ReaderDetails(

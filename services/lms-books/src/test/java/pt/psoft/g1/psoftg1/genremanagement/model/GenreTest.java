@@ -54,4 +54,59 @@ class GenreTest {
         final var genre = new Genre("Some genre");
         assertEquals("Some genre", genre.toString());
     }
+
+    @Test
+    void ensureNewGenreIsNotMerged() {
+        Genre genre = new Genre("Romance");
+
+        assertEquals(false, genre.isMerged());
+        assertEquals(null, genre.getMergedInto());
+    }
+
+    @Test
+    void ensureGenreIsMergedIntoAnotherGenre() {
+        Genre source = new Genre("Romance");
+
+        source.mergeInto(new Genre("Thriller"));
+
+        assertEquals(true, source.isMerged());
+        assertEquals("Thriller", source.getMergedInto());
+    }
+
+    @Test
+    void ensureGenreCannotBeMergedIntoItself() {
+        Genre source = new Genre("Romance");
+
+        assertThrows(IllegalArgumentException.class, () -> source.mergeInto(new Genre("Romance")));
+        assertEquals(false, source.isMerged());
+    }
+
+    @Test
+    void ensureMergedGenreCannotBeMergedAgain() {
+        Genre source = new Genre("Romance");
+        source.mergeInto(new Genre("Thriller"));
+
+        assertThrows(IllegalStateException.class, () -> source.mergeInto(new Genre("Fantasia")));
+        assertEquals("Thriller", source.getMergedInto());
+    }
+
+    @Test
+    void ensureGenreCannotBeMergedIntoAMergedGenre() {
+        Genre source = new Genre("Romance");
+        Genre target = new Genre("Thriller");
+        target.mergeInto(new Genre("Fantasia"));
+
+        assertThrows(IllegalStateException.class, () -> source.mergeInto(target));
+        assertEquals(false, source.isMerged());
+    }
+
+    @Test
+    void ensureMergedGenreIsRestored() {
+        Genre source = new Genre("Romance");
+        source.mergeInto(new Genre("Thriller"));
+
+        source.restore();
+
+        assertEquals(false, source.isMerged());
+    }
 }

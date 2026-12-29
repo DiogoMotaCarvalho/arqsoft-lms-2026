@@ -33,7 +33,7 @@ public class SagaInstance {
     @Column(nullable = false, length = 64)
     private String currentStep;
 
-    @Column(length = 4096)
+    @Column(name = "data", columnDefinition = "text")
     private String payload;
 
     @Column(length = 1024)
@@ -66,12 +66,25 @@ public class SagaInstance {
     }
 
     public void advanceTo(String step) {
-        if (this.status == SagaStatus.STARTED) {
+        if (isFinished()) {
+            throw notAllowedFrom(SagaStatus.STARTED);
+        } else {
             this.currentStep = step;
             touch();
-        } else {
-            throw notAllowedFrom(SagaStatus.STARTED);
         }
+    }
+
+    public void recordData(String data) {
+        if (isFinished()) {
+            throw notAllowedFrom(SagaStatus.STARTED);
+        } else {
+            this.payload = data;
+            touch();
+        }
+    }
+
+    public boolean isFinished() {
+        return this.status.isFinished();
     }
 
     public void complete() {

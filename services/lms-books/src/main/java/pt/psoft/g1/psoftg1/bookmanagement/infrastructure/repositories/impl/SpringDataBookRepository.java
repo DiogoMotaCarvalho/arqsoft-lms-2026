@@ -38,6 +38,10 @@ public interface SpringDataBookRepository
     List<Book> findByGenre(@Param("genre") String genre);
 
     @Override
+    @Query("SELECT b FROM Book b WHERE b.genre.genre = :genre")
+    List<Book> findByGenreName(@Param("genre") String genre);
+
+    @Override
     @Query("SELECT b FROM Book b WHERE b.title.title LIKE %:title%")
     List<Book> findByTitle(@Param("title") String title);
 

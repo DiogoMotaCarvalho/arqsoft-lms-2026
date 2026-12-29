@@ -54,6 +54,27 @@ class ReaderRepositoryIntegrationTest {
         assertThat(readerRepository.nextReaderSequence()).isEqualTo(first + 1);
     }
 
+    @Test
+    void ensureReadersAreFoundByGenreInterest() {
+        readerRepository.save(reader(4, "ana@gmail.com", "Ana Sousa"));
+        readerRepository.save(
+                new ReaderDetails(
+                        new ReaderNumber(2025, 5),
+                        "rui@gmail.com",
+                        "Rui Silva",
+                        "2000-01-01",
+                        "919191919",
+                        true,
+                        false,
+                        false,
+                        null,
+                        List.of("Romance")));
+
+        assertThat(readerRepository.findByInterestGenreId("Infantil"))
+                .extracting(ReaderDetails::getUserId)
+                .containsExactly("ana@gmail.com");
+    }
+
     private static ReaderDetails reader(int seq, String userId, String name) {
         return new ReaderDetails(
                 new ReaderNumber(2025, seq),

@@ -28,4 +28,8 @@ public interface SpringDataReaderRepository
             "SELECT r FROM ReaderDetails r WHERE LOWER(r.fullName.name) LIKE LOWER(CONCAT('%',"
                     + " :name, '%')) ORDER BY r.fullName.name")
     List<ReaderDetails> findByFullNameLike(@Param("name") String name);
+
+    @Override
+    @Query("SELECT DISTINCT r FROM ReaderDetails r JOIN r.interestGenreIds g WHERE g = :genreId")
+    List<ReaderDetails> findByInterestGenreId(@Param("genreId") String genreId);
 }

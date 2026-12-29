@@ -16,6 +16,8 @@ public interface ReaderRepository {
 
     List<ReaderDetails> findByFullNameLike(String name);
 
+    List<ReaderDetails> findByInterestGenreId(String genreId);
+
     int nextReaderSequence();
 
     ReaderDetails save(ReaderDetails readerDetails);

@@ -11,6 +11,8 @@ public interface BookRepository {
 
     List<Book> findByGenre(@Param("genre") String genre);
 
+    List<Book> findByGenreName(@Param("genre") String genre);
+
     List<Book> findByTitle(@Param("title") String title);
 
     List<Book> findByAuthorName(@Param("authorName") String authorName);

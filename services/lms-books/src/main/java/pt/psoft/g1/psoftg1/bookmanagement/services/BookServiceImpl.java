@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
 import pt.psoft.g1.psoftg1.authormanagement.repositories.AuthorRepository;
@@ -33,10 +34,13 @@ public class BookServiceImpl implements BookService {
 
     private final BookEventsPublisher bookEventsPublisher;
 
+    private final BookAnnouncer bookAnnouncer;
+
     @Value("${suggestionsLimitPerGenre}")
     private long suggestionsLimitPerGenre;
 
     @Override
+    @Transactional
     public Book create(CreateBookRequest request, String isbn) {
 
         final String title = request.getTitle();
@@ -46,6 +50,7 @@ public class BookServiceImpl implements BookService {
         final List<Long> authorIds = request.getAuthors();
 
         Book savedBook = create(isbn, title, description, photoURI, genre, authorIds);
+        bookAnnouncer.created(savedBook);
 
         if (savedBook != null) {
             bookEventsPublisher.sendBookCreated(savedBook);
@@ -96,6 +101,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    @Transactional
     public Book update(UpdateBookRequest request, Long currentVersion) {
 
         var book = findByIsbn(request.getIsbn());
@@ -114,6 +120,7 @@ public class BookServiceImpl implements BookService {
 
         Book updatedBook =
                 update(book, currentVersion, title, description, photoURI, genreId, authorsId);
+        bookAnnouncer.updated(List.of(updatedBook));
         if (updatedBook != null) {
             bookEventsPublisher.sendBookUpdated(updatedBook, currentVersion);
         }

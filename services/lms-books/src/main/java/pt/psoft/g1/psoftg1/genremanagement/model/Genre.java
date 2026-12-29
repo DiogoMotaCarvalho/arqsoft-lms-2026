@@ -21,6 +21,10 @@ public class Genre {
     @Getter
     String genre;
 
+    @Column(name = "MERGED_INTO", length = GENRE_MAX_LENGTH)
+    @Getter
+    private String mergedInto;
+
     protected Genre() {}
 
     public Genre(String genre) {
@@ -33,6 +37,26 @@ public class Genre {
         if (genre.length() > GENRE_MAX_LENGTH)
             throw new IllegalArgumentException("Genre has a maximum of 4096 characters");
         this.genre = genre;
+    }
+
+    public boolean isMerged() {
+        return mergedInto != null;
+    }
+
+    public void mergeInto(Genre target) {
+        if (!genre.equals(target.getGenre())) {
+            if (!isMerged() && !target.isMerged()) {
+                this.mergedInto = target.getGenre();
+            } else {
+                throw new IllegalStateException("Merged genres cannot take part in a merge");
+            }
+        } else {
+            throw new IllegalArgumentException("A genre cannot be merged into itself");
+        }
+    }
+
+    public void restore() {
+        this.mergedInto = null;
     }
 
     public String toString() {
