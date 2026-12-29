@@ -39,8 +39,8 @@
 | 39 | arqsoft | code merged into main locally (`aa30650`, not pushed); convergence experiment needs an lms-arq run | |
 | 40 | main (local) | code merged (`99b42ce`, not pushed); staleness run needs lms-arq; genre reports need #41 book events | `docs/arqsoft/cqrs-read-model.md` |
 | 41 | main (local) | code merged (`92ccca7`); demo needs lms-arq | `docs/arqsoft/saga-41-genre-consolidation.md` |
-| 42 | arqsoft-42 (child) | in progress | |
-| 43 | arqsoft-43 (child) | in progress | |
+| 42 | main (local) | code merged (`b486edc`); demo needs lms-arq | `docs/arqsoft/saga-42-membership-closure.md` |
+| 43 | arqsoft-43 (child) | code done; re-merging main (pact conflicts with #42/#44) | `docs/arqsoft/saga-43-lost-copy.md` |
 | 44 | main (local) + child/44 | contracts incl. #41 merged locally; 12 pacts verified, can-i-deploy yes at `1f1d15d`; #42/#43 add their own | `docs/arqsoft/contracts.md` |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
@@ -85,6 +85,8 @@
 - #40: one `lending_facts` document per lending (no counters); rebuild at startup on in lms-arq; staleness script in Python; expected book event contracts sent to #41.
 - #41: genre id = name; MERGED = nullable `merged_into`; finalize deletes the source genre; replies on `process.replies` with CommandRejected/CommandFailed; no time-out compensation (risk R3).
 - #44: one Pact name per service; pact files in the provider repo; token check mocked in HTTP provider tests; script in `infra/contracts/`.
+- #42: path `/api/v1/readers/{year}/{seq}/membership-closure`; suspension flag on the reader replica; POST /api/lendings takes the reader replica row lock (cost on the hot path); already-issued JWTs stay valid after DisableUser (documented limit).
+- #43: lost lending = return date today + outcome LOST; BlockReader on an already blocked reader succeeds; no new lending event.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
