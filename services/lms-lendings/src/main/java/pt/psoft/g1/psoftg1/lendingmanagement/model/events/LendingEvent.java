@@ -24,6 +24,8 @@ public final class LendingEvent {
     private final String email;
     private final String phone;
     private final String lendingNumber;
+    private final String copyId;
+    private final String isbn;
     private final LocalDate startDate;
     private final LocalDate limitDate;
     private final LocalDate returnedDate;
@@ -34,6 +36,8 @@ public final class LendingEvent {
             String email,
             String phone,
             String lendingNumber,
+            String copyId,
+            String isbn,
             LocalDate startDate,
             LocalDate limitDate,
             LocalDate returnedDate) {
@@ -42,6 +46,8 @@ public final class LendingEvent {
         this.email = email;
         this.phone = phone;
         this.lendingNumber = Objects.requireNonNull(lendingNumber, "lendingNumber is required");
+        this.copyId = copyId;
+        this.isbn = isbn;
         this.startDate = startDate;
         this.limitDate = limitDate;
         this.returnedDate = returnedDate;
@@ -59,6 +65,8 @@ public final class LendingEvent {
                 reader.getUserId(),
                 reader.getPhoneNumber(),
                 lending.getLendingNumber(),
+                lending.getCopyId(),
+                lending.getIsbn(),
                 lending.getStartDate(),
                 lending.getLimitDate(),
                 lending.getReturnedDate());
@@ -84,6 +92,14 @@ public final class LendingEvent {
 
     public String getLendingNumber() {
         return lendingNumber;
+    }
+
+    public String getCopyId() {
+        return copyId;
+    }
+
+    public String getIsbn() {
+        return isbn;
     }
 
     public LocalDate getStartDate() {

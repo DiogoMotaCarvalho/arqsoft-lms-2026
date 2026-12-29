@@ -35,6 +35,8 @@ class LendingEventTest {
         when(reader.getPhoneNumber()).thenReturn("912345678");
         when(lending.getReaderNumber()).thenReturn("2024/1");
         when(lending.getLendingNumber()).thenReturn("2024/15");
+        when(lending.getCopyId()).thenReturn("9782826012092-1");
+        when(lending.getIsbn()).thenReturn("9782826012092");
         when(lending.getStartDate()).thenReturn(start);
         when(lending.getLimitDate()).thenReturn(limit);
         when(lending.getReturnedDate()).thenReturn(returned);
@@ -46,6 +48,8 @@ class LendingEventTest {
         assertThat(event.getEmail()).isEqualTo("reader@example.com");
         assertThat(event.getPhone()).isEqualTo("912345678");
         assertThat(event.getLendingNumber()).isEqualTo("2024/15");
+        assertThat(event.getCopyId()).isEqualTo("9782826012092-1");
+        assertThat(event.getIsbn()).isEqualTo("9782826012092");
         assertThat(event.getStartDate()).isEqualTo(start);
         assertThat(event.getLimitDate()).isEqualTo(limit);
         assertThat(event.getReturnedDate()).isEqualTo(returned);

@@ -30,19 +30,46 @@ public class ReaderReplica {
     @Column(nullable = false, length = 16)
     private MembershipStatus status;
 
+    @Column(name = "source_version")
+    private Long sourceVersion;
+
     @Version private Long version;
 
     public ReaderReplica(
             String readerNumber, String userId, String phoneNumber, MembershipStatus status) {
+        this(readerNumber, userId, phoneNumber, status, null);
+    }
+
+    public ReaderReplica(
+            String readerNumber,
+            String userId,
+            String phoneNumber,
+            MembershipStatus status,
+            Long sourceVersion) {
         if (readerNumber != null && userId != null && status != null) {
             this.readerNumber = readerNumber;
             this.userId = userId;
             this.phoneNumber = phoneNumber;
             this.status = status;
+            this.sourceVersion = sourceVersion;
         } else {
             throw new IllegalArgumentException(
                     "A reader replica needs its reader number, user id and status");
         }
+    }
+
+    public void refresh(
+            String userId, String phoneNumber, MembershipStatus status, long sourceVersion) {
+        if (isNotOlder(sourceVersion)) {
+            this.userId = userId;
+            this.phoneNumber = phoneNumber;
+            this.status = status;
+            this.sourceVersion = sourceVersion;
+        }
+    }
+
+    private boolean isNotOlder(long candidate) {
+        return this.sourceVersion == null || candidate >= this.sourceVersion;
     }
 
     public boolean canBorrow() {
