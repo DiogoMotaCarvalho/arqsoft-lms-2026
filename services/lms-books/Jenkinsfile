@@ -375,6 +375,11 @@ def deployTo(String environmentName) {
     remoteDocker {
       sh "DEPLOY_SERVICE=\"\$SERVICE_NAME\" sh \"\$WORKSPACE/infra/ci/deploy.sh\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
     }
+    withCredentials([string(credentialsId: 'unleash-admin-token', variable: 'UNLEASH_ADMIN_TOKEN')]) {
+      withEnv(["DEPLOY_HOST=${env.REMOTE_HOST}", "FLAGS_LOG=target/deploy/${environmentName}/flags.log"]) {
+        sh "sh \"\$WORKSPACE/infra/ci/flags.sh\" ${environmentName}"
+      }
+    }
   }
 }
 
