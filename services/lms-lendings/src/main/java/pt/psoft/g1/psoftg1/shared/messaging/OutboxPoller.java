@@ -22,7 +22,7 @@ public class OutboxPoller {
         try {
             relay.relayBatch();
         } catch (AmqpException e) {
-            LOG.warn("Outbox relay failed, messages stay pending: {}", e.getMessage());
+            LOG.warn("Outbox relay failed, messages stay pending", e);
         }
     }
 }

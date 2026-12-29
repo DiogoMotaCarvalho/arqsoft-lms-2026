@@ -46,17 +46,10 @@ public class MessagingConfig {
     }
 
     @Bean
-    public TopicExchange eventsExchange() {
-        return new TopicExchange(Exchanges.EVENTS, true, false);
-    }
-
-    @Bean
-    public DirectExchange commandsExchange() {
-        return new DirectExchange(Exchanges.COMMANDS, true, false);
-    }
-
-    @Bean
-    public DirectExchange deadLettersExchange() {
-        return new DirectExchange(Exchanges.DEAD_LETTERS, true, false);
+    public Declarables messagingExchanges() {
+        return new Declarables(
+                new TopicExchange(Exchanges.EVENTS, true, false),
+                new DirectExchange(Exchanges.COMMANDS, true, false),
+                new DirectExchange(Exchanges.DEAD_LETTERS, true, false));
     }
 }
