@@ -8,7 +8,7 @@ pipeline {
   options {
     buildDiscarder(logRotator(numToKeepStr: '30'))
     disableConcurrentBuilds()
-    timeout(time: 30, unit: 'MINUTES')
+    timeout(time: 90, unit: 'MINUTES')
   }
 
   environment {
@@ -16,6 +16,7 @@ pipeline {
     MAVEN_ARGS = '-B -ntp'
     IMAGE_NAME = "ghcr.io/${env.GHCR_NAMESPACE}/lms-books"
     SERVICE_NAME = 'lms-books'
+    PROMOTION = 'auto'
   }
 
   stages {
@@ -244,6 +245,106 @@ pipeline {
             }
           }
         }
+        stage('Deliver to dev and staging') {
+          when {
+            branch 'main'
+          }
+          options {
+            lock('stand-in-host')
+          }
+          stages {
+            stage('Deploy dev') {
+              steps {
+                deployTo('dev')
+              }
+            }
+            stage('Smoke dev') {
+              steps {
+                smokeTest('dev', '')
+              }
+            }
+            stage('Deploy staging') {
+              steps {
+                deployTo('staging')
+              }
+            }
+            stage('Smoke staging') {
+              steps {
+                smokeTest('staging', '')
+              }
+            }
+          }
+        }
+        stage('Notify') {
+          when {
+            allOf {
+              branch 'main'
+              environment name: 'PROMOTION', value: 'approval'
+            }
+          }
+          steps {
+            script {
+              def stagingPort = sh(returnStdout: true, script: '. infra/stack/env/staging.env && echo "$USERS_PORT"').trim()
+              emailext to: '',
+                recipientProviders: [requestor(), developers()],
+                subject: "Approval needed: ${env.SERVICE_NAME} ${env.GIT_COMMIT} to prod",
+                body: """${env.SERVICE_NAME} commit ${env.GIT_COMMIT} passed the staging smoke test.
+
+Image: ${readFile("${env.SERVICE_DIR}/target/image/published.txt").trim()}
+Staging: http://${env.ENVIRONMENT_PUBLIC_HOST}:${stagingPort}/actuator/health
+Approve or reject (members of ${env.RELEASE_APPROVERS} only): ${env.BUILD_URL}input/
+Build: ${env.BUILD_URL}
+The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is then left unchanged."""
+            }
+          }
+        }
+        stage('Approval') {
+          when {
+            allOf {
+              branch 'main'
+              environment name: 'PROMOTION', value: 'approval'
+            }
+          }
+          steps {
+            timeout(time: params.APPROVAL_TIMEOUT_MINUTES as Integer, unit: 'MINUTES') {
+              script {
+                def approver = input message: "Deploy ${env.SERVICE_NAME} ${env.GIT_COMMIT} to prod?",
+                  ok: 'Approve',
+                  submitter: env.RELEASE_APPROVERS,
+                  submitterParameter: 'APPROVER'
+                echo "Prod deploy of ${env.GIT_COMMIT} approved by ${approver}"
+              }
+            }
+          }
+        }
+        stage('Deliver to prod') {
+          when {
+            branch 'main'
+          }
+          options {
+            lock('stand-in-host')
+          }
+          stages {
+            stage('Deploy prod') {
+              steps {
+                deployTo('prod')
+              }
+            }
+            stage('Smoke prod') {
+              steps {
+                smokeTest('prod', '--read-only')
+                dir(env.SERVICE_DIR) {
+                  remoteDocker {
+                    sh 'sh "$WORKSPACE/infra/ci/digest-check.sh" prod "$SERVICE_NAME" target/image/published.txt'
+                  }
+                  script {
+                    currentBuild.description = "commit ${env.GIT_COMMIT} prod ${readFile('target/image/published.txt').trim()}"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
       post {
         always {
@@ -251,7 +352,7 @@ pipeline {
             sh '''
               REPORTS="target/ci-reports/${GIT_COMMIT}"
               mkdir -p "$REPORTS"
-              for report in checkstyle-result.xml pmd.xml surefire-reports failsafe-reports pit-reports pacts pact-broker image; do
+              for report in checkstyle-result.xml pmd.xml surefire-reports failsafe-reports pit-reports pacts pact-broker image deploy; do
                 if [ -e "target/$report" ]; then
                   cp -R "target/$report" "$REPORTS/"
                 fi
@@ -261,6 +362,32 @@ pipeline {
           archiveArtifacts artifacts: "${env.SERVICE_DIR}/target/ci-reports/**", allowEmptyArchive: true
         }
       }
+    }
+  }
+}
+
+def deployTo(String environmentName) {
+  dir(env.SERVICE_DIR) {
+    remoteDocker {
+      sh "DEPLOY_SERVICE=\"\$SERVICE_NAME\" sh \"\$WORKSPACE/infra/ci/deploy.sh\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
+    }
+  }
+}
+
+def smokeTest(String environmentName, String mode) {
+  remoteDocker {
+    sh "sh \"\$WORKSPACE/infra/ci/smoke.sh\" ${environmentName} \"\$SERVICE_NAME\" ${mode}"
+  }
+}
+
+def remoteDocker(Closure body) {
+  withCredentials([
+    sshUserPrivateKey(credentialsId: 'remote-ssh', keyFileVariable: 'REMOTE_KEY'),
+    file(credentialsId: 'remote-known-hosts', variable: 'REMOTE_KNOWN_HOSTS')
+  ]) {
+    sh 'sh "$WORKSPACE/infra/remote/ssh-setup.sh" "$REMOTE_HOST" "$REMOTE_HOST" 22 "$REMOTE_USER" "$REMOTE_KEY" "$REMOTE_KNOWN_HOSTS"'
+    withEnv(["DOCKER_HOST=ssh://${env.REMOTE_USER}@${env.REMOTE_HOST}", "DEPLOY_HOST=${env.REMOTE_HOST}"]) {
+      body()
     }
   }
 }
