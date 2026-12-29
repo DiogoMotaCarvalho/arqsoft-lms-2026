@@ -38,7 +38,7 @@
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | odsoft-delivery-54 (child) | in progress | |
-| 57 | odsoft-delivery-57 (child) | in progress | |
+| 57 | odsoft-delivery | code merged into lane (`6ab106d`); push and prod evidence wait until the #61 campaigns end | |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
@@ -48,6 +48,7 @@
 
 ## Secrets created
 
+- `UNLEASH_DB_PASSWORD`, `UNLEASH_ADMIN_TOKEN`, `UNLEASH_CLIENT_TOKEN`: `infra/stack/local.secrets.env` (git-ignored); `UNLEASH_ADMIN_TOKEN` also in `infra/jenkins/.env` (Jenkins credential `unleash-admin-token`); Swarm secrets `lms-<env>-unleash-*` created by `stack-secrets.sh`.
 - `PROCESS/BOOKS/USERS/READERS/LENDINGS/MONO_DB_PASSWORD`, `MONGO_PASSWORD`, `RABBITMQ_PASSWORD`: `infra/stack/arq.secrets.env` (git-ignored).
 - `infra/stack/keys/arq-jwt-{private,public}.pem` (git-ignored).
 - `JENKINS_APPROVER_PASSWORD`, `JENKINS_DEVELOPER_PASSWORD`: `infra/jenkins/.env` (git-ignored), main checkout.
@@ -68,6 +69,8 @@
 - Orchestrator: retry the GHCR login in `Image verify` as well, because the proxy failures are environmental and a published tag cannot be rebuilt.
 - #38: monolith code unchanged (baseline image from the tag); `userId` = account username; genre id = genre name; reports stay on the monolith until #40; seed numbers use year 2025; a lending now needs an available copy; stack scripts in `services/lms-gateway/scripts/`.
 - Orchestrator: #38 closed on local Swarm evidence (same machine as the stand-in host); stand-in host runs of lms-arq happen in #45/#46.
+- #57: internal-user targeting matches the username at the end of the JWT subject; Unleash 8.4.0 pinned, one instance per environment with its built-in `production` environment; UI ports 10242/9242/8242; summary excerpt 200 characters.
+- Orchestrator: lane pushes that touch lms-books wait until the #61 shell-run campaigns end, because the auto deploy would change staging during a run.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
