@@ -72,6 +72,14 @@ public class BookCopy {
         }
     }
 
+    public void restoreLost() {
+        this.status = transition(CopyStatus.LOST, CopyStatus.LENT);
+    }
+
+    public boolean isLost() {
+        return this.status == CopyStatus.LOST;
+    }
+
     private CopyStatus transition(CopyStatus expected, CopyStatus target) {
         if (this.status == expected) {
             return target;

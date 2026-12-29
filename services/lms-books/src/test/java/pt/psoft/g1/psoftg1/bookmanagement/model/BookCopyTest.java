@@ -1,7 +1,9 @@
 package pt.psoft.g1.psoftg1.bookmanagement.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -101,5 +103,33 @@ class BookCopyTest {
         copy.markLost();
 
         assertThrows(IllegalStateException.class, copy::markLost);
+    }
+
+    @Test
+    void ensureLostCopyCanBeRestoredAsLent() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+        copy.lend();
+        copy.markLost();
+
+        copy.restoreLost();
+
+        assertEquals(CopyStatus.LENT, copy.getStatus());
+    }
+
+    @Test
+    void ensureOnlyALostCopyCanBeRestored() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+
+        assertThrows(IllegalStateException.class, copy::restoreLost);
+        assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
+    }
+
+    @Test
+    void ensureOnlyALostCopyIsLost() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+
+        assertFalse(copy.isLost());
+        copy.markLost();
+        assertTrue(copy.isLost());
     }
 }
