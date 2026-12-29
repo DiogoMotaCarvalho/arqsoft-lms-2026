@@ -132,6 +132,10 @@ public class SecurityConfig {
                 .hasRole(Role.READER)
                 // end authors
                 // books
+                .requestMatchers(HttpMethod.POST, "/api/books/{isbn}/copies")
+                .hasRole(Role.LIBRARIAN)
+                .requestMatchers(HttpMethod.GET, "/api/books/{isbn}/copies")
+                .hasAnyRole(Role.READER, Role.LIBRARIAN)
                 .requestMatchers(HttpMethod.PUT, "/api/books/{isbn}")
                 .hasRole(Role.LIBRARIAN)
                 .requestMatchers(HttpMethod.PATCH, "/api/books/{isbn}")

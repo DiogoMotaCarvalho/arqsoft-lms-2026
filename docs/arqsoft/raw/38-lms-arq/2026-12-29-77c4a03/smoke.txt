@@ -1,0 +1,18 @@
+Gateway: http://localhost:8100
+PASS authnusers POST /api/public/login -> 200
+PASS books GET /api/books/{isbn} -> 200
+PASS books GET /api/books?title= -> 200
+PASS books GET /api/books/{isbn}/copies -> 200
+PASS authors GET /api/authors?name= -> 200
+PASS authnusers POST /api/admin/users/search -> 403
+PASS readers GET /api/readers (reader) -> 200
+PASS readers GET /api/readers (librarian) -> 200
+PASS lendings POST /api/lendings -> 2026/3
+PASS lendings GET /api/lendings/{year}/{seq} -> 200
+PASS lendings GET /api/lendings/avgDuration -> 200
+PASS lendings GET /api/readers/{year}/{seq}/lendings -> 200
+PASS lendings PATCH /api/lendings/{year}/{seq} (return) -> 200
+PASS monolith GET /api/genres/top5 -> 200
+PASS process GET /api/v1/operations/{id} without token -> 401
+Failures: 0
+exit=0

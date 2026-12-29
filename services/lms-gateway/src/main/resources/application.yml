@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: LMS-Gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 2000
+            response-timeout: 30s
+          routes:
+            - id: process-api
+              uri: ${lms.routes.process}
+              order: 0
+              predicates:
+                - Path=/api/v1/**
+            - id: monolith-reports
+              uri: ${lms.routes.monolith}
+              order: 10
+              predicates:
+                - Path=/api/books/top5,/api/books/suggestions,/api/books/{isbn}/avgDuration,/api/authors/top5,/api/readers/top5,/api/readers/top5ByGenre,/api/lendings/averageMonthlyPerReader,/api/genres/**
+            - id: reader-lendings
+              uri: ${lms.routes.lendings}
+              order: 20
+              predicates:
+                - Path=/api/readers/{year}/{seq}/lendings
+            - id: readers
+              uri: ${lms.routes.readers}
+              order: 30
+              predicates:
+                - Path=/api/readers,/api/readers/**
+            - id: lendings
+              uri: ${lms.routes.lendings}
+              order: 30
+              predicates:
+                - Path=/api/lendings,/api/lendings/**
+            - id: books
+              uri: ${lms.routes.books}
+              order: 30
+              predicates:
+                - Path=/api/books,/api/books/**,/api/authors,/api/authors/**
+            - id: authnusers
+              uri: ${lms.routes.authnusers}
+              order: 30
+              predicates:
+                - Path=/api/public/**,/api/admin/users,/api/admin/users/**
+            - id: monolith-default
+              uri: ${lms.routes.monolith}
+              order: 100
+              predicates:
+                - Path=/api/**
+
+lms:
+  routes:
+    books: ${LMS_BOOKS_URI:http://lms-books:8080}
+    authnusers: ${LMS_AUTHNUSERS_URI:http://lms-authnusers:8080}
+    readers: ${LMS_READERS_URI:http://lms-readers:8080}
+    lendings: ${LMS_LENDINGS_URI:http://lms-lendings:8080}
+    process: ${LMS_PROCESS_URI:http://lms-library-process:8080}
+    monolith: ${LMS_MONOLITH_URI:http://monolith:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

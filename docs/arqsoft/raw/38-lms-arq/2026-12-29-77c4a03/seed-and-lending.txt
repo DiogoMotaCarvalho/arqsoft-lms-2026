@@ -1,0 +1,9 @@
+# Seed counts per database after services/lms-gateway/scripts/seed.sh and the 'seed' profile
+books: books,copies,seed copies,authors = 1010|2010|2000|209
+users: seed reader accounts = 500
+readers: reader details, ACTIVE = 501|501
+lendings: lendings,copy replicas,reader replicas,fines = 2003|2010|501|400
+process: tables = saga_instance
+
+# POST /api/lendings for a seeded book and reader through the gateway
+{"_links":{"book":{"href":"http://lms-lendings:8080/api/books/9781000000016"},"reader":{"href":"http://lms-lendings:8080/api/readers/2025/1"},"self":{"href":"http://lms-lendings:8080/api/lendings/2026/4"}},"bookTitle":"Seed Book 0001","daysOverdue":null,"daysUntilReturn":15,"fineValueInCents":null,"lendingNumber":"2026/4","limitDate":"2027-01-13","renewalCount":0,"returnedDate":null,"startDate":"2026-12-29"} HTTP 201

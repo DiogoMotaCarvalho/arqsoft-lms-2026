@@ -1,0 +1,402 @@
+x-app-healthcheck: &app-healthcheck
+  test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+  interval: 10s
+  timeout: 3s
+  retries: 3
+  start_period: 120s
+
+x-app-deploy: &app-deploy
+  replicas: ${ARQ_REPLICAS:-2}
+  update_config:
+    parallelism: 1
+    order: start-first
+    monitor: 30s
+    failure_action: rollback
+  restart_policy:
+    condition: any
+    delay: 5s
+
+x-app-environment: &app-environment
+  SPRING_JPA_HIBERNATE_DDL_AUTO: update
+  SPRING_CONFIG_IMPORT: "configtree:/run/secrets/"
+  SPRING_DATASOURCE_USERNAME: lms
+  SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+  JWT_PRIVATE_KEY: "file:/run/secrets/jwt-private.pem"
+  JWT_PUBLIC_KEY: "file:/run/secrets/jwt-public.pem"
+  SPRINGDOC_API_DOCS_PATH: /api-docs
+  SPRINGDOC_SWAGGER_UI_PATH: /swagger-ui
+  SERVER_FORWARD_HEADERS_STRATEGY: framework
+  JAVA_TOOL_OPTIONS: "-Djava.io.tmpdir=/home/app -XX:-UsePerfData -XX:MaxRAMPercentage=60"
+
+x-db-healthcheck: &db-healthcheck
+  test: ["CMD-SHELL", "pg_isready -U lms"]
+  interval: 10s
+  timeout: 3s
+  retries: 5
+
+x-db-deploy: &db-deploy
+  replicas: 1
+  restart_policy:
+    condition: any
+    delay: 5s
+
+services:
+  lms-gateway:
+    image: ${GATEWAY_IMAGE}
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:-UsePerfData -XX:MaxRAMPercentage=60"
+      LMS_BOOKS_URI: http://lms-books:8080
+      LMS_AUTHNUSERS_URI: http://lms-authnusers:8080
+      LMS_READERS_URI: http://lms-readers:8080
+      LMS_LENDINGS_URI: http://lms-lendings:8080
+      LMS_PROCESS_URI: http://lms-library-process:8080
+      LMS_MONOLITH_URI: http://monolith:8080
+    ports:
+      - "${ARQ_PORT:-8100}:8080"
+    networks:
+      - edge
+    healthcheck: *app-healthcheck
+    deploy: *app-deploy
+
+  lms-library-process:
+    image: ${PROCESS_IMAGE}
+    environment:
+      <<: *app-environment
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://process-db:5432/process"
+    secrets:
+      - source: process_db_password
+        target: spring.datasource.password
+      - source: jwt_public_key
+        target: jwt-public.pem
+    networks:
+      - edge
+      - process-data
+      - messaging
+    healthcheck: *app-healthcheck
+    deploy: *app-deploy
+
+  lms-books:
+    image: ${BOOKS_IMAGE}
+    environment:
+      <<: *app-environment
+      SPRING_PROFILES_ACTIVE: bootstrap
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://books-db:5432/books"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: lms
+      FILE_UPLOAD_DIR: /tmp/uploads
+    secrets:
+      - source: books_db_password
+        target: spring.datasource.password
+      - source: rabbitmq_password
+        target: spring.rabbitmq.password
+      - source: jwt_private_key
+        target: jwt-private.pem
+      - source: jwt_public_key
+        target: jwt-public.pem
+    volumes:
+      - books-uploads:/tmp
+    networks:
+      - edge
+      - books-data
+      - messaging
+    healthcheck: *app-healthcheck
+    deploy: *app-deploy
+
+  lms-authnusers:
+    image: ${USERS_IMAGE}
+    environment:
+      <<: *app-environment
+      SPRING_PROFILES_ACTIVE: bootstrap
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://users-db:5432/users"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: lms
+    secrets:
+      - source: users_db_password
+        target: spring.datasource.password
+      - source: rabbitmq_password
+        target: spring.rabbitmq.password
+      - source: jwt_private_key
+        target: jwt-private.pem
+      - source: jwt_public_key
+        target: jwt-public.pem
+    networks:
+      - edge
+      - users-data
+      - messaging
+    healthcheck: *app-healthcheck
+    deploy: *app-deploy
+
+  lms-readers:
+    image: ${READERS_IMAGE}
+    environment:
+      <<: *app-environment
+      SPRING_PROFILES_ACTIVE: ${ARQ_DATA_PROFILES:-bootstrap}
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://readers-db:5432/readers"
+      FILE_UPLOAD_DIR: /tmp/uploads
+    secrets:
+      - source: readers_db_password
+        target: spring.datasource.password
+      - source: jwt_public_key
+        target: jwt-public.pem
+    volumes:
+      - readers-uploads:/tmp
+    networks:
+      - edge
+      - readers-data
+      - messaging
+    healthcheck: *app-healthcheck
+    deploy: *app-deploy
+
+  lms-lendings:
+    image: ${LENDINGS_IMAGE}
+    environment:
+      <<: *app-environment
+      SPRING_PROFILES_ACTIVE: ${ARQ_DATA_PROFILES:-bootstrap}
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://lendings-db:5432/lendings"
+    secrets:
+      - source: lendings_db_password
+        target: spring.datasource.password
+      - source: jwt_public_key
+        target: jwt-public.pem
+    networks:
+      - edge
+      - lendings-data
+      - messaging
+    healthcheck: *app-healthcheck
+    deploy: *app-deploy
+
+  monolith:
+    image: ${MONO_IMAGE}
+    environment:
+      SPRING_PROFILES_ACTIVE: bootstrap
+      SPRING_CONFIG_IMPORT: "configtree:/run/secrets/"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://monolith-db:5432/lms"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_USERNAME: lms
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_H2_CONSOLE_ENABLED: "false"
+      BIBLIOGRAPHIC_ENRICHMENT_ENABLED: "false"
+      JWT_PRIVATE_KEY: "file:/run/secrets/jwt-private.pem"
+      JWT_PUBLIC_KEY: "file:/run/secrets/jwt-public.pem"
+      APP_ENVIRONMENT: arq-legacy
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      JAVA_TOOL_OPTIONS: "-XX:-UsePerfData -XX:MaxRAMPercentage=60"
+    secrets:
+      - source: mono_db_password
+        target: spring.datasource.password
+      - source: jwt_private_key
+        target: jwt-private.pem
+      - source: jwt_public_key
+        target: jwt-public.pem
+    networks:
+      - edge
+      - mono-data
+      - messaging
+    healthcheck: *app-healthcheck
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        order: start-first
+        monitor: 30s
+        failure_action: rollback
+      restart_policy:
+        condition: any
+        delay: 5s
+
+  process-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: process
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: process_db_password
+        target: db_password
+    volumes:
+      - process-db-data:/var/lib/postgresql/data
+    networks:
+      - process-data
+    healthcheck: *db-healthcheck
+    deploy: *db-deploy
+
+  books-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: books
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: books_db_password
+        target: db_password
+    volumes:
+      - books-db-data:/var/lib/postgresql/data
+    networks:
+      - books-data
+    healthcheck: *db-healthcheck
+    deploy: *db-deploy
+
+  users-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: users
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: users_db_password
+        target: db_password
+    volumes:
+      - users-db-data:/var/lib/postgresql/data
+    networks:
+      - users-data
+    healthcheck: *db-healthcheck
+    deploy: *db-deploy
+
+  readers-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: readers
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: readers_db_password
+        target: db_password
+    volumes:
+      - readers-db-data:/var/lib/postgresql/data
+    networks:
+      - readers-data
+    healthcheck: *db-healthcheck
+    deploy: *db-deploy
+
+  lendings-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lendings
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: lendings_db_password
+        target: db_password
+    volumes:
+      - lendings-db-data:/var/lib/postgresql/data
+    networks:
+      - lendings-data
+    healthcheck: *db-healthcheck
+    deploy: *db-deploy
+
+  lendings-mongo:
+    image: mongo:7.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: lms
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/mongo_password
+      MONGO_INITDB_DATABASE: lendings
+    secrets:
+      - source: mongo_password
+        target: mongo_password
+    volumes:
+      - lendings-mongo-data:/data/db
+    networks:
+      - lendings-data
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy: *db-deploy
+
+  monolith-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lms
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: mono_db_password
+        target: db_password
+    volumes:
+      - monolith-db-data:/var/lib/postgresql/data
+    networks:
+      - mono-data
+    healthcheck: *db-healthcheck
+    deploy: *db-deploy
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    secrets:
+      - source: rabbitmq_conf
+        target: /etc/rabbitmq/conf.d/20-lms.conf
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - messaging
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy: *db-deploy
+
+networks:
+  edge:
+    driver: overlay
+  process-data:
+    driver: overlay
+  books-data:
+    driver: overlay
+  users-data:
+    driver: overlay
+  readers-data:
+    driver: overlay
+  lendings-data:
+    driver: overlay
+  mono-data:
+    driver: overlay
+  messaging:
+    driver: overlay
+
+volumes:
+  books-uploads:
+  readers-uploads:
+  process-db-data:
+  books-db-data:
+  users-db-data:
+  readers-db-data:
+  lendings-db-data:
+  lendings-mongo-data:
+  monolith-db-data:
+  rabbitmq-data:
+
+secrets:
+  process_db_password:
+    external: true
+    name: lms-arq-process-db-password
+  books_db_password:
+    external: true
+    name: lms-arq-books-db-password
+  users_db_password:
+    external: true
+    name: lms-arq-users-db-password
+  readers_db_password:
+    external: true
+    name: lms-arq-readers-db-password
+  lendings_db_password:
+    external: true
+    name: lms-arq-lendings-db-password
+  mono_db_password:
+    external: true
+    name: lms-arq-mono-db-password
+  mongo_password:
+    external: true
+    name: lms-arq-mongo-password
+  rabbitmq_password:
+    external: true
+    name: lms-arq-rabbitmq-password
+  rabbitmq_conf:
+    external: true
+    name: lms-arq-rabbitmq-conf
+  jwt_private_key:
+    external: true
+    name: lms-arq-jwt-private-key
+  jwt_public_key:
+    external: true
+    name: lms-arq-jwt-public-key
