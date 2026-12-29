@@ -14,11 +14,16 @@ spring:
               order: 0
               predicates:
                 - Path=/api/v1/**
+            - id: lendings-reports
+              uri: ${lms.routes.lendings}
+              order: 5
+              predicates:
+                - Path=/api/books/top5,/api/genres/lendingsPerMonthLastTwelveMonths,/api/genres/lendingsAverageDurationPerMonth
             - id: monolith-reports
               uri: ${lms.routes.monolith}
               order: 10
               predicates:
-                - Path=/api/books/top5,/api/books/suggestions,/api/books/{isbn}/avgDuration,/api/authors/top5,/api/readers/top5,/api/readers/top5ByGenre,/api/lendings/averageMonthlyPerReader,/api/genres/**
+                - Path=/api/books/suggestions,/api/books/{isbn}/avgDuration,/api/authors/top5,/api/readers/top5,/api/readers/top5ByGenre,/api/lendings/averageMonthlyPerReader,/api/genres/**
             - id: reader-lendings
               uri: ${lms.routes.lendings}
               order: 20
