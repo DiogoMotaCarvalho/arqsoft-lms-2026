@@ -40,8 +40,6 @@ class ReaderBlockCommandsContractTest {
 
     private static final String READER_NUMBER = "2025/3";
 
-    private static final String SAGA_ID = "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e";
-
     @Mock private ProcessedMessageRepository processedMessages;
 
     @Mock private ReaderBlockService readerBlockService;
@@ -64,7 +62,7 @@ class ReaderBlockCommandsContractTest {
         return builder.expectsToReceive("a BlockReader command")
                 .withMetadata(EnvelopeContract.route("lms.commands", "readers.reader.block"))
                 .withContent(
-                        EnvelopeContract.envelope(
+                        EnvelopeContract.sagaEnvelope(
                                 "BlockReader",
                                 payload ->
                                         payload.stringMatcher(
@@ -77,6 +75,7 @@ class ReaderBlockCommandsContractTest {
     void ensureBlockReaderBlocksTheReader(List<V4Interaction.AsynchronousMessage> messages) {
         listener.onMessage(new Message(messages.get(0).contentsAsBytes(), new MessageProperties()));
 
-        verify(readerBlockService).block(SAGA_ID, new ReaderBlockCommand(READER_NUMBER));
+        verify(readerBlockService)
+                .block(EnvelopeContract.SAGA_ID, new ReaderBlockCommand(READER_NUMBER));
     }
 }

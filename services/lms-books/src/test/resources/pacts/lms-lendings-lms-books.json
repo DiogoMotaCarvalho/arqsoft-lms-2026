@@ -5,6 +5,248 @@
   "interactions": [
     {
       "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureBookCreatedFeedsTheReportProjection(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "authors": [
+              "Manuel Antonio Pina"
+            ],
+            "description": "Um c\u00E3o detetive",
+            "genre": "Infantil",
+            "isbn": "9782826012092",
+            "title": "O Inspetor Max",
+            "version": 0
+          },
+          "type": "BookCreated",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a BookCreated event",
+      "key": "b04a7dc1",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.authors[0]": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.description": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.genre": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.isbn": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.title": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "books.book.created"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureBookUpdatedRefreshesTheReportProjection(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "authors": [
+              "Manuel Antonio Pina"
+            ],
+            "description": "Um c\u00E3o detetive",
+            "genre": "Infantil",
+            "isbn": "9782826012092",
+            "title": "O Inspetor Max",
+            "version": 0
+          },
+          "type": "BookUpdated",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a BookUpdated event",
+      "key": "d138f554",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.authors[0]": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.description": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.genre": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.isbn": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.title": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "books.book.updated"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
         "testname": "pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)"
       },
       "contents": {
@@ -212,6 +454,89 @@
         "contentType": "application/json",
         "exchange": "lms.events",
         "routingKey": "books.copy.status-changed"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureGenreMergedMovesTheReportsToTheTargetGenre(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "sourceGenre": "Romance",
+            "targetGenre": "Thriller"
+          },
+          "type": "GenreMerged",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a GenreMerged event",
+      "key": "893f1891",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.sourceGenre": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.targetGenre": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "books.genre.merged"
       },
       "pending": false,
       "type": "Asynchronous/Messages"

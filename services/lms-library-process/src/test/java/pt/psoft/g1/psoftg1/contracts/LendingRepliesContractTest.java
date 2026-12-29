@@ -35,9 +35,11 @@ class LendingRepliesContractTest {
     @Pact(consumer = "lms-library-process")
     V4Pact lendingClosedAsLost(MessagePactBuilder builder) {
         return builder.expectsToReceive("a LendingClosedAsLost reply")
-                .withMetadata(EnvelopeContract.reply())
+                .withMetadata(
+                        EnvelopeContract.route(
+                                EnvelopeContract.COMMANDS, EnvelopeContract.REPLIES_KEY))
                 .withContent(
-                        EnvelopeContract.envelope(
+                        EnvelopeContract.sagaEnvelope(
                                 "LendingClosedAsLost",
                                 payload ->
                                         payload.stringMatcher(
@@ -56,9 +58,11 @@ class LendingRepliesContractTest {
     @Pact(consumer = "lms-library-process")
     V4Pact lendingReopened(MessagePactBuilder builder) {
         return builder.expectsToReceive("a LendingReopened reply")
-                .withMetadata(EnvelopeContract.reply())
+                .withMetadata(
+                        EnvelopeContract.route(
+                                EnvelopeContract.COMMANDS, EnvelopeContract.REPLIES_KEY))
                 .withContent(
-                        EnvelopeContract.envelope(
+                        EnvelopeContract.sagaEnvelope(
                                 "LendingReopened",
                                 payload ->
                                         payload.stringMatcher(
@@ -69,9 +73,11 @@ class LendingRepliesContractTest {
     @Pact(consumer = "lms-library-process")
     V4Pact closeLendingAsLostRejected(MessagePactBuilder builder) {
         return builder.expectsToReceive("a CommandRejected reply to CloseLendingAsLost")
-                .withMetadata(EnvelopeContract.reply())
+                .withMetadata(
+                        EnvelopeContract.route(
+                                EnvelopeContract.COMMANDS, EnvelopeContract.REPLIES_KEY))
                 .withContent(
-                        EnvelopeContract.envelope(
+                        EnvelopeContract.sagaEnvelope(
                                 "CommandRejected",
                                 payload ->
                                         payload.stringValue("command", "CloseLendingAsLost")

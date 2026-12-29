@@ -71,9 +71,11 @@ class CopyRepliesContractTest {
 
     private static V4Pact copyReply(MessagePactBuilder builder, String description, String type) {
         return builder.expectsToReceive(description)
-                .withMetadata(EnvelopeContract.reply())
+                .withMetadata(
+                        EnvelopeContract.route(
+                                EnvelopeContract.COMMANDS, EnvelopeContract.REPLIES_KEY))
                 .withContent(
-                        EnvelopeContract.envelope(
+                        EnvelopeContract.sagaEnvelope(
                                 type,
                                 payload -> payload.stringType("copyId", LostCopyReplies.COPY)))
                 .toPact();

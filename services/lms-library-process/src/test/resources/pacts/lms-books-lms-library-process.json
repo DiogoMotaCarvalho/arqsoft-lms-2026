@@ -5,11 +5,179 @@
   "interactions": [
     {
       "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureConsolidateGenreConsolidatesForTheSaga(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "sourceGenreId": "Romance",
+            "targetGenreId": "Thriller"
+          },
+          "type": "ConsolidateGenre",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a ConsolidateGenre command",
+      "key": "17195c8b",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.sourceGenreId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.targetGenreId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.commands",
+        "routingKey": "books.genre.consolidate"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureFinalizeGenreMergeFinalizesForTheSaga(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "sourceGenreId": "Romance",
+            "targetGenreId": "Thriller"
+          },
+          "type": "FinalizeGenreMerge",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a FinalizeGenreMerge command",
+      "key": "7094e784",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.sourceGenreId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.targetGenreId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.commands",
+        "routingKey": "books.genre.finalize-merge"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
         "testname": "pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureMarkCopyLostMarksTheCopy(List)"
       },
       "contents": {
         "content": {
-          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "correlationId": "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d",
           "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
           "occurredAt": "2026-12-29T10:15:30Z",
           "payload": {
@@ -29,7 +197,8 @@
             "combine": "AND",
             "matchers": [
               {
-                "match": "type"
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
               }
             ]
           },
@@ -83,7 +252,7 @@
       },
       "contents": {
         "content": {
-          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "correlationId": "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d",
           "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
           "occurredAt": "2026-12-29T10:15:30Z",
           "payload": {
@@ -103,7 +272,8 @@
             "combine": "AND",
             "matchers": [
               {
-                "match": "type"
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
               }
             ]
           },
@@ -147,6 +317,101 @@
         "contentType": "application/json",
         "exchange": "lms.commands",
         "routingKey": "books.copy.restore-lost"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureRevertGenreConsolidationRestoresTheMovedBooks(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "isbns": [
+              "9782826012092"
+            ],
+            "sourceGenreId": "Romance",
+            "targetGenreId": "Thriller"
+          },
+          "type": "RevertGenreConsolidation",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a RevertGenreConsolidation command",
+      "key": "9d4097e",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.isbns[0]": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.sourceGenreId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.targetGenreId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.commands",
+        "routingKey": "books.genre.revert-consolidation"
       },
       "pending": false,
       "type": "Asynchronous/Messages"

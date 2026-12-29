@@ -31,9 +31,11 @@ class ReaderRepliesContractTest {
     @Pact(consumer = "lms-library-process")
     V4Pact readerBlocked(MessagePactBuilder builder) {
         return builder.expectsToReceive("a ReaderBlocked reply")
-                .withMetadata(EnvelopeContract.reply())
+                .withMetadata(
+                        EnvelopeContract.route(
+                                EnvelopeContract.COMMANDS, EnvelopeContract.REPLIES_KEY))
                 .withContent(
-                        EnvelopeContract.envelope(
+                        EnvelopeContract.sagaEnvelope(
                                 "ReaderBlocked",
                                 payload ->
                                         payload.stringMatcher(

@@ -40,8 +40,6 @@ class CopyLossCommandsContractTest {
 
     private static final String COPY_ID = "9782826012092-1";
 
-    private static final String SAGA_ID = "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e";
-
     @Mock private ProcessedMessageRepository processedMessages;
 
     @Mock private CopyLossService copyLossService;
@@ -74,7 +72,7 @@ class CopyLossCommandsContractTest {
     void ensureMarkCopyLostMarksTheCopy(List<V4Interaction.AsynchronousMessage> messages) {
         listener.onMessage(amqpMessage(messages));
 
-        verify(copyLossService).markLost(SAGA_ID, new CopyLossCommand(COPY_ID));
+        verify(copyLossService).markLost(EnvelopeContract.SAGA_ID, new CopyLossCommand(COPY_ID));
     }
 
     @Test
@@ -82,14 +80,14 @@ class CopyLossCommandsContractTest {
     void ensureRestoreLostCopyRestoresTheCopy(List<V4Interaction.AsynchronousMessage> messages) {
         listener.onMessage(amqpMessage(messages));
 
-        verify(copyLossService).restoreLost(SAGA_ID, new CopyLossCommand(COPY_ID));
+        verify(copyLossService).restoreLost(EnvelopeContract.SAGA_ID, new CopyLossCommand(COPY_ID));
     }
 
     private static V4Pact command(MessagePactBuilder builder, String type, String routingKey) {
         return builder.expectsToReceive("a " + type + " command")
                 .withMetadata(EnvelopeContract.route("lms.commands", routingKey))
                 .withContent(
-                        EnvelopeContract.envelope(
+                        EnvelopeContract.sagaEnvelope(
                                 type, payload -> payload.stringType("copyId", COPY_ID)))
                 .toPact();
     }

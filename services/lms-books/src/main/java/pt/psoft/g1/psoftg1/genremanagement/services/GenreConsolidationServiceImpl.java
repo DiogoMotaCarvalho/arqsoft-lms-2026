@@ -101,10 +101,7 @@ public class GenreConsolidationServiceImpl implements GenreConsolidationService 
             reject(
                     sagaId,
                     FINALIZE_GENRE_MERGE,
-                    "Genre "
-                            + source.getGenre()
-                            + " is not merged into "
-                            + target.getGenre());
+                    "Genre " + source.getGenre() + " is not merged into " + target.getGenre());
         }
     }
 
@@ -138,8 +135,7 @@ public class GenreConsolidationServiceImpl implements GenreConsolidationService 
                 books.stream().map(Book::getIsbn).toList());
     }
 
-    private void reply(
-            String sagaId, String type, Genre source, Genre target, List<String> isbns) {
+    private void reply(String sagaId, String type, Genre source, Genre target, List<String> isbns) {
         outbox.sendCommand(
                 REPLIES_KEY,
                 type,

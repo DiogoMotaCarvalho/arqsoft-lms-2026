@@ -35,6 +35,8 @@ public class LendingsMessages {
 
     static final String PACKAGE = "pt.psoft.g1.psoftg1.contracts";
 
+    private static final String SAGA_ID = "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d";
+
     private static final LocalDate START = LocalDate.of(2026, 12, 1);
 
     private final OutboxRepository outboxRepository = mock(OutboxRepository.class);
@@ -68,7 +70,7 @@ public class LendingsMessages {
     public MessageAndMetadata lendingClosedAsLost() {
         givenTheLending(activeLending());
 
-        lostLendingService.closeAsLost("saga", new LostLendingCommand("2025/7"));
+        lostLendingService.closeAsLost(SAGA_ID, new LostLendingCommand("2025/7"));
 
         return publishedMessage();
     }
@@ -79,7 +81,7 @@ public class LendingsMessages {
         lending.closeAsLost();
         givenTheLending(lending);
 
-        lostLendingService.reopen("saga", new LostLendingCommand("2025/7"));
+        lostLendingService.reopen(SAGA_ID, new LostLendingCommand("2025/7"));
 
         return publishedMessage();
     }
@@ -88,7 +90,7 @@ public class LendingsMessages {
     public MessageAndMetadata closeLendingAsLostRejected() {
         when(lendingRepository.findByLendingNumber("2025/7")).thenReturn(Optional.empty());
 
-        lostLendingService.closeAsLost("saga", new LostLendingCommand("2025/7"));
+        lostLendingService.closeAsLost(SAGA_ID, new LostLendingCommand("2025/7"));
 
         return publishedMessage();
     }

@@ -1,38 +1,37 @@
 package pt.psoft.g1.psoftg1.contracts;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import au.com.dius.pact.provider.MessageAndMetadata;
 import au.com.dius.pact.provider.PactVerifyProvider;
-import java.nio.charset.StandardCharsets;
+import jakarta.persistence.EntityManager;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
-import java.util.Map;
+import java.util.List;
 import java.util.Optional;
-import org.mockito.ArgumentCaptor;
 import org.springframework.test.util.ReflectionTestUtils;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.bookmanagement.model.BookCopy;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Title;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookCopyRepository;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookRepository;
+import pt.psoft.g1.psoftg1.bookmanagement.services.BookAnnouncer;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookCopyServiceImpl;
 import pt.psoft.g1.psoftg1.bookmanagement.services.CopyLossCommand;
 import pt.psoft.g1.psoftg1.bookmanagement.services.CopyLossServiceImpl;
 import pt.psoft.g1.psoftg1.shared.messaging.MessageCodec;
 import pt.psoft.g1.psoftg1.shared.messaging.Outbox;
-import pt.psoft.g1.psoftg1.shared.messaging.OutboxMessage;
 import pt.psoft.g1.psoftg1.shared.messaging.OutboxRepository;
 import tools.jackson.databind.json.JsonMapper;
 
 public class BooksMessages {
 
     static final String PACKAGE = "pt.psoft.g1.psoftg1.contracts";
+
+    private static final String SAGA_ID = "5d2c7a1e-3b4f-4e8a-9c6d-1f2e3a4b5c6d";
 
     private static final String ISBN = "9782826012092";
 
@@ -54,6 +53,9 @@ public class BooksMessages {
     private final CopyLossServiceImpl copyLossService =
             new CopyLossServiceImpl(bookCopyRepository, bookRepository, outbox);
 
+    private final BookAnnouncer bookAnnouncer =
+            new BookAnnouncer(outbox, mock(EntityManager.class));
+
     @PactVerifyProvider("a CopyCreated event")
     public MessageAndMetadata copyCreated() {
         givenTheBook();
@@ -63,7 +65,7 @@ public class BooksMessages {
 
         bookCopyService.create(ISBN);
 
-        return publishedMessage();
+        return PublishedMessage.of(outboxRepository, "CopyCreated");
     }
 
     @PactVerifyProvider("a CopyStatusChanged event")
@@ -80,16 +82,30 @@ public class BooksMessages {
 
         bookCopyService.lend(copy.getCopyId());
 
-        return publishedMessage();
+        return PublishedMessage.of(outboxRepository, "CopyStatusChanged");
+    }
+
+    @PactVerifyProvider("a BookCreated event")
+    public MessageAndMetadata bookCreated() {
+        bookAnnouncer.created(BookFixture.book());
+
+        return PublishedMessage.of(outboxRepository, "BookCreated");
+    }
+
+    @PactVerifyProvider("a BookUpdated event")
+    public MessageAndMetadata bookUpdated() {
+        bookAnnouncer.updated(List.of(BookFixture.book()));
+
+        return PublishedMessage.of(outboxRepository, "BookUpdated");
     }
 
     @PactVerifyProvider("a CopyMarkedLost reply")
     public MessageAndMetadata copyMarkedLost() {
         BookCopy copy = givenALentCopy();
 
-        copyLossService.markLost("saga", new CopyLossCommand(copy.getCopyId()));
+        copyLossService.markLost(SAGA_ID, new CopyLossCommand(copy.getCopyId()));
 
-        return sentReply();
+        return PublishedMessage.of(outboxRepository, "CopyMarkedLost");
     }
 
     @PactVerifyProvider("a LostCopyRestored reply")
@@ -97,9 +113,9 @@ public class BooksMessages {
         BookCopy copy = givenALentCopy();
         copy.markLost();
 
-        copyLossService.restoreLost("saga", new CopyLossCommand(copy.getCopyId()));
+        copyLossService.restoreLost(SAGA_ID, new CopyLossCommand(copy.getCopyId()));
 
-        return sentReply();
+        return PublishedMessage.of(outboxRepository, "LostCopyRestored");
     }
 
     private BookCopy givenALentCopy() {
@@ -111,34 +127,9 @@ public class BooksMessages {
         return copy;
     }
 
-    private MessageAndMetadata sentReply() {
-        ArgumentCaptor<OutboxMessage> saved = ArgumentCaptor.forClass(OutboxMessage.class);
-        verify(outboxRepository, atLeastOnce()).save(saved.capture());
-        return asMessage(
-                saved.getAllValues().stream()
-                        .filter(candidate -> "process.replies".equals(candidate.getRoutingKey()))
-                        .findFirst()
-                        .orElseThrow());
-    }
-
     private void givenTheBook() {
         Book book = mock(Book.class);
         when(book.getTitle()).thenReturn(new Title("O Inspetor Max"));
         when(bookRepository.findByIsbn(ISBN)).thenReturn(Optional.of(book));
-    }
-
-    private MessageAndMetadata publishedMessage() {
-        ArgumentCaptor<OutboxMessage> saved = ArgumentCaptor.forClass(OutboxMessage.class);
-        verify(outboxRepository).save(saved.capture());
-        return asMessage(saved.getValue());
-    }
-
-    private static MessageAndMetadata asMessage(OutboxMessage message) {
-        return new MessageAndMetadata(
-                message.getEnvelope().getBytes(StandardCharsets.UTF_8),
-                Map.of(
-                        "exchange", message.getExchange(),
-                        "routingKey", message.getRoutingKey(),
-                        "contentType", "application/json"));
     }
 }
