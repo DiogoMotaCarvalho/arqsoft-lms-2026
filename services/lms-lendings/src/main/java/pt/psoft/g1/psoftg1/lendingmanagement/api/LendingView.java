@@ -1,5 +1,6 @@
 package pt.psoft.g1.psoftg1.lendingmanagement.api;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
@@ -29,7 +30,10 @@ public class LendingView {
 
     private Integer fineValueInCents;
 
-    @Setter @Getter private LendingLinksView _links;
+    @JsonProperty("_links")
+    @Setter
+    @Getter
+    private LendingLinksView _links;
 }
 
 /*>

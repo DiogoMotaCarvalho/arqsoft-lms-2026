@@ -66,7 +66,10 @@ class ReaderLendingControllerIntegrationTest {
                                 .with(reader("3,ana@gmail.com")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].lendingNumber").value("2025/4242"))
-                .andExpect(jsonPath("$[0].bookTitle").value("O Inspetor Max"));
+                .andExpect(jsonPath("$[0].bookTitle").value("O Inspetor Max"))
+                .andExpect(
+                        jsonPath("$[0]._links.book.href")
+                                .value("http://localhost/api/books/" + ISBN));
     }
 
     @Test
