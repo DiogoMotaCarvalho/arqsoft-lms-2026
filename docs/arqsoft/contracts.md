@@ -95,7 +95,14 @@ The break case also shows why the contract is needed: lms-lendings would read th
 
 ## 6. Evidence
 
-Filled in §6.1 after the runs.
+| Run | Result | Location |
+|---|---|---|
+| `./mvnw verify` of each service on `child/44` (all tests, including Testcontainers) | gateway 48, authnusers 54, books 109, readers 93, lendings 233 tests; no failure | — |
+| `arq-pacts.sh` on `0b43922` (branch `child/44`) | Local contract tests pass; 8 pacts published with version = SHA; the 4 providers verify the broker pacts and publish the results; `can-i-deploy` for the 5 pacticipants at that SHA: yes | `docs/arqsoft/raw/44-contracts/2026-12-29-0b43922/` |
+| `arq-pacts.sh` on `a9fa160`, a throwaway local branch `demo/arq-contract-break` with `arq-contract-break.patch` applied | `BookCopyServiceImplTest` passes; `BooksContractTest` and `BooksBrokerContractVerification` fail on `a CopyCreated event` and `a CopyStatusChanged event` with `$.payload Actual map is missing the following keys: title`; the failed result is published; `can-i-deploy`: no, for `lms-lendings` → `lms-books` | `docs/arqsoft/raw/44-contracts/2026-12-29-a9fa160-contract-break/` |
+| Additive change (`arq-contract-additive.patch`) | `BooksContractTest` passes | Local run, §4 |
+
+The broker verification runs more interactions than the local one (for example 9 instead of 3 for lms-books), because the selectors also return the pacts of earlier versions on the same branch. The reports keep only the text output of Surefire: the XML reports list the system properties of the run, which include the broker credentials.
 
 ## 7. Coverage and limits
 

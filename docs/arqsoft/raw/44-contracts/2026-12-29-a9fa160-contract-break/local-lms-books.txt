@@ -1,0 +1,279 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 115 source files with javac [debug parameters release 21] to target/classes
+[WARNING] /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQPMapper.java:[20,34] Unmapped target property: "_links".
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 8 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.BooksContractTest
+22:36:32.215 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.BooksContractTest]: BooksContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:36:32.383 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSBooks for test class pt.psoft.g1.psoftg1.contracts.BooksContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T22:36:33.189Z  WARN 87887 --- [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-29T22:36:33.204Z  INFO 87887 --- [           main] p.p.g.p.contracts.BooksContractTest      : Starting BooksContractTest using Java 21.0.4 with PID 87887 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books)
+2026-12-29T22:36:33.205Z  INFO 87887 --- [           main] p.p.g.p.contracts.BooksContractTest      : The following 1 profile is active: "bootstrap"
+2026-12-29T22:36:34.352Z  INFO 87887 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T22:36:34.551Z  INFO 87887 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 191 ms. Found 8 JPA repository interfaces.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-29T22:36:36.324Z  INFO 87887 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-29T22:36:36.337Z  INFO 87887 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T22:36:36.338Z  INFO 87887 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-29T22:36:36.395Z  INFO 87887 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3005 ms
+2026-12-29T22:36:36.803Z  INFO 87887 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T22:36:36.848Z  INFO 87887 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-29T22:36:37.001Z  INFO 87887 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T22:36:37.028Z  INFO 87887 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T22:36:37.205Z  INFO 87887 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:books_1 user=SA
+2026-12-29T22:36:37.207Z  INFO 87887 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T22:36:37.249Z  INFO 87887 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:books_1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: BOOKS_1/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T22:36:37.978Z  INFO 87887 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T22:36:38.045Z  INFO 87887 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T22:36:38.134Z  INFO 87887 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+autoDeleteQueue_Book_Created created!
+2026-12-29T22:36:40.189Z  WARN 87887 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-29T22:36:41.103Z  INFO 87887 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-29T22:36:41.227Z  INFO 87887 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64852 (http) with context path '/'
+2026-12-29T22:36:41.238Z  INFO 87887 --- [           main] p.p.g.p.contracts.BooksContractTest      : Started BooksContractTest in 8.406 seconds (process running for 10.086)
+2026-12-29T22:36:41.764Z  WARN 87887 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)
+
+2026-12-29T22:36:41.941Z  WARN 87887 --- [       Thread-3] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    generates a message which
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+2026-12-29T22:36:42.655Z  WARN 87887 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-29T22:36:42.656Z  WARN 87887 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyStatusChangedRefreshesTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+2026-12-29T22:36:43.230Z  WARN 87887 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+2026-12-29T22:36:43.249Z  INFO 87887 --- [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json]
+  Given the book 9782826012092 exists
+  a request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayKeepsTheV1BookPath(MockServer)
+
+  Comments:
+
+2026-12-29T22:36:43.308Z  INFO 87887 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-29T22:36:43.308Z  INFO 87887 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-29T22:36:43.311Z  INFO 87887 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-29T22:36:43.413Z  WARN 87887 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 11.32 s <<< FAILURE! -- in pt.psoft.g1.psoftg1.contracts.BooksContractTest
+[ERROR] pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(PactVerificationContext)[1] -- Time elapsed: 0.910 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+
+[ERROR] pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(PactVerificationContext)[2] -- Time elapsed: 0.547 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest
+2026-12-29T22:36:43.581Z  INFO 87887 --- [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.173 s -- in pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   BooksContractTest.verifyInteraction:58 lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+[ERROR]   BooksContractTest.verifyInteraction:58 lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+[INFO] 
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.758 s
+[INFO] Finished at: 2026-12-29T22:36:43Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project LMSBooks: There are test failures.
+[ERROR] 
+[ERROR] See /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

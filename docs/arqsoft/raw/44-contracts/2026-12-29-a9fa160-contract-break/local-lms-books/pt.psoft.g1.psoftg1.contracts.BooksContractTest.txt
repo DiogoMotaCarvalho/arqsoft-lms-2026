@@ -1,0 +1,48 @@
+-------------------------------------------------------------------------------
+Test set: pt.psoft.g1.psoftg1.contracts.BooksContractTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 11.32 s <<< FAILURE! -- in pt.psoft.g1.psoftg1.contracts.BooksContractTest
+pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(PactVerificationContext)[1] -- Time elapsed: 0.910 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+
+pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(PactVerificationContext)[2] -- Time elapsed: 0.547 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+
