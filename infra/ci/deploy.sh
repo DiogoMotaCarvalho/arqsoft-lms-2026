@@ -12,6 +12,9 @@ REGISTRY="ghcr.io/${GHCR_NAMESPACE:-diogomotacarvalho}"
 DEPLOY_HOST="${DEPLOY_HOST:-localhost}"
 TIMEOUT_SECONDS="${DEPLOY_TIMEOUT_SECONDS:-300}"
 
+WORK_DIR="$(mktemp -d)"
+trap 'rm -rf "$WORK_DIR"' EXIT
+
 if [ -f "$ENV_FILE" ]; then
   set -a
   . "$ENV_FILE"
@@ -43,10 +46,10 @@ check_secrets() {
 }
 
 resolve() {
-  if DIGEST="$(docker buildx imagetools inspect --format '{{json .Manifest.Digest}}' "$REGISTRY/$1:$COMMIT" 2>&1)"; then
-    echo "$REGISTRY/$1@$(echo "$DIGEST" | tr -d '"')"
+  if docker buildx imagetools inspect --raw "$REGISTRY/$1:$COMMIT" > "$WORK_DIR/manifest.json" 2> "$WORK_DIR/lookup.err"; then
+    echo "$REGISTRY/$1@sha256:$(sha256sum "$WORK_DIR/manifest.json" | cut -d ' ' -f 1)"
   else
-    echo "Commit tag $COMMIT not found for $REGISTRY/$1: $DIGEST" >&2
+    echo "Commit tag $COMMIT not found for $REGISTRY/$1: $(cat "$WORK_DIR/lookup.err")" >&2
     return 1
   fi
 }

@@ -1,0 +1,12 @@
+JWT_PRIVATE_KEY=file:/run/secrets/jwt-private.pem
+JWT_PUBLIC_KEY=file:/run/secrets/jwt-public.pem
+LMS_ENVIRONMENT=prod
+SPRINGDOC_API_DOCS_PATH=/api-docs
+SPRINGDOC_SWAGGER_UI_PATH=/swagger-ui
+SPRING_CONFIG_IMPORT=configtree:/run/secrets/
+SPRING_DATASOURCE_URL=jdbc:postgresql://books-db:5432/books
+SPRING_DATASOURCE_USERNAME=lms
+SPRING_JPA_HIBERNATE_DDL_AUTO=update
+SPRING_PROFILES_ACTIVE=bootstrap
+SPRING_RABBITMQ_HOST=rabbitmq
+SPRING_RABBITMQ_USERNAME=lms
