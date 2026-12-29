@@ -40,12 +40,14 @@
 | 40 | main (local) | code merged (`99b42ce`, not pushed); staleness run needs lms-arq; genre reports need #41 book events | `docs/arqsoft/cqrs-read-model.md` |
 | 41 | main (local) | code merged (`92ccca7`); demo needs lms-arq | `docs/arqsoft/saga-41-genre-consolidation.md` |
 | 42 | main (local) | code merged (`b486edc`); demo needs lms-arq | `docs/arqsoft/saga-42-membership-closure.md` |
-| 43 | arqsoft-43 (child) | code done; re-merging main (pact conflicts with #42/#44) | `docs/arqsoft/saga-43-lost-copy.md` |
+| 43 | main (local) | code merged (`f58734c`); demo needs lms-arq | `docs/arqsoft/saga-43-lost-copy.md` |
 | 44 | main (local) + child/44 | contracts incl. #41 merged locally; 12 pacts verified, can-i-deploy yes at `1f1d15d`; #42/#43 add their own | `docs/arqsoft/contracts.md` |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | odsoft-delivery | code merged into lane (prod.env conflict with #57 resolved); push and prod rollback evidence wait until the #61 campaigns end | |
 | 57 | odsoft-delivery | code merged into lane (`6ab106d`); push and prod evidence wait until the #61 campaigns end | |
+| 45 | arqsoft-45 (child) | phase 1 (scripts, method) in progress; runs need the lock | |
+| 46 | arqsoft-46 (child) | phase 1 (scripts, method) in progress; runs need the lock | |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
