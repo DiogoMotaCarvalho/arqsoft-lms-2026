@@ -20,6 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookRepository;
+import pt.psoft.g1.psoftg1.bookmanagement.services.BookAnnouncer;
 import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
 import pt.psoft.g1.psoftg1.genremanagement.repositories.GenreRepository;
 import pt.psoft.g1.psoftg1.shared.messaging.Outbox;
@@ -38,6 +39,8 @@ class GenreConsolidationServiceImplTest {
     @Mock private BookRepository bookRepository;
 
     @Mock private Outbox outbox;
+
+    @Mock private BookAnnouncer bookAnnouncer;
 
     @InjectMocks private GenreConsolidationServiceImpl service;
 
@@ -67,6 +70,7 @@ class GenreConsolidationServiceImplTest {
         assertThat(romance.getMergedInto()).isEqualTo("Thriller");
         assertThat(first.getGenre()).isEqualTo(thriller);
         assertThat(second.getGenre()).isEqualTo(thriller);
+        verify(bookAnnouncer).updated(List.of(first, second));
         verify(outbox)
                 .sendCommand(
                         REPLIES_KEY,
@@ -169,6 +173,7 @@ class GenreConsolidationServiceImplTest {
         assertThat(romance.isMerged()).isFalse();
         assertThat(first.getGenre()).isEqualTo(romance);
         assertThat(second.getGenre()).isEqualTo(romance);
+        verify(bookAnnouncer).updated(List.of(first, second));
         verify(outbox)
                 .sendCommand(
                         REPLIES_KEY,

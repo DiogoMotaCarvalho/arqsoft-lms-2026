@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookRepository;
+import pt.psoft.g1.psoftg1.bookmanagement.services.BookAnnouncer;
 import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
 import pt.psoft.g1.psoftg1.genremanagement.repositories.GenreRepository;
 import pt.psoft.g1.psoftg1.shared.messaging.Outbox;
@@ -22,6 +23,8 @@ public class GenreConsolidationServiceImpl implements GenreConsolidationService 
     private final BookRepository bookRepository;
 
     private final Outbox outbox;
+
+    private final BookAnnouncer bookAnnouncer;
 
     @Override
     @Transactional
@@ -81,6 +84,7 @@ public class GenreConsolidationServiceImpl implements GenreConsolidationService 
     private List<String> moveBooks(Genre source, Genre target) {
         List<Book> books = bookRepository.findByGenreName(source.getGenre());
         books.forEach(book -> book.reclassify(target));
+        bookAnnouncer.updated(books);
         return books.stream().map(Book::getIsbn).toList();
     }
 
@@ -124,6 +128,7 @@ public class GenreConsolidationServiceImpl implements GenreConsolidationService 
                         .filter(book -> book.getGenre().getGenre().equals(target.getGenre()))
                         .toList();
         books.forEach(book -> book.reclassify(source));
+        bookAnnouncer.updated(books);
         source.restore();
         reply(
                 sagaId,
