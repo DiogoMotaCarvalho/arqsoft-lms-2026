@@ -108,4 +108,24 @@ class BookTest {
                 new Book(validIsbn, validTitle, null, validGenre, authors, "photos/cover.png");
         assertEquals("photos/cover.png", book.getPhoto().getPhotoFile());
     }
+
+    @Test
+    void ensureBookIsReclassified() {
+        authors.add(validAuthor1);
+        final var book = new Book(validIsbn, validTitle, null, validGenre, authors, null);
+        final var target = new Genre("Thriller");
+
+        book.reclassify(target);
+
+        assertEquals(target, book.getGenre());
+    }
+
+    @Test
+    void ensureBookCannotBeReclassifiedWithoutGenre() {
+        authors.add(validAuthor1);
+        final var book = new Book(validIsbn, validTitle, null, validGenre, authors, null);
+
+        assertThrows(IllegalArgumentException.class, () -> book.reclassify(null));
+        assertEquals(validGenre, book.getGenre());
+    }
 }

@@ -124,6 +124,14 @@ public class Book extends EntityWithPhoto {
         if (photoURI != null) setPhotoInternal(photoURI);
     }
 
+    public void reclassify(Genre target) {
+        if (target != null) {
+            setGenre(target);
+        } else {
+            throw new IllegalArgumentException("Genre cannot be null");
+        }
+    }
+
     public String getIsbn() {
         return this.isbn.toString();
     }
