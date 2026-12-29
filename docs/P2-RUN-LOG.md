@@ -37,7 +37,7 @@
 | 39 | arqsoft | in progress | |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
-| 54 | odsoft-delivery-54 (child) | in progress | |
+| 54 | odsoft-delivery | code merged into lane (prod.env conflict with #57 resolved); push and prod rollback evidence wait until the #61 campaigns end | |
 | 57 | odsoft-delivery | code merged into lane (`6ab106d`); push and prod evidence wait until the #61 campaigns end | |
 | others | – | waiting for blockers | |
 
@@ -71,6 +71,7 @@
 - Orchestrator: #38 closed on local Swarm evidence (same machine as the stand-in host); stand-in host runs of lms-arq happen in #45/#46.
 - #57: internal-user targeting matches the username at the end of the JWT subject; Unleash 8.4.0 pinned, one instance per environment with its built-in `production` environment; UI ports 10242/9242/8242; summary excerpt 200 characters.
 - Orchestrator: lane pushes that touch lms-books wait until the #61 shell-run campaigns end, because the auto deploy would change staging during a run.
+- #54: new moving `prod` tag promoted after the prod smoke test, used as the fallback image in prod (fixes the #53 limitation); demo patch reports DOWN only when `LMS_ENVIRONMENT=prod`; email on any prod deploy failure; `deploy.sh` follows a rollout only when the image changes.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
