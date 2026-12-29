@@ -126,11 +126,41 @@ test_removing_staging_leaves_prod_healthy() {
   expect_environment prod 2/2 8081 8082
 }
 
+base64url() {
+  openssl base64 -A | tr '+/' '-_' | tr -d '='
+}
+
+status_with_token() {
+  curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $2" "http://localhost:$1/api/authors?name=a"
+}
+
+test_only_the_environment_key_signs_valid_tokens() {
+  TOKEN="$(curl -s -D - -o /dev/null -H 'Content-Type: application/json' \
+    -d '{"username":"maria@gmail.com","password":"Mariaroberta!123"}' \
+    http://localhost:8082/api/public/login | awk 'tolower($1) == "authorization:" { print $2 }' | tr -d '\r')"
+  SIGNED_PART="${TOKEN%.*}"
+  OLD_KEY="$(cd "$(dirname "$0")/../.." && pwd)/services/lms-authnusers/src/main/resources/rsa.private.key"
+  OLD_SIGNATURE="$(printf '%s' "$SIGNED_PART" | openssl dgst -sha256 -sign "$OLD_KEY" | base64url)"
+  NEW_STATUS="$(status_with_token 8081 "$TOKEN")"
+  OLD_STATUS="$(status_with_token 8081 "$SIGNED_PART.$OLD_SIGNATURE")"
+  if [ -n "$TOKEN" ] && [ "$NEW_STATUS" != 401 ]; then
+    pass "jwt: lms-books accepts the token from lms-authnusers ($NEW_STATUS)"
+  else
+    fail "jwt: lms-books rejects the token from lms-authnusers ($NEW_STATUS)"
+  fi
+  if [ "$OLD_STATUS" = 401 ]; then
+    pass "jwt: lms-books rejects the same claims signed with the committed key (401)"
+  else
+    fail "jwt: lms-books accepts the committed key ($OLD_STATUS)"
+  fi
+}
+
 test_unknown_commit_fails_and_leaves_stack_unchanged
 test_missing_secret_fails_and_names_it
 test_staging_is_recreated_from_nothing
 test_dev_and_prod_are_recreated_from_nothing
 test_removing_staging_leaves_prod_healthy
+test_only_the_environment_key_signs_valid_tokens
 
 echo "Failures: $FAILURES"
 test "$FAILURES" -eq 0

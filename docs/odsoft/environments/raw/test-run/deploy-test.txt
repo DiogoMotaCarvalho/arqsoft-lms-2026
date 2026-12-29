@@ -3,35 +3,37 @@ PASS: unknown-commit: lms-staging unchanged
 PASS: missing-secret
 PASS: staging: recreated from nothing
 PASS: lms-staging_lms-books: 2/2 instances
-PASS: lms-staging_lms-books: container b37a7ec69ad3 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
-PASS: lms-staging_lms-books: container 4ca2f7159bb0 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-staging_lms-books: container 9e757b71f790 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-staging_lms-books: container 937eaffa9034 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
 PASS: lms-staging_lms-authnusers: 2/2 instances
-PASS: lms-staging_lms-authnusers: container 08759413737f runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
-PASS: lms-staging_lms-authnusers: container c96bb8558b74 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-staging_lms-authnusers: container afee5eb20f56 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-staging_lms-authnusers: container e12be9a9641a runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
 PASS: port 9081: health UP
 PASS: port 9082: health UP
 PASS: dev: recreated from nothing
 PASS: lms-dev_lms-books: 1/1 instances
-PASS: lms-dev_lms-books: container 33ea20fe9afd runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-dev_lms-books: container 767397d5a22f runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
 PASS: lms-dev_lms-authnusers: 1/1 instances
-PASS: lms-dev_lms-authnusers: container 86a850dc8dba runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-dev_lms-authnusers: container e7ed23978511 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
 PASS: port 10081: health UP
 PASS: port 10082: health UP
 PASS: prod: recreated from nothing
 PASS: lms-prod_lms-books: 2/2 instances
-PASS: lms-prod_lms-books: container 2f60b0b939fd runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
-PASS: lms-prod_lms-books: container 8dae8fadbff6 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-books: container 7621a1ef6fe8 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-books: container d8ef96861756 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
 PASS: lms-prod_lms-authnusers: 2/2 instances
-PASS: lms-prod_lms-authnusers: container 8d702daad1b7 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
-PASS: lms-prod_lms-authnusers: container ccfe9b841301 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-authnusers: container b89ee796818b runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-authnusers: container 656845111c5a runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
 PASS: port 8081: health UP
 PASS: port 8082: health UP
 PASS: lms-prod_lms-books: 2/2 instances
-PASS: lms-prod_lms-books: container 2f60b0b939fd runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
-PASS: lms-prod_lms-books: container 8dae8fadbff6 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-books: container 7621a1ef6fe8 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-books: container d8ef96861756 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
 PASS: lms-prod_lms-authnusers: 2/2 instances
-PASS: lms-prod_lms-authnusers: container 8d702daad1b7 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
-PASS: lms-prod_lms-authnusers: container ccfe9b841301 runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-authnusers: container b89ee796818b runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
+PASS: lms-prod_lms-authnusers: container 656845111c5a runs commit 51364979dd811f5b271c0ebece13f56941b66b2e
 PASS: port 8081: health UP
 PASS: port 8082: health UP
+PASS: jwt: lms-books accepts the token from lms-authnusers (200)
+PASS: jwt: lms-books rejects the same claims signed with the committed key (401)
 Failures: 0

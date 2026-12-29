@@ -71,7 +71,7 @@ Why this design:
 - **No code change.** Spring reads `/run/secrets/` with `SPRING_CONFIG_IMPORT=configtree:/run/secrets/`. The file name is the property name. The JWT keys use `JWT_PRIVATE_KEY=file:/run/secrets/jwt-private.pem`. Postgres reads `POSTGRES_PASSWORD_FILE`.
 - **Per-environment names.** Staging and prod can have different values, and removing one environment's secrets does not affect another.
 - **Immutable.** A Swarm secret cannot change. `stack-secrets.sh` keeps an existing secret. To rotate, remove the stack and the secret, then create both again. A versioned rotation (`…-v2` names) is out of scope.
-- **Known limit.** The JWT key pair is still also in the images, from `src/main/resources`. The stack overrides it, but the committed private key must be treated as public. Create a new key pair in `infra/stack/keys/` (git-ignored) with `openssl genrsa -out infra/stack/keys/jwt.private.key 2048` and `openssl rsa -in infra/stack/keys/jwt.private.key -pubout -out infra/stack/keys/jwt.public.key`, and point the secrets file to it.
+- **Known limit.** The JWT key pair is still also in the images, from `src/main/resources`. The stack overrides it, but the committed private key must be treated as public. Create a new key pair in `infra/stack/keys/` (git-ignored) with `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out infra/stack/keys/jwt.private.key` (Spring needs PKCS#8, `BEGIN PRIVATE KEY`) and `openssl rsa -in infra/stack/keys/jwt.private.key -pubout -out infra/stack/keys/jwt.public.key`, and point the secrets file to it.
 
 ## Deploy script
 
@@ -114,6 +114,7 @@ Commit `5136497…`, images `lms-books@sha256:3578fd98…` and `lms-authnusers@s
 | Dev recreated from nothing | **Success.** 1/1 instances, ports 10081/10082 `UP`. | `test-run/dev-*.txt` |
 | Prod recreated from nothing | **Success.** 2/2 instances, ports 8081/8082 `UP`. | `test-run/prod-*.txt` |
 | Staging removed while prod runs | **Prod stays healthy**, 2/2 instances, endpoints `UP`. | `test-run/deploy-test.txt` |
+| New JWT key pair (`infra/stack/keys/`, not in git) | **Only the new key is trusted.** A login token from lms-authnusers gets `200` on lms-books. The same claims signed with the committed key get `401`. | `test-run/deploy-test.txt` |
 | State after the run | Services, networks, volumes and secrets of dev and prod. | `service-ls.txt`, `network-ls.txt`, `volume-ls.txt`, `secret-ls.txt` |
 | No secret in the environment | Only file paths. | `prod-books-env.txt`, `prod-books-secret-files.txt` |
 | Shared uploads | A file written by one lms-books instance is read by the other. | `prod-books-shared-uploads.txt` |
