@@ -133,7 +133,12 @@ class GenreConsolidationIntegrationTest {
 
         send("books.genre.consolidate", "ConsolidateGenre", "saga-merge", "Informação", "Fantasia");
         assertThat(receive(REPLIES_PROBE).type()).isEqualTo("GenreConsolidated");
-        send("books.genre.finalize-merge", "FinalizeGenreMerge", "saga-merge", "Informação", "Fantasia");
+        send(
+                "books.genre.finalize-merge",
+                "FinalizeGenreMerge",
+                "saga-merge",
+                "Informação",
+                "Fantasia");
 
         MessageEnvelope finalized = receive(REPLIES_PROBE);
         assertThat(finalized.type()).isEqualTo("GenreMergeFinalized");

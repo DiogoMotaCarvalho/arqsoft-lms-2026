@@ -218,10 +218,7 @@ class GenreConsolidationServiceImplTest {
     private void verifyRejected(String command, String reason) {
         verify(outbox)
                 .sendCommand(
-                        REPLIES_KEY,
-                        COMMAND_REJECTED,
-                        SAGA,
-                        new CommandRejection(command, reason));
+                        REPLIES_KEY, COMMAND_REJECTED, SAGA, new CommandRejection(command, reason));
         verify(outbox, never()).sendCommand(eq(REPLIES_KEY), eq(GENRE_CONSOLIDATED), any(), any());
     }
 
