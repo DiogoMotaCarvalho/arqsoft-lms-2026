@@ -1,0 +1,231 @@
+{
+  "consumer": {
+    "name": "lms-lendings"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "copyId": "9782826012092-1",
+            "isbn": "9782826012092",
+            "status": "AVAILABLE",
+            "title": "O Inspetor Max",
+            "version": 0
+          },
+          "type": "CopyCreated",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a CopyCreated event",
+      "key": "b4f0ccb5",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.copyId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.isbn": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.title": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "books.copy.created"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyStatusChangedRefreshesTheCopyReplica(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "copyId": "9782826012092-1",
+            "isbn": "9782826012092",
+            "status": "LENT",
+            "title": "O Inspetor Max",
+            "version": 1
+          },
+          "type": "CopyStatusChanged",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a CopyStatusChanged event",
+      "key": "daf2ffaf",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.copyId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.isbn": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.status": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "AVAILABLE|LENT"
+              }
+            ]
+          },
+          "$.payload.title": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "books.copy.status-changed"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.15"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "lms-books"
+  }
+}

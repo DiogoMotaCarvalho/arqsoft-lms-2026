@@ -1,0 +1,242 @@
+{
+  "consumer": {
+    "name": "lms-lendings"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderRegisteredFeedsTheReaderReplica(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "phoneNumber": "919191919",
+            "readerNumber": "2026/7",
+            "status": "ACTIVE",
+            "userId": "manuel@gmail.com",
+            "version": 0
+          },
+          "type": "ReaderRegistered",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a ReaderRegistered event",
+      "key": "458ea05",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.phoneNumber": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.readerNumber": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}/\\d+"
+              }
+            ]
+          },
+          "$.payload.status": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "ACTIVE|CLOSED|BLOCKED"
+              }
+            ]
+          },
+          "$.payload.userId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "readers.reader.registered"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderUpdatedRefreshesTheReaderReplica(List)"
+      },
+      "contents": {
+        "content": {
+          "correlationId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "messageId": "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e",
+          "occurredAt": "2026-12-29T10:15:30Z",
+          "payload": {
+            "phoneNumber": "919191919",
+            "readerNumber": "2026/7",
+            "status": "ACTIVE",
+            "userId": "manuel@gmail.com",
+            "version": 1
+          },
+          "type": "ReaderUpdated",
+          "version": 1
+        },
+        "contentType": "application/json",
+        "encoded": false
+      },
+      "description": "a ReaderUpdated event",
+      "key": "378ab57a",
+      "matchingRules": {
+        "body": {
+          "$.correlationId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.messageId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+              }
+            ]
+          },
+          "$.occurredAt": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z"
+              }
+            ]
+          },
+          "$.payload.phoneNumber": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.readerNumber": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "\\d{4}/\\d+"
+              }
+            ]
+          },
+          "$.payload.status": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "regex",
+                "regex": "ACTIVE|CLOSED|BLOCKED"
+              }
+            ]
+          },
+          "$.payload.userId": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "type"
+              }
+            ]
+          },
+          "$.payload.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          },
+          "$.version": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metadata": {
+        "contentType": "application/json",
+        "exchange": "lms.events",
+        "routingKey": "readers.reader.updated"
+      },
+      "pending": false,
+      "type": "Asynchronous/Messages"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.15"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "lms-readers"
+  }
+}
