@@ -15,6 +15,8 @@ pipeline {
     SERVICE_DIR = 'services/lms-authnusers'
     MAVEN_ARGS = '-B -ntp'
     IMAGE_NAME = "ghcr.io/${env.GHCR_NAMESPACE}/lms-authnusers"
+    SERVICE_NAME = 'lms-authnusers'
+    PACT_ARGS = '-DPACT_BROKER_URL="$PACT_BROKER_URL" -Dpact.participant.version="$GIT_COMMIT" -Dpact.participant.branch="$BRANCH_NAME"'
   }
 
   stages {
@@ -94,6 +96,56 @@ pipeline {
             always {
               recordCoverage id: 'mutation', name: 'Mutation coverage',
                 tools: [[parser: 'PIT', pattern: "${env.SERVICE_DIR}/target/pit-reports/mutations.xml"]]
+            }
+          }
+        }
+        stage('Contract tests') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              sh './mvnw -Ppact-tests test'
+            }
+          }
+          post {
+            always {
+              junit testResults: "${env.SERVICE_DIR}/target/surefire-reports/TEST-*CDC*.xml", allowEmptyResults: true
+            }
+          }
+        }
+        stage('Publish pacts') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              withCredentials([usernamePassword(credentialsId: 'pact-broker', usernameVariable: 'PACT_BROKER_USERNAME', passwordVariable: 'PACT_BROKER_PASSWORD')]) {
+                sh '''
+                  if ls target/pacts/*.json > /dev/null 2>&1; then
+                    ./mvnw pact:publish ''' + env.PACT_ARGS + '''
+                  else
+                    echo "No consumer pacts in target/pacts, nothing to publish."
+                  fi
+                '''
+              }
+            }
+          }
+        }
+        stage('Provider verification') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              withCredentials([usernamePassword(credentialsId: 'pact-broker', usernameVariable: 'PACT_BROKER_USERNAME', passwordVariable: 'PACT_BROKER_PASSWORD')]) {
+                sh './mvnw -Ppact-producer-tests verify -Dpact.verifier.publishResults=true ' + env.PACT_ARGS
+              }
+            }
+          }
+          post {
+            always {
+              junit testResults: "${env.SERVICE_DIR}/target/failsafe-reports/*.xml", allowEmptyResults: true
+            }
+          }
+        }
+        stage('can-i-deploy') {
+          steps {
+            dir(env.SERVICE_DIR) {
+              withCredentials([usernamePassword(credentialsId: 'pact-broker', usernameVariable: 'PACT_BROKER_USERNAME', passwordVariable: 'PACT_BROKER_PASSWORD')]) {
+                sh '"$WORKSPACE/infra/ci/pact-broker.sh" can-i-deploy "$SERVICE_NAME" "$GIT_COMMIT" dev target/pact'
+              }
             }
           }
         }
@@ -181,6 +233,18 @@ pipeline {
             }
           }
         }
+        stage('Record deployment') {
+          when {
+            branch 'main'
+          }
+          steps {
+            dir(env.SERVICE_DIR) {
+              withCredentials([usernamePassword(credentialsId: 'pact-broker', usernameVariable: 'PACT_BROKER_USERNAME', passwordVariable: 'PACT_BROKER_PASSWORD')]) {
+                sh '"$WORKSPACE/infra/ci/pact-broker.sh" record-deployment "$SERVICE_NAME" "$GIT_COMMIT" dev target/pact'
+              }
+            }
+          }
+        }
       }
       post {
         always {
@@ -188,7 +252,7 @@ pipeline {
             sh '''
               REPORTS="target/ci-reports/${GIT_COMMIT}"
               mkdir -p "$REPORTS"
-              for report in checkstyle-result.xml pmd.xml surefire-reports pit-reports image; do
+              for report in checkstyle-result.xml pmd.xml surefire-reports failsafe-reports pit-reports pacts pact image; do
                 if [ -e "target/$report" ]; then
                   cp -R "target/$report" "$REPORTS/"
                 fi
