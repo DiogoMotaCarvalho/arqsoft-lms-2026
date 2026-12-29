@@ -21,6 +21,7 @@
 - 2026-12-29: #53 B timeout evidence merged (`d4c460f`). A full run failed again on GHCR in `Image verify`. `load-campaign` job registered by a JCasC reload (startup timing, not a config error). dev and prod stacks removed.
 - 2026-12-29: Orchestrator authorized one push (plus at most 2 follow-ups) adding a retry to the `Image verify` GHCR login, to obtain the A full run.
 - 2026-12-29: #53 complete: A full run lms-books #58 on `860f175` (retry commit). Merged (`9e003f1`) and closed. #54 and #57 dispatched in child worktrees. #61 granted the lock for its campaigns.
+- 2026-12-29: #38 merged (`b68a9f2`) and closed; lms-arq removed. #61 resumed with the lock. #39 dispatched (no lms-arq deploys while campaigns run).
 
 ## Issue status
 
@@ -32,7 +33,8 @@
 | 61 | odsoft-measure | tooling merged (`202d1cd`); campaigns (~2 h 45 min) queued for the lock | |
 | 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
-| 38 | arqsoft | in progress | |
+| 38 | arqsoft | closed | `docs/arqsoft/decomposition.md`, `docs/arqsoft/raw/38-lms-arq/`, merge `b68a9f2` |
+| 39 | arqsoft | in progress | |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | odsoft-delivery-54 (child) | in progress | |
@@ -41,11 +43,13 @@
 
 ## Stand-in host lock queue
 
-- Holder: none. #61 campaigns wait until #38 removes its local `lms-arq` stack.
+- Holder: #61 campaigns (lms-arq removed 19:29:38Z).
 - Queue: #54/#57 Jenkins evidence runs, #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
 
 ## Secrets created
 
+- `PROCESS/BOOKS/USERS/READERS/LENDINGS/MONO_DB_PASSWORD`, `MONGO_PASSWORD`, `RABBITMQ_PASSWORD`: `infra/stack/arq.secrets.env` (git-ignored).
+- `infra/stack/keys/arq-jwt-{private,public}.pem` (git-ignored).
 - `JENKINS_APPROVER_PASSWORD`, `JENKINS_DEVELOPER_PASSWORD`: `infra/jenkins/.env` (git-ignored), main checkout.
 - Docker secret `lms-mono-db-password`: created at deploy time by `performance/load/arq-baseline/stack.sh` (random, never stored in git).
 - `SEED_PASSWORD`: `performance/.seed.env` (git-ignored, created on first campaign run).
@@ -62,6 +66,8 @@
 - #53: `release-approvers` is the global variable `RELEASE_APPROVERS=approver` (no groups in the Jenkins user DB); `developer` has no Job/Cancel; `deploy.sh` deploys one service via `DEPLOY_SERVICE`; smoke test uses login in every environment; approval wait outside the lock, build timeout 90 min; smoke failure demo changes the password.
 - Orchestrator: authorized #53 to push only the demo-patch commit and its revert to main, because Jenkins reads main.
 - Orchestrator: retry the GHCR login in `Image verify` as well, because the proxy failures are environmental and a published tag cannot be rebuilt.
+- #38: monolith code unchanged (baseline image from the tag); `userId` = account username; genre id = genre name; reports stay on the monolith until #40; seed numbers use year 2025; a lending now needs an available copy; stack scripts in `services/lms-gateway/scripts/`.
+- Orchestrator: #38 closed on local Swarm evidence (same machine as the stand-in host); stand-in host runs of lms-arq happen in #45/#46.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
