@@ -37,4 +37,4 @@ The monolith is migrated incrementally with the Strangler Fig pattern. A new exp
 
 ## Where it applies
 
-`lms-gateway`, all client traffic. Views in `docs/arqsoft/views/`.
+`lms-gateway`, all client traffic. Views: `docs/arqsoft/views/c4-l2-containers.png`, `docs/arqsoft/views/deployment-lms-arq.png`.

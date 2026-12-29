@@ -46,4 +46,4 @@ Event publishers and consumers are listed in `docs/arqsoft/add.md` §4.3. lms-bo
 
 ## Where it applies
 
-Every interaction between lms-library-process, lms-books, lms-authnusers, lms-readers, lms-lendings and the monolith (notifications). Views in `docs/arqsoft/views/`.
+Every interaction between lms-library-process, lms-books, lms-authnusers, lms-readers, lms-lendings and the monolith (notifications). Views: `docs/arqsoft/views/flow-events.png`, `docs/arqsoft/views/flow-commands.png`.

@@ -7,7 +7,7 @@ Inputs:
 - Quality scenarios and driver priority: `docs/arqsoft/quality-scenarios.md` (scenario identifiers QS-…, C-API-LED; priority in §3).
 - Assessment of the baseline: `docs/arqsoft/assessment.md` (findings B1–B9, failure propagation §3, deployment coupling §4).
 - Architectural decision records: ADR 0003 (Strangler Fig), 0004 (decomposition and database per service), 0005 (message broker and events), 0006 (transactional outbox), 0007 (orchestrated saga), 0008 (CQRS and MongoDB read model), 0009 (API-led connectivity), in `docs/adr/`.
-- Views: `docs/arqsoft/views/` (C4 and deployment views).
+- Views: `docs/arqsoft/views/README.md`: C4 L1 (`c4-l1-context.png`), C4 L2 (`c4-l2-containers.png`), C4 L3 (`c4-l3-lms-lendings.png`, `c4-l3-lms-library-process.png`), saga sequences (`seq-41-genre-consolidation.png`, `seq-42-membership-closure.png`, `seq-43-lost-copy.png`), event and command flows (`flow-events.png`, `flow-commands.png`) and deployment (`deployment-lms-arq.png`).
 - Pattern complementarity and combined limits: `docs/arqsoft/patterns.md`.
 
 Code references point to commit `fb7bae6` unless stated otherwise. The abbreviation `…/` stands for `monolith/src/main/java/pt/psoft/g1/psoftg1/`. Y is the capacity knee defined in quality-scenarios §1.2; it is used as a symbol until its measured value is recorded.

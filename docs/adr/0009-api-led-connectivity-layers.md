@@ -43,4 +43,4 @@ Single-service operations, for example `GET /api/books/{isbn}`, go from the gate
 
 ## Where it applies
 
-All HTTP traffic: client → `lms-gateway` → `lms-library-process` or system services. Views in `docs/arqsoft/views/`.
+All HTTP traffic: client → `lms-gateway` → `lms-library-process` or system services. Views: `docs/arqsoft/views/c4-l1-context.png`, `docs/arqsoft/views/c4-l2-containers.png`.
