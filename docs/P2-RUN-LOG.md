@@ -41,7 +41,7 @@
 
 ## Stand-in host lock queue
 
-- Holder: #61 campaigns (via Jenkins `load-campaign`, lock('stand-in-host')).
+- Holder: none. #61 campaigns wait until #38 removes its local `lms-arq` stack.
 - Queue: #54/#57 Jenkins evidence runs, #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
 
 ## Secrets created
@@ -66,6 +66,7 @@
 
 ## Problems and workarounds
 
+- #61 campaigns did not start: #38 runs `lms-arq` (15 services) on the same Docker engine, which violates the no-concurrent-stacks rule and would bias Y. #38 told to remove `lms-arq` after its smoke test.
 - Every push to main triggers both CI pipelines (lms-books deploys to prod automatically). The orchestrator batches pushes; campaigns run inside Jenkins under lock('stand-in-host').
 - #53 found that `deploy.sh` starts the other service from its `main` tag when the prod stack is missing, so an unapproved lms-authnusers image could reach prod. Fix assigned to #54.
 - GHCR access through the Docker Desktop proxy times out intermittently (`unexpected EOF`, `Client.Timeout`). The deploy login now retries 3 times (`d20597c`). A published commit tag cannot be rebuilt, so a failed run needs a new commit on main.
