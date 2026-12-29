@@ -38,8 +38,10 @@
 | 38 | arqsoft | closed | `docs/arqsoft/decomposition.md`, `docs/arqsoft/raw/38-lms-arq/`, merge `b68a9f2` |
 | 39 | arqsoft | code merged into main locally (`aa30650`, not pushed); convergence experiment needs an lms-arq run | |
 | 40 | main (local) | code merged (`99b42ce`, not pushed); staleness run needs lms-arq; genre reports need #41 book events | `docs/arqsoft/cqrs-read-model.md` |
-| 41 | arqsoft | in progress | |
-| 44 | arqsoft-44 (child) | in progress | |
+| 41 | main (local) | code merged (`92ccca7`); demo needs lms-arq | `docs/arqsoft/saga-41-genre-consolidation.md` |
+| 42 | arqsoft-42 (child) | in progress | |
+| 43 | arqsoft-43 (child) | in progress | |
+| 44 | main (local) + child/44 | contracts merged (`9271ebb`); adding #41 pacts; #42/#43 add their own | `docs/arqsoft/contracts.md` |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | odsoft-delivery | code merged into lane (prod.env conflict with #57 resolved); push and prod rollback evidence wait until the #61 campaigns end | |
@@ -49,7 +51,7 @@
 ## Stand-in host lock queue
 
 - Holder: #61 campaigns (lms-arq removed 19:29:38Z).
-- Queue: push of #39/#54/#57 batch, then #54/#57 Jenkins evidence runs, then lms-arq runs (#38 on host, #39 convergence, #40 staleness), #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
+- Queue: push of #39/#40/#41/#44/#54/#57 batch, then #54/#57 Jenkins evidence runs, then lms-arq runs (#38 on host, #39 convergence, #40 staleness, #41/#42/#43 demos), #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
 
 ## Secrets created
 
@@ -81,6 +83,8 @@
 - Orchestrator: wave 4 code work (#40, #41, #44) started before #39 closed, because only the convergence run is missing; sub-agents run only light tests until the campaigns end, to limit noise on the shared machine. #42/#43 start after #41 to reuse its saga framework.
 - Orchestrator: after the Docker crash, ARQSOFT sub-agents may run their Testcontainers verification during the remaining #61 campaigns (one module at a time), to keep the schedule. The #61 report must state this as a measurement threat if runs overlap.
 - #40: one `lending_facts` document per lending (no counters); rebuild at startup on in lms-arq; staleness script in Python; expected book event contracts sent to #41.
+- #41: genre id = name; MERGED = nullable `merged_into`; finalize deletes the source genre; replies on `process.replies` with CommandRejected/CommandFailed; no time-out compensation (risk R3).
+- #44: one Pact name per service; pact files in the provider repo; token check mocked in HTTP provider tests; script in `infra/contracts/`.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
