@@ -8,7 +8,7 @@ REPO_DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
 STACK_FILE="$REPO_DIR/infra/stack/arqsoft.yml"
 SECRETS_FILE="${ARQ_SECRETS_FILE:-$REPO_DIR/infra/stack/arq.secrets.env}"
 KEYS_DIR="$REPO_DIR/infra/stack/keys"
-BASELINE_REF="${BASELINE_REF:-p2-arqsoft-baseline}"
+MONO_REF="${MONO_REF:-HEAD}"
 TIMEOUT_SECONDS="${DEPLOY_TIMEOUT_SECONDS:-600}"
 SERVICES="lms-gateway lms-library-process lms-books lms-authnusers lms-readers lms-lendings"
 
@@ -30,7 +30,7 @@ image_of() {
 }
 
 mono_image() {
-  echo "lms-monolith:$(git -C "$REPO_DIR" rev-parse --short "$BASELINE_REF^{commit}")"
+  echo "lms-monolith:$(git -C "$REPO_DIR" rev-parse --short "$MONO_REF^{commit}")"
 }
 
 random_secret() {
@@ -91,8 +91,8 @@ build() {
     echo "Built $(image_of "$SERVICE")"
   done
   if ! docker image inspect "$(mono_image)" > /dev/null 2>&1; then
-    git -C "$REPO_DIR" archive --format=tar "$BASELINE_REF:monolith" | docker build -q \
-      --build-arg "GIT_COMMIT=$(git -C "$REPO_DIR" rev-parse "$BASELINE_REF^{commit}")" \
+    git -C "$REPO_DIR" archive --format=tar "$MONO_REF:monolith" | docker build -q \
+      --build-arg "GIT_COMMIT=$(git -C "$REPO_DIR" rev-parse "$MONO_REF^{commit}")" \
       --build-arg "BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
       -t "$(mono_image)" - > /dev/null
   fi
