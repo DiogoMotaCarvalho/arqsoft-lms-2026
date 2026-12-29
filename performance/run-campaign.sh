@@ -9,6 +9,8 @@ RUNS="${RUNS:-3}"
 ENV_NAME="${ENV_NAME:-staging}"
 K6_IMAGE="grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755"
 STATS_INTERVAL_SECONDS=5
+MIN_FREE_GB="${MIN_FREE_GB:-15}"
+DATA_VOLUME="${DATA_VOLUME:-/System/Volumes/Data}"
 
 PERF_DIR="$(cd "$(dirname "$0")" && pwd)"
 STACK="${STACK:-lms-$ENV_NAME}"
@@ -100,8 +102,24 @@ stop_scaler() {
   kill "$FOLLOWER" 2> /dev/null || true
 }
 
+check_free_disk() {
+  FREE_GB="$(df -g "$DATA_VOLUME" | awk 'NR == 2 { print $4 }')"
+  if [ "$FREE_GB" -ge "$MIN_FREE_GB" ]; then
+    echo "$1: $FREE_GB GB free on $DATA_VOLUME" | tee -a "$OUT_DIR/command.txt"
+  else
+    echo "$1: only $FREE_GB GB free on $DATA_VOLUME, below $MIN_FREE_GB GB: campaign aborted" | tee -a "$OUT_DIR/command.txt"
+    exit 1
+  fi
+}
+
+other_containers() {
+  echo "$1: other containers on the local engine: $(docker --host "${LOCAL_DOCKER_HOST:-unix://$HOME/.docker/run/docker.sock}" ps --format '{{.Names}}' 2> /dev/null | grep -v '^lms-p2' | tr '\n' ' ')" >> "$OUT_DIR/command.txt"
+}
+
 measured_run() {
   RUN="run-$1"
+  check_free_disk "before $RUN"
+  other_containers "start of $RUN"
   if [ -n "$SCALE_SERVICE" ]; then
     start_scaler "$RUN"
   else
@@ -117,6 +135,7 @@ measured_run() {
   fi
   kill "$SAMPLER"
   instance_counts "after $RUN"
+  other_containers "end of $RUN"
   if [ -n "$SCALE_SERVICE" ]; then
     stop_scaler "$RUN"
   else
@@ -135,6 +154,7 @@ ensure_seed_password
   docker service ls --filter "name=${STACK}_" --format "service: {{.Name}} {{.Image}}"
 } > "$OUT_DIR/command.txt"
 
+check_free_disk "before the seed"
 k6 seed.js seed "$PROFILE" run
 k6 "$WORKLOAD.js" warmup warmup run
 I=1
