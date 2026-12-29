@@ -22,6 +22,7 @@
 - 2026-12-29: Orchestrator authorized one push (plus at most 2 follow-ups) adding a retry to the `Image verify` GHCR login, to obtain the A full run.
 - 2026-12-29: #53 complete: A full run lms-books #58 on `860f175` (retry commit). Merged (`9e003f1`) and closed. #54 and #57 dispatched in child worktrees. #61 granted the lock for its campaigns.
 - 2026-12-29: #38 merged (`b68a9f2`) and closed; lms-arq removed. #61 resumed with the lock. #39 dispatched (no lms-arq deploys while campaigns run).
+- 2026-12-29 20:15 UTC: Heartbeat. #61 books step campaign rerun at 100–1000 req/s (no knee at 10–100). #40, #41, #44 committing steadily. main holds unpushed merges (#39, run log) until the campaigns end.
 
 ## Issue status
 
