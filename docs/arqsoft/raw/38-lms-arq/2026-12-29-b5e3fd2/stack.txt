@@ -1,0 +1,8 @@
+commit=b5e3fd23766e1291eb681d7ee8f5191d8e250518
+lms-gateway image=lms-gateway:b5e3fd2 id=sha256:dde38853b82eec18146e1a45e9cf1ef837cc54b4eb2d8ef1d32e357caa3e66a2 replicas=2
+lms-library-process image=lms-library-process:b5e3fd2 id=sha256:a4ce1d12352bd580567eb8e26e221324f2782a3746ea2c0ce71157c829d87818 replicas=2
+lms-books image=lms-books:b5e3fd2 id=sha256:982aaafc091db996bc19becaa70aa784104b1195ad2768aa54e29abc383bb8fd replicas=2
+lms-authnusers image=lms-authnusers:b5e3fd2 id=sha256:c7b1e8cb5c5fc35a0ad1560f916e82f435a0dd6961f06d8ab57a9c4a4811eb27 replicas=2
+lms-readers image=lms-readers:b5e3fd2 id=sha256:c3221b7b8bc3e7dfb4908ea824a8c0882e210c6fe3c57304e0936aeef5eb55fd replicas=2
+lms-lendings image=lms-lendings:b5e3fd2 id=sha256:b81acefc178df9d12ea68c2c00a15b8ddffb9ea9e07bcadc2c02e867c3be2f53 replicas=2
+monolith image=lms-monolith:6a3b13c id=sha256:daff41ede477bfc08d818d03230fa624e83c7acc1389d1eb8f979da91e04196e replicas=1

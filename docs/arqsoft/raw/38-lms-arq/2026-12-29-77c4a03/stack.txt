@@ -1,0 +1,25 @@
+# services/lms-gateway/scripts/arq-stack.sh digest (local Docker Swarm, smoke only)
+commit=77c4a0314d8f0c1e845692b3f62a9681a6d22815
+lms-gateway image=lms-gateway:77c4a03 id=sha256:756b6d75c6bd14313b26938a79b2ee6eb348d32b78d21d44155217c5c34afde6 replicas=2
+lms-library-process image=lms-library-process:77c4a03 id=sha256:7a9d3870525ce1c505b3ba8341cfb152fc2b4b4b8933316ef7b84a96d654d05b replicas=2
+lms-books image=lms-books:77c4a03 id=sha256:8545e7163fe61f49c420ebc632d0548cfb02d1be9ecc973cd2d48ccc9b3f5f2a replicas=2
+lms-authnusers image=lms-authnusers:77c4a03 id=sha256:bbf6fbb1a030063f00863aaccb67390aee2e2db1c1e7687ea61ee866b924299b replicas=2
+lms-readers image=lms-readers:77c4a03 id=sha256:3e3b4f732a47276310a01ee525cda177941902fe2f0b56e26b785909d1c394e9 replicas=2
+lms-lendings image=lms-lendings:77c4a03 id=sha256:a9263d4d5eb9dfa539e510a470f7d4adecea95cd2c4835cc5f7b1ca380e42016 replicas=2
+monolith image=lms-monolith:6a3b13c id=sha256:daff41ede477bfc08d818d03230fa624e83c7acc1389d1eb8f979da91e04196e replicas=1
+
+lms-arq_books-db 1/1 postgres:16-alpine
+lms-arq_lendings-db 1/1 postgres:16-alpine
+lms-arq_lendings-mongo 1/1 mongo:7.0
+lms-arq_lms-authnusers 2/2 lms-authnusers:77c4a03
+lms-arq_lms-books 2/2 lms-books:77c4a03
+lms-arq_lms-gateway 2/2 lms-gateway:77c4a03
+lms-arq_lms-lendings 2/2 lms-lendings:77c4a03
+lms-arq_lms-library-process 2/2 lms-library-process:77c4a03
+lms-arq_lms-readers 2/2 lms-readers:77c4a03
+lms-arq_monolith 1/1 lms-monolith:6a3b13c
+lms-arq_monolith-db 1/1 postgres:16-alpine
+lms-arq_process-db 1/1 postgres:16-alpine
+lms-arq_rabbitmq 1/1 rabbitmq:3-management-alpine
+lms-arq_readers-db 1/1 postgres:16-alpine
+lms-arq_users-db 1/1 postgres:16-alpine
