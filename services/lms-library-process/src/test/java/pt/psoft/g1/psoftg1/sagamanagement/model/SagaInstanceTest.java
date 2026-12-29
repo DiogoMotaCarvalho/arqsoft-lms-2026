@@ -105,4 +105,55 @@ class SagaInstanceTest {
 
         assertThrows(IllegalStateException.class, saga::complete);
     }
+
+    @Test
+    void ensureCompensatingSagaAdvancesToCompensationStep() {
+        SagaInstance saga = SagaInstance.start(TYPE, "SuspendLending", PAYLOAD);
+        saga.compensate("reader has active lendings");
+
+        saga.advanceTo("ResumeLending");
+
+        assertEquals("ResumeLending", saga.getCurrentStep());
+        assertEquals(SagaStatus.COMPENSATING, saga.getStatus());
+    }
+
+    @Test
+    void ensureCompensatedSagaCannotAdvance() {
+        SagaInstance saga = SagaInstance.start(TYPE, "SuspendLending", PAYLOAD);
+        saga.compensate("reader has active lendings");
+        saga.markCompensated();
+
+        assertThrows(IllegalStateException.class, () -> saga.advanceTo("ResumeLending"));
+    }
+
+    @Test
+    void ensureRunningSagaRecordsNewData() {
+        SagaInstance saga = SagaInstance.start(TYPE, "SuspendLending", PAYLOAD);
+
+        saga.recordData("{\"suspended\":1}");
+
+        assertEquals("{\"suspended\":1}", saga.getPayload());
+    }
+
+    @Test
+    void ensureFinishedSagaCannotRecordData() {
+        SagaInstance saga = SagaInstance.start(TYPE, "SuspendLending", PAYLOAD);
+        saga.complete();
+
+        assertThrows(IllegalStateException.class, () -> saga.recordData("{}"));
+    }
+
+    @Test
+    void ensureOnlyCompletedAndCompensatedSagasAreFinished() {
+        SagaInstance saga = SagaInstance.start(TYPE, "SuspendLending", PAYLOAD);
+        boolean startedFinished = saga.isFinished();
+        saga.compensate("reader has active lendings");
+        boolean compensatingFinished = saga.isFinished();
+        saga.markCompensated();
+
+        assertEquals(false, startedFinished);
+        assertEquals(false, compensatingFinished);
+        assertEquals(true, saga.isFinished());
+        assertEquals(true, SagaStatus.COMPLETED.isFinished());
+    }
 }

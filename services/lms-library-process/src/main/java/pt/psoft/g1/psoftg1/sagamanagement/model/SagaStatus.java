@@ -4,5 +4,9 @@ public enum SagaStatus {
     STARTED,
     COMPLETED,
     COMPENSATING,
-    COMPENSATED
+    COMPENSATED;
+
+    public boolean isFinished() {
+        return this == COMPLETED || this == COMPENSATED;
+    }
 }
