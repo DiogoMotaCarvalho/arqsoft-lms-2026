@@ -11,6 +11,7 @@ ENV_FILE="$STACK_DIR/env/$ENV_NAME.env"
 REGISTRY="ghcr.io/${GHCR_NAMESPACE:-diogomotacarvalho}"
 DEPLOY_HOST="${DEPLOY_HOST:-localhost}"
 TIMEOUT_SECONDS="${DEPLOY_TIMEOUT_SECONDS:-300}"
+DEPLOY_SERVICE="${DEPLOY_SERVICE:-all}"
 
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
@@ -59,13 +60,14 @@ check_secrets() {
 }
 
 resolve() {
-  if retry lookup "$REGISTRY/$1:$COMMIT" >&2 && [ -s "$WORK_DIR/digest" ]; then
+  TAG="${2:-$COMMIT}"
+  if retry lookup "$REGISTRY/$1:$TAG" >&2 && [ -s "$WORK_DIR/digest" ]; then
     echo "$REGISTRY/$1@$(cat "$WORK_DIR/digest")"
   elif [ -f "$WORK_DIR/digest" ]; then
-    echo "Commit tag $COMMIT not found for $REGISTRY/$1" >&2
+    echo "Commit tag $TAG not found for $REGISTRY/$1" >&2
     return 1
   else
-    echo "Registry lookup failed for $REGISTRY/$1:$COMMIT" >&2
+    echo "Registry lookup failed for $REGISTRY/$1:$TAG" >&2
     return 1
   fi
 }
@@ -79,6 +81,27 @@ lookup() {
   else
     cat "$WORK_DIR/lookup.err"
     return 1
+  fi
+}
+
+resolve_for() {
+  case "$DEPLOY_SERVICE" in
+    all|"$1")
+      resolve "$1"
+      ;;
+    *)
+      keep_running "$1"
+      ;;
+  esac
+}
+
+keep_running() {
+  if docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' "${STACK}_$1" > "$WORK_DIR/running" 2> /dev/null; then
+    echo "$1 keeps the running image $(cat "$WORK_DIR/running")" >&2
+    cat "$WORK_DIR/running"
+  else
+    echo "$1 does not run in $STACK: using the main tag" >&2
+    resolve "$1" main
   fi
 }
 
@@ -136,8 +159,8 @@ verify_endpoint() {
 }
 
 check_docker_host
-BOOKS_IMAGE="$(resolve lms-books)"
-USERS_IMAGE="$(resolve lms-authnusers)"
+BOOKS_IMAGE="$(resolve_for lms-books)"
+USERS_IMAGE="$(resolve_for lms-authnusers)"
 export BOOKS_IMAGE USERS_IMAGE
 check_secrets
 
