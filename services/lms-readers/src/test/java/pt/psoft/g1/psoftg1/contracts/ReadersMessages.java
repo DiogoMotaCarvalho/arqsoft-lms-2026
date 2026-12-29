@@ -20,6 +20,8 @@ import pt.psoft.g1.psoftg1.readermanagement.model.ReaderDetails;
 import pt.psoft.g1.psoftg1.readermanagement.model.ReaderNumber;
 import pt.psoft.g1.psoftg1.readermanagement.repositories.ReaderRepository;
 import pt.psoft.g1.psoftg1.readermanagement.services.CreateReaderRequest;
+import pt.psoft.g1.psoftg1.readermanagement.services.ReaderBlockCommand;
+import pt.psoft.g1.psoftg1.readermanagement.services.ReaderBlockServiceImpl;
 import pt.psoft.g1.psoftg1.readermanagement.services.ReaderServiceImpl;
 import pt.psoft.g1.psoftg1.readermanagement.services.UpdateReaderRequest;
 import pt.psoft.g1.psoftg1.shared.messaging.MessageCodec;
@@ -40,15 +42,21 @@ public class ReadersMessages {
 
     private final OutboxRepository outboxRepository = mock(OutboxRepository.class);
 
+    private final Outbox outbox =
+            new Outbox(
+                    outboxRepository,
+                    new MessageCodec(JsonMapper.builder().build()),
+                    Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC));
+
     private final ReaderServiceImpl readerService =
             new ReaderServiceImpl(
                     readerRepository,
                     mock(ForbiddenNameRepository.class),
                     mock(PhotoRepository.class),
-                    new Outbox(
-                            outboxRepository,
-                            new MessageCodec(JsonMapper.builder().build()),
-                            Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC)));
+                    outbox);
+
+    private final ReaderBlockServiceImpl readerBlockService =
+            new ReaderBlockServiceImpl(readerRepository, outbox);
 
     @PactVerifyProvider("a ReaderRegistered event")
     public MessageAndMetadata readerRegistered() {
@@ -85,6 +93,38 @@ public class ReadersMessages {
         readerService.update(USERNAME, request, 1L, null);
 
         return publishedMessage("ReaderUpdated");
+    }
+
+    @PactVerifyProvider("a ReaderBlocked reply")
+    public MessageAndMetadata readerBlocked() {
+        block();
+        return publishedMessage("ReaderBlocked");
+    }
+
+    @PactVerifyProvider("a ReaderStatusChanged event")
+    public MessageAndMetadata readerStatusChanged() {
+        block();
+        return publishedMessage("ReaderStatusChanged");
+    }
+
+    private void block() {
+        ReaderDetails reader =
+                new ReaderDetails(
+                        new ReaderNumber(2026, 7),
+                        USERNAME,
+                        "Manuel Coives",
+                        "2000-01-01",
+                        "919191919",
+                        true,
+                        false,
+                        false,
+                        null,
+                        null);
+        ReflectionTestUtils.setField(reader, "version", 1L);
+        when(readerRepository.findByReaderNumber("2026/7")).thenReturn(Optional.of(reader));
+        when(readerRepository.saveAndFlush(reader)).thenReturn(reader);
+
+        readerBlockService.block("saga", new ReaderBlockCommand("2026/7"));
     }
 
     private void register() {

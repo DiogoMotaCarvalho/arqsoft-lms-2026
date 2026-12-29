@@ -1,6 +1,7 @@
 package pt.psoft.g1.psoftg1.contracts;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -21,6 +22,8 @@ import pt.psoft.g1.psoftg1.bookmanagement.model.Title;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookCopyRepository;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookRepository;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookCopyServiceImpl;
+import pt.psoft.g1.psoftg1.bookmanagement.services.CopyLossCommand;
+import pt.psoft.g1.psoftg1.bookmanagement.services.CopyLossServiceImpl;
 import pt.psoft.g1.psoftg1.shared.messaging.MessageCodec;
 import pt.psoft.g1.psoftg1.shared.messaging.Outbox;
 import pt.psoft.g1.psoftg1.shared.messaging.OutboxMessage;
@@ -39,14 +42,17 @@ public class BooksMessages {
 
     private final OutboxRepository outboxRepository = mock(OutboxRepository.class);
 
+    private final Outbox outbox =
+            new Outbox(
+                    outboxRepository,
+                    new MessageCodec(JsonMapper.builder().build()),
+                    Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC));
+
     private final BookCopyServiceImpl bookCopyService =
-            new BookCopyServiceImpl(
-                    bookRepository,
-                    bookCopyRepository,
-                    new Outbox(
-                            outboxRepository,
-                            new MessageCodec(JsonMapper.builder().build()),
-                            Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC)));
+            new BookCopyServiceImpl(bookRepository, bookCopyRepository, outbox);
+
+    private final CopyLossServiceImpl copyLossService =
+            new CopyLossServiceImpl(bookCopyRepository, bookRepository, outbox);
 
     @PactVerifyProvider("a CopyCreated event")
     public MessageAndMetadata copyCreated() {
@@ -77,6 +83,44 @@ public class BooksMessages {
         return publishedMessage();
     }
 
+    @PactVerifyProvider("a CopyMarkedLost reply")
+    public MessageAndMetadata copyMarkedLost() {
+        BookCopy copy = givenALentCopy();
+
+        copyLossService.markLost("saga", new CopyLossCommand(copy.getCopyId()));
+
+        return sentReply();
+    }
+
+    @PactVerifyProvider("a LostCopyRestored reply")
+    public MessageAndMetadata lostCopyRestored() {
+        BookCopy copy = givenALentCopy();
+        copy.markLost();
+
+        copyLossService.restoreLost("saga", new CopyLossCommand(copy.getCopyId()));
+
+        return sentReply();
+    }
+
+    private BookCopy givenALentCopy() {
+        givenTheBook();
+        BookCopy copy = new BookCopy(ISBN, 1);
+        copy.lend();
+        when(bookCopyRepository.findByCopyId(copy.getCopyId())).thenReturn(Optional.of(copy));
+        when(bookCopyRepository.saveAndFlush(copy)).thenReturn(copy);
+        return copy;
+    }
+
+    private MessageAndMetadata sentReply() {
+        ArgumentCaptor<OutboxMessage> saved = ArgumentCaptor.forClass(OutboxMessage.class);
+        verify(outboxRepository, atLeastOnce()).save(saved.capture());
+        return asMessage(
+                saved.getAllValues().stream()
+                        .filter(candidate -> "process.replies".equals(candidate.getRoutingKey()))
+                        .findFirst()
+                        .orElseThrow());
+    }
+
     private void givenTheBook() {
         Book book = mock(Book.class);
         when(book.getTitle()).thenReturn(new Title("O Inspetor Max"));
@@ -86,7 +130,10 @@ public class BooksMessages {
     private MessageAndMetadata publishedMessage() {
         ArgumentCaptor<OutboxMessage> saved = ArgumentCaptor.forClass(OutboxMessage.class);
         verify(outboxRepository).save(saved.capture());
-        OutboxMessage message = saved.getValue();
+        return asMessage(saved.getValue());
+    }
+
+    private static MessageAndMetadata asMessage(OutboxMessage message) {
         return new MessageAndMetadata(
                 message.getEnvelope().getBytes(StandardCharsets.UTF_8),
                 Map.of(
