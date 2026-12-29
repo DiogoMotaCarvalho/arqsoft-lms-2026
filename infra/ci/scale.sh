@@ -21,6 +21,8 @@ TICKS="${TICKS:-0}"
 
 ABOVE_SINCE=""
 BELOW_SINCE=""
+WORK_FILE="$(mktemp)"
+trap 'rm -f "$WORK_FILE" "$WORK_FILE.count"' EXIT
 
 now() {
   if [ -n "${SCALE_NOW:-}" ]; then
@@ -30,17 +32,27 @@ now() {
   fi
 }
 
+iso() {
+  date -u -d "@$1" +%Y-%m-%dT%H:%M:%S 2> /dev/null || date -u -r "$1" +%Y-%m-%dT%H:%M:%S
+}
+
 window() {
-  grep '"type":"Point"' "$METRICS_FILE" 2> /dev/null \
+  FROM="$(iso $(($1 - WINDOW_SECONDS)))"
+  TO="$(iso "$1")"
+  tail -n "${WINDOW_LINES:-$((2 * 2 * Y * WINDOW_SECONDS))}" "$METRICS_FILE" 2> /dev/null \
     | grep '"phase":"load"' \
-    | grep -E '"metric":"http_reqs?(_duration)?"' \
-    | tail -n "${WINDOW_LINES:-200000}" \
-    | jq -s -r --argjson now "$1" --argjson window "$WINDOW_SECONDS" '
-        map(.at = (.data.time | sub("\\.[0-9]+"; "") | sub("[+-][0-9]{2}:[0-9]{2}$|Z$"; "Z") | fromdateiso8601))
-        | map(select(.at > $now - $window and .at <= $now))
-        | (map(select(.metric == "http_req_duration") | .data.value) | sort) as $d
-        | (map(select(.metric == "http_reqs")) | length) as $n
-        | "\(if ($d | length) > 0 then $d[(($d | length) * 0.95 | floor | if . >= ($d | length) then . - 1 else . end)] else 0 end) \($n / $window)"'
+    | sed -E -n 's/.*"metric":"(http_reqs|http_req_duration)".*"time":"([^".]*)[^"]*","value":([0-9.e+-]*).*/\1 \2 \3/p' \
+    | awk -v from="$FROM" -v to="$TO" '$2 > from && $2 <= to' \
+    | awk -v window="$WINDOW_SECONDS" -v out="$WORK_FILE" '
+        $1 == "http_req_duration" { print $3 > out; d++ }
+        $1 == "http_reqs" { n++ }
+        END { close(out); printf "%d %.2f\n", d, n / window }' > "$WORK_FILE.count"
+  read -r POINTS RATE < "$WORK_FILE.count"
+  if [ "$POINTS" -gt 0 ]; then
+    echo "$(sort -n "$WORK_FILE" | sed -n "$(( (POINTS * 95 + 99) / 100 ))p") $RATE"
+  else
+    echo "0 $RATE"
+  fi
 }
 
 replicas() {
