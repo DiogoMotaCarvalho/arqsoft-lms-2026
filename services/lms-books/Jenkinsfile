@@ -333,6 +333,11 @@ The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is th
               steps {
                 deployTo('prod')
               }
+              post {
+                failure {
+                  notifyProdFailure()
+                }
+              }
             }
             stage('Smoke prod') {
               steps {
@@ -343,6 +348,24 @@ The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is th
                   }
                   script {
                     currentBuild.description = "commit ${env.GIT_COMMIT} prod ${readFile('target/image/published.txt').trim()}"
+                  }
+                }
+              }
+            }
+            stage('Promote prod tag') {
+              steps {
+                dir(env.SERVICE_DIR) {
+                  withCredentials([usernamePassword(credentialsId: 'ghcr-push', usernameVariable: 'GHCR_USER', passwordVariable: 'GHCR_TOKEN')]) {
+                    sh '''
+                      export DOCKER_CONFIG="$WORKSPACE/.docker-ghcr-promote"
+                      trap 'docker logout ghcr.io; rm -rf "$DOCKER_CONFIG"' EXIT
+                      . "$WORKSPACE/infra/ci/retry.sh"
+                      ghcr_login() {
+                        printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+                      }
+                      retry ghcr_login
+                      "$WORKSPACE/infra/ci/image-promote.sh" target/image/published.txt prod
+                    '''
                   }
                 }
               }
@@ -381,6 +404,21 @@ def deployTo(String environmentName) {
       }
     }
   }
+}
+
+def notifyProdFailure() {
+  def rollbackFile = "${env.SERVICE_DIR}/target/deploy/prod/rollback.txt"
+  def rolledBack = fileExists(rollbackFile)
+  def detail = rolledBack ? readFile(rollbackFile).trim() : 'No rollback was recorded. See the build log.'
+  def outcome = rolledBack ? 'rolled back' : 'failed'
+  emailext to: '',
+    recipientProviders: [requestor(), developers()],
+    subject: "Prod deploy ${outcome}: ${env.SERVICE_NAME} ${env.GIT_COMMIT}",
+    body: """The prod deploy of ${env.SERVICE_NAME} commit ${env.GIT_COMMIT} ${outcome}.
+
+${detail}
+
+Build: ${env.BUILD_URL}console"""
 }
 
 def smokeTest(String environmentName, String mode) {

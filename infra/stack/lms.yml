@@ -10,7 +10,11 @@ x-app-deploy: &app-deploy
   update_config:
     parallelism: 1
     order: start-first
+    failure_action: rollback
     monitor: 30s
+  rollback_config:
+    parallelism: 1
+    order: start-first
   restart_policy:
     condition: any
     delay: 5s
