@@ -31,7 +31,7 @@ public class LendingSuspensionServiceImpl implements LendingSuspensionService {
         if (reader.isPresent()) {
             suspendKnownReader(sagaId, reader.get());
         } else {
-            reject(sagaId, SUSPEND_LENDING, command.readerNumber());
+            rejectUnknown(sagaId, SUSPEND_LENDING, command.readerNumber());
         }
     }
 
@@ -45,11 +45,22 @@ public class LendingSuspensionServiceImpl implements LendingSuspensionService {
             readerReplicaRepository.save(reader.get());
             reply(sagaId, LENDING_RESUMED, command.readerNumber());
         } else {
-            reject(sagaId, RESUME_LENDING, command.readerNumber());
+            rejectUnknown(sagaId, RESUME_LENDING, command.readerNumber());
         }
     }
 
     private void suspendKnownReader(String sagaId, ReaderReplica reader) {
+        if (reader.isLendingSuspended()) {
+            reject(
+                    sagaId,
+                    SUSPEND_LENDING,
+                    "Lending is already suspended for reader " + reader.getReaderNumber());
+        } else {
+            suspendActiveReader(sagaId, reader);
+        }
+    }
+
+    private void suspendActiveReader(String sagaId, ReaderReplica reader) {
         List<String> activeLoans =
                 lendingRepository.listOutstandingByReaderNumber(reader.getReaderNumber()).stream()
                         .map(Lending::getLendingNumber)
@@ -75,11 +86,15 @@ public class LendingSuspensionServiceImpl implements LendingSuspensionService {
         outbox.sendCommand(REPLIES_KEY, type, sagaId, new LendingSuspensionReply(readerNumber));
     }
 
-    private void reject(String sagaId, String command, String readerNumber) {
+    private void rejectUnknown(String sagaId, String command, String readerNumber) {
+        reject(sagaId, command, "Reader " + readerNumber + " not found");
+    }
+
+    private void reject(String sagaId, String command, String reason) {
         outbox.sendCommand(
                 REPLIES_KEY,
                 COMMAND_REJECTED,
                 sagaId,
-                new LendingCommandRejection(command, "Reader " + readerNumber + " not found"));
+                new LendingCommandRejection(command, reason));
     }
 }

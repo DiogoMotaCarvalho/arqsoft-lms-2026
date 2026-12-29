@@ -74,6 +74,22 @@ class LendingSuspensionServiceImplTest {
     }
 
     @Test
+    void ensureAlreadySuspendedReaderIsRejected() {
+        knownReader().suspendLending();
+
+        service.suspend(SAGA_ID, new LendingSuspensionCommand(READER_NUMBER));
+
+        verify(outbox)
+                .sendCommand(
+                        LendingSuspensionMessages.REPLIES_KEY,
+                        LendingSuspensionMessages.COMMAND_REJECTED,
+                        SAGA_ID,
+                        new LendingCommandRejection(
+                                LendingSuspensionMessages.SUSPEND_LENDING,
+                                "Lending is already suspended for reader 2026/1"));
+    }
+
+    @Test
     void ensureUnknownReaderIsRejected() {
         when(readerReplicaRepository.findByReaderNumberForUpdate(READER_NUMBER))
                 .thenReturn(Optional.empty());
