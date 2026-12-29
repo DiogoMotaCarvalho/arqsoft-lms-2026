@@ -40,6 +40,10 @@ _Avoid_: stage (that is a pipeline step), server
 The Docker server, away from the CI server, that runs all environments.
 _Avoid_: VM, target, cluster
 
+**Stand-in host**
+A Docker server on the CI machine, reached only over SSH like a remote host, used while no remote host is available. A stand-in host is never a remote host.
+_Avoid_: fake remote, local remote, remote host (for the stand-in)
+
 **Application service**
 A service that contains our business code, for example lms-books or lms-authnusers. Databases and message brokers are not application services.
 _Avoid_: microservice (when infrastructure is included), container

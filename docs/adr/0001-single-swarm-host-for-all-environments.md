@@ -15,3 +15,5 @@ We chose this because the project requires parsimonious hardware use (peaks are 
 - Staging load tests share CPU and memory with prod. Load-test results must state this.
 - A host failure stops all environments.
 - Both lms-books instances share the uploads volume only because there is one node. A multi-node Swarm needs NFS or object storage.
+
+> Partly superseded by ADR 0002: the stacks run on a stand-in host until a remote host is available. The single-Swarm design stays.
