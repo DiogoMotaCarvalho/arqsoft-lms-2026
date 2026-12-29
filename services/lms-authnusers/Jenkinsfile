@@ -296,7 +296,7 @@ pipeline {
 
 Image: ${readFile("${env.SERVICE_DIR}/target/image/published.txt").trim()}
 Staging: http://${env.ENVIRONMENT_PUBLIC_HOST}:${stagingPort}/actuator/health
-Approve or reject (members of ${env.RELEASE_APPROVERS} only): ${env.BUILD_URL}input/
+Approve or reject (release approvers: ${env.RELEASE_APPROVERS}): ${env.BUILD_URL}input/
 Build: ${env.BUILD_URL}
 The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is then left unchanged."""
             }
@@ -379,7 +379,7 @@ def deployTo(String environmentName) {
 }
 
 def smokeTest(String environmentName, String mode) {
-  remoteDocker {
+  withEnv(["DEPLOY_HOST=${env.REMOTE_HOST}"]) {
     sh "sh \"\$WORKSPACE/infra/ci/smoke.sh\" ${environmentName} \"\$SERVICE_NAME\" ${mode}"
   }
 }
@@ -387,11 +387,21 @@ def smokeTest(String environmentName, String mode) {
 def remoteDocker(Closure body) {
   withCredentials([
     sshUserPrivateKey(credentialsId: 'remote-ssh', keyFileVariable: 'REMOTE_KEY'),
-    file(credentialsId: 'remote-known-hosts', variable: 'REMOTE_KNOWN_HOSTS')
+    file(credentialsId: 'remote-known-hosts', variable: 'REMOTE_KNOWN_HOSTS'),
+    usernamePassword(credentialsId: 'ghcr-pull', usernameVariable: 'GHCR_USER', passwordVariable: 'GHCR_TOKEN')
   ]) {
     sh 'sh "$WORKSPACE/infra/remote/ssh-setup.sh" "$REMOTE_HOST" "$REMOTE_HOST" 22 "$REMOTE_USER" "$REMOTE_KEY" "$REMOTE_KNOWN_HOSTS"'
-    withEnv(["DOCKER_HOST=ssh://${env.REMOTE_USER}@${env.REMOTE_HOST}", "DEPLOY_HOST=${env.REMOTE_HOST}"]) {
-      body()
+    withEnv([
+      "DOCKER_HOST=ssh://${env.REMOTE_USER}@${env.REMOTE_HOST}",
+      "DEPLOY_HOST=${env.REMOTE_HOST}",
+      "DOCKER_CONFIG=${env.WORKSPACE}/.docker-ghcr-deploy"
+    ]) {
+      try {
+        sh 'printf \'%s\' "$GHCR_TOKEN" | docker --host unix:///var/run/docker.sock login ghcr.io -u "$GHCR_USER" --password-stdin'
+        body()
+      } finally {
+        sh 'rm -rf "$DOCKER_CONFIG"'
+      }
     }
   }
 }
