@@ -1,0 +1,12 @@
+$ docker service inspect (DOCKER_HOST=ssh://lms-remote) 2026-12-29T19:17:34Z
+lms-prod_books-db version=978 updated=2026-12-29 19:10:52.640863388 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+lms-prod_lms-authnusers version=977 updated=2026-12-29 19:10:51.289835346 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-authnusers@sha256:794b80df784fa8d157cad29d6486b0734d75fbb594fb2aa2a41c1debaf7b2601
+lms-prod_lms-books version=994 updated=2026-12-29 19:11:41.991812008 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-books@sha256:d3ba45336de01cc6b35898e34ba6d0e09f3341063475182b3c99bcd024e1893d
+lms-prod_rabbitmq version=980 updated=2026-12-29 19:10:54.782793416 +0000 UTC image=rabbitmq:3-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+lms-prod_users-db version=979 updated=2026-12-29 19:10:53.793866138 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+$ docker service inspect (DOCKER_HOST=ssh://lms-remote) 2026-12-29T19:19:45Z
+lms-prod_books-db version=978 updated=2026-12-29 19:10:52.640863388 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+lms-prod_lms-authnusers version=977 updated=2026-12-29 19:10:51.289835346 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-authnusers@sha256:794b80df784fa8d157cad29d6486b0734d75fbb594fb2aa2a41c1debaf7b2601
+lms-prod_lms-books version=994 updated=2026-12-29 19:11:41.991812008 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-books@sha256:d3ba45336de01cc6b35898e34ba6d0e09f3341063475182b3c99bcd024e1893d
+lms-prod_rabbitmq version=980 updated=2026-12-29 19:10:54.782793416 +0000 UTC image=rabbitmq:3-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+lms-prod_users-db version=979 updated=2026-12-29 19:10:53.793866138 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93

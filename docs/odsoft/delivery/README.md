@@ -124,8 +124,8 @@ Jenkins was rebuilt from the main checkout at `feb26c2` (which contains the merg
 | B: user outside `RELEASE_APPROVERS` | lms-authnusers-ci/main #54 | `0e612b0` | `developer`: approve 400 `You need to be approver to submit this.`, abort 400, stop 403; the build keeps waiting. | `authnusers-54-non-approver.txt` |
 | B: reject | lms-authnusers-ci/main #54 | `0e612b0` | `approver` aborts the input: `Rejected by Release approver`, `ABORTED`. Prod service versions identical before and after. | `authnusers-54-reject.txt`, `authnusers-54-reject-prod.txt` |
 | Smoke failure in dev (A) | lms-books-ci/main #54 | `0e612b0` | `FAIL: GET http://lms-remote:10081/api/books/9789720706387 returned 404`; `Deploy staging` and later stages skipped; `FAILURE`. Staging and prod service versions identical before and after. | `books-54-smoke-failure.txt`, `books-54-smoke-failure-state.txt` |
-| A: full run to prod | – | – | **Not obtained.** See below. | – |
-| B: timeout | – | – | **Not obtained** on a multibranch build. See below; the rehearsal (build 5) shows the behaviour. | – |
+| A: full run to prod | lms-books-ci/main #57 | `30af662` | **Not obtained.** `Image verify` failed: the GHCR login returned `reading HTTP CONNECT: unexpected EOF`. See below. | `books-57-ghcr-login-eof.txt` |
+| B: timeout | lms-authnusers-ci/main #58 | `30af662` | No answer for 2 minutes: `Cancelling nested steps due to timeout`, prod stages skipped, `ABORTED`. Prod service versions identical before and after. | `authnusers-58-timeout.txt`, `authnusers-58-timeout-prod.txt` |
 
 Failed attempts, kept as evidence of the cause:
 
@@ -134,4 +134,6 @@ Failed attempts, kept as evidence of the cause:
 - lms-authnusers #51 (`feb26c2`): `Commit tag … already points to sha256:794b80df…. Refusing to overwrite it`. lms-authnusers #53 (`0e612b0`): `docker login ghcr.io` timed out.
 - lms-books #56 and lms-authnusers #56 (`be0e086`): the GHCR login before `Deploy staging` and `Deploy dev` timed out (`Client.Timeout exceeded while awaiting headers`). Files: `books-56-ghcr-login-timeout.txt`, `authnusers-56-ghcr-login-timeout.txt`. Both commit tags are now published, so these commits cannot run again.
 
-The GHCR connection goes through the Docker Desktop proxy of the host machine and failed intermittently. Commit `d20597c` retries the deploy login three times. The A full run and the B timeout run need one new commit on `main` that contains `d20597c` (one lms-books run, one lms-authnusers run with `APPROVAL_TIMEOUT_MINUTES=2` and no answer).
+- lms-books #57 (`30af662`, started by branch indexing): `Image verify` failed on the GHCR login (`unexpected EOF`). The lms-authnusers build #57 of the same indexing was aborted before `Image publish`, so that #58 could run on the same commit with `APPROVAL_TIMEOUT_MINUTES=2`.
+
+The GHCR connection goes through the Docker Desktop proxy of the host machine and failed intermittently. Commit `d20597c` retries the deploy login three times; the login in `Image verify` (CI, #52) has no retry. The A full run needs one new commit on `main` that touches `services/lms-books/`. The full path of A up to staging and the prod stages with the digest check are shown by the B approve run (#50), which uses the same helpers.
