@@ -9,13 +9,14 @@
 - 2026-12-29: Heartbeat automation `aut_2c303450b001JuD2kjbSig6Y7c` created (every 2 hours).
 - 2026-12-29: Lane worktrees created under `~/.local/share/opencode/worktree/040b2d/` on branches `lane/odsoft-delivery`, `lane/odsoft-measure`, `lane/arqsoft`.
 - 2026-12-29: Wave 1 dispatched: #53 (delivery lane), #48 (measurement lane), #33 (ARQSOFT lane).
+- 2026-12-29: #33 merged (`e830ae2`) and closed. #34 dispatched.
 
 ## Issue status
 
 | # | Lane | Status | Notes |
 |---|---|---|---|
-| 33 | arqsoft | in progress | |
-| 34 | arqsoft | waiting for #33 | |
+| 33 | arqsoft | closed | `661a2d3`, `docs/arqsoft/quality-scenarios.md` |
+| 34 | arqsoft | in progress | |
 | 48 | odsoft-measure | in progress | |
 | 53 | odsoft-delivery | in progress | |
 | others | – | waiting for blockers | |
@@ -31,11 +32,11 @@
 
 ## Decisions taken without the user
 
-- (none yet)
+- #33: template field "PO agreement" replaced by "Rationale"; normal load = 0.5 × Y; unversioned paths count as `/api/v1`; QS-PERF-02 read p95 with writes ≤ 1.25 × without; driver ranking AVAIL > PERF > COMPAT > ELAST > API-LED; process APIs only for multi-service stories.
 
 ## Problems and workarounds
 
-- (none yet)
+- The `implement` skill is not installed. Sub-agents proceed without it and follow the spec and plan directly.
 
 ## Needs human review
 
