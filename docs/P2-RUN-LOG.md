@@ -46,13 +46,14 @@
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | odsoft-delivery | code merged into lane (prod.env conflict with #57 resolved); push and prod rollback evidence wait until the #61 campaigns end | |
 | 57 | odsoft-delivery | code merged into lane (`6ab106d`); push and prod evidence wait until the #61 campaigns end | |
-| 45 | arqsoft-45 (child) | phase 1 (scripts, method) in progress; runs need the lock | |
-| 46 | arqsoft-46 (child) | phase 1 (scripts, method) in progress; runs need the lock | |
+| 45 | main (local) | phase 1 merged (`316bd3f`); phase 2 runs ≈ 6.5–7 h under the lock | `docs/arqsoft/performance.md` |
+| 46 | main (local) | phase 1 merged (`5233ded`); phase 2 ≈ 30 min after #45 Y | `docs/arqsoft/availability-elasticity.md` |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
 
 - Holder: #61 campaigns (lms-arq removed 19:29:38Z).
+- Planned order after #61: push batch → #54/#57 Jenkins evidence → #45 (mono knee, then lms-arq knee; with lms-arq up: #38 host smoke, #39 convergence, #40 staleness, #41/#42/#43 demos, #43 pacts) → #46 → #45 peak runs → #34 db-stop.
 - Queue: push of #39/#40/#41/#44/#54/#57 batch, then #54/#57 Jenkins evidence runs, then lms-arq runs (#38 on host, #39 convergence, #40 staleness, #41/#42/#43 demos), #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
 
 ## Secrets created
@@ -89,6 +90,8 @@
 - #44: one Pact name per service; pact files in the provider repo; token check mocked in HTTP provider tests; script in `infra/contracts/`.
 - #42: path `/api/v1/readers/{year}/{seq}/membership-closure`; suspension flag on the reader replica; POST /api/lendings takes the reader replica row lock (cost on the hot path); already-issued JWTs stay valid after DisableUser (documented limit).
 - #43: lost lending = return date today + outcome LOST; BlockReader on an already blocked reader succeeds; no new lending event.
+- #45: monolith Y measured by the #45 `mono-x1-knee` campaign on the protocol data set (also cited by #34); mix 40/30/15/15 with lend-and-return; extra campaigns `arq-x2-knee` and `MIX=reads`; report in `docs/arqsoft/performance.md`.
+- #46: scripts in `performance/resilience/arq-avail/`; own driver (ODSOFT runner depends on ODSOFT env files); elasticity scales lms-books.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
