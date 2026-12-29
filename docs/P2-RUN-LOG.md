@@ -17,6 +17,7 @@
 - 2026-12-29: #36 merged (`e3abcb6`) and closed. #38 dispatched.
 - 2026-12-29: #37 views drawn, pushed and referenced from add.md and the ADRs; commented 'needs human review'.
 - 2026-12-29: #53 implementation merged (`da1a7d3`); sent back for real Jenkins evidence runs.
+- 2026-12-29: #53 real-pipeline evidence for B approve, B reject, refused developer and A smoke failure merged (`230ec5d`); demo commit `0e612b0` and revert `be0e086` on main. Remaining: A full run to prod and B timeout.
 
 ## Issue status
 
@@ -59,6 +60,8 @@
 
 ## Problems and workarounds
 
+- GHCR access through the Docker Desktop proxy times out intermittently (`unexpected EOF`, `Client.Timeout`). The deploy login now retries 3 times (`d20597c`). A published commit tag cannot be rebuilt, so a failed run needs a new commit on main.
+- The `load-campaign` job from `casc.yaml` does not show in the Jenkins job list; #53 sub-agent investigates.
 - #34 measured runs wait for the stand-in host lock. #35 started with Y as a symbol so the ARQSOFT path is not blocked (see decisions).
 - The `implement` skill is not installed. Sub-agents proceed without it and follow the spec and plan directly.
 
