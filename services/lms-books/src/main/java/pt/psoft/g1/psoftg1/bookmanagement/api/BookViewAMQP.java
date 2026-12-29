@@ -33,4 +33,9 @@ public class BookViewAMQP {
         this.authorIds = authorIds;
         this.genre = genre;
     }
+
+    @com.fasterxml.jackson.annotation.JsonProperty("bookTitle")
+    public String getTitle() {
+        return title;
+    }
 }
