@@ -29,3 +29,21 @@ _Avoid_: version tag, release tag
 **Moving tag**
 An image tag that is allowed to point to a new image digest over time, for example the branch name.
 _Avoid_: latest, floating tag
+
+## Environments and hosting
+
+**Environment**
+One isolated, complete copy of the system: dev, staging or prod. Each environment has its own data, networks and secrets.
+_Avoid_: stage (that is a pipeline step), server
+
+**Remote host**
+The Docker server, away from the CI server, that runs all environments.
+_Avoid_: VM, target, cluster
+
+**Application service**
+A service that contains our business code, for example lms-books or lms-authnusers. Databases and message brokers are not application services.
+_Avoid_: microservice (when infrastructure is included), container
+
+**Instance**
+One running copy of an application service in an environment. Staging and prod run at least two instances of each application service.
+_Avoid_: replica (outside orchestration config), node, pod
