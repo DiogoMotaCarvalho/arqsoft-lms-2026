@@ -14,12 +14,13 @@ const READY_SECONDS = Number(__ENV.READY_SECONDS || 60);
 const RUN_ID = __ENV.RUN_ID || `${Date.now()}`;
 const READER_PASSWORD = 'K6reader!123';
 const LIBRARIAN = { username: 'maria@gmail.com', password: 'Mariaroberta!123' };
-const MIX = [
-    { path: 'book_by_isbn', upTo: 0.40 },
-    { path: 'books_by_title', upTo: 0.70 },
-    { path: 'login', upTo: 0.85 },
-    { path: 'lend_and_return', upTo: 1.0 },
+const WEIGHTS = [
+    { path: 'book_by_isbn', weight: 40 },
+    { path: 'books_by_title', weight: 30 },
+    { path: 'login', weight: 15 },
+    { path: 'lend_and_return', weight: 15 },
 ];
+const MIX = cumulative(WEIGHTS.filter((entry) => __ENV.MIX !== 'reads' || entry.path !== 'lend_and_return'));
 
 const failures = new Rate('lms_failed');
 const rejections = new Rate('lms_lending_rejected');
@@ -34,6 +35,15 @@ export const options = {
         'lms_failed{phase:load}': [{ threshold: 'rate<=0.01', abortOnFail: false }],
     },
 };
+
+function cumulative(entries) {
+    const total = entries.reduce((sum, entry) => sum + entry.weight, 0);
+    let upTo = 0;
+    return entries.map((entry) => {
+        upTo += entry.weight / total;
+        return { path: entry.path, upTo: upTo };
+    });
+}
 
 function buildScenarios() {
     const warmupRate = PROFILE === 'knee' ? STEPS[0] : Math.max(1, Math.round(0.2 * Y));
@@ -167,7 +177,7 @@ function awaitLendingCycle(librarian, reader, secondsLeft) {
 
 export default function (data) {
     const draw = Math.random();
-    const path = MIX.find((entry) => draw < entry.upTo).path;
+    const path = (MIX.find((entry) => draw < entry.upTo) || MIX[MIX.length - 1]).path;
     const index = 1 + Math.floor(Math.random() * SEED.books);
     switch (path) {
         case 'book_by_isbn':
@@ -232,7 +242,16 @@ function lendAndReturn(librarian, reader, path) {
         return { created: true, rejected: false, returned: returnLending(reader, created, path) };
     }
     else {
-        return { created: false, rejected: created.status === 403 || created.status === 409, returned: false };
+        return { created: false, rejected: isRuleDenial(created), returned: false };
+    }
+}
+
+function isRuleDenial(response) {
+    if (response.status === 403 || response.status === 409) {
+        return response.body !== null && response.body.length > 0;
+    }
+    else {
+        return false;
     }
 }
 

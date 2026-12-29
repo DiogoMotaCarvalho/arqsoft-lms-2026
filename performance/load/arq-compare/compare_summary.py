@@ -11,6 +11,7 @@ from pathlib import Path
 P95_LIMIT_MS = 500.0
 ERROR_LIMIT = 0.01
 PATHS = ['book_by_isbn', 'books_by_title', 'login', 'create_lending', 'return_lending']
+WINDOWS = {'hold': (120.0, 420.0), 'low': (450.0, 750.0)}
 UNITS = {'B': 1, 'KiB': 1024, 'MiB': 1024 ** 2, 'GiB': 1024 ** 3, 'kB': 1000, 'MB': 1000 ** 2, 'GB': 1000 ** 3}
 
 
@@ -28,28 +29,34 @@ def main(campaign_dir, mode):
 
 
 def read_points(raw_path):
+    start = None
     with gzip.open(raw_path, 'rt') as raw:
         for line in raw:
             entry = json.loads(line)
             if entry.get('type') == 'Point' and entry['data'].get('tags', {}).get('phase') == 'load':
-                yield entry
+                moment = parse_time(entry['data']['time'])
+                start = moment if start is None else start
+                yield entry, (moment - start).total_seconds()
+
+
+def parse_time(text):
+    return datetime.fromisoformat(re.sub(r'(\.\d{6})\d*', r'\1', text).replace('Z', '+00:00'))
 
 
 def run_metrics(run_dir):
     durations = defaultdict(list)
     failures = defaultdict(lambda: [0, 0])
     rejected = [0, 0]
-    times = []
-    for entry in read_points(run_dir / 'raw.json.gz'):
+    elapsed = 0.0
+    for entry, offset in read_points(run_dir / 'raw.json.gz'):
         tags = entry['data']['tags']
         value = entry['data']['value']
         path = tags.get('path')
-        keys = ('all', path, step_key(tags))
+        keys = bucket_keys(path, step_key(tags), window_of(offset))
         if entry['metric'] == 'http_req_duration' and path in PATHS:
-            times.append(entry['data']['time'])
+            elapsed = max(elapsed, offset)
             for key in keys:
                 durations[key].append(value)
-            durations[(step_key(tags), path)].append(value)
         elif entry['metric'] == 'lms_failed':
             for key in keys:
                 failures[key][0] += int(value)
@@ -59,19 +66,24 @@ def run_metrics(run_dir):
             rejected[1] += 1
         else:
             pass
-    return durations, failures, rejected, elapsed_seconds(times)
+    return durations, failures, rejected, max(1.0, elapsed)
+
+
+def bucket_keys(path, step, window):
+    return [('load', 'all'), ('load', path), step, (step, path), (window, 'all'), (window, path)]
+
+
+def window_of(offset):
+    for name, (start, end) in WINDOWS.items():
+        if start <= offset < end:
+            return name
+        else:
+            pass
+    return 'transition'
 
 
 def step_key(tags):
     return (tags.get('step'), tags.get('target_rate'))
-
-
-def elapsed_seconds(times):
-    if times:
-        stamps = sorted(datetime.fromisoformat(re.sub(r'(\.\d{6})\d*', r'\1', t).replace('Z', '+00:00')) for t in times)
-        return max(1.0, (stamps[-1] - stamps[0]).total_seconds())
-    else:
-        return float('nan')
 
 
 def percentile(values, fraction):
@@ -96,19 +108,32 @@ def spread(values, digits=1):
 
 def print_peak(runs):
     metrics = [run_metrics(run) for run in runs]
-    print('| Path | Requests (median) | p50 ms | p95 ms | p99 ms | Errors % |')
-    print('|---|---|---|---|---|---|')
-    for path in ['all'] + PATHS:
-        print(f'| {path} | {spread([len(m[0][path]) for m in metrics], 0)} '
-              f'| {spread([percentile(m[0][path], 0.50) for m in metrics])} '
-              f'| {spread([percentile(m[0][path], 0.95) for m in metrics])} '
-              f'| {spread([percentile(m[0][path], 0.99) for m in metrics])} '
-              f'| {spread([100 * rate(m[1][path]) for m in metrics], 2)} |')
-    print()
-    print(f'Throughput (requests per second over the load phase): {spread([len(m[0]["all"]) / m[3] for m in metrics])}')
-    print()
+    print_window(metrics, 'hold', 'Hold at 1.5 × Y (120 s to 420 s after the warm-up)', WINDOWS['hold'])
+    print_window(metrics, 'low', 'Hold at 0.2 × Y (450 s to 750 s after the warm-up)', WINDOWS['low'])
+    print_window(metrics, 'load', 'Whole load phase (rise, peak, fall and low)', (0.0, None))
     print(f'Lendings rejected by a business rule (%, counted as served): {spread([100 * rate(m[2]) for m in metrics], 2)}')
     print()
+
+
+def print_window(metrics, window, heading, bounds):
+    print(f'## {heading}')
+    print()
+    print('| Path | Requests | p50 ms | p95 ms | p99 ms | Errors % |')
+    print('|---|---|---|---|---|---|')
+    for path in ['all'] + PATHS:
+        key = (window, path)
+        print(f'| {path} | {spread([len(m[0][key]) for m in metrics], 0)} '
+              f'| {spread([percentile(m[0][key], 0.50) for m in metrics])} '
+              f'| {spread([percentile(m[0][key], 0.95) for m in metrics])} '
+              f'| {spread([percentile(m[0][key], 0.99) for m in metrics])} '
+              f'| {spread([100 * rate(m[1][key]) for m in metrics], 2)} |')
+    print()
+    print(f'Throughput (requests per second): {spread([len(m[0][(window, "all")]) / seconds(bounds, m[3]) for m in metrics])}')
+    print()
+
+
+def seconds(bounds, elapsed):
+    return bounds[1] - bounds[0] if bounds[1] is not None else elapsed
 
 
 def print_knee(runs):

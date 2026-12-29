@@ -16,19 +16,19 @@ ARQ_SEED_SCRIPT="$REPO_DIR/services/lms-gateway/scripts/seed.sh"
 SEED_ENV="$PERF_DIR/.seed.env"
 MONO_PORT="${MONO_PORT:-8090}"
 ARQ_PORT="${ARQ_PORT:-8100}"
+MIX="${MIX:-full}"
 
 usage() {
-  echo "Usage: [RUNS=3] $0 knee"
-  echo "       Y=<rps> [RUNS=3] $0 mono-x1|mono-x2|arq-x2"
+  echo "Usage: [RUNS=3] [MIX=full|reads] $0 mono-x1-knee|mono-x2-knee|arq-x2-knee"
+  echo "       Y=<rps> [RUNS=3] [MIX=full|reads] $0 mono-x1|mono-x2|arq-x2"
   exit 1
 }
 
 configure() {
   case "$CONFIG" in
-    knee) set_target lms-mono 1 knee "$MONO_PORT" "arq-compare-mono-x1-knee" ;;
-    mono-x1) set_target lms-mono 1 peak "$MONO_PORT" "arq-compare-mono-x1" ;;
-    mono-x2) set_target lms-mono 2 peak "$MONO_PORT" "arq-compare-mono-x2" ;;
-    arq-x2) set_target lms-arq 2 peak "$ARQ_PORT" "arq-compare-arq-x2" ;;
+    mono-x1|mono-x1-knee) set_target lms-mono 1 "$MONO_PORT" ;;
+    mono-x2|mono-x2-knee) set_target lms-mono 2 "$MONO_PORT" ;;
+    arq-x2|arq-x2-knee) set_target lms-arq 2 "$ARQ_PORT" ;;
     *) usage ;;
   esac
 }
@@ -36,14 +36,21 @@ configure() {
 set_target() {
   STACK="$1"
   REPLICAS="$2"
-  PROFILE="$3"
-  BASE_URL="http://localhost:$4"
-  CAMPAIGN="$5"
+  BASE_URL="http://localhost:$3"
+  case "$CONFIG" in
+    *-knee) PROFILE=knee ;;
+    *) PROFILE=peak ;;
+  esac
+  case "$MIX" in
+    full) CAMPAIGN="arq-compare-$CONFIG" ;;
+    reads) CAMPAIGN="arq-compare-$CONFIG-reads" ;;
+    *) usage ;;
+  esac
   if [ "$PROFILE" = "peak" ] && [ -z "${Y:-}" ]; then
-    echo "The $CONFIG configuration needs Y (the knee measured by '$0 knee')"
+    echo "The $CONFIG configuration needs Y (the knee measured by '$0 mono-x1-knee')"
     exit 1
   else
-    echo "Configuration $CONFIG: stack $STACK, $REPLICAS instance(s), profile $PROFILE"
+    echo "Configuration $CONFIG: stack $STACK, $REPLICAS instance(s), profile $PROFILE, mix $MIX"
   fi
 }
 
@@ -130,7 +137,7 @@ run_once() {
   sample_stats "$RUN_DIR/stats.csv" &
   SAMPLER=$!
   set -- docker run --rm --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT_DIR:/out" \
-    -e "BASE_URL=$BASE_URL" -e "PROFILE=$PROFILE" -e "Y=${Y:-0}" -e "RUN_ID=$CONFIG-r$1-$(date +%s)" \
+    -e "BASE_URL=$BASE_URL" -e "PROFILE=$PROFILE" -e "MIX=$MIX" -e "Y=${Y:-0}" -e "RUN_ID=$CONFIG-r$1-$(date +%s)" \
     -e "WARMUP_SECONDS=${WARMUP_SECONDS:-60}" -e "READERS=${READERS:-100}" \
     -e "STEPS=${STEPS:-5,10,20,30,40,60,80,100,130,160,200}" -e "STEP_SECONDS=${STEP_SECONDS:-60}" \
     "$K6_IMAGE" run --quiet --summary-export "/out/run-$1-summary.json" --out "json=/out/run-$1/raw.json.gz" \
@@ -148,7 +155,7 @@ mkdir -p "$OUT_DIR"
 ensure_disk
 {
   echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "command: RUNS=$RUNS Y=${Y:-} READERS=${READERS:-100} $0 $CONFIG"
+  echo "command: RUNS=$RUNS MIX=$MIX Y=${Y:-} READERS=${READERS:-100} $0 $CONFIG"
   echo "repository commit: $(git -C "$REPO_DIR" rev-parse HEAD)"
   echo "deployed commit: $(deployed_sha)"
   echo "k6 image: $K6_IMAGE"
