@@ -250,60 +250,6 @@
         </profile>
 
         <profile>
-            <id>publish-pacts</id>
-
-            <properties>
-                <!-- Disable failsafe in this profile -->
-                <skipITs>true</skipITs>
-
-                <!-- Restrict surefire to only run the contract definition test -->
-                <testToRun>*CDCDefinitionTest</testToRun>
-            </properties>
-
-            <build>
-                <plugins>
-
-                    <!-- Run *CDCDefinitionTest -->
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
-                        <configuration>
-                            <includes>
-                                <include>**/${testToRun}.java</include>
-                            </includes>
-                        </configuration>
-                    </plugin>
-
-                    <!-- Disable failsafe completely -->
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-failsafe-plugin</artifactId>
-                        <configuration>
-                            <skipTests>${skipITs}</skipTests>
-                        </configuration>
-                    </plugin>
-
-                    <!-- Automatically publish pacts at the end -->
-                    <plugin>
-                        <groupId>au.com.dius.pact.provider</groupId>
-                        <artifactId>maven</artifactId>
-                        <version>${pact.version}</version>
-                        <executions>
-                            <execution>
-                                <id>publish-pacts-exec</id>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>publish</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-
-                </plugins>
-            </build>
-        </profile>
-
-        <profile>
             <id>pact-producer-tests</id>
 
             <properties>

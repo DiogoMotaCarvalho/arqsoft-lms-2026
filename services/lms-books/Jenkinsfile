@@ -144,7 +144,7 @@ pipeline {
           steps {
             dir(env.SERVICE_DIR) {
               withCredentials([usernamePassword(credentialsId: 'pact-broker', usernameVariable: 'PACT_BROKER_USERNAME', passwordVariable: 'PACT_BROKER_PASSWORD')]) {
-                sh '"$WORKSPACE/infra/ci/pact-broker.sh" can-i-deploy "$SERVICE_NAME" "$GIT_COMMIT" dev target/pact'
+                sh '"$WORKSPACE/infra/ci/pact-broker.sh" can-i-deploy "$SERVICE_NAME" "$GIT_COMMIT" dev target/pact-broker'
               }
             }
           }
@@ -240,7 +240,7 @@ pipeline {
           steps {
             dir(env.SERVICE_DIR) {
               withCredentials([usernamePassword(credentialsId: 'pact-broker', usernameVariable: 'PACT_BROKER_USERNAME', passwordVariable: 'PACT_BROKER_PASSWORD')]) {
-                sh '"$WORKSPACE/infra/ci/pact-broker.sh" record-deployment "$SERVICE_NAME" "$GIT_COMMIT" dev target/pact'
+                sh '"$WORKSPACE/infra/ci/pact-broker.sh" record-deployment "$SERVICE_NAME" "$GIT_COMMIT" dev target/pact-broker'
               }
             }
           }
@@ -252,7 +252,7 @@ pipeline {
             sh '''
               REPORTS="target/ci-reports/${GIT_COMMIT}"
               mkdir -p "$REPORTS"
-              for report in checkstyle-result.xml pmd.xml surefire-reports failsafe-reports pit-reports pacts pact image; do
+              for report in checkstyle-result.xml pmd.xml surefire-reports failsafe-reports pit-reports pacts pact-broker image; do
                 if [ -e "target/$report" ]; then
                   cp -R "target/$report" "$REPORTS/"
                 fi
