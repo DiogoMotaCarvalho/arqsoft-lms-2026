@@ -10,6 +10,8 @@ import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
 import pt.psoft.g1.psoftg1.readermanagement.model.ReaderDetails;
 import pt.psoft.g1.psoftg1.readermanagement.model.ReaderNumber;
 import pt.psoft.g1.psoftg1.readermanagement.repositories.ReaderRepository;
+import pt.psoft.g1.psoftg1.shared.messaging.MessageEnvelope;
+import pt.psoft.g1.psoftg1.shared.messaging.Outbox;
 import pt.psoft.g1.psoftg1.shared.repositories.ForbiddenNameRepository;
 import pt.psoft.g1.psoftg1.shared.repositories.PhotoRepository;
 import pt.psoft.g1.psoftg1.shared.services.Page;
@@ -23,6 +25,8 @@ public class ReaderServiceImpl implements ReaderService {
     private final ForbiddenNameRepository forbiddenNameRepository;
 
     private final PhotoRepository photoRepository;
+
+    private final Outbox outbox;
 
     @Override
     @Transactional
@@ -41,7 +45,9 @@ public class ReaderServiceImpl implements ReaderService {
                             request.getThirdParty(),
                             consistentPhoto(request.getPhoto() != null, photoURI),
                             request.getInterestList());
-            return readerRepo.save(readerDetails);
+            ReaderDetails saved = readerRepo.saveAndFlush(readerDetails);
+            announceRegistration(saved, request);
+            return saved;
         } else {
             throw registrationRejection(newAccount);
         }
@@ -67,7 +73,21 @@ public class ReaderServiceImpl implements ReaderService {
                 request.getThirdParty(),
                 consistentPhoto(request.getPhoto() != null, photoURI),
                 request.getInterestList());
-        return readerRepo.save(readerDetails);
+        ReaderDetails saved = readerRepo.saveAndFlush(readerDetails);
+        outbox.publishEvent("readers.reader.updated", "ReaderUpdated", ReaderPayload.of(saved));
+        return saved;
+    }
+
+    private void announceRegistration(ReaderDetails reader, CreateReaderRequest request) {
+        MessageEnvelope registered =
+                outbox.publishEvent(
+                        "readers.reader.registered", "ReaderRegistered", ReaderPayload.of(reader));
+        outbox.sendCommand(
+                "users.account.create",
+                "CreateReaderAccount",
+                registered.messageId(),
+                new AccountPayload(
+                        request.getUsername(), request.getPassword(), request.getFullName()));
     }
 
     @Override

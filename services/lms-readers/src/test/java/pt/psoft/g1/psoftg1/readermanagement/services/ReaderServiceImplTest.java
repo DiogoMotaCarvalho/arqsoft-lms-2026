@@ -5,8 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
@@ -14,6 +16,9 @@ import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Answers;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -25,6 +30,8 @@ import pt.psoft.g1.psoftg1.readermanagement.model.MembershipStatus;
 import pt.psoft.g1.psoftg1.readermanagement.model.ReaderDetails;
 import pt.psoft.g1.psoftg1.readermanagement.model.ReaderNumber;
 import pt.psoft.g1.psoftg1.readermanagement.repositories.ReaderRepository;
+import pt.psoft.g1.psoftg1.shared.messaging.MessageEnvelope;
+import pt.psoft.g1.psoftg1.shared.messaging.Outbox;
 import pt.psoft.g1.psoftg1.shared.model.ForbiddenName;
 import pt.psoft.g1.psoftg1.shared.repositories.ForbiddenNameRepository;
 import pt.psoft.g1.psoftg1.shared.repositories.PhotoRepository;
@@ -40,13 +47,80 @@ class ReaderServiceImplTest {
 
     @Mock private PhotoRepository photoRepository;
 
+    @Mock(answer = Answers.RETURNS_MOCKS)
+    private Outbox outbox;
+
     @InjectMocks private ReaderServiceImpl service;
+
+    @Captor private ArgumentCaptor<ReaderPayload> readerPayload;
+
+    @Captor private ArgumentCaptor<AccountPayload> accountPayload;
+
+    @Test
+    void ensureRegisteredReaderIsAnnouncedAndItsAccountIsRequested() {
+        when(readerRepository.findByUserId("manuel@gmail.com")).thenReturn(Optional.empty());
+        when(readerRepository.nextReaderSequence()).thenReturn(7);
+        when(readerRepository.saveAndFlush(any(ReaderDetails.class)))
+                .thenAnswer(call -> call.getArgument(0));
+        when(outbox.publishEvent(eq("readers.reader.registered"), eq("ReaderRegistered"), any()))
+                .thenReturn(
+                        new MessageEnvelope(
+                                "event-1", "event-1", "ReaderRegistered", 1, null, null));
+
+        service.create(registration("manuel@gmail.com", "Manuel Coives"), null);
+
+        verify(outbox)
+                .publishEvent(
+                        eq("readers.reader.registered"),
+                        eq("ReaderRegistered"),
+                        readerPayload.capture());
+        assertEquals(CURRENT_YEAR + "/7", readerPayload.getValue().readerNumber());
+        assertEquals("manuel@gmail.com", readerPayload.getValue().userId());
+        assertEquals("919191919", readerPayload.getValue().phoneNumber());
+        assertEquals("ACTIVE", readerPayload.getValue().status());
+        verify(outbox)
+                .sendCommand(
+                        eq("users.account.create"),
+                        eq("CreateReaderAccount"),
+                        eq("event-1"),
+                        accountPayload.capture());
+        assertEquals(
+                new AccountPayload("manuel@gmail.com", "Manuelino123!", "Manuel Coives"),
+                accountPayload.getValue());
+    }
+
+    @Test
+    void ensureRejectedRegistrationSendsNoMessage() {
+        when(readerRepository.findByUserId("manuel@gmail.com"))
+                .thenReturn(Optional.of(org.mockito.Mockito.mock(ReaderDetails.class)));
+
+        assertThrows(
+                ConflictException.class,
+                () -> service.create(registration("manuel@gmail.com", "Manuel Coives"), null));
+        verifyNoInteractions(outbox);
+    }
+
+    @Test
+    void ensureUpdatedReaderIsAnnounced() {
+        ReaderDetails reader = existingReader(null);
+        when(readerRepository.findByUserId("maria@gmail.com")).thenReturn(Optional.of(reader));
+        when(readerRepository.saveAndFlush(reader)).thenReturn(reader);
+        UpdateReaderRequest request = new UpdateReaderRequest();
+        request.setPhoneNumber("929292929");
+
+        service.update("maria@gmail.com", request, 0L, null);
+
+        verify(outbox)
+                .publishEvent(
+                        eq("readers.reader.updated"), eq("ReaderUpdated"), readerPayload.capture());
+        assertEquals("929292929", readerPayload.getValue().phoneNumber());
+    }
 
     @Test
     void ensureReaderIsRegisteredWithAccountReferenceAndActiveMembership() {
         when(readerRepository.findByUserId("manuel@gmail.com")).thenReturn(Optional.empty());
         when(readerRepository.nextReaderSequence()).thenReturn(7);
-        when(readerRepository.save(any(ReaderDetails.class)))
+        when(readerRepository.saveAndFlush(any(ReaderDetails.class)))
                 .thenAnswer(call -> call.getArgument(0));
 
         ReaderDetails reader =
@@ -88,7 +162,7 @@ class ReaderServiceImplTest {
         request.setInterestList(List.of("Fantasia", "Infantil"));
         when(readerRepository.findByUserId("manuel@gmail.com")).thenReturn(Optional.empty());
         when(readerRepository.nextReaderSequence()).thenReturn(1);
-        when(readerRepository.save(any(ReaderDetails.class)))
+        when(readerRepository.saveAndFlush(any(ReaderDetails.class)))
                 .thenAnswer(call -> call.getArgument(0));
 
         ReaderDetails reader = service.create(request, null);
@@ -102,7 +176,7 @@ class ReaderServiceImplTest {
         request.setPhoto(new MockMultipartFile("photo", "photo.png", "image/png", new byte[] {1}));
         when(readerRepository.findByUserId("manuel@gmail.com")).thenReturn(Optional.empty());
         when(readerRepository.nextReaderSequence()).thenReturn(1);
-        when(readerRepository.save(any(ReaderDetails.class)))
+        when(readerRepository.saveAndFlush(any(ReaderDetails.class)))
                 .thenAnswer(call -> call.getArgument(0));
 
         assertEquals("photo.png", service.create(request, "photo.png").getPhoto().getPhotoFile());
@@ -112,7 +186,7 @@ class ReaderServiceImplTest {
     void ensureUriWithoutFileIsIgnored() {
         when(readerRepository.findByUserId("manuel@gmail.com")).thenReturn(Optional.empty());
         when(readerRepository.nextReaderSequence()).thenReturn(1);
-        when(readerRepository.save(any(ReaderDetails.class)))
+        when(readerRepository.saveAndFlush(any(ReaderDetails.class)))
                 .thenAnswer(call -> call.getArgument(0));
 
         assertNull(
@@ -127,7 +201,7 @@ class ReaderServiceImplTest {
         request.setPhoneNumber("939393939");
         request.setInterestList(List.of("Romance"));
         when(readerRepository.findByUserId("maria@gmail.com")).thenReturn(Optional.of(reader));
-        when(readerRepository.save(reader)).thenReturn(reader);
+        when(readerRepository.saveAndFlush(reader)).thenReturn(reader);
 
         ReaderDetails updated = service.update("maria@gmail.com", request, 0L, null);
 
