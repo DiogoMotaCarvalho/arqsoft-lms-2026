@@ -29,10 +29,16 @@ returned_lending() {
   sql lendings-db lendings "SELECT lending_number FROM lending WHERE returned_date IS NOT NULL LIMIT 1"
 }
 
-active_lending_of_active_reader() {
-  sql lendings-db lendings "SELECT l.lending_number FROM lending l JOIN reader_replica r ON r.reader_number = l.reader_number \
-    WHERE l.returned_date IS NULL AND r.status = 'ACTIVE' AND l.reader_number NOT IN (SELECT reader_number FROM lending WHERE outcome = 'LOST') \
-    ORDER BY l.lending_number LIMIT 1 OFFSET $1"
+active_reader() {
+  sql lendings-db lendings "SELECT reader_number FROM reader_replica WHERE status = 'ACTIVE' \
+    AND reader_number NOT IN (SELECT reader_number FROM lending WHERE returned_date IS NULL) \
+    ORDER BY reader_number DESC LIMIT 1 OFFSET $1"
+}
+
+new_lending() {
+  CODE=$(borrow "$1" "$2")
+  log "lending for $2: $CODE $(cat "$OUT_DIR/$1.json")" >&2
+  sed -n 's/.*"lendingNumber":"\([^"]*\)".*/\1/p' "$OUT_DIR/$1.json"
 }
 
 lending_field() {
@@ -99,8 +105,9 @@ log "loss of $RETURNED: $(report_loss rejection "$RETURNED")"
 snapshot "$RETURNED" after
 
 log "2. happy path"
-HAPPY=$(active_lending_of_active_reader 0)
-HAPPY_READER=$(lending_field "$HAPPY" reader_number)
+HAPPY_READER=$(active_reader 0)
+HAPPY=$(new_lending happy-path-lending "$HAPPY_READER")
+sleep 5
 snapshot "$HAPPY" before
 log "loss of $HAPPY: $(report_loss happy-path "$HAPPY")"
 wait_for_operation happy-path COMPLETED
@@ -111,7 +118,8 @@ curl -s -H "$LIBRARIAN" "$GATEWAY_URL/api/lendings/$HAPPY" > "$OUT_DIR/history.j
 log "history of $HAPPY: $(cat "$OUT_DIR/history.json")"
 
 log "3. compensation with readers-db paused"
-COMPENSATED=$(active_lending_of_active_reader 1)
+COMPENSATED=$(new_lending compensation-lending "$(active_reader 1)")
+sleep 5
 snapshot "$COMPENSATED" before
 READERS_DB="$(container readers-db)"
 docker pause "$READERS_DB" > /dev/null
