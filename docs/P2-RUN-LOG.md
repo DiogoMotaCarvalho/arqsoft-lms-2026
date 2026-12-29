@@ -20,6 +20,7 @@
 - 2026-12-29: #53 real-pipeline evidence for B approve, B reject, refused developer and A smoke failure merged (`230ec5d`); demo commit `0e612b0` and revert `be0e086` on main. Remaining: A full run to prod and B timeout.
 - 2026-12-29: #53 B timeout evidence merged (`d4c460f`). A full run failed again on GHCR in `Image verify`. `load-campaign` job registered by a JCasC reload (startup timing, not a config error). dev and prod stacks removed.
 - 2026-12-29: Orchestrator authorized one push (plus at most 2 follow-ups) adding a retry to the `Image verify` GHCR login, to obtain the A full run.
+- 2026-12-29: #53 complete: A full run lms-books #58 on `860f175` (retry commit). Merged (`9e003f1`) and closed. #54 and #57 dispatched in child worktrees. #61 granted the lock for its campaigns.
 
 ## Issue status
 
@@ -33,13 +34,15 @@
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
 | 38 | arqsoft | in progress | |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
-| 53 | odsoft-delivery | implementation merged (`da1a7d3`); real Jenkins evidence runs in progress | rehearsal evidence `docs/odsoft/delivery/raw/rehearsal/` |
+| 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
+| 54 | odsoft-delivery-54 (child) | in progress | |
+| 57 | odsoft-delivery-57 (child) | in progress | |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
 
-- Holder: #53 (Jenkins deploy evidence).
-- Queue: #61 campaigns (Y on staging), #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
+- Holder: #61 campaigns (via Jenkins `load-campaign`, lock('stand-in-host')).
+- Queue: #54/#57 Jenkins evidence runs, #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
 
 ## Secrets created
 
@@ -63,6 +66,8 @@
 
 ## Problems and workarounds
 
+- Every push to main triggers both CI pipelines (lms-books deploys to prod automatically). The orchestrator batches pushes; campaigns run inside Jenkins under lock('stand-in-host').
+- #53 found that `deploy.sh` starts the other service from its `main` tag when the prod stack is missing, so an unapproved lms-authnusers image could reach prod. Fix assigned to #54.
 - GHCR access through the Docker Desktop proxy times out intermittently (`unexpected EOF`, `Client.Timeout`). The deploy login now retries 3 times (`d20597c`). A published commit tag cannot be rebuilt, so a failed run needs a new commit on main.
 - The `load-campaign` job from `casc.yaml` does not show in the Jenkins job list; #53 sub-agent investigates.
 - #34 measured runs wait for the stand-in host lock. #35 started with Y as a symbol so the ARQSOFT path is not blocked (see decisions).
