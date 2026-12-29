@@ -133,7 +133,7 @@ The reply consumer tests hand the example message to the real `SagaReplyListener
 | Message pacts | §4; pact files in `services/<provider>/src/test/resources/pacts/` |
 | Demonstration on `lms-arq`: rejection with an active loan, happy path (login `401`, new loan refused, loan history `200`), compensation with `users-db` paused | `services/lms-gateway/scripts/membership-closure.sh`; results in `docs/arqsoft/raw/stories/42/<date>-<sha>/` |
 
-`./mvnw verify` with Testcontainers: lms-lendings 290, lms-readers 125, lms-library-process 89, lms-authnusers 66 tests, no failure. For lms-authnusers the Checkstyle (132) and PMD (33) counts are equal to those before the change, and the mutation score of the model classes stays at 67 % (threshold 66 %).
+`./mvnw verify` with Testcontainers: lms-lendings 293, lms-readers 128, lms-library-process 99, lms-authnusers 66 tests (after the merge of `main`), no failure. For lms-authnusers the Checkstyle (132) and PMD (33) counts are equal to those before the change, and the mutation score of the model classes stays at 67 % (threshold 66 %).
 
 ## 6. Known limits
 
