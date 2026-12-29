@@ -1,0 +1,37 @@
+pipeline {
+  agent any
+
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+    disableConcurrentBuilds()
+    timeout(time: 180, unit: 'MINUTES')
+  }
+
+  parameters {
+    choice(name: 'ENV_NAME', choices: ['staging'], description: 'Environment under load')
+    string(name: 'STACK', defaultValue: 'lms-staging', description: 'Swarm stack (lms-arq for ARQSOFT #46)')
+    choice(name: 'CAMPAIGN', choices: ['Y-STEP-books', 'Y-STEP-login', 'ES-LOAD-01', 'ES-SCALE-01'], description: 'Campaign of the measurement protocol')
+    choice(name: 'WORKLOAD', choices: ['books', 'login'], description: 'k6 workload')
+    choice(name: 'PROFILE', choices: ['step', 'peak', 'normal'], description: 'Load profile')
+    string(name: 'RUNS', defaultValue: '3', description: 'Measured runs')
+    string(name: 'Y', defaultValue: '', description: 'Capacity knee in req/s (not used by the step profile)')
+    string(name: 'SCALE_SERVICE', defaultValue: '', description: 'Service scaled by infra/ci/scale.sh during each run; empty for no scaling')
+    string(name: 'COMMIT', defaultValue: '', description: 'Deployed commit under test')
+  }
+
+  stages {
+    stage('Campaign') {
+      steps {
+        lock('stand-in-host') {
+          sh 'STACK="$STACK" ENV_NAME="$ENV_NAME" RUNS="$RUNS" Y="$Y" SCALE_SERVICE="$SCALE_SERVICE" performance/run-campaign.sh "$CAMPAIGN" "$WORKLOAD" "$PROFILE" "$COMMIT"'
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'performance/results/**', allowEmptyArchive: true
+    }
+  }
+}

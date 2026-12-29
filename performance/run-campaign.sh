@@ -11,8 +11,11 @@ K6_IMAGE="grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d01
 STATS_INTERVAL_SECONDS=5
 
 PERF_DIR="$(cd "$(dirname "$0")" && pwd)"
-STACK="lms-$ENV_NAME"
+STACK="${STACK:-lms-$ENV_NAME}"
 SEED_ENV="$PERF_DIR/.seed.env"
+SCALE_SERVICE="${SCALE_SERVICE:-}"
+WORK_DIR="$(mktemp -d)"
+trap 'rm -rf "$WORK_DIR"' EXIT
 
 . "$PERF_DIR/../infra/stack/env/$ENV_NAME.env"
 BOOKS_URL="${BOOKS_URL:-http://localhost:$BOOKS_PORT}"
@@ -35,7 +38,6 @@ k6() {
   SCRIPT="$1"
   NAME="$2"
   RUN_PROFILE="$3"
-COMMIT="$(printf %.7s "$4")"
   shift 3
   CONTAINER="k6-$CAMPAIGN-$NAME-$$"
   docker create --name "$CONTAINER" --network host \
@@ -74,21 +76,55 @@ instance_counts() {
   } >> "$OUT_DIR/instances.txt"
 }
 
+follow_metrics() {
+  until docker exec "k6-$CAMPAIGN-$1-$$" test -f /tmp/raw.json > /dev/null 2>&1; do
+    sleep 1
+  done
+  docker exec "k6-$CAMPAIGN-$1-$$" tail -n +1 -f /tmp/raw.json > "$2" 2> /dev/null
+}
+
+start_scaler() {
+  LIVE="$WORK_DIR/$1-live.json"
+  : > "$LIVE"
+  docker service scale --detach "${STACK}_$SCALE_SERVICE=$APP_REPLICAS" > /dev/null
+  follow_metrics "$1" "$LIVE" &
+  FOLLOWER=$!
+  STOP_FILE="$WORK_DIR/$1.stop" STACK="$STACK" Y="$Y" \
+    "$PERF_DIR/../infra/ci/scale.sh" "$ENV_NAME" "$SCALE_SERVICE" "$LIVE" "$OUT_DIR/$1-scale.log" &
+  SCALER=$!
+}
+
+stop_scaler() {
+  touch "$WORK_DIR/$1.stop"
+  wait "$SCALER" || true
+  kill "$FOLLOWER" 2> /dev/null || true
+}
+
 measured_run() {
   RUN="run-$1"
+  if [ -n "$SCALE_SERVICE" ]; then
+    start_scaler "$RUN"
+  else
+    echo "No scaling in $RUN"
+  fi
   instance_counts "before $RUN"
   sample_stats "$OUT_DIR/$RUN-stats.csv" &
   SAMPLER=$!
   k6 "$WORKLOAD.js" "$RUN" "$PROFILE" run --summary-export /tmp/summary.json --out json=/tmp/raw.json
   kill "$SAMPLER"
   instance_counts "after $RUN"
+  if [ -n "$SCALE_SERVICE" ]; then
+    stop_scaler "$RUN"
+  else
+    echo "No scaler to stop in $RUN"
+  fi
 }
 
 mkdir -p "$OUT_DIR"
 ensure_seed_password
 {
   echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "command: RUNS=$RUNS ENV_NAME=$ENV_NAME Y=${Y:-} DURATION=${DURATION:-} STEP_START=${STEP_START:-} STEP_INCREMENT=${STEP_INCREMENT:-} STEP_COUNT=${STEP_COUNT:-} STEP_HOLD=${STEP_HOLD:-} $0 $CAMPAIGN $WORKLOAD $PROFILE $4"
+  echo "command: RUNS=$RUNS ENV_NAME=$ENV_NAME STACK=$STACK SCALE_SERVICE=$SCALE_SERVICE Y=${Y:-} DURATION=${DURATION:-} STEP_START=${STEP_START:-} STEP_INCREMENT=${STEP_INCREMENT:-} STEP_COUNT=${STEP_COUNT:-} STEP_HOLD=${STEP_HOLD:-} $0 $CAMPAIGN $WORKLOAD $PROFILE $4"
   echo "repository commit: $(git -C "$PERF_DIR" rev-parse HEAD)"
   echo "deployed commit: $COMMIT"
   echo "k6 image: $K6_IMAGE"
