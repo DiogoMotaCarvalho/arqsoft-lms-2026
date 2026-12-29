@@ -9,6 +9,8 @@ import au.com.dius.pact.provider.junitsupport.loader.PactFolder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -23,6 +25,8 @@ import pt.psoft.g1.psoftg1.usermanagement.services.UserService;
             "spring.rabbitmq.listener.simple.auto-startup=false"
         })
 class AuthnUsersContractTest {
+
+    private static final Logger LOG = LoggerFactory.getLogger(AuthnUsersContractTest.class);
 
     private static final String USERNAME = "manuel@gmail.com";
 
@@ -43,6 +47,10 @@ class AuthnUsersContractTest {
 
     @State("the reader account manuel@gmail.com exists")
     void readerAccountExists() {
-        userService.createReaderAccount(USERNAME, "Manuelino123!", "Manuel Coives");
+        if (!userService.usernameExists(USERNAME)) {
+            userService.createReaderAccount(USERNAME, "Manuelino123!", "Manuel Coives");
+        } else {
+            LOG.info("Reader account {} kept from an earlier interaction", USERNAME);
+        }
     }
 }
