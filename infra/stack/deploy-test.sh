@@ -5,6 +5,7 @@ COMMIT="$1"
 SECRETS_FILE="$2"
 OUT_DIR="$3"
 
+DEPLOY_HOST="${DEPLOY_HOST:-localhost}"
 CI_DIR="$(cd "$(dirname "$0")/../ci" && pwd)"
 UNKNOWN_COMMIT=0000000000000000000000000000000000000000
 FAILURES=0
@@ -47,6 +48,11 @@ test_unknown_commit_fails_and_leaves_stack_unchanged() {
   fi
 }
 
+test_unreachable_host_fails_with_a_clear_error() {
+  expect_failure unreachable-host "Cannot reach the Docker host ssh://deploy@127.0.0.1:1" \
+    env DOCKER_HOST=ssh://deploy@127.0.0.1:1 "$CI_DIR/deploy.sh" staging "$COMMIT"
+}
+
 remove_environment() {
   docker stack rm "lms-$1" > /dev/null 2>&1
   while [ -n "$(docker ps -aq --filter "label=com.docker.stack.namespace=lms-$1")" ]; do
@@ -81,7 +87,7 @@ expect_service() {
 }
 
 expect_healthy_endpoint() {
-  if curl -fsS "http://localhost:$1/actuator/health" | grep -q '"status":"UP"'; then
+  if curl -fsS "http://$DEPLOY_HOST:$1/actuator/health" | grep -q '"status":"UP"'; then
     pass "port $1: health UP"
   else
     fail "port $1: health not UP"
@@ -131,13 +137,13 @@ base64url() {
 }
 
 status_with_token() {
-  curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $2" "http://localhost:$1/api/authors?name=a"
+  curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $2" "http://$DEPLOY_HOST:$1/api/authors?name=a"
 }
 
 test_only_the_environment_key_signs_valid_tokens() {
   TOKEN="$(curl -s -D - -o /dev/null -H 'Content-Type: application/json' \
     -d '{"username":"maria@gmail.com","password":"Mariaroberta!123"}' \
-    http://localhost:8082/api/public/login | awk 'tolower($1) == "authorization:" { print $2 }' | tr -d '\r')"
+    http://$DEPLOY_HOST:8082/api/public/login | awk 'tolower($1) == "authorization:" { print $2 }' | tr -d '\r')"
   SIGNED_PART="${TOKEN%.*}"
   OLD_KEY="$(cd "$(dirname "$0")/../.." && pwd)/services/lms-authnusers/src/main/resources/rsa.private.key"
   OLD_SIGNATURE="$(printf '%s' "$SIGNED_PART" | openssl dgst -sha256 -sign "$OLD_KEY" | base64url)"
@@ -156,6 +162,7 @@ test_only_the_environment_key_signs_valid_tokens() {
 }
 
 test_unknown_commit_fails_and_leaves_stack_unchanged
+test_unreachable_host_fails_with_a_clear_error
 test_missing_secret_fails_and_names_it
 test_staging_is_recreated_from_nothing
 test_dev_and_prod_are_recreated_from_nothing

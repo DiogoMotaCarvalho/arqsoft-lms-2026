@@ -35,6 +35,16 @@ required_secrets() {
   stack_config | awk '/^[a-z]/ { section = $1 } section == "secrets:" && $1 == "name:" { print $2 }'
 }
 
+check_docker_host() {
+  if docker version --format '{{.Server.Version}}' > "$WORK_DIR/docker-host" 2>&1; then
+    echo "Docker host ${DOCKER_HOST:-local} is reachable"
+  else
+    echo "Cannot reach the Docker host ${DOCKER_HOST:-local}"
+    cat "$WORK_DIR/docker-host"
+    return 1
+  fi
+}
+
 check_secrets() {
   MISSING=0
   for SECRET in $(required_secrets); do
@@ -125,6 +135,7 @@ verify_endpoint() {
   fi
 }
 
+check_docker_host
 BOOKS_IMAGE="$(resolve lms-books)"
 USERS_IMAGE="$(resolve lms-authnusers)"
 export BOOKS_IMAGE USERS_IMAGE
