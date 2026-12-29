@@ -2,28 +2,26 @@ package pt.psoft.g1.psoftg1.contracts;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import au.com.dius.pact.provider.MessageAndMetadata;
 import au.com.dius.pact.provider.PactVerifyProvider;
-import java.nio.charset.StandardCharsets;
+import jakarta.persistence.EntityManager;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
-import java.util.Map;
+import java.util.List;
 import java.util.Optional;
-import org.mockito.ArgumentCaptor;
 import org.springframework.test.util.ReflectionTestUtils;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
 import pt.psoft.g1.psoftg1.bookmanagement.model.BookCopy;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Title;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookCopyRepository;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookRepository;
+import pt.psoft.g1.psoftg1.bookmanagement.services.BookAnnouncer;
 import pt.psoft.g1.psoftg1.bookmanagement.services.BookCopyServiceImpl;
 import pt.psoft.g1.psoftg1.shared.messaging.MessageCodec;
 import pt.psoft.g1.psoftg1.shared.messaging.Outbox;
-import pt.psoft.g1.psoftg1.shared.messaging.OutboxMessage;
 import pt.psoft.g1.psoftg1.shared.messaging.OutboxRepository;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -39,14 +37,17 @@ public class BooksMessages {
 
     private final OutboxRepository outboxRepository = mock(OutboxRepository.class);
 
+    private final Outbox outbox =
+            new Outbox(
+                    outboxRepository,
+                    new MessageCodec(JsonMapper.builder().build()),
+                    Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC));
+
     private final BookCopyServiceImpl bookCopyService =
-            new BookCopyServiceImpl(
-                    bookRepository,
-                    bookCopyRepository,
-                    new Outbox(
-                            outboxRepository,
-                            new MessageCodec(JsonMapper.builder().build()),
-                            Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC)));
+            new BookCopyServiceImpl(bookRepository, bookCopyRepository, outbox);
+
+    private final BookAnnouncer bookAnnouncer =
+            new BookAnnouncer(outbox, mock(EntityManager.class));
 
     @PactVerifyProvider("a CopyCreated event")
     public MessageAndMetadata copyCreated() {
@@ -57,7 +58,7 @@ public class BooksMessages {
 
         bookCopyService.create(ISBN);
 
-        return publishedMessage();
+        return PublishedMessage.of(outboxRepository, "CopyCreated");
     }
 
     @PactVerifyProvider("a CopyStatusChanged event")
@@ -74,24 +75,26 @@ public class BooksMessages {
 
         bookCopyService.lend(copy.getCopyId());
 
-        return publishedMessage();
+        return PublishedMessage.of(outboxRepository, "CopyStatusChanged");
+    }
+
+    @PactVerifyProvider("a BookCreated event")
+    public MessageAndMetadata bookCreated() {
+        bookAnnouncer.created(BookFixture.book());
+
+        return PublishedMessage.of(outboxRepository, "BookCreated");
+    }
+
+    @PactVerifyProvider("a BookUpdated event")
+    public MessageAndMetadata bookUpdated() {
+        bookAnnouncer.updated(List.of(BookFixture.book()));
+
+        return PublishedMessage.of(outboxRepository, "BookUpdated");
     }
 
     private void givenTheBook() {
         Book book = mock(Book.class);
         when(book.getTitle()).thenReturn(new Title("O Inspetor Max"));
         when(bookRepository.findByIsbn(ISBN)).thenReturn(Optional.of(book));
-    }
-
-    private MessageAndMetadata publishedMessage() {
-        ArgumentCaptor<OutboxMessage> saved = ArgumentCaptor.forClass(OutboxMessage.class);
-        verify(outboxRepository).save(saved.capture());
-        OutboxMessage message = saved.getValue();
-        return new MessageAndMetadata(
-                message.getEnvelope().getBytes(StandardCharsets.UTF_8),
-                Map.of(
-                        "exchange", message.getExchange(),
-                        "routingKey", message.getRoutingKey(),
-                        "contentType", "application/json"));
     }
 }
