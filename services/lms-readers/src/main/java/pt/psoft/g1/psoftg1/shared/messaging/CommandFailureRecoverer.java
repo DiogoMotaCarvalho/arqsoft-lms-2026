@@ -43,7 +43,7 @@ public class CommandFailureRecoverer implements MessageRecoverer {
         if (Exchanges.COMMANDS.equals(message.getMessageProperties().getReceivedExchange())) {
             replyFailure(message, cause);
         } else {
-            LOG.warn("Message from {} failed", message.getMessageProperties().getConsumerQueue());
+            LOG.warn("Event failed 3 times and goes to the dead-letter queue");
         }
         deadLetters.recover(message, cause);
     }
