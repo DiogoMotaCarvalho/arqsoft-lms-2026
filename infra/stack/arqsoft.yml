@@ -25,6 +25,7 @@ x-app-environment: &app-environment
   JWT_PUBLIC_KEY: "file:/run/secrets/jwt-public.pem"
   SPRINGDOC_API_DOCS_PATH: /api-docs
   SPRINGDOC_SWAGGER_UI_PATH: /swagger-ui
+  SERVER_FORWARD_HEADERS_STRATEGY: framework
   JAVA_TOOL_OPTIONS: "-Djava.io.tmpdir=/home/app -XX:-UsePerfData -XX:MaxRAMPercentage=60"
 
 x-db-healthcheck: &db-healthcheck
@@ -178,6 +179,7 @@ services:
       JWT_PRIVATE_KEY: "file:/run/secrets/jwt-private.pem"
       JWT_PUBLIC_KEY: "file:/run/secrets/jwt-public.pem"
       APP_ENVIRONMENT: arq-legacy
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
       JAVA_TOOL_OPTIONS: "-XX:-UsePerfData -XX:MaxRAMPercentage=60"
     secrets:
       - source: mono_db_password

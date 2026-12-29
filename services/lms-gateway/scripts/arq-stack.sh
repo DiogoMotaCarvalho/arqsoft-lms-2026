@@ -129,14 +129,15 @@ wait_healthy() {
 
 all_healthy() {
   for SERVICE in $SERVICES; do
-    healthy_count "$SERVICE" "$ARQ_REPLICAS" || return 1
+    healthy_count "$SERVICE" "$(image_of "$SERVICE")" "$ARQ_REPLICAS" || return 1
   done
-  healthy_count monolith 1
+  healthy_count monolith "$(mono_image)" 1
 }
 
 healthy_count() {
-  COUNT=$(docker ps --filter "label=com.docker.swarm.service.name=${STACK}_$1" --filter "health=healthy" -q | wc -l | tr -d ' ')
-  [ "$COUNT" -ge "$2" ]
+  COUNT=$(docker ps --filter "label=com.docker.swarm.service.name=${STACK}_$1" --filter "ancestor=$2" \
+    --filter "health=healthy" -q | wc -l | tr -d ' ')
+  [ "$COUNT" -ge "$3" ]
 }
 
 digest() {
