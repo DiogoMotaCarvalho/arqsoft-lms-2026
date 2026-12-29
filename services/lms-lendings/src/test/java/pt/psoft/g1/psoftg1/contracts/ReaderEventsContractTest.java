@@ -81,6 +81,16 @@ class ReaderEventsContractTest {
                 .toPact();
     }
 
+    @Pact(consumer = "lms-lendings")
+    V4Pact readerStatusChanged(MessagePactBuilder builder) {
+        return builder.expectsToReceive("a ReaderStatusChanged event")
+                .withMetadata(
+                        EnvelopeContract.route(
+                                EnvelopeContract.EVENTS, "readers.reader.status-changed"))
+                .withContent(reader("ReaderStatusChanged", 2))
+                .toPact();
+    }
+
     @Test
     @PactTestFor(pactMethod = "readerRegistered")
     void ensureReaderRegisteredFeedsTheReaderReplica(
@@ -99,6 +109,16 @@ class ReaderEventsContractTest {
 
         verify(replicaUpdater)
                 .applyReader(new ReaderPayload(READER_NUMBER, USER_ID, PHONE_NUMBER, "ACTIVE", 1));
+    }
+
+    @Test
+    @PactTestFor(pactMethod = "readerStatusChanged")
+    void ensureReaderStatusChangedRefreshesTheReaderReplica(
+            List<V4Interaction.AsynchronousMessage> messages) {
+        listener.onMessage(amqpMessage(messages));
+
+        verify(replicaUpdater)
+                .applyReader(new ReaderPayload(READER_NUMBER, USER_ID, PHONE_NUMBER, "ACTIVE", 2));
     }
 
     private static DslPart reader(String type, long version) {

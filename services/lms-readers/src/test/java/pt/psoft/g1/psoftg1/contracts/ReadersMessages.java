@@ -20,6 +20,8 @@ import pt.psoft.g1.psoftg1.readermanagement.model.ReaderDetails;
 import pt.psoft.g1.psoftg1.readermanagement.model.ReaderNumber;
 import pt.psoft.g1.psoftg1.readermanagement.repositories.ReaderRepository;
 import pt.psoft.g1.psoftg1.readermanagement.services.CreateReaderRequest;
+import pt.psoft.g1.psoftg1.readermanagement.services.MembershipCommand;
+import pt.psoft.g1.psoftg1.readermanagement.services.MembershipServiceImpl;
 import pt.psoft.g1.psoftg1.readermanagement.services.ReaderServiceImpl;
 import pt.psoft.g1.psoftg1.readermanagement.services.UpdateReaderRequest;
 import pt.psoft.g1.psoftg1.shared.messaging.MessageCodec;
@@ -36,19 +38,27 @@ public class ReadersMessages {
 
     private static final String USERNAME = "manuel@gmail.com";
 
+    private static final String READER_NUMBER = "2026/7";
+
     private final ReaderRepository readerRepository = mock(ReaderRepository.class);
 
     private final OutboxRepository outboxRepository = mock(OutboxRepository.class);
+
+    private final Outbox outbox =
+            new Outbox(
+                    outboxRepository,
+                    new MessageCodec(JsonMapper.builder().build()),
+                    Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC));
 
     private final ReaderServiceImpl readerService =
             new ReaderServiceImpl(
                     readerRepository,
                     mock(ForbiddenNameRepository.class),
                     mock(PhotoRepository.class),
-                    new Outbox(
-                            outboxRepository,
-                            new MessageCodec(JsonMapper.builder().build()),
-                            Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC)));
+                    outbox);
+
+    private final MembershipServiceImpl membershipService =
+            new MembershipServiceImpl(readerRepository, outbox);
 
     @PactVerifyProvider("a ReaderRegistered event")
     public MessageAndMetadata readerRegistered() {
@@ -85,6 +95,52 @@ public class ReadersMessages {
         readerService.update(USERNAME, request, 1L, null);
 
         return publishedMessage("ReaderUpdated");
+    }
+
+    @PactVerifyProvider("a ReaderStatusChanged event")
+    public MessageAndMetadata readerStatusChanged() {
+        knownReader(1L);
+
+        membershipService.close("saga-1", new MembershipCommand(READER_NUMBER));
+
+        return publishedMessage("ReaderStatusChanged");
+    }
+
+    @PactVerifyProvider("a MembershipClosed reply")
+    public MessageAndMetadata membershipClosed() {
+        knownReader(1L);
+
+        membershipService.close("saga-1", new MembershipCommand(READER_NUMBER));
+
+        return publishedMessage("MembershipClosed");
+    }
+
+    @PactVerifyProvider("a MembershipReopened reply")
+    public MessageAndMetadata membershipReopened() {
+        knownReader(2L).closeMembership();
+
+        membershipService.reopen("saga-1", new MembershipCommand(READER_NUMBER));
+
+        return publishedMessage("MembershipReopened");
+    }
+
+    private ReaderDetails knownReader(long version) {
+        ReaderDetails reader =
+                new ReaderDetails(
+                        new ReaderNumber(2026, 7),
+                        USERNAME,
+                        "Manuel Coives",
+                        "2000-01-01",
+                        "919191919",
+                        true,
+                        false,
+                        false,
+                        null,
+                        null);
+        ReflectionTestUtils.setField(reader, "version", version);
+        when(readerRepository.findByReaderNumber(READER_NUMBER)).thenReturn(Optional.of(reader));
+        when(readerRepository.saveAndFlush(reader)).thenReturn(reader);
+        return reader;
     }
 
     private void register() {

@@ -2,6 +2,7 @@ package pt.psoft.g1.psoftg1.contracts;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import au.com.dius.pact.provider.MessageAndMetadata;
 import au.com.dius.pact.provider.PactVerifyProvider;
@@ -10,11 +11,20 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.mockito.ArgumentCaptor;
 import pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.messaging.LendingEventsOutboxWriter;
+import pt.psoft.g1.psoftg1.lendingmanagement.model.Lending;
 import pt.psoft.g1.psoftg1.lendingmanagement.model.events.LendingEvent;
 import pt.psoft.g1.psoftg1.lendingmanagement.model.events.LendingEventType;
+import pt.psoft.g1.psoftg1.lendingmanagement.model.replica.MembershipStatus;
+import pt.psoft.g1.psoftg1.lendingmanagement.model.replica.ReaderReplica;
+import pt.psoft.g1.psoftg1.lendingmanagement.repositories.LendingRepository;
+import pt.psoft.g1.psoftg1.lendingmanagement.repositories.ReaderReplicaRepository;
+import pt.psoft.g1.psoftg1.lendingmanagement.services.LendingSuspensionCommand;
+import pt.psoft.g1.psoftg1.lendingmanagement.services.LendingSuspensionServiceImpl;
 import pt.psoft.g1.psoftg1.shared.messaging.MessageCodec;
 import pt.psoft.g1.psoftg1.shared.messaging.Outbox;
 import pt.psoft.g1.psoftg1.shared.messaging.OutboxMessage;
@@ -27,14 +37,25 @@ public class LendingsMessages {
 
     private static final LocalDate START = LocalDate.of(2026, 12, 1);
 
+    private static final String READER_NUMBER = "2026/7";
+
     private final OutboxRepository outboxRepository = mock(OutboxRepository.class);
 
-    private final LendingEventsOutboxWriter writer =
-            new LendingEventsOutboxWriter(
-                    new Outbox(
-                            outboxRepository,
-                            new MessageCodec(JsonMapper.builder().build()),
-                            Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC)));
+    private final ReaderReplicaRepository readerReplicaRepository =
+            mock(ReaderReplicaRepository.class);
+
+    private final LendingRepository lendingRepository = mock(LendingRepository.class);
+
+    private final Outbox outbox =
+            new Outbox(
+                    outboxRepository,
+                    new MessageCodec(JsonMapper.builder().build()),
+                    Clock.fixed(Instant.parse("2026-12-29T10:15:30Z"), ZoneOffset.UTC));
+
+    private final LendingEventsOutboxWriter writer = new LendingEventsOutboxWriter(outbox);
+
+    private final LendingSuspensionServiceImpl suspensions =
+            new LendingSuspensionServiceImpl(readerReplicaRepository, lendingRepository, outbox);
 
     @PactVerifyProvider("a LendingCreated event")
     public MessageAndMetadata lendingCreated() {
@@ -46,6 +67,49 @@ public class LendingsMessages {
     public MessageAndMetadata lendingReturned() {
         writer.on(event(LendingEventType.RETURNED, START.plusDays(10)));
         return publishedMessage();
+    }
+
+    @PactVerifyProvider("a LendingSuspended reply")
+    public MessageAndMetadata lendingSuspended() {
+        knownReader();
+        when(lendingRepository.listOutstandingByReaderNumber(READER_NUMBER)).thenReturn(List.of());
+
+        suspensions.suspend("saga-1", new LendingSuspensionCommand(READER_NUMBER));
+
+        return publishedMessage();
+    }
+
+    @PactVerifyProvider("a LendingSuspensionRejected reply")
+    public MessageAndMetadata lendingSuspensionRejected() {
+        knownReader();
+        Lending lending = mock(Lending.class);
+        when(lending.getLendingNumber()).thenReturn("2026/10");
+        when(lendingRepository.listOutstandingByReaderNumber(READER_NUMBER))
+                .thenReturn(List.of(lending));
+
+        suspensions.suspend("saga-1", new LendingSuspensionCommand(READER_NUMBER));
+
+        return publishedMessage();
+    }
+
+    @PactVerifyProvider("a LendingResumed reply")
+    public MessageAndMetadata lendingResumed() {
+        knownReader();
+
+        suspensions.resume("saga-1", new LendingSuspensionCommand(READER_NUMBER));
+
+        return publishedMessage();
+    }
+
+    private void knownReader() {
+        when(readerReplicaRepository.findByReaderNumberForUpdate(READER_NUMBER))
+                .thenReturn(
+                        Optional.of(
+                                new ReaderReplica(
+                                        READER_NUMBER,
+                                        "manuel@gmail.com",
+                                        "919191919",
+                                        MembershipStatus.ACTIVE)));
     }
 
     private static LendingEvent event(LendingEventType type, LocalDate returnedDate) {

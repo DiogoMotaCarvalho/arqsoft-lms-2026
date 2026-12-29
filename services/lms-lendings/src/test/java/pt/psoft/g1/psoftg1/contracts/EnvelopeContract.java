@@ -9,6 +9,8 @@ final class EnvelopeContract {
 
     static final String EVENTS = "lms.events";
 
+    static final String COMMANDS = "lms.commands";
+
     private static final String MESSAGE_ID = "0b8f5c3e-6d1a-4f2b-9c7e-2a4d6f8b1c3e";
 
     private static final String INSTANT = "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z";
