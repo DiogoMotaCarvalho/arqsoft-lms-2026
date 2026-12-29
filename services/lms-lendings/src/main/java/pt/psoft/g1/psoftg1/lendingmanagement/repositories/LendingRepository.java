@@ -37,6 +37,8 @@ public interface LendingRepository {
             LocalDate startDate,
             LocalDate endDate);
 
+    List<Lending> listAll();
+
     Lending save(Lending lending);
 
     void delete(Lending lending);

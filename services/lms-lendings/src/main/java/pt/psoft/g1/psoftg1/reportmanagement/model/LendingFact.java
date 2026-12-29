@@ -62,8 +62,16 @@ public class LendingFact {
         }
     }
 
+    public void entitle(String title) {
+        if (this.title == null) {
+            this.title = title;
+        }
+    }
+
     public void describe(CatalogueEntry entry) {
-        this.title = entry.getTitle();
+        if (entry.getTitle() != null) {
+            this.title = entry.getTitle();
+        }
         this.genre = entry.getGenre();
         this.authors = entry.getAuthors();
         this.description = entry.getDescription();

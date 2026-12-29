@@ -15,6 +15,10 @@ public interface SpringDataLendingRepository
     @Query("SELECT l " + "FROM Lending l " + "WHERE l.lendingNumber.lendingNumber = :lendingNumber")
     Optional<Lending> findByLendingNumber(String lendingNumber);
 
+    @Override
+    @Query("SELECT l FROM Lending l ORDER BY l.startDate")
+    List<Lending> listAll();
+
     // http://www.h2database.com/html/commands.html
 
     @Override

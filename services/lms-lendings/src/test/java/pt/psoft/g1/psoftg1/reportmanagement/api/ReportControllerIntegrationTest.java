@@ -4,6 +4,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -19,6 +20,7 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import pt.psoft.g1.psoftg1.reportmanagement.repositories.ReportQueries;
 import pt.psoft.g1.psoftg1.reportmanagement.services.BookLendingCount;
 import pt.psoft.g1.psoftg1.reportmanagement.services.GenreMonthValue;
+import pt.psoft.g1.psoftg1.reportmanagement.services.ReadModelRebuilder;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -29,6 +31,8 @@ class ReportControllerIntegrationTest {
     @Autowired private MockMvc mockMvc;
 
     @MockitoBean private ReportQueries queries;
+
+    @MockitoBean private ReadModelRebuilder rebuilder;
 
     @Test
     void ensureTopBooksKeepTheMonolithShape() throws Exception {
@@ -103,6 +107,21 @@ class ReportControllerIntegrationTest {
     @Test
     void ensureReaderCannotSeeReports() throws Exception {
         mockMvc.perform(get("/api/books/top5").with(role("ROLE_READER")))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void ensureAdminRebuildsTheReadModel() throws Exception {
+        when(rebuilder.rebuild()).thenReturn(7);
+
+        mockMvc.perform(post("/api/lendings/read-model/rebuild").with(role("ROLE_ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.rebuiltLendings").value(7));
+    }
+
+    @Test
+    void ensureLibrarianCannotRebuildTheReadModel() throws Exception {
+        mockMvc.perform(post("/api/lendings/read-model/rebuild").with(role("ROLE_LIBRARIAN")))
                 .andExpect(status().isForbidden());
     }
 
