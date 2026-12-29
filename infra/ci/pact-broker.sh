@@ -8,7 +8,7 @@ ENVIRONMENT="$4"
 OUT_DIR="$5"
 
 PACT_CLI_IMAGE="${PACT_CLI_IMAGE:-pactfoundation/pact-cli:1.5.0.5}"
-REPORT="$OUT_DIR/$ACTION.txt"
+REPORT_FILE="$OUT_DIR/$ACTION.txt"
 
 broker_get() {
   curl -fsS -u "$PACT_BROKER_USERNAME:$PACT_BROKER_PASSWORD" -H 'Accept: application/hal+json' "$PACT_BROKER_URL$1"
@@ -60,15 +60,26 @@ run_action() {
   esac
 }
 
-mkdir -p "$OUT_DIR"
-broker_get /pacticipants > "$OUT_DIR/pacticipants.json"
-PACTICIPANTS="$(grep -oE "\"name\": *\"$SERVICE-[^\"]+\"" "$OUT_DIR/pacticipants.json" | sed -E 's/.*"([^"]+)"$/\1/' | sort -u || true)"
+find_pacticipants() {
+  grep -oE "\"name\": *\"$SERVICE-[^\"]+\"" "$OUT_DIR/pacticipants.json" | sed -E 's/.*"([^"]+)"$/\1/' | sort -u || true
+}
 
+check_service() {
+  PACTICIPANTS="$(find_pacticipants)"
+  if [ -n "$PACTICIPANTS" ]; then
+    run_action
+  else
+    echo "No pacticipants named $SERVICE-* in the broker: $SERVICE has no contracts, nothing to $ACTION."
+  fi
+}
+
+mkdir -p "$OUT_DIR"
 STATUS=0
-if [ -n "$PACTICIPANTS" ]; then
-  run_action > "$REPORT" 2>&1 || STATUS=$?
+if broker_get /pacticipants > "$OUT_DIR/pacticipants.json"; then
+  check_service > "$REPORT_FILE" 2>&1 || STATUS=$?
 else
-  echo "No pacticipants named $SERVICE-* in the broker: $SERVICE has no contracts, nothing to $ACTION." > "$REPORT"
+  echo "Cannot read $PACT_BROKER_URL/pacticipants: check that the Pact Broker runs on network $PACT_CI_NETWORK and the pact-broker credential." > "$REPORT_FILE"
+  STATUS=1
 fi
-cat "$REPORT"
+cat "$REPORT_FILE"
 exit "$STATUS"
