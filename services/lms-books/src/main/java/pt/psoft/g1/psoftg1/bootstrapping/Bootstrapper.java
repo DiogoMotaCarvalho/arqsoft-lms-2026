@@ -14,6 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 import pt.psoft.g1.psoftg1.authormanagement.model.Author;
 import pt.psoft.g1.psoftg1.authormanagement.repositories.AuthorRepository;
 import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
+import pt.psoft.g1.psoftg1.bookmanagement.model.BookCopy;
+import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookCopyRepository;
 import pt.psoft.g1.psoftg1.bookmanagement.repositories.BookRepository;
 import pt.psoft.g1.psoftg1.exceptions.NotFoundException;
 import pt.psoft.g1.psoftg1.genremanagement.model.Genre;
@@ -37,6 +39,7 @@ public class Bootstrapper implements CommandLineRunner {
     private final BookRepository bookRepository;
     private final AuthorRepository authorRepository;
     private final PhotoRepository photoRepository;
+    private final BookCopyRepository bookCopyRepository;
 
     private final ForbiddenNameService forbiddenNameService;
 
@@ -46,6 +49,7 @@ public class Bootstrapper implements CommandLineRunner {
         createAuthors();
         createGenres();
         createBooks();
+        createCopies();
         loadForbiddenNames();
         createPhotos();
     }
@@ -468,6 +472,28 @@ public class Bootstrapper implements CommandLineRunner {
                                 book9.get(),
                                 book10.get()
                             });
+        }
+    }
+
+    private void createCopies() {
+        List.of(
+                        "9789720706386",
+                        "9789723716160",
+                        "9789895612864",
+                        "9782722203402",
+                        "9789722328296",
+                        "9789895702756",
+                        "9789897776090",
+                        "9789896379636",
+                        "9789896378905",
+                        "9789896375225")
+                .forEach(this::createFirstCopy);
+    }
+
+    private void createFirstCopy(String isbn) {
+        if (bookRepository.findByIsbn(isbn).isPresent()
+                && bookCopyRepository.countByIsbn(isbn) == 0) {
+            bookCopyRepository.save(new BookCopy(isbn, 1));
         }
     }
 
