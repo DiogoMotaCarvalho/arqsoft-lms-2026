@@ -9,19 +9,7 @@ OUT_FILE="$4"
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
-retry() {
-  ATTEMPT=1
-  while ! "$@"; do
-    if [ "$ATTEMPT" -lt 3 ]; then
-      echo "Attempt $ATTEMPT of 3 failed: $*. Retrying in 10 s."
-      ATTEMPT=$((ATTEMPT + 1))
-      sleep 10
-    else
-      echo "Failed 3 times: $*"
-      return 1
-    fi
-  done
-}
+. "$(dirname "$0")/retry.sh"
 
 lookup() {
   if docker buildx imagetools inspect --raw "$1" > "$WORK_DIR/manifest.json" 2> "$WORK_DIR/lookup.err"; then

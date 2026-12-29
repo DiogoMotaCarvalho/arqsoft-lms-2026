@@ -89,7 +89,7 @@ flowchart TD
   E --> OK[deployed.txt]
 ```
 
-- The digest is the SHA-256 of the raw manifest from GHCR, the same method as `infra/ci/image-publish.sh`.
+- The digest is the SHA-256 of the raw manifest from GHCR, the same method as `infra/ci/image-publish.sh`. The lookup uses the same `retry` (`infra/ci/retry.sh`): 3 attempts, 10 s apart. A "not found" answer is final and is not retried.
 - The script needs a `docker login ghcr.io` with the read-only `ghcr-pull` token. `--with-registry-auth` passes it to the Swarm nodes.
 - `DOCKER_HOST` selects the Swarm (part B: `ssh://…`). `DEPLOY_HOST` selects the host for the endpoint check (default `localhost`). `DEPLOY_TIMEOUT_SECONDS` changes the wait (default 300).
 

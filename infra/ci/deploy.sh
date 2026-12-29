@@ -15,6 +15,8 @@ TIMEOUT_SECONDS="${DEPLOY_TIMEOUT_SECONDS:-300}"
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
+. "$(dirname "$0")/retry.sh"
+
 if [ -f "$ENV_FILE" ]; then
   set -a
   . "$ENV_FILE"
@@ -47,13 +49,25 @@ check_secrets() {
 }
 
 resolve() {
-  if docker buildx imagetools inspect --raw "$REGISTRY/$1:$COMMIT" > "$WORK_DIR/manifest.json" 2> "$WORK_DIR/lookup.err"; then
-    echo "$REGISTRY/$1@sha256:$(sha256sum "$WORK_DIR/manifest.json" | cut -d ' ' -f 1)"
-  elif grep -q "not found" "$WORK_DIR/lookup.err"; then
+  if retry lookup "$REGISTRY/$1:$COMMIT" >&2 && [ -s "$WORK_DIR/digest" ]; then
+    echo "$REGISTRY/$1@$(cat "$WORK_DIR/digest")"
+  elif [ -f "$WORK_DIR/digest" ]; then
     echo "Commit tag $COMMIT not found for $REGISTRY/$1" >&2
     return 1
   else
-    echo "Registry lookup failed for $REGISTRY/$1:$COMMIT: $(cat "$WORK_DIR/lookup.err")" >&2
+    echo "Registry lookup failed for $REGISTRY/$1:$COMMIT" >&2
+    return 1
+  fi
+}
+
+lookup() {
+  rm -f "$WORK_DIR/digest"
+  if docker buildx imagetools inspect --raw "$1" > "$WORK_DIR/manifest.json" 2> "$WORK_DIR/lookup.err"; then
+    echo "sha256:$(sha256sum "$WORK_DIR/manifest.json" | cut -d ' ' -f 1)" > "$WORK_DIR/digest"
+  elif grep -q "not found" "$WORK_DIR/lookup.err"; then
+    : > "$WORK_DIR/digest"
+  else
+    cat "$WORK_DIR/lookup.err"
     return 1
   fi
 }
