@@ -139,7 +139,7 @@ class GenreConsolidationIntegrationTest {
         assertThat(finalized.type()).isEqualTo("GenreMergeFinalized");
         MessageEnvelope merged = receive(EVENTS_PROBE);
         assertThat(merged.type()).isEqualTo("GenreMerged");
-        assertThat(merged.payload().get("targetGenreId").asString()).isEqualTo("Fantasia");
+        assertThat(merged.payload().get("targetGenre").asString()).isEqualTo("Fantasia");
         assertThat(genreRepository.findByString("Informação")).isEmpty();
         assertThat(isbnsOf("Fantasia")).containsAll(informacao);
     }

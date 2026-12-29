@@ -128,4 +128,12 @@ class BookTest {
         assertThrows(IllegalArgumentException.class, () -> book.reclassify(null));
         assertEquals(validGenre, book.getGenre());
     }
+
+    @Test
+    void ensureBookWithoutDescriptionHasNoDescription() {
+        authors.add(validAuthor1);
+        final var book = new Book(validIsbn, validTitle, null, validGenre, authors, null);
+
+        assertEquals(null, book.getDescription());
+    }
 }

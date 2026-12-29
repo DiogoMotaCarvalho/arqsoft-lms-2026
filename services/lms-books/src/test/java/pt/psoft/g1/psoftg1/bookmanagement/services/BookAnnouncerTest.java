@@ -43,7 +43,13 @@ class BookAnnouncerTest {
                 .publishEvent(
                         "books.book.created",
                         "BookCreated",
-                        new BookPayload("9782826012092", "Encantos de contar", "Fantasia", 0L));
+                        new BookPayload(
+                                "9782826012092",
+                                "Encantos de contar",
+                                "Fantasia",
+                                List.of("Ana"),
+                                null,
+                                0L));
     }
 
     @Test
@@ -56,6 +62,12 @@ class BookAnnouncerTest {
                 .publishEvent(
                         "books.book.updated",
                         "BookUpdated",
-                        new BookPayload("9782826012092", "Encantos de contar", "Fantasia", 0L));
+                        new BookPayload(
+                                "9782826012092",
+                                "Encantos de contar",
+                                "Fantasia",
+                                List.of("Ana"),
+                                null,
+                                0L));
     }
 }

@@ -82,9 +82,9 @@ Events on `lms.events` published by lms-books for the read model of #40:
 
 | Event | Routing key | Payload | Published when |
 |---|---|---|---|
-| `GenreMerged` | `books.genre.merged` | `sourceGenreId`, `targetGenreId` | Step 3 |
-| `BookCreated` | `books.book.created` | `isbn`, `title`, `genreId`, `version` | `PUT /api/books/{isbn}` creates a book |
-| `BookUpdated` | `books.book.updated` | `isbn`, `title`, `genreId`, `version` | `PATCH /api/books/{isbn}`, and each book that step 1, step 3 or the revert moves to another genre |
+| `GenreMerged` | `books.genre.merged` | `sourceGenre`, `targetGenre` (genre names) | Step 3 |
+| `BookCreated` | `books.book.created` | `isbn`, `title`, `genre` (name), `authors` (names), `description`, `version` | `PUT /api/books/{isbn}` creates a book |
+| `BookUpdated` | `books.book.updated` | `isbn`, `title`, `genre` (name), `authors` (names), `description`, `version` | `PATCH /api/books/{isbn}`, and each book that step 1, step 3 or the revert moves to another genre |
 
 `version` is the JPA `@Version` of the book after the change, so a consumer can ignore an older event (as the replicas of #39 do).
 

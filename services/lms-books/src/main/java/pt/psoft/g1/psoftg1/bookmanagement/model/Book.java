@@ -58,7 +58,11 @@ public class Book extends EntityWithPhoto {
     }
 
     public String getDescription() {
-        return this.description.toString();
+        if (this.description != null) {
+            return this.description.toString();
+        } else {
+            return null;
+        }
     }
 
     public Book(
