@@ -23,6 +23,7 @@
 - 2026-12-29: #53 complete: A full run lms-books #58 on `860f175` (retry commit). Merged (`9e003f1`) and closed. #54 and #57 dispatched in child worktrees. #61 granted the lock for its campaigns.
 - 2026-12-29: #38 merged (`b68a9f2`) and closed; lms-arq removed. #61 resumed with the lock. #39 dispatched (no lms-arq deploys while campaigns run).
 - 2026-12-29 20:15 UTC: Heartbeat. #61 books step campaign rerun at 100–1000 req/s (no knee at 10–100). #40, #41, #44 committing steadily. main holds unpushed merges (#39, run log) until the campaigns end.
+- 2026-12-29 ~21:15–22:30 UTC: The Mac disk filled (3 GB uncompressed k6 raw file from #61); the Docker VM stopped. Orchestrator restarted Docker Desktop (force-killed a hung backend), pruned the build cache (35 GB freed; 36 GB free), stopped the unrelated `supabase_*` containers of another project, and restarted the stand-in host's inner Docker after removing a stale pid file. lms-staging came back 2/2 with the same digests.
 
 ## Issue status
 
@@ -82,6 +83,7 @@
 
 ## Problems and workarounds
 
+- Disk full during #61 stopped Docker Desktop. Workaround: build cache pruned, k6 raw output must be compressed while it is written, stale `docker.pid` removed in `infra/remote/entrypoint.sh` so the stand-in host survives an engine restart. Unrelated `supabase_*` containers stopped (not removed) to free resources; restart them with `docker start` if needed.
 - #39 found that the existing `UserService.create` in lms-authnusers encodes passwords twice (accounts from `POST /api/admin/users` cannot log in). Out of scope; listed for human review.
 - #61 campaigns did not start: #38 runs `lms-arq` (15 services) on the same Docker engine, which violates the no-concurrent-stacks rule and would bias Y. #38 told to remove `lms-arq` after its smoke test.
 - Every push to main triggers both CI pipelines (lms-books deploys to prod automatically). The orchestrator batches pushes; campaigns run inside Jenkins under lock('stand-in-host').
