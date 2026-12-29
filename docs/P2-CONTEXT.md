@@ -397,7 +397,12 @@ P1 second evaluation (optional) is submitted with P2: ARQSOFT 30% / ODSOFT 30% w
 9. **Externalize configuration**; no code edits to change parameters.
 10. **Traceability matrix**: ASR → scenario → ADR → view → code → test → result, bidirectional.
 11. **Reuse across courses** is allowed; state version and author.
-12. **Never invent PO answers.** Mark unknowns as open questions and ask the user.
+12. **No PO contact (agent-only note).** The group does not question the PO. Quality scenarios,
+    Y and targets are group-defined evaluation criteria, derived from measurement and the statement
+    text, each with a stated reason. **Never mention the PO, its absence or "assumed PO answers" in
+    any report, ADR, scenario or protocol.** Present criteria as chosen by the group.
+13. **Documents are written in clear academic English**: precise, impersonal, no filler, no
+    marketing tone, no emoji, no lists where a sentence works better.
 
 ---
 
@@ -412,3 +417,13 @@ P1 second evaluation (optional) is submitted with P2: ARQSOFT 30% / ODSOFT 30% w
 | 5 | ODSOFT 1.x relative weights look inconsistent (1.67 ×3, 60, 35). | S6 | Prioritize 1.4 and 1.5. |
 | 6 | 25% gain is stated as NFR but **not a grading threshold**. | S1/S2 vs S3 | Measure and explain; do not fake. |
 | 7 | Rolling update is only admitted as rollout strategy for **groups of three**. | S6 3.8 | Groups of 2: use canary or blue/green. |
+
+**Resolved by the group (grilling of #33 and #48, 2026-12-29):**
+
+| # | Decision |
+|---|---|
+| 1 | Rubric wins. **Service A = lms-books** (automatic to prod). **Service B = lms-authnusers** (notification + approval). |
+| 2 | ARQSOFT baseline = the P1 `monolith/`, tagged. Decomposition hypothesis: lms-books, lms-authnusers, new **lms-readers**, new **lms-lendings**; notifications stay in the monolith as the not-yet-migrated part. #35 may revise. Note: the monolith has no book-copy concept; #43 needs one. |
+| 3 | diogo: #41 and #42. henrique: #43. |
+| 4 | Y = capacity knee of the baseline (p95 > 500 ms or errors > 1%). ODSOFT measures its own Y on the supplied services in staging. |
+| — | Load tool: **k6** in a container. 3 runs per campaign, 1 min warm-up, median and min/max. |

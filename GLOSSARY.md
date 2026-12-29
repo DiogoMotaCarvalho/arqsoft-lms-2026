@@ -51,3 +51,45 @@ _Avoid_: microservice (when infrastructure is included), container
 **Instance**
 One running copy of an application service in an environment. Staging and prod run at least two instances of each application service.
 _Avoid_: replica (outside orchestration config), node, pod
+
+**Service A**
+The application service that goes to prod with no manual step. A label for an approval mode, not a service name.
+_Avoid_: first service
+
+**Service B**
+The application service that goes to prod only after a notified person approves it.
+_Avoid_: second service
+
+## Evaluation
+
+**Quality scenario**
+A measurable statement of one quality requirement: source, stimulus, artifact, environment, response and response measure.
+_Avoid_: requirement (alone), use case
+
+**Capacity knee**
+The lowest request rate at which a system stops meeting its latency or error limit.
+_Avoid_: max load, breaking point
+
+**Y**
+The request rate, per second, equal to the capacity knee of the baseline. It separates normal demand from high demand.
+_Avoid_: threshold, peak value
+
+**High demand**
+A load above Y.
+_Avoid_: peak (alone), stress
+
+**Peak profile**
+The shared load shape: a rise to 1.5 × Y, a hold, a fall to 0.2 × Y and a second hold.
+_Avoid_: load pattern, ramp
+
+**Baseline**
+The identified version that later versions are compared against: the monolith for architecture claims, the supplied services for delivery claims.
+_Avoid_: before, original
+
+**Measurement protocol**
+The fixed rules for every measurement: metrics, tools, data, warm-up, repetitions, acceptance criteria and where raw results go. It is written before any campaign runs.
+_Avoid_: test plan, methodology
+
+**Campaign**
+One automated, repeated set of measurement runs that follows the measurement protocol with one fixed load profile.
+_Avoid_: test run, benchmark
