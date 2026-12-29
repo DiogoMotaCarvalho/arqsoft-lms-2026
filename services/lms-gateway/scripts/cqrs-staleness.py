@@ -127,7 +127,10 @@ def output_dir():
 def main():
     out = output_dir()
     librarian = login("maria@gmail.com", "Mariaroberta!123")
-    reader = login("manuel@gmail.com", "Manuelino123!")
+    reader = login(
+        os.environ.get("STALENESS_READER", "manuel@gmail.com"),
+        os.environ.get("STALENESS_READER_PASSWORD", "Manuelino123!"),
+    )
     global ISBN
     ISBN = ISBN or most_lent_isbn(librarian)
     _, _, body = request("GET", "/api/readers", reader)
