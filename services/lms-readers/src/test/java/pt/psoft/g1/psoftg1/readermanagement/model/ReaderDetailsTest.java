@@ -258,6 +258,23 @@ class ReaderDetailsTest {
     }
 
     @Test
+    void ensureClosedMembershipCanBeReopened() {
+        readerDetails.closeMembership();
+
+        readerDetails.reopenMembership();
+
+        assertEquals(MembershipStatus.ACTIVE, readerDetails.getMembershipStatus());
+    }
+
+    @Test
+    void ensureBlockedMembershipCannotBeReopened() {
+        readerDetails.block();
+
+        assertThrows(ConflictException.class, readerDetails::reopenMembership);
+        assertEquals(MembershipStatus.BLOCKED, readerDetails.getMembershipStatus());
+    }
+
+    @Test
     void ensureInterestIsReplacedInPlace() {
         ReaderDetails details =
                 newDetails("2000-01-01", "919191919", true, null, List.of("Romance", "Fantasia"));

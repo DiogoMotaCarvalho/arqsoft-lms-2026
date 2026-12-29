@@ -145,6 +145,19 @@ public class ReaderDetails extends EntityWithPhoto {
         this.membershipStatus = leaveActive(MembershipStatus.BLOCKED);
     }
 
+    public void reopenMembership() {
+        if (this.membershipStatus == MembershipStatus.CLOSED) {
+            this.membershipStatus = MembershipStatus.ACTIVE;
+        } else {
+            throw new ConflictException(
+                    "Membership of reader "
+                            + getReaderNumber()
+                            + " is "
+                            + this.membershipStatus
+                            + " and cannot be reopened");
+        }
+    }
+
     public boolean replaceInterest(String sourceGenreId, String targetGenreId) {
         if (this.interestGenreIds.contains(sourceGenreId)) {
             replaceInterests(
