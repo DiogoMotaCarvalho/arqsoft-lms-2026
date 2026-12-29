@@ -63,9 +63,13 @@ services:
     environment:
       <<: *app-environment
       SPRING_DATASOURCE_URL: "jdbc:postgresql://process-db:5432/process"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: lms
     secrets:
       - source: process_db_password
         target: spring.datasource.password
+      - source: rabbitmq_password
+        target: spring.rabbitmq.password
       - source: jwt_public_key
         target: jwt-public.pem
     networks:
