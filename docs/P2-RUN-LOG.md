@@ -16,6 +16,7 @@
 - 2026-12-29: #61 tooling merged; `load-campaign` job registered in `infra/jenkins/casc.yaml`.
 - 2026-12-29: #36 merged (`e3abcb6`) and closed. #38 dispatched.
 - 2026-12-29: #37 views drawn, pushed and referenced from add.md and the ADRs; commented 'needs human review'.
+- 2026-12-29: #53 implementation merged (`da1a7d3`); sent back for real Jenkins evidence runs.
 
 ## Issue status
 
@@ -29,7 +30,7 @@
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
 | 38 | arqsoft | in progress | |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
-| 53 | odsoft-delivery | in progress | |
+| 53 | odsoft-delivery | implementation merged (`da1a7d3`); real Jenkins evidence runs in progress | rehearsal evidence `docs/odsoft/delivery/raw/rehearsal/` |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
@@ -39,6 +40,7 @@
 
 ## Secrets created
 
+- `JENKINS_APPROVER_PASSWORD`, `JENKINS_DEVELOPER_PASSWORD`: `infra/jenkins/.env` (git-ignored), main checkout.
 - Docker secret `lms-mono-db-password`: created at deploy time by `performance/load/arq-baseline/stack.sh` (random, never stored in git).
 - `SEED_PASSWORD`: `performance/.seed.env` (git-ignored, created on first campaign run).
 
@@ -51,6 +53,8 @@
 - Orchestrator: #36 and #37 started while #35 stays open for iteration 6 (measurements); the design itself is complete.
 - #61: scaler max 4 instances, 10 s evaluation, 60 s window; scale-down on request rate < 0.5 × Y; one ES-SCALE-01 campaign covers up and down.
 - #36: ADR 0003 keeps Traefik as the ODSOFT edge only; ADR 0007 sends a compensation that fails 3 times to the DLQ for manual action.
+- #53: `release-approvers` is the global variable `RELEASE_APPROVERS=approver` (no groups in the Jenkins user DB); `developer` has no Job/Cancel; `deploy.sh` deploys one service via `DEPLOY_SERVICE`; smoke test uses login in every environment; approval wait outside the lock, build timeout 90 min; smoke failure demo changes the password.
+- Orchestrator: authorized #53 to push only the demo-patch commit and its revert to main, because Jenkins reads main.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
