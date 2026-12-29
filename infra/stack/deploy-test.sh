@@ -114,9 +114,23 @@ test_staging_is_recreated_from_nothing() {
   expect_environment staging 2/2 9081 9082
 }
 
+test_dev_and_prod_are_recreated_from_nothing() {
+  deploy_from_nothing dev
+  expect_environment dev 1/1 10081 10082
+  deploy_from_nothing prod
+  expect_environment prod 2/2 8081 8082
+}
+
+test_removing_staging_leaves_prod_healthy() {
+  remove_environment staging
+  expect_environment prod 2/2 8081 8082
+}
+
 test_unknown_commit_fails_and_leaves_stack_unchanged
 test_missing_secret_fails_and_names_it
 test_staging_is_recreated_from_nothing
+test_dev_and_prod_are_recreated_from_nothing
+test_removing_staging_leaves_prod_healthy
 
 echo "Failures: $FAILURES"
 test "$FAILURES" -eq 0
