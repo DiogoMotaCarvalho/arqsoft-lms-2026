@@ -163,6 +163,7 @@ services:
       SPRING_MONGODB_DATABASE: lendings
       SPRING_MONGODB_USERNAME: lms
       SPRING_MONGODB_AUTHENTICATION_DATABASE: admin
+      LMS_READ_MODEL_REBUILD_ON_START: ${ARQ_READ_MODEL_REBUILD:-true}
     secrets:
       - source: lendings_db_password
         target: spring.datasource.password
