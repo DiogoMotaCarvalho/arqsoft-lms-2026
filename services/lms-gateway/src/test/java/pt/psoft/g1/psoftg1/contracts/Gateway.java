@@ -37,6 +37,15 @@ final class Gateway implements AutoCloseable {
         return client.send(request, HttpResponse.BodyHandlers.ofString());
     }
 
+    HttpResponse<String> post(String path) throws IOException, InterruptedException {
+        HttpRequest request =
+                HttpRequest.newBuilder(URI.create(baseUrl() + path))
+                        .header("Authorization", TOKEN)
+                        .POST(HttpRequest.BodyPublishers.noBody())
+                        .build();
+        return client.send(request, HttpResponse.BodyHandlers.ofString());
+    }
+
     HttpResponse<String> postJson(String path, String body)
             throws IOException, InterruptedException {
         HttpRequest request =

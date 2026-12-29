@@ -1,0 +1,205 @@
+{
+  "consumer": {
+    "name": "lms-gateway"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayRoutesTheLossReportToTheProcessApi(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "a report of the loss of the copy of an active lending",
+      "key": "973c189a",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "the lost copy saga of the lending 2025/7 completes"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Authorization": [
+            "Bearer eyJhbGciOiJSUzI1NiJ9.e30.c2lnbmF0dXJl"
+          ]
+        },
+        "matchingRules": {
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "Bearer .+"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/api/v1/lendings/2025/7/loss"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "operationId": "1f0c6a52-3c1e-4b8e-9d2a-5e7f8a9b0c1d",
+            "status": "COMPLETED",
+            "type": "LostCopy"
+          },
+          "contentType": "application/json; charset=UTF-8",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json; charset=UTF-8"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.operationId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "STARTED|COMPLETED|COMPENSATING|COMPENSATED"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json(;\\s?charset=[\\w\\-]+)?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayKeepsTheConflictOfARejectedLoss(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "a report of the loss of the copy of a returned lending",
+      "key": "c9f1635e",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "the lost copy saga of the lending 2025/8 is rejected"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Authorization": [
+            "Bearer eyJhbGciOiJSUzI1NiJ9.e30.c2lnbmF0dXJl"
+          ]
+        },
+        "matchingRules": {
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "Bearer .+"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/api/v1/lendings/2025/8/loss"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "failureReason": "Lending 2025/8 is not active",
+            "operationId": "1f0c6a52-3c1e-4b8e-9d2a-5e7f8a9b0c1d",
+            "status": "COMPENSATED",
+            "type": "LostCopy"
+          },
+          "contentType": "application/json; charset=UTF-8",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json; charset=UTF-8"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.failureReason": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.operationId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "STARTED|COMPLETED|COMPENSATING|COMPENSATED"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json(;\\s?charset=[\\w\\-]+)?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 409
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.15"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "lms-library-process"
+  }
+}
