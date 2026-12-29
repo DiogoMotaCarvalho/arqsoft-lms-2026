@@ -40,3 +40,5 @@ The monolith shows the problem this solves. Its notification listener runs after
 ## Where it applies
 
 lms-books, lms-readers, lms-lendings, lms-authnusers and lms-library-process (publishers and consumers); the monolith as a consumer of lending events.
+
+Views: `docs/arqsoft/views/flow-events.png` (outbox, poller, idempotent consumer, dead-letter queue).

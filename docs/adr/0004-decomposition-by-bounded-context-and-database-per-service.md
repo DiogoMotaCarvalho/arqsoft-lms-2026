@@ -42,4 +42,4 @@ The monolith evidence: `Lending` holds `@ManyToOne` relations to `Book` and `Rea
 
 ## Where it applies
 
-lms-books, lms-authnusers, lms-readers, lms-lendings, lms-library-process and their databases. Views in `docs/arqsoft/views/`.
+lms-books, lms-authnusers, lms-readers, lms-lendings, lms-library-process and their databases. Views: `docs/arqsoft/views/c4-l2-containers.png`, `docs/arqsoft/views/deployment-lms-arq.png`.

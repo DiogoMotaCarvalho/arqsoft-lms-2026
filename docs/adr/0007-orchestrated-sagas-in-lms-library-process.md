@@ -45,4 +45,4 @@ The compensations are defined in each story's spec. The process API waits up to 
 
 ## Where it applies
 
-`lms-library-process` and the participants lms-books, lms-readers, lms-lendings, lms-authnusers. Views in `docs/arqsoft/views/`.
+`lms-library-process` and the participants lms-books, lms-readers, lms-lendings, lms-authnusers. Views: `docs/arqsoft/views/c4-l3-lms-library-process.png`, `docs/arqsoft/views/seq-41-genre-consolidation.png`, `docs/arqsoft/views/seq-42-membership-closure.png`, `docs/arqsoft/views/seq-43-lost-copy.png`.

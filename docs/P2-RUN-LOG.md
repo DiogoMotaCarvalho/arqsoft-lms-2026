@@ -14,6 +14,7 @@
 - 2026-12-29: #34 analysis merged (`fb7bae6`), tag pushed; measured part queued. #35 dispatched.
 - 2026-12-29: #35 iterations 1–5 merged; #36 and #37 started. draw.io desktop installed in `~/Applications` for PNG export.
 - 2026-12-29: #61 tooling merged; `load-campaign` job registered in `infra/jenkins/casc.yaml`.
+- 2026-12-29: #36 merged (`e3abcb6`) and closed. #38 dispatched.
 
 ## Issue status
 
@@ -24,7 +25,8 @@
 | 48 | odsoft-measure | closed | `20793b8`, `b010d7a`, `677f612`; `docs/odsoft/protocol/README.md` |
 | 61 | odsoft-measure | tooling merged (`202d1cd`); campaigns (~2 h 45 min) queued for the lock | |
 | 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
-| 36 | arqsoft | in progress | |
+| 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
+| 38 | arqsoft | in progress | |
 | 37 | main checkout | in progress (orchestrator, drawn via sub-agent with draw.io CLI) | |
 | 53 | odsoft-delivery | in progress | |
 | others | – | waiting for blockers | |
@@ -47,6 +49,7 @@
 - #35: lending number from a DB sequence; outbox pollers use `FOR UPDATE SKIP LOCKED`; monolith notifications 1 instance; gateway and process 2 instances.
 - Orchestrator: #36 and #37 started while #35 stays open for iteration 6 (measurements); the design itself is complete.
 - #61: scaler max 4 instances, 10 s evaluation, 60 s window; scale-down on request rate < 0.5 × Y; one ES-SCALE-01 campaign covers up and down.
+- #36: ADR 0003 keeps Traefik as the ODSOFT edge only; ADR 0007 sends a compensation that fails 3 times to the DLQ for manual action.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds

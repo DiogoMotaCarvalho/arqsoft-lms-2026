@@ -39,4 +39,4 @@ In the monolith, the reports join `lending`, `book`, `genre` and `reader_details
 
 ## Where it applies
 
-lms-lendings (projection and report endpoints) and its MongoDB database. Views in `docs/arqsoft/views/`.
+lms-lendings (projection and report endpoints) and its MongoDB database. Views: `docs/arqsoft/views/c4-l3-lms-lendings.png`, `docs/arqsoft/views/flow-events.png`.
