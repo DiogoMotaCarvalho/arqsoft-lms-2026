@@ -1,0 +1,5 @@
+Build delivery-rehearsal #3, input 22062edda569e897f878ebc3a2a04436, requests sent while the input waited:
+POST /input/<id>/proceedEmpty as developer: HTTP 400, 'You need to be approver to submit this.'
+POST /input/<id>/abort as developer: HTTP 400, "You need to be 'approver' (or have Job/Cancel permissions) to cancel this."
+POST /stop as developer: HTTP 403
+POST /input/<id>/proceedEmpty as approver: HTTP 200

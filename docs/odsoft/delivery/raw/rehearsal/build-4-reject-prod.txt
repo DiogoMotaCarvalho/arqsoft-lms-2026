@@ -1,0 +1,13 @@
+$ prod services before (DOCKER_HOST=ssh://lms-remote, 2026-12-29T18:32:32Z)
+lms-prod_books-db version=698 updated=2026-12-29 18:30:54.320111333 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+lms-prod_lms-authnusers version=691 updated=2026-12-29 18:30:53.042615222 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-prod_lms-books version=683 updated=2026-12-29 18:30:52.193674888 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-prod_rabbitmq version=675 updated=2026-12-29 18:30:51.339262387 +0000 UTC image=rabbitmq:3-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+lms-prod_users-db version=667 updated=2026-12-29 18:30:50.268816262 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+approver abort 200
+$ prod services after (2026-12-29T18:32:44Z)
+lms-prod_books-db version=698 updated=2026-12-29 18:30:54.320111333 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+lms-prod_lms-authnusers version=691 updated=2026-12-29 18:30:53.042615222 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cde31e4c6c6b7845f575daea71c99788a3e2146d2aa99486c90ada47698969b6
+lms-prod_lms-books version=683 updated=2026-12-29 18:30:52.193674888 +0000 UTC image=ghcr.io/diogomotacarvalho/lms-books@sha256:3578fd9895c50c15e327f689763cdf9cb5f355beda0880112c50b86bba4ea904
+lms-prod_rabbitmq version=675 updated=2026-12-29 18:30:51.339262387 +0000 UTC image=rabbitmq:3-management-alpine@sha256:606d8c0d6b3c18d1da9afc53bc7cdb2a8d5486df91b5a9830e9e07626c9ae281
+lms-prod_users-db version=667 updated=2026-12-29 18:30:50.268816262 +0000 UTC image=postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
