@@ -23,6 +23,7 @@ PACTICIPANTS="lms-gateway lms-books lms-readers lms-lendings lms-authnusers"
 : "${PACT_BROKER_PASSWORD:?set PACT_BROKER_PASSWORD}"
 
 mvnw() {
+  rm -rf "$ROOT/services/$1/target/surefire-reports"
   (cd "$ROOT/services/$1" && shift && sh ./mvnw -B "$@")
 }
 
@@ -36,7 +37,7 @@ pact_broker() {
 
 keep_reports() {
   mkdir -p "$OUT_DIR/$2"
-  cp "$ROOT/services/$1"/target/surefire-reports/*contracts* "$OUT_DIR/$2/" 2>/dev/null || true
+  cp "$ROOT/services/$1"/target/surefire-reports/pt.psoft.g1.psoftg1.contracts.*.txt "$OUT_DIR/$2/" 2>/dev/null || true
 }
 
 run_local_contract_tests() {
