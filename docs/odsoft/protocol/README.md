@@ -1,6 +1,6 @@
 # Measurement protocol
 
-Version 1.0, defined by group 1 for P2 (ODSOFT). This protocol is fixed before the first campaign. Campaigns of issues #61 and #62 follow it. The ARQSOFT load comparison (#45) reuses its scripts, seed and procedure.
+Version 1.1, defined by group 1 for P2 (ODSOFT). This protocol is fixed before the first campaign. Campaigns of issues #61 and #62 follow it. The ARQSOFT load comparison (#45) reuses its scripts, seed and procedure.
 
 ## 1. Scope
 
@@ -110,8 +110,33 @@ flowchart LR
 2. Deploy the commit under test: `infra/ci/deploy.sh staging <sha>`.
 3. Run the campaign: `Y=<y> performance/run-campaign.sh <campaign> <workload> <profile> <sha>`. The script seeds, warms up for 1 min and executes 3 measured runs.
 4. During each run, `docker stats` is sampled every 5 s for every container of the stack. The instance count of every service is recorded before and after each run.
-5. `performance/summarize.sh` reports the median, minimum and maximum over the 3 runs of p50, p95, p99, throughput and error rate.
-6. Release the lock.
+5. In the scaling campaign, `SCALE_SERVICE=<service>` starts `infra/ci/scale.sh <env> <service>` next to each run (section 8.1).
+6. `performance/summarize.sh` reports the median, minimum and maximum over the 3 runs of p50, p95, p99, throughput and error rate.
+7. `performance/report.sh > docs/odsoft/load/tables.md` generates the result tables from the raw results.
+8. Release the lock.
+
+Campaign names: `Y-STEP-books` and `Y-STEP-login` (step profile, value of Y), `ES-LOAD-01` (peak profile, fixed 2 instances) and `ES-SCALE-01` (peak profile with the scaling script). One `ES-SCALE-01` run covers the rise and the fall of the peak profile, so it gives the evidence of ES-SCALE-01 and ES-SCALE-02.
+
+The Jenkins pipeline `performance/Jenkinsfile` (job `load-campaign`) runs the same command under `lock('stand-in-host')`.
+
+### 8.1 Scaling script
+
+`infra/ci/scale.sh <env> <service> <k6-json> [log]` evaluates the k6 raw output every 10 s:
+
+| Input | Value |
+|---|---|
+| Window | The last 60 s of `phase:load` points |
+| p95 | 95th percentile of `http_req_duration` in the window |
+| Rate | Number of `http_reqs` in the window divided by 60 s |
+| Current instances | `docker service inspect` of `<stack>_<service>` |
+
+| Rule | Action |
+|---|---|
+| p95 > 500 ms in every evaluation for 60 s, instances < 4 | Add 1 instance |
+| Rate < 0.5 × Y in every evaluation for 180 s, instances > 2 | Remove 1 instance |
+| Otherwise | Keep |
+
+After each change both timers restart, so the next change needs a new full period. This limits oscillation. Every evaluation is logged with time, p95, rate and decision in `run-N-scale.log`. The maximum of 4 instances keeps the single stand-in host below memory exhaustion. `infra/ci/scale-test.sh` checks the rules with synthetic k6 output and a fake `docker` command.
 
 The k6 image is pinned by version and digest: `grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755`. The runner copies the scripts into the k6 container with `docker cp`, so it works with a local or a remote `DOCKER_HOST`. The container uses the host network and reaches the published ports on `localhost`.
 
@@ -127,6 +152,7 @@ Each campaign writes to `performance/results/<campaign>/<YYYY-MM-DD>-<short-sha>
 | `run-N-summary.json` | k6 summary export of run N |
 | `run-N-raw.json.gz` | k6 raw data points of run N |
 | `run-N-stats.csv` | `docker stats` samples of run N |
+| `run-N-scale.log` | Decisions of the scaling script in run N (scaling campaign only) |
 | `instances.txt` | Instance count of every service before and after each run |
 | `summary.md` | Median, minimum and maximum over the runs |
 
@@ -134,7 +160,7 @@ Every number in a campaign report refers to one of these directories.
 
 ## 10. Measured value of Y
 
-Not yet measured. The first step campaign (#61) records the value here, with the path of its raw results.
+Not yet measured. The step campaigns `Y-STEP-books` and `Y-STEP-login` (#61) record the value here, computed by `performance/knee.sh`, with the path of their raw results.
 
 | Workload | Y (req/s) | Raw results |
 |---|---|---|
@@ -151,4 +177,4 @@ Not yet measured. The first step campaign (#61) records the value here, with the
 
 ## 12. Authorship and reuse
 
-Written by group 1 for ODSOFT P2, version 1.0. ARQSOFT #45 reuses `performance/load/`, `performance/run-campaign.sh`, `performance/summarize.sh` and this procedure, and cites this version.
+Written by group 1 for ODSOFT P2, version 1.1 (version 1.0 with the scaling script, the campaign names and the generated tables added). The stack is a parameter (`STACK`) of the runner and of the scaling script. ARQSOFT #45 reuses `performance/load/`, `performance/run-campaign.sh`, `performance/summarize.sh` and this procedure, and cites this version.
