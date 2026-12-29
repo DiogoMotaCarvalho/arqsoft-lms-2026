@@ -30,12 +30,16 @@ Host $HOST_ALIAS
   StrictHostKeyChecking yes
 EOF
 
-if grep -qxF "$INCLUDE_LINE" "$SSH_DIR/config" 2> /dev/null; then
+if [ -f "$SSH_DIR/config" ] && grep -qxF "$INCLUDE_LINE" "$SSH_DIR/config"; then
   echo "$SSH_DIR/config includes config.d: kept"
-else
-  { echo "$INCLUDE_LINE"; cat "$SSH_DIR/config" 2> /dev/null || true; } > "$SSH_DIR/config.new"
+elif [ -f "$SSH_DIR/config" ]; then
+  { echo "$INCLUDE_LINE"; cat "$SSH_DIR/config"; } > "$SSH_DIR/config.new"
   mv "$SSH_DIR/config.new" "$SSH_DIR/config"
   chmod 600 "$SSH_DIR/config"
   echo "$SSH_DIR/config now includes config.d"
+else
+  echo "$INCLUDE_LINE" > "$SSH_DIR/config"
+  chmod 600 "$SSH_DIR/config"
+  echo "$SSH_DIR/config created with config.d included"
 fi
 echo "ssh $REMOTE_USER@$HOST_ALIAS goes to $HOST_NAME:$HOST_PORT with a pinned host key"

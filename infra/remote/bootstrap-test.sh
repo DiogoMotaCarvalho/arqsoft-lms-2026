@@ -21,7 +21,8 @@ fail() {
 }
 
 bootstrap() {
-  ssh "$ADMIN_TARGET" "sudo DEPLOY_PUBLIC_KEY='$(cat "$DEPLOY_PUBLIC_KEY_FILE")' sh -s" < "$REMOTE_DIR/bootstrap.sh"
+  QUOTED_KEY="$(sed "s/'/'\\\\''/g" "$DEPLOY_PUBLIC_KEY_FILE")"
+  ssh "$ADMIN_TARGET" "sudo DEPLOY_PUBLIC_KEY='$QUOTED_KEY' sh -s" < "$REMOTE_DIR/bootstrap.sh"
 }
 
 test_bootstrap_prepares_the_host() {
@@ -38,7 +39,12 @@ test_second_bootstrap_keeps_everything() {
   else
     fail "second bootstrap failed"
   fi
-  for KEPT in "Docker is installed: kept" "Node is a Swarm manager: kept" "User deploy exists: kept"; do
+  if grep -qE "written|installed$|started|initialized|created|reloaded" "$OUT_DIR/bootstrap-second.txt"; then
+    fail "second bootstrap changed something"
+  else
+    pass "second bootstrap changed nothing"
+  fi
+  for KEPT in "Docker is installed: kept" "Docker is running: kept" "Node is a Swarm manager: kept" "User deploy exists: kept" "authorized_keys: kept" "sshd accepts keys only: kept"; do
     if grep -q "$KEPT" "$OUT_DIR/bootstrap-second.txt"; then
       pass "second bootstrap: $KEPT"
     else

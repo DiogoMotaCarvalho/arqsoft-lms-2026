@@ -63,7 +63,7 @@ credentials:
               username: "${REMOTE_USER:-deploy}"
               privateKeySource:
                 directEntry:
-                  privateKey: "${readFile:/run/secrets/remote_ssh_key}"
+                  privateKey: "${remote_ssh_key}"
           - file:
               scope: GLOBAL
               id: "remote-known-hosts"

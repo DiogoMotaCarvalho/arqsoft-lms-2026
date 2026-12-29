@@ -8,6 +8,7 @@ OUT_DIR="$3"
 DEPLOY_HOST="${DEPLOY_HOST:-localhost}"
 CI_DIR="$(cd "$(dirname "$0")/../ci" && pwd)"
 UNKNOWN_COMMIT=0000000000000000000000000000000000000000
+UNREACHABLE_DOCKER_HOST=ssh://deploy@127.0.0.1:1
 FAILURES=0
 
 mkdir -p "$OUT_DIR"
@@ -49,8 +50,8 @@ test_unknown_commit_fails_and_leaves_stack_unchanged() {
 }
 
 test_unreachable_host_fails_with_a_clear_error() {
-  expect_failure unreachable-host "Cannot reach the Docker host ssh://deploy@127.0.0.1:1" \
-    env DOCKER_HOST=ssh://deploy@127.0.0.1:1 "$CI_DIR/deploy.sh" staging "$COMMIT"
+  expect_failure unreachable-host "Cannot reach the Docker host $UNREACHABLE_DOCKER_HOST" \
+    env DOCKER_HOST="$UNREACHABLE_DOCKER_HOST" "$CI_DIR/deploy.sh" staging "$COMMIT"
 }
 
 remove_environment() {

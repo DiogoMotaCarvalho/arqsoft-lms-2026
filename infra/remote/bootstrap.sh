@@ -3,46 +3,65 @@ set -eu
 
 DEPLOY_USER="${DEPLOY_USER:-deploy}"
 DEPLOY_PUBLIC_KEY="${DEPLOY_PUBLIC_KEY:?set DEPLOY_PUBLIC_KEY to the public key of the deploy user}"
+DOCKER_START_SECONDS=30
+APT_GET="apt-get -q -o Acquire::Retries=5"
+DEPLOY_SSH_DIR="/home/$DEPLOY_USER/.ssh"
+AUTHORIZED_KEYS="$DEPLOY_SSH_DIR/authorized_keys"
+SSHD_DROP_IN=/etc/ssh/sshd_config.d/10-lms.conf
 
 install_docker() {
   if command -v docker > /dev/null 2>&1; then
     echo "Docker is installed: kept"
   else
-    apt-get update -q
-    apt-get install -y -q ca-certificates curl
+    $APT_GET update
+    $APT_GET install -y ca-certificates curl
     install -m 0755 -d /etc/apt/keyrings
     curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
     . /etc/os-release
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" > /etc/apt/sources.list.d/docker.list
-    apt-get update -q
-    apt-get install -y -q docker-ce docker-ce-cli containerd.io
+    $APT_GET update
+    $APT_GET install -y docker-ce docker-ce-cli containerd.io
     echo "Docker installed"
   fi
 }
 
 start_docker() {
-  if [ -d /run/systemd/system ]; then
-    systemctl enable --now docker
+  if docker info > /dev/null 2>&1; then
+    echo "Docker is running: kept"
   else
-    service docker status > /dev/null 2>&1 || service docker start
+    service_ctl start docker
+    wait_for_docker
   fi
-  wait_for_docker
+}
+
+service_ctl() {
+  if [ -d /run/systemd/system ]; then
+    systemctl "$1" "$2"
+  else
+    service "$2" "$1"
+  fi
 }
 
 wait_for_docker() {
   ATTEMPT=0
-  while ! docker info > /dev/null 2>&1 && [ "$ATTEMPT" -lt 30 ]; do
+  while ! docker info > /dev/null 2>&1 && [ "$ATTEMPT" -lt "$DOCKER_START_SECONDS" ]; do
     sleep 1
     ATTEMPT=$((ATTEMPT + 1))
   done
-  docker info --format 'Docker {{.ServerVersion}} is running'
+  if docker info > /dev/null 2>&1; then
+    echo "Docker started"
+  else
+    echo "Docker did not start within ${DOCKER_START_SECONDS}s"
+    return 1
+  fi
 }
 
 init_swarm() {
   if [ "$(docker info --format '{{.Swarm.ControlAvailable}}')" = "true" ]; then
     echo "Node is a Swarm manager: kept"
   else
-    docker swarm init --advertise-addr "${SWARM_ADVERTISE_ADDR:-$(hostname -I | cut -d ' ' -f 1)}"
+    docker swarm init --advertise-addr "${SWARM_ADVERTISE_ADDR:-$(hostname -I | cut -d ' ' -f 1)}" > /dev/null
+    echo "Swarm initialized, this node is the manager"
   fi
 }
 
@@ -50,26 +69,34 @@ create_deploy_user() {
   if id "$DEPLOY_USER" > /dev/null 2>&1; then
     echo "User $DEPLOY_USER exists: kept"
   else
-    useradd --create-home --shell /bin/bash "$DEPLOY_USER"
+    useradd --create-home --shell /bin/bash --groups docker "$DEPLOY_USER"
     passwd --lock "$DEPLOY_USER" > /dev/null
-    echo "User $DEPLOY_USER created with a locked password"
+    install -d -m 700 -o "$DEPLOY_USER" -g "$DEPLOY_USER" "$DEPLOY_SSH_DIR"
+    echo "User $DEPLOY_USER created in the docker group with a locked password"
   fi
-  usermod -aG docker "$DEPLOY_USER"
-  install -d -m 700 -o "$DEPLOY_USER" -g "$DEPLOY_USER" "/home/$DEPLOY_USER/.ssh"
-  printf '%s\n' "$DEPLOY_PUBLIC_KEY" > "/home/$DEPLOY_USER/.ssh/authorized_keys"
-  chown "$DEPLOY_USER:$DEPLOY_USER" "/home/$DEPLOY_USER/.ssh/authorized_keys"
-  chmod 600 "/home/$DEPLOY_USER/.ssh/authorized_keys"
-  echo "User $DEPLOY_USER is in the docker group and accepts only its key"
+  if write_if_changed "$AUTHORIZED_KEYS" "$DEPLOY_PUBLIC_KEY"; then
+    chown "$DEPLOY_USER:$DEPLOY_USER" "$AUTHORIZED_KEYS"
+    chmod 600 "$AUTHORIZED_KEYS"
+  fi
+}
+
+write_if_changed() {
+  if [ -f "$1" ] && [ "$(cat "$1")" = "$2" ]; then
+    echo "$1: kept"
+    return 1
+  else
+    printf '%s\n' "$2" > "$1"
+    echo "$1: written"
+  fi
 }
 
 harden_sshd() {
-  printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\n' > /etc/ssh/sshd_config.d/10-lms.conf
-  if [ -d /run/systemd/system ]; then
-    systemctl reload ssh
+  if write_if_changed "$SSHD_DROP_IN" "$(printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no')"; then
+    service_ctl reload ssh
+    echo "sshd reloaded: keys only"
   else
-    service ssh reload
+    echo "sshd accepts keys only: kept"
   fi
-  echo "sshd accepts keys only"
 }
 
 install_docker
