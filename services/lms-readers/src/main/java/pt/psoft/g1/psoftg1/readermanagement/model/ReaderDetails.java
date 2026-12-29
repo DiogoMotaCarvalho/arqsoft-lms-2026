@@ -145,6 +145,18 @@ public class ReaderDetails extends EntityWithPhoto {
         this.membershipStatus = leaveActive(MembershipStatus.BLOCKED);
     }
 
+    public boolean replaceInterest(String sourceGenreId, String targetGenreId) {
+        if (this.interestGenreIds.contains(sourceGenreId)) {
+            replaceInterests(
+                    this.interestGenreIds.stream()
+                            .map(genreId -> genreId.equals(sourceGenreId) ? targetGenreId : genreId)
+                            .toList());
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public String getReaderNumber() {
         return this.readerNumber.toString();
     }
