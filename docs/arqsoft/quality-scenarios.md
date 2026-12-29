@@ -16,6 +16,8 @@ The statement requires a 25% performance gain "under high demand (above Y reques
 
 > **Y** is the capacity knee of the baseline: the lowest constant request rate, in requests per second, at which the 95th percentile latency exceeds 500 ms or the error rate exceeds 1%, measured with the k6 setup of issue #48 on the hot paths of §1.4.
 
+The step profile, scripts and result table of the baseline measurement are in `docs/arqsoft/assessment.md` §6. Measured value of Y: pending.
+
 **High demand** is any constant or ramped load above Y. Y is a symbol until issues #34 and #45 measure it; the measured value, the commit SHA and the raw results are then recorded in the results of #45 and referenced here.
 
 The thresholds have the following reasons. A latency limit of 500 ms at p95 is a common upper bound for interactive web requests and lies well above the expected single-request latency of the hot paths, so that it marks saturation rather than normal variance. An error rate of 1% separates saturation errors (timeouts, rejected connections, HTTP 5xx) from isolated transient failures. The knee is measured, not chosen, so that Y reflects the real capacity of the baseline host rather than an arbitrary number. The measurement procedure (k6 in a container, three runs per campaign, one minute of warm-up, median with minimum and maximum) is shared with ODSOFT and defined in #48.

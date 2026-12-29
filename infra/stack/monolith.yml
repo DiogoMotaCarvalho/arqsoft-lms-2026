@@ -1,0 +1,72 @@
+services:
+  app:
+    image: ${MONO_IMAGE}
+    environment:
+      SPRING_PROFILES_ACTIVE: bootstrap
+      SPRING_CONFIG_IMPORT: "configtree:/run/secrets/"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/lms"
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_USERNAME: lms
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_H2_CONSOLE_ENABLED: "false"
+      BIBLIOGRAPHIC_ENRICHMENT_ENABLED: "false"
+      APP_ENVIRONMENT: arq-baseline
+      JAVA_TOOL_OPTIONS: "-XX:-UsePerfData"
+    secrets:
+      - source: db_password
+        target: spring.datasource.password
+    ports:
+      - "${MONO_PORT:-8090}:8080"
+    networks:
+      - mono-data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 90s
+    deploy:
+      replicas: ${MONO_REPLICAS:-1}
+      update_config:
+        parallelism: 1
+        order: start-first
+        monitor: 30s
+      restart_policy:
+        condition: any
+        delay: 5s
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lms
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: db_password
+        target: db_password
+    volumes:
+      - mono-db-data:/var/lib/postgresql/data
+    networks:
+      - mono-data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lms"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+
+networks:
+  mono-data:
+    driver: overlay
+
+volumes:
+  mono-db-data:
+
+secrets:
+  db_password:
+    external: true
+    name: lms-mono-db-password
