@@ -99,7 +99,7 @@ To move the jobs to the team Jenkins, it needs JDK 21 as the default `java`, the
 
 ## Controlled failures
 
-Five branches each add one small change on top of `main`. The patches are in `demo/`. The image-scan demo ran later, as build #3 compared with `main` #11. The registry-auth demo ran as build #1 (#64).
+Six branches each add one small change on top of `main`. The patches are in `demo/`. The image-scan demo ran later, as build #3 compared with `main` #11. The registry-auth demo ran as build #1 (#64). The contract demo ran as build #3 (#50).
 
 | Branch | Change | Result in Jenkins (build #3, compared with `main` #5) |
 |---|---|---|
@@ -107,6 +107,7 @@ Five branches each add one small change on top of `main`. The patches are in `de
 | `demo/ci-fail-unit` (`4363df8`) | `GenreTest.ensureGenreIsSet` expects `"Another genre"`. | 0 new issues. `GenreTest.ensureGenreIsSet:55 expected: <Another genre> but was: <Some genre>`. 60 tests, 1 failure. Mutation stage skipped. |
 | `demo/ci-fail-mutation` (`76cda84`) | Removes 6 tests: 4 in `BookTest`, 2 ISBN-10 tests in `IsbnTest`. | 0 new issues, 54 tests pass. `Mutation score of 62 is below threshold of 70`. |
 | `demo/ci-fail-image-scan` (`74304f5`) | `lms-books` `BASE_IMAGE` pinned to `eclipse-temurin:21.0.1_12-jre-alpine`. | All earlier stages pass. Image scan: `Total: 2 (CRITICAL: 2)`, `libexpat` CVE-2024-45491 and CVE-2024-45492. Run check skipped. See `../image/README.md`. |
+| `demo/ci-fail-contract` (`8cc9ea8`) | The book event publisher sends `bookTitle` instead of `title`. | All earlier stages pass. Provider verification: `Actual map is missing the following keys: title`. `can-i-deploy` and all image stages skipped. See `../contracts/README.md`. |
 | `demo/ci-fail-registry-auth` (`218e029`) | `lms-books` publishes from this branch with the credential `ghcr-push-invalid`. | All earlier stages pass. `docker login` gets `denied: denied`. The log shows the token as `****`. See `../registry/README.md`. |
 
 The last case matters most: every test passes, but the mutation gate still catches that the tests got weaker.

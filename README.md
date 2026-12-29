@@ -47,7 +47,8 @@ The `.mvn/` wrapper folder in each service was added on top of the supplied code
 Plugin and library versions come from the Spring Boot 3.2.5 parent; only libraries outside its BOM
 (Pact, MapStruct, springdoc, sanitizer) pin a version. Pact broker credentials are read from the
 `PACT_BROKER_USERNAME` and `PACT_BROKER_PASSWORD` environment variables; override the broker
-with `-DPACT_BROKER_URL=...`.
+with `-DPACT_BROKER_URL=...`. The shared broker starts with Jenkins (see Setup and
+[`docs/odsoft/contracts/README.md`](docs/odsoft/contracts/README.md)).
 If your global `~/.m2/settings.xml` points to a private mirror, build with
 `./mvnw -s ~/.m2/settings-central.xml ...` (a file containing only `<settings/>`). Runtime setup
 (Postgres, RabbitMQ) is in each service's `README.txt` and compose files.
@@ -86,6 +87,8 @@ Edit `.env`. Git ignores this file. Do not commit it.
 | `GHCR_NAMESPACE` | The GHCR owner of the images, in lowercase (step 3). |
 | `GIT_REPO_URL` | The repository that Jenkins builds. Change it only for a fork. |
 | `DOCKER_GID` | `0` on Docker Desktop. On Linux, the group of the Docker socket (step 4). |
+| `PACT_BROKER_USERNAME`, `PACT_BROKER_PASSWORD` | Basic-auth user and a new password for the Pact Broker, for example `pact-ci` and the output of `openssl rand -hex 16`. |
+| `PACT_BROKER_DB_USER`, `PACT_BROKER_DB_PASSWORD` | The broker database user and a new password. |
 
 ### 2. Create the two GHCR tokens
 
@@ -133,7 +136,7 @@ cd infra/jenkins
 docker compose up -d --build
 ```
 
-Open `http://localhost:8080` and log in with `JENKINS_ADMIN_ID` and `JENKINS_ADMIN_PASSWORD`. The jobs `lms-books-ci` and `lms-authnusers-ci` find the branches within 2 minutes. More detail: [`docs/odsoft/ci/README.md`](docs/odsoft/ci/README.md).
+This also starts the Pact Broker on `http://localhost:9292` (log in with `PACT_BROKER_USERNAME` and `PACT_BROKER_PASSWORD`). Open `http://localhost:8080` and log in with `JENKINS_ADMIN_ID` and `JENKINS_ADMIN_PASSWORD`. The jobs `lms-books-ci` and `lms-authnusers-ci` find the branches within 2 minutes. More detail: [`docs/odsoft/ci/README.md`](docs/odsoft/ci/README.md).
 
 ### 7. Verify the setup
 
