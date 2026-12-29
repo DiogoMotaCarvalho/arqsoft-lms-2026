@@ -34,7 +34,10 @@
 | 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
 | 38 | arqsoft | closed | `docs/arqsoft/decomposition.md`, `docs/arqsoft/raw/38-lms-arq/`, merge `b68a9f2` |
-| 39 | arqsoft | in progress | |
+| 39 | arqsoft | code merged into main locally (`aa30650`, not pushed); convergence experiment needs an lms-arq run | |
+| 40 | arqsoft-40 (child) | in progress | |
+| 41 | arqsoft | in progress | |
+| 44 | arqsoft-44 (child) | in progress | |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | odsoft-delivery | code merged into lane (prod.env conflict with #57 resolved); push and prod rollback evidence wait until the #61 campaigns end | |
@@ -44,7 +47,7 @@
 ## Stand-in host lock queue
 
 - Holder: #61 campaigns (lms-arq removed 19:29:38Z).
-- Queue: #54/#57 Jenkins evidence runs, #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
+- Queue: push of #39/#54/#57 batch, then #54/#57 Jenkins evidence runs, then lms-arq runs (#38 on host, #39 convergence, #40 staleness), #34 monolith knee (×1, ×2) + db-stop (needs `lms-mono`; staging/prod stacks must be down).
 
 ## Secrets created
 
@@ -72,10 +75,13 @@
 - #57: internal-user targeting matches the username at the end of the JWT subject; Unleash 8.4.0 pinned, one instance per environment with its built-in `production` environment; UI ports 10242/9242/8242; summary excerpt 200 characters.
 - Orchestrator: lane pushes that touch lms-books wait until the #61 shell-run campaigns end, because the auto deploy would change staging during a run.
 - #54: new moving `prod` tag promoted after the prod smoke test, used as the fallback image in prod (fixes the #53 limitation); demo patch reports DOWN only when `LMS_ENVIRONMENT=prod`; email on any prod deploy failure; `deploy.sh` follows a rollout only when the image changes.
+- #39: `CreateReaderAccount` carries the password in clear text on `lms.commands` only (risk listed in messaging.md §8); RabbitMQ health check off; monolith consumer off by default, lms-arq builds the monolith from HEAD; shared messaging code copied per service.
+- Orchestrator: wave 4 code work (#40, #41, #44) started before #39 closed, because only the convergence run is missing; sub-agents run only light tests until the campaigns end, to limit noise on the shared machine. #42/#43 start after #41 to reuse its saga framework.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
 
+- #39 found that the existing `UserService.create` in lms-authnusers encodes passwords twice (accounts from `POST /api/admin/users` cannot log in). Out of scope; listed for human review.
 - #61 campaigns did not start: #38 runs `lms-arq` (15 services) on the same Docker engine, which violates the no-concurrent-stacks rule and would bias Y. #38 told to remove `lms-arq` after its smoke test.
 - Every push to main triggers both CI pipelines (lms-books deploys to prod automatically). The orchestrator batches pushes; campaigns run inside Jenkins under lock('stand-in-host').
 - #53 found that `deploy.sh` starts the other service from its `main` tag when the prod stack is missing, so an unapproved lms-authnusers image could reach prod. Fix assigned to #54.
@@ -86,4 +92,5 @@
 
 ## Needs human review
 
+- lms-authnusers `UserService.create` double-encodes passwords (found by #39, not fixed).
 - #37 diagrams: `docs/arqsoft/views/` (10 PNGs + `lms-arq-views.drawio`). Check L3 component names, the `/api/lendings/reports/*` placeholder, the 'revert MarkCopyLost' label and the deployment view against `infra/stack/arqsoft.yml` after #38.
