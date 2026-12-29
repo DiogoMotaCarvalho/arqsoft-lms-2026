@@ -15,6 +15,7 @@
 - 2026-12-29: #35 iterations 1–5 merged; #36 and #37 started. draw.io desktop installed in `~/Applications` for PNG export.
 - 2026-12-29: #61 tooling merged; `load-campaign` job registered in `infra/jenkins/casc.yaml`.
 - 2026-12-29: #36 merged (`e3abcb6`) and closed. #38 dispatched.
+- 2026-12-29: #37 views drawn, pushed and referenced from add.md and the ADRs; commented 'needs human review'.
 
 ## Issue status
 
@@ -27,7 +28,7 @@
 | 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
 | 38 | arqsoft | in progress | |
-| 37 | main checkout | in progress (orchestrator, drawn via sub-agent with draw.io CLI) | |
+| 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | in progress | |
 | others | – | waiting for blockers | |
 
@@ -59,4 +60,4 @@
 
 ## Needs human review
 
-- #37 diagrams (when produced).
+- #37 diagrams: `docs/arqsoft/views/` (10 PNGs + `lms-arq-views.drawio`). Check L3 component names, the `/api/lendings/reports/*` placeholder, the 'revert MarkCopyLost' label and the deployment view against `infra/stack/arqsoft.yml` after #38.
