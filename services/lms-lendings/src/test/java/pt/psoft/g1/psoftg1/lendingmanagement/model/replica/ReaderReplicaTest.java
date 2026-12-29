@@ -56,11 +56,21 @@ class ReaderReplicaTest {
     }
 
     @Test
-    void ensureSourceStateWithTheSameVersionIsApplied() {
+    void ensureFirstSourceStateIsAppliedToASeededReplica() {
         ReaderReplica reader = reader(MembershipStatus.ACTIVE);
         reader.refresh("manuel@gmail.com", "919191919", MembershipStatus.CLOSED, 0L);
 
         assertEquals(MembershipStatus.CLOSED, reader.getStatus());
+    }
+
+    @Test
+    void ensureSourceStateWithTheSameVersionIsApplied() {
+        ReaderReplica reader = reader(MembershipStatus.ACTIVE);
+        reader.refresh("manuel@gmail.com", "919191919", MembershipStatus.CLOSED, 2L);
+
+        reader.refresh("manuel@gmail.com", "919191919", MembershipStatus.BLOCKED, 2L);
+
+        assertEquals(MembershipStatus.BLOCKED, reader.getStatus());
     }
 
     @Test
