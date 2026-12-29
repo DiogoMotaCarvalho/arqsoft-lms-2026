@@ -37,7 +37,7 @@
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
 | 38 | arqsoft | closed | `docs/arqsoft/decomposition.md`, `docs/arqsoft/raw/38-lms-arq/`, merge `b68a9f2` |
 | 39 | arqsoft | code merged into main locally (`aa30650`, not pushed); convergence experiment needs an lms-arq run | |
-| 40 | arqsoft-40 (child) | in progress | |
+| 40 | main (local) | code merged (`99b42ce`, not pushed); staleness run needs lms-arq; genre reports need #41 book events | `docs/arqsoft/cqrs-read-model.md` |
 | 41 | arqsoft | in progress | |
 | 44 | arqsoft-44 (child) | in progress | |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
@@ -80,6 +80,7 @@
 - #39: `CreateReaderAccount` carries the password in clear text on `lms.commands` only (risk listed in messaging.md §8); RabbitMQ health check off; monolith consumer off by default, lms-arq builds the monolith from HEAD; shared messaging code copied per service.
 - Orchestrator: wave 4 code work (#40, #41, #44) started before #39 closed, because only the convergence run is missing; sub-agents run only light tests until the campaigns end, to limit noise on the shared machine. #42/#43 start after #41 to reuse its saga framework.
 - Orchestrator: after the Docker crash, ARQSOFT sub-agents may run their Testcontainers verification during the remaining #61 campaigns (one module at a time), to keep the schedule. The #61 report must state this as a measurement threat if runs overlap.
+- #40: one `lending_facts` document per lending (no counters); rebuild at startup on in lms-arq; staleness script in Python; expected book event contracts sent to #41.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
