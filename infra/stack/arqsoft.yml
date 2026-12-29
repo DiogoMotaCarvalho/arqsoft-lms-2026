@@ -159,9 +159,15 @@ services:
       SPRING_DATASOURCE_URL: "jdbc:postgresql://lendings-db:5432/lendings"
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_USERNAME: lms
+      SPRING_MONGODB_HOST: lendings-mongo
+      SPRING_MONGODB_DATABASE: lendings
+      SPRING_MONGODB_USERNAME: lms
+      SPRING_MONGODB_AUTHENTICATION_DATABASE: admin
     secrets:
       - source: lendings_db_password
         target: spring.datasource.password
+      - source: mongo_password
+        target: spring.mongodb.password
       - source: rabbitmq_password
         target: spring.rabbitmq.password
       - source: jwt_public_key
