@@ -1,0 +1,112 @@
+{
+  "consumer": {
+    "name": "lms-gateway"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.AuthnUsersApiContractTest.ensureGatewayKeepsTheV1LoginPath(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "a login with valid credentials",
+      "key": "6c12f5e4",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "the reader account manuel@gmail.com exists"
+        }
+      ],
+      "request": {
+        "body": {
+          "content": {
+            "password": "Manuelino123!",
+            "username": "manuel@gmail.com"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "method": "POST",
+        "path": "/api/public/login"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "fullName": "Manuel Coives",
+            "username": "manuel@gmail.com"
+          },
+          "contentType": "application/json; charset=UTF-8",
+          "encoded": false
+        },
+        "headers": {
+          "Authorization": [
+            "Bearer eyJhbGciOiJSUzI1NiJ9.e30.c2lnbmF0dXJl"
+          ],
+          "Content-Type": [
+            "application/json; charset=UTF-8"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.fullName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.username": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": ".+"
+                }
+              ]
+            },
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json(;\\s?charset=[\\w\\-]+)?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.15"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "lms-authnusers"
+  }
+}

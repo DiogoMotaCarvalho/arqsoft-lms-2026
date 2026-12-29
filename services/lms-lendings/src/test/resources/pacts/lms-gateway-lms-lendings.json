@@ -1,0 +1,137 @@
+{
+  "consumer": {
+    "name": "lms-gateway"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.LendingsApiContractTest.ensureGatewayKeepsTheV1LendingPath(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "a request for a lending by lending number",
+      "key": "aa42ffc6",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "the lending 2025/4242 exists"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Authorization": [
+            "Bearer eyJhbGciOiJSUzI1NiJ9.e30.c2lnbmF0dXJl"
+          ]
+        },
+        "matchingRules": {
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "Bearer .+"
+                }
+              ]
+            }
+          }
+        },
+        "method": "GET",
+        "path": "/api/lendings/2025/4242"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "bookTitle": "O Inspetor Max",
+            "lendingNumber": "2025/4242",
+            "limitDate": "2025-03-16",
+            "startDate": "2025-03-01"
+          },
+          "contentType": "application/hal+json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/hal+json"
+          ],
+          "ETag": [
+            "\"0\""
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.bookTitle": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.lendingNumber": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.limitDate": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "\\d{4}-\\d{2}-\\d{2}"
+                }
+              ]
+            },
+            "$.startDate": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "\\d{4}-\\d{2}-\\d{2}"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/hal\\+json.*"
+                }
+              ]
+            },
+            "ETag": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "\"?\\d+\"?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.15"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "lms-lendings"
+  }
+}

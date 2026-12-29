@@ -1,0 +1,701 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 8 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification
+22:37:20.553 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification]: BooksBrokerContractVerification does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:37:20.559 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.BooksContractTest]: BooksContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:37:20.672 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSBooks for test class pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T22:37:21.609Z  WARN 88629 --- [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-29T22:37:21.623Z  INFO 88629 --- [           main] .p.g.p.c.BooksBrokerContractVerification : Starting BooksBrokerContractVerification using Java 21.0.4 with PID 88629 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books)
+2026-12-29T22:37:21.625Z  INFO 88629 --- [           main] .p.g.p.c.BooksBrokerContractVerification : The following 1 profile is active: "bootstrap"
+2026-12-29T22:37:22.757Z  INFO 88629 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T22:37:22.902Z  INFO 88629 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 136 ms. Found 8 JPA repository interfaces.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-29T22:37:24.884Z  INFO 88629 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-29T22:37:24.904Z  INFO 88629 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T22:37:24.905Z  INFO 88629 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-29T22:37:24.987Z  INFO 88629 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3203 ms
+2026-12-29T22:37:25.636Z  INFO 88629 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T22:37:25.695Z  INFO 88629 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-29T22:37:26.008Z  INFO 88629 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T22:37:26.039Z  INFO 88629 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T22:37:26.180Z  INFO 88629 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:books_1 user=SA
+2026-12-29T22:37:26.183Z  INFO 88629 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T22:37:26.233Z  INFO 88629 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:books_1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: BOOKS_1/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T22:37:27.014Z  INFO 88629 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T22:37:27.060Z  INFO 88629 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T22:37:27.146Z  INFO 88629 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+autoDeleteQueue_Book_Created created!
+2026-12-29T22:37:28.833Z  WARN 88629 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-29T22:37:29.919Z  INFO 88629 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-29T22:37:30.052Z  INFO 88629 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 65008 (http) with context path '/'
+2026-12-29T22:37:30.063Z  INFO 88629 --- [           main] .p.g.p.c.BooksBrokerContractVerification : Started BooksBrokerContractVerification in 8.62 seconds (process running for 10.237)
+2026-12-29T22:37:30.487Z  WARN 88629 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)
+
+2026-12-29T22:37:30.637Z  WARN 88629 --- [       Thread-3] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    generates a message which
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+2026-12-29T22:37:31.613Z  WARN 88629 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-29T22:37:31.614Z  WARN 88629 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyStatusChangedRefreshesTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+2026-12-29T22:37:32.159Z  INFO 88629 --- [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json, pact=null)
+2026-12-29T22:37:32.177Z  INFO 88629 --- [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json]
+  Given the book 9782826012092 exists
+  a request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayKeepsTheV1BookPath(MockServer)
+
+  Comments:
+
+2026-12-29T22:37:32.313Z  INFO 88629 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-29T22:37:32.314Z  INFO 88629 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-29T22:37:32.321Z  INFO 88629 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 7 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-29T22:37:32.567Z  INFO 88629 --- [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json, pact=null)
+2026-12-29T22:37:32.582Z  INFO 88629 --- [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/b1661db02855fc8f072ee0b195bd6ac8ba867a7f is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'demo/arq-contract-break' (a9fa160f4976f155f4fbc51d94014822edd65208)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/b1661db02855fc8f072ee0b195bd6ac8ba867a7f/metadata/cyU1QiU1RCU1QmIlNUQ9ZGVtbyUyRmFycS1jb250cmFjdC1icmVhayZzJTVCJTVEJTVCbCU1RD10cnVlJnMlNUIlNUQlNUJjdiU1RD00OQ]
+  Given the book 9782826012092 exists
+  a request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayKeepsTheV1BookPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-29T22:37:32.780Z  INFO 88629 --- [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[e29f3aee25075fa2f0327ce62ca04aabcfd0d3b5])' for consumer 'Consumer(name=lms-gateway)'
+
+Verifying a pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/70dcac9eb3270c41f53e17040dd69d49889b95c9 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'demo/arq-contract-break' (a9fa160f4976f155f4fbc51d94014822edd65208)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/70dcac9eb3270c41f53e17040dd69d49889b95c9/metadata/cyU1QiU1RCU1QmIlNUQ9ZGVtbyUyRmFycS1jb250cmFjdC1icmVhayZzJTVCJTVEJTVCbCU1RD10cnVlJnMlNUIlNUQlNUJjdiU1RD01MQ]
+  a CopyCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+2026-12-29T22:37:33.109Z  WARN 88629 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-29T22:37:33.109Z  WARN 88629 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+
+Verifying a pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/70dcac9eb3270c41f53e17040dd69d49889b95c9 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'demo/arq-contract-break' (a9fa160f4976f155f4fbc51d94014822edd65208)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/70dcac9eb3270c41f53e17040dd69d49889b95c9/metadata/cyU1QiU1RCU1QmIlNUQ9ZGVtbyUyRmFycS1jb250cmFjdC1icmVhayZzJTVCJTVEJTVCbCU1RD10cnVlJnMlNUIlNUQlNUJjdiU1RD01MQ]
+  a CopyStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyStatusChangedRefreshesTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+2026-12-29T22:37:33.393Z  INFO 88629 --- [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Failed(results=[{attribute=body, description=Actual map is missing the following keys: title, identifier=$.payload, diff={
+  "copyId": "9782826012092-1",
+  "isbn": "9782826012092",
+  "status": "AVAILABLE",
+  "title": "O Inspetor Max",
+  "version": 0
+}, interactionDescription=a CopyCreated event, interactionId=0a75b9b689a72f3369ba35fa78ed77efb61238ff}, {interactionId=0a75b9b689a72f3369ba35fa78ed77efb61238ff, exception=java.lang.AssertionError: Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+, description=Test method has failed with an exception, interactionDescription=a CopyCreated event}, {attribute=body, description=Actual map is missing the following keys: title, identifier=$.payload, diff={
+  "copyId": "9782826012092-1",
+  "isbn": "9782826012092",
+  "status": "LENT",
+  "title": "O Inspetor Max",
+  "version": 1
+}, interactionDescription=a CopyStatusChanged event, interactionId=d5594ef46d51fad676defb596d95d16c3703f629}, {interactionId=d5594ef46d51fad676defb596d95d16c3703f629, exception=java.lang.AssertionError: Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+, description=Test method has failed with an exception, interactionDescription=a CopyStatusChanged event}], description=Body had differences, Test method has failed with an exception: Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+, Body had differences, Test method has failed with an exception: Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+)' for consumer 'Consumer(name=lms-lendings)'
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+2026-12-29T22:37:33.544Z  WARN 88629 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-29T22:37:33.544Z  WARN 88629 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyStatusChangedRefreshesTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+2026-12-29T22:37:33.635Z  INFO 88629 --- [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json, pact=null)
+2026-12-29T22:37:33.662Z  INFO 88629 --- [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json]
+  Given the book 9782826012092 exists
+  a request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayKeepsTheV1BookPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-29T22:37:33.672Z  INFO 88629 --- [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json, pact=null)
+[ERROR] Tests run: 9, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 13.27 s <<< FAILURE! -- in pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification
+[ERROR] pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[1] -- Time elapsed: 1.154 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[2] -- Time elapsed: 0.484 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[5] -- Time elapsed: 0.338 s <<< FAILURE!
+java.lang.AssertionError: 
+Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[6] -- Time elapsed: 0.276 s <<< FAILURE!
+java.lang.AssertionError: 
+Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[7] -- Time elapsed: 0.147 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[8] -- Time elapsed: 0.088 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   BooksBrokerContractVerification>BooksContractTest.verifyInteraction:58 lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+[ERROR]   BooksBrokerContractVerification>BooksContractTest.verifyInteraction:58 lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+[ERROR]   BooksBrokerContractVerification>BooksContractTest.verifyInteraction:58 Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+[ERROR]   BooksBrokerContractVerification>BooksContractTest.verifyInteraction:58 Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+[ERROR]   BooksBrokerContractVerification>BooksContractTest.verifyInteraction:58 lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+[ERROR]   BooksBrokerContractVerification>BooksContractTest.verifyInteraction:58 lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+[INFO] 
+[ERROR] Tests run: 9, Failures: 6, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.895 s
+[INFO] Finished at: 2026-12-29T22:37:34Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project LMSBooks: There are test failures.
+[ERROR] 
+[ERROR] See /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-44/services/lms-books/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

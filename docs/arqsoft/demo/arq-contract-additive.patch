@@ -1,0 +1,31 @@
+diff --git a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/services/CopyPayload.java b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/services/CopyPayload.java
+index a75e705..06d181d 100644
+--- a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/services/CopyPayload.java
++++ b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/services/CopyPayload.java
+@@ -2,8 +2,15 @@ package pt.psoft.g1.psoftg1.bookmanagement.services;
+ 
+ import pt.psoft.g1.psoftg1.bookmanagement.model.Book;
+ import pt.psoft.g1.psoftg1.bookmanagement.model.BookCopy;
++import pt.psoft.g1.psoftg1.bookmanagement.model.CopyStatus;
+ 
+-public record CopyPayload(String copyId, String isbn, String title, String status, long version) {
++public record CopyPayload(
++        String copyId,
++        String isbn,
++        String title,
++        String status,
++        long version,
++        boolean available) {
+ 
+     public static CopyPayload of(BookCopy copy, Book book) {
+         return new CopyPayload(
+@@ -11,7 +18,8 @@ public record CopyPayload(String copyId, String isbn, String title, String statu
+                 copy.getIsbn(),
+                 book.getTitle().toString(),
+                 copy.getStatus().name(),
+-                versionOf(copy));
++                versionOf(copy),
++                copy.getStatus() == CopyStatus.AVAILABLE);
+     }
+ 
+     private static long versionOf(BookCopy copy) {

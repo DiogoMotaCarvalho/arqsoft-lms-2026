@@ -1,0 +1,25 @@
+[31mComputer says no ¯\_(ツ)_/¯[0m
+
+CONSUMER       | C.VERSION  | PROVIDER       | P.VERSION  | SUCCESS? | RESULT#
+---------------|------------|----------------|------------|----------|--------
+lms-authnusers | a9fa160... | lms-readers    | a9fa160... | true     | 1      
+lms-books      | a9fa160... | lms-lendings   | a9fa160... | true     | 2      
+lms-gateway    | a9fa160... | lms-authnusers | a9fa160... | true     | 3      
+lms-gateway    | a9fa160... | lms-books      | a9fa160... | true     | 4      
+lms-gateway    | a9fa160... | lms-lendings   | a9fa160... | true     | 5      
+lms-gateway    | a9fa160... | lms-readers    | a9fa160... | true     | 6      
+lms-lendings   | a9fa160... | lms-books      | a9fa160... | false    | 7      
+lms-lendings   | a9fa160... | lms-readers    | a9fa160... | true     | 8      
+
+VERIFICATION RESULTS
+--------------------
+1. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-authnusers/pact-version/2ee31c74c5c05151b38267faa99462a79ff78609/metadata/Y3ZuPWE5ZmExNjBmNDk3NmYxNTVmNGZiYzUxZDk0MDE0ODIyZWRkNjUyMDg/verification-results/229 (success)
+2. http://pact-broker:9292/pacts/provider/lms-lendings/consumer/lms-books/pact-version/fcaa9cca6bfcf00588fa3bbf1c2c1ea256e78b19/metadata/Y3ZuPWE5ZmExNjBmNDk3NmYxNTVmNGZiYzUxZDk0MDE0ODIyZWRkNjUyMDg/verification-results/232 (success)
+3. http://pact-broker:9292/pacts/provider/lms-authnusers/consumer/lms-gateway/pact-version/5866cbde9f409bf0064df45c5db284e67235e9d8/metadata/Y3ZuPWE5ZmExNjBmNDk3NmYxNTVmNGZiYzUxZDk0MDE0ODIyZWRkNjUyMDg/verification-results/234 (success)
+4. http://pact-broker:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/b1661db02855fc8f072ee0b195bd6ac8ba867a7f/metadata/Y3ZuPWE5ZmExNjBmNDk3NmYxNTVmNGZiYzUxZDk0MDE0ODIyZWRkNjUyMDg/verification-results/227 (success)
+5. http://pact-broker:9292/pacts/provider/lms-lendings/consumer/lms-gateway/pact-version/55fbc17972f5211b2760382a91ea640b3f57753d/metadata/Y3ZuPWE5ZmExNjBmNDk3NmYxNTVmNGZiYzUxZDk0MDE0ODIyZWRkNjUyMDg/verification-results/233 (success)
+6. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-gateway/pact-version/258c898491fa664cce11c440b69241efa8d5022a/metadata/Y3ZuPWE5ZmExNjBmNDk3NmYxNTVmNGZiYzUxZDk0MDE0ODIyZWRkNjUyMDg/verification-results/230 (success)
+7. http://pact-broker:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/70dcac9eb3270c41f53e17040dd69d49889b95c9/metadata/Y3ZuPWE5ZmExNjBmNDk3NmYxNTVmNGZiYzUxZDk0MDE0ODIyZWRkNjUyMDg/verification-results/228 (failure)
+8. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/7d1b925fb7f82bb6424c9f81cdc33c40a1ae7725/metadata/Y3ZuPWE5ZmExNjBmNDk3NmYxNTVmNGZiYzUxZDk0MDE0ODIyZWRkNjUyMDg/verification-results/231 (success)
+
+[31mThe verification for the pact between version a9fa160f4976f155f4fbc51d94014822edd65208 of lms-lendings and version a9fa160f4976f155f4fbc51d94014822edd65208 of lms-books failed[0m

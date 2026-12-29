@@ -1,0 +1,172 @@
+-------------------------------------------------------------------------------
+Test set: pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 13.27 s <<< FAILURE! -- in pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification
+pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[1] -- Time elapsed: 1.154 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[2] -- Time elapsed: 0.484 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[5] -- Time elapsed: 0.338 s <<< FAILURE!
+java.lang.AssertionError: 
+Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[6] -- Time elapsed: 0.276 s <<< FAILURE!
+java.lang.AssertionError: 
+Pact between lms-lendings (a9fa160f4976f155f4fbc51d94014822edd65208) and lms-books - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[7] -- Time elapsed: 0.147 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyCreated event'  
+Failures:
+
+1) a CopyCreated event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "AVAILABLE",
+          "title": "O Inspetor Max",
+          "version": 0
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification.verifyInteraction(PactVerificationContext)[8] -- Time elapsed: 0.088 s <<< FAILURE!
+java.lang.AssertionError: 
+lms-lendings - Generates message 'a CopyStatusChanged event'  
+Failures:
+
+1) a CopyStatusChanged event: generates a message which has a matching body
+
+    1.1) body: $.payload Actual map is missing the following keys: title
+
+        {
+          "copyId": "9782826012092-1",
+          "isbn": "9782826012092",
+          "status": "LENT",
+          "title": "O Inspetor Max",
+          "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at pt.psoft.g1.psoftg1.contracts.BooksContractTest.verifyInteraction(BooksContractTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
