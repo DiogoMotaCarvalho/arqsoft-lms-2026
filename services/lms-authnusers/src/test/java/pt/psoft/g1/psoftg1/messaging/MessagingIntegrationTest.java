@@ -35,6 +35,8 @@ import pt.psoft.g1.psoftg1.usermanagement.services.UserService;
 @SpringBootTest(
         properties = {
             "lms.messaging.enabled=true",
+            "lms.messaging.outbox.poll-delay-ms=100",
+            "spring.rabbitmq.publisher-confirm-type=simple",
             "spring.jpa.hibernate.ddl-auto=create-drop",
             "spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect",
             "spring.datasource.driver-class-name=org.postgresql.Driver",
