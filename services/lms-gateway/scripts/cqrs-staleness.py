@@ -21,7 +21,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 GATEWAY = os.environ.get("GATEWAY_URL", "http://localhost:" + os.environ.get("ARQ_PORT", "8100"))
-ISBN = os.environ.get("STALENESS_ISBN", "9789720706386")
+ISBN = os.environ.get("STALENESS_ISBN", "")
 ROUNDS = int(os.environ.get("STALENESS_ROUNDS", "30"))
 POLL_SECONDS = float(os.environ.get("STALENESS_POLL_SECONDS", "0.02"))
 TIMEOUT_SECONDS = float(os.environ.get("STALENESS_TIMEOUT_SECONDS", "60"))
@@ -50,6 +50,12 @@ def login(username, password):
     if status != 200:
         sys.exit(f"login of {username} failed with {status}")
     return headers["Authorization"].removeprefix("Bearer ")
+
+
+def most_lent_isbn(token):
+    _, _, body = request("GET", "/api/books/top5", token)
+    items = json.loads(body)["items"]
+    return items[0]["bookView"]["isbn"] if items else "9789720706386"
 
 
 def lent_count(token):
@@ -122,6 +128,8 @@ def main():
     out = output_dir()
     librarian = login("maria@gmail.com", "Mariaroberta!123")
     reader = login("manuel@gmail.com", "Manuelino123!")
+    global ISBN
+    ISBN = ISBN or most_lent_isbn(librarian)
     _, _, body = request("GET", "/api/readers", reader)
     reader_number = json.loads(body)["readerNumber"]
     rows = []
