@@ -1,0 +1,14 @@
+diff --git a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQP.java b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQP.java
+index 794dea3..2ee6ee8 100644
+--- a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQP.java
++++ b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQP.java
+@@ -33,4 +33,9 @@ public class BookViewAMQP {
+         this.authorIds = authorIds;
+         this.genre = genre;
+     }
++
++    @com.fasterxml.jackson.annotation.JsonProperty("bookTitle")
++    public String getTitle() {
++        return title;
++    }
+ }

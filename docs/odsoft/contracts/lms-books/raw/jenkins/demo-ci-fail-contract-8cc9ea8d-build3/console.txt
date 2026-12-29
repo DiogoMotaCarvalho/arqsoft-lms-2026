@@ -1,0 +1,1279 @@
+Branch indexing
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-c6509a7889f938fb9d720fb3aeec2987/.git # timeout=10
+Setting origin to https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/ci-and-tests
+Seen branch in repository origin/demo/ci-fail-contract
+Seen branch in repository origin/demo/ci-fail-image-scan
+Seen branch in repository origin/demo/ci-fail-mutation
+Seen branch in repository origin/demo/ci-fail-registry-auth
+Seen branch in repository origin/demo/ci-fail-static
+Seen branch in repository origin/demo/ci-fail-unit
+Seen branch in repository origin/main
+Seen branch in repository origin/system-as-is
+Seen 9 remote branches
+Obtained services/lms-books/Jenkinsfile from 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching without tags
+Fetching upstream changes from https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7 (demo/ci-fail-contract)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7 # timeout=10
+Commit message: "Demo: rename title to bookTitle in the book event payload to break the book event contract"
+ > git rev-list --no-walk 87549f696f9c497ff5ee2eedc3bad630d66b3477 # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[GitCheckoutListener] Recording commits of 'git https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git'
+[GitCheckoutListener] Found previous build 'lms-books-ci/demo%2Fci-fail-contract #2' that contains recorded Git commits
+[GitCheckoutListener] -> Starting recording of new commits since '87549f6'
+[GitCheckoutListener] -> Single parent commit found - branch is already descendant of target branch head
+[GitCheckoutListener] -> Using head commit '8cc9ea8' as starting point
+[GitCheckoutListener] -> Could not determine commits since last build: last build commit was not found within the last 200 commits
+[GitCheckoutListener] -> Git commit decorator successfully obtained 'hudson.plugins.git.browser.GithubWeb@6ce4028f' to render commit links
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw clean compile -Drelease.commit=8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ LMSBooks ---
+[INFO] Deleting /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 89 source files with javac [debug parameters release 21] to target/classes
+[WARNING] /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQPMapper.java:[20,34] Unmapped target property: "_links".
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.239 s
+[INFO] Finished at: 2026-12-29T10:27:27Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Static analysis)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+[Pipeline] sh
++ ./mvnw spotless:check checkstyle:check pmd:check
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spotless:2.43.0:check (default-cli) @ LMSBooks ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] Spotless.Java is keeping 1 files clean - 0 needs changes to be clean, 1 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ LMSBooks ---
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] >>> pmd:3.26.0:check (default-cli) > :pmd @ LMSBooks >>>
+[INFO] 
+[INFO] --- pmd:3.26.0:pmd (pmd) @ LMSBooks ---
+[INFO] PMD version: 7.7.0
+[WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< pmd:3.26.0:check (default-cli) < :pmd @ LMSBooks <<<
+[INFO] 
+[INFO] 
+[INFO] --- pmd:3.26.0:check (default-cli) @ LMSBooks ---
+[WARNING] PMD 7.7.0 has found 127 violations. For more details see: /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/pmd.xml
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.123 s
+[INFO] Finished at: 2026-12-29T10:27:33Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] discoverReferenceBuild
+[ReferenceFinder] Configured reference job: 'lms-books-ci/main'
+[ReferenceFinder] Found last completed build '#29' of reference job 'main'
+[ReferenceFinder] -> Build '#29' has a result SUCCESS
+[Pipeline] recordIssues
+[CheckStyle] Searching for all files in '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract' that match the pattern 'services/lms-books/target/checkstyle-result.xml'
+[CheckStyle] Traversing of symbolic links: enabled
+[CheckStyle] -> found 1 file
+[CheckStyle] Successfully parsed file /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/checkstyle-result.xml
+[CheckStyle] -> found 200 issues (skipped 0 duplicates)
+[CheckStyle] Successfully processed file 'services/lms-books/target/checkstyle-result.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7^{commit} # timeout=10
+[CheckStyle] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[CheckStyle] Creating SCM blamer to obtain author and commit information for affected files
+[CheckStyle] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[CheckStyle] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[CheckStyle] -> resolved paths in source directory (53 found, 0 not found)
+[CheckStyle] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[CheckStyle] -> resolved module names for 200 issues
+[CheckStyle] Resolving package names (or namespaces) by parsing the affected files
+[CheckStyle] -> resolved package names of 53 affected files
+[CheckStyle] No filter has been set, publishing all 200 issues
+[CheckStyle] Creating fingerprints for all affected code blocks to track issues over different builds
+[CheckStyle] -> created fingerprints for 200 issues (skipped 0 issues)
+[CheckStyle] Invoking Git blamer to create author and commit information for 53 affected files
+[CheckStyle] -> GIT_COMMIT env = '8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7'
+[CheckStyle] -> Git commit ID = '8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7'
+[CheckStyle] -> Git working tree = '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[CheckStyle] -> blamed authors of issues in 53 files
+[CheckStyle] Blaming of authors took 1 seconds
+[CheckStyle] Storing 53 source code files for 'warnings:checkstyle' (0 already stored)
+[CheckStyle] -> 53 files transferred, 0 already stored, 0 not found, 0 not permitted, 0 skipped
+[CheckStyle] Skipping cleaning of source code files in old builds
+[CheckStyle] Repository miner is not configured, skipping repository mining
+[PMD] Searching for all files in '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract' that match the pattern 'services/lms-books/target/pmd.xml'
+[PMD] Traversing of symbolic links: enabled
+[PMD] -> found 1 file
+[PMD] Successfully parsed file /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/pmd.xml
+[PMD] -> found 127 issues (skipped 0 duplicates)
+[PMD] Successfully processed file 'services/lms-books/target/pmd.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7^{commit} # timeout=10
+[PMD] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[PMD] Creating SCM blamer to obtain author and commit information for affected files
+[PMD] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[PMD] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[PMD] -> resolved paths in source directory (32 found, 0 not found)
+[PMD] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[PMD] -> resolved module names for 127 issues
+[PMD] Resolving package names (or namespaces) by parsing the affected files
+[PMD] -> all affected files already have a valid package name
+[PMD] No filter has been set, publishing all 127 issues
+[PMD] Creating fingerprints for all affected code blocks to track issues over different builds
+[PMD] -> created fingerprints for 127 issues (skipped 0 issues)
+[PMD] Invoking Git blamer to create author and commit information for 32 affected files
+[PMD] -> GIT_COMMIT env = '8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7'
+[PMD] -> Git commit ID = '8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7'
+[PMD] -> Git working tree = '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[PMD] -> blamed authors of issues in 32 files
+[PMD] Blaming of authors took 1 seconds
+[PMD] Storing 32 source code files for 'warnings:pmd' (0 already stored)
+[PMD] -> 8 files transferred, 24 already stored, 0 not found, 0 not permitted, 0 skipped
+[PMD] Skipping cleaning of source code files in old builds
+[PMD] Repository miner is not configured, skipping repository mining
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Static analysis] Obtaining reference build from reference recorder
+[Static analysis] -> Found 'lms-books CI » main #29'
+[Static analysis] Quality gate successful for reference build 'lms-books CI » main #29', using this build as reference
+[Static analysis] Using reference build 'lms-books-ci/main #29' to compute new, fixed, and outstanding issues
+[Static analysis] Issues delta (vs. reference build): outstanding: 327, new: 0, fixed: 0
+[Static analysis] Detect all issues that are part of modified code
+[Static analysis] -> Using commit '8cc9ea8' as latest commit for build 'lms-books CI » demo/ci-fail-contract #3'
+[Static analysis] -> Using commit '3d32c3a' as latest commit for build 'lms-books CI » main #29'
+[Static analysis] -> Invoking Git delta calculator for determining the changes between commits '8cc9ea8' and '3d32c3a' in repository '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[Static analysis] -> Start scanning for differences between commits...
+[Static analysis] -> 1 files contain changes
+[Static analysis] -> Creating the Git diff file
+[Static analysis] -> Git code delta successfully calculated
+[Static analysis] Issues in modified code: 0 (new: 0, outstanding: 0)
+[Static analysis] Evaluating quality gates
+[Static analysis] -> All quality gates have been passed
+[Static analysis] -> Details for each quality gate:
+[Static analysis]    - [New (any severity)]: ≪Success≫ - (Actual value: 0, Quality gate: 1.00)
+[Static analysis]    - [Total (any severity)]: ≪Success≫ - (Actual value: 327, Quality gate: 400.00)
+[Static analysis] Health report is disabled - skipping
+[Static analysis] Created analysis result for 327 issues (found 0 new issues, fixed 0 issues)
+[Static analysis] Attaching ResultAction with ID 'static-analysis' to build 'lms-books-ci/demo%2Fci-fail-contract #3'.
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Punit test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.shared.model.NameTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in pt.psoft.g1.psoftg1.shared.model.NameTest
+[INFO] Running pt.psoft.g1.psoftg1.shared.model.PhotoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in pt.psoft.g1.psoftg1.shared.model.PhotoTest
+[INFO] Running pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest
+[INFO] Running pt.psoft.g1.psoftg1.authormanagement.model.BioTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in pt.psoft.g1.psoftg1.authormanagement.model.BioTest
+[INFO] Running pt.psoft.g1.psoftg1.genremanagement.model.GenreTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in pt.psoft.g1.psoftg1.genremanagement.model.GenreTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.IsbnTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.IsbnTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.DescriptionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.DescriptionTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.BookTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.BookTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.TitleTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.TitleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.966 s
+[INFO] Finished at: 2026-12-29T10:27:36Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Mutation tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw pitest:mutationCoverage
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- pitest:1.31.1:mutationCoverage (default-cli) @ LMSBooks ---
+[INFO] Root dir is : /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[INFO] Found plugin : Default csv report plugin
+[INFO] Found plugin : Default xml report plugin
+[INFO] Found plugin : Log progress during mutation analysis
+[INFO] Found plugin : Default html report plugin
+[INFO] Found plugin : Static initializer code detector plugin
+[INFO] Found plugin : Excluded annotations plugin
+[INFO] Found plugin : Try with resources filter
+[INFO] Found plugin : Inlined finally block filter plugin
+[INFO] Found plugin : Implicit null check filter
+[INFO] Found plugin : Method reference null check filter
+[INFO] Found plugin : For each loop filter
+[INFO] Found plugin : Enum junk filter
+[INFO] Found plugin : Record junk mutation filter
+[INFO] Found plugin : String switch filter
+[INFO] Found plugin : Assertions filter
+[INFO] Found plugin : Enum switch filter
+[INFO] Found plugin : Logging calls filter
+[INFO] Found plugin : Infinite for loop filter
+[INFO] Found plugin : Long running iterator loop filter
+[INFO] Found plugin : For loop counter filter
+[INFO] Found plugin : Kotlin junk mutations filter
+[INFO] Found plugin : Groovy junk mutations filter
+[INFO] Found plugin : Max mutations per class limit
+[INFO] Found plugin : Equals shortcut equivalent mutant filter
+[INFO] Found plugin : Trivial return vals equivalence filter
+[INFO] Found plugin : Filters mutants with line number <= 1
+[INFO] Found plugin : Division by one equivalent mutant filter
+[INFO] Found plugin : Lombok junk mutations filter
+[INFO] Found plugin : Filter mutations to defensive wrappers such as unmodifiableCollection on return or field write
+[INFO] Found plugin : JSpecify nullness filter
+[INFO] Found plugin : Final field null assignment equivalent mutant filter
+[INFO] Found plugin : Mutant export plugin
+[INFO] Found plugin : Auto add java.awt.headless=true to keep keyboard focus on Mac OS
+[INFO] Found plugin : Auto set number of threads based on machine
+[INFO] Found plugin : Automatically add -ea to launch args to enable assertions
+[INFO] Found plugin : Default build verifier
+[INFO] Found plugin : Detect missing JUnit5 plugin
+[INFO] Found plugin : Detect missing TestNG plugin
+[INFO] Found plugin : Detect missing kotlin plugin
+[INFO] Found plugin : Detect missing spring plugin
+[INFO] Found plugin : Default coverage exporter
+[INFO] Found plugin : Basic test statistics
+[INFO] Found shared classpath plugin : Default mutation engine
+[INFO] Found shared classpath plugin : JUnit 5 test framework support
+[INFO] Found shared classpath plugin : JUnit plugin
+[INFO] Found shared classpath plugin : Support for mocking frameworks using javassist
+[INFO] Found shared classpath plugin : Disable JaCoCo
+[INFO] Found shared classpath plugin : Normalise record attributes
+[INFO] Found shared classpath plugin : Reset environment for javassist
+[INFO] Available mutators : EXPERIMENTAL_ARGUMENT_PROPAGATION,FALSE_RETURNS,TRUE_RETURNS,CONDITIONALS_BOUNDARY,CONSTRUCTOR_CALLS,EMPTY_RETURNS,INCREMENTS,INLINE_CONSTS,INVERT_NEGS,MATH,NEGATE_CONDITIONALS,NON_VOID_METHOD_CALLS,NULL_RETURNS,PRIMITIVE_RETURNS,REMOVE_CONDITIONALS_EQUAL_IF,REMOVE_CONDITIONALS_EQUAL_ELSE,REMOVE_CONDITIONALS_ORDER_IF,REMOVE_CONDITIONALS_ORDER_ELSE,VOID_METHOD_CALLS,EXPERIMENTAL_BIG_DECIMAL,EXPERIMENTAL_BIG_INTEGER,EXPERIMENTAL_MEMBER_VARIABLE,EXPERIMENTAL_NAKED_RECEIVER,REMOVE_INCREMENTS,EXPERIMENTAL_SWITCH
+[INFO] Adding org.pitest:pitest-junit5-plugin to SUT classpath
+[INFO] Adding org.pitest:pitest to SUT classpath
+[INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:6.1.3 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
+[INFO] Mutating from /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/classes
+10:27:38 AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+10:27:38 AM PIT >> INFO : Created 14 mutation test units in pre scan
+10:27:38 AM PIT >> INFO : Sending 9 test classes to minion
+10:27:38 AM PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|10:27:38 AM PIT >> INFO : Calculated coverage in 0 seconds.
+10:27:38 AM PIT >> INFO : 0 tests took longer than 2000 ms
+10:27:38 AM PIT >> INFO : Slowest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest]/[method:testCreateAuthorWithoutPhoto()]) took 23 ms
+10:27:38 AM PIT >> INFO : Largest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.bookmanagement.model.BookTest]/[method:ensureDescriptionIsSet()]) covered 132 blocks
+10:27:38 AM PIT >> INFO : Created 12 mutation test units
+/-\|/-\|/-\|10:27:41 AM PIT >> INFO : Completed in 3 seconds
+================================================================================
+- Mutators
+================================================================================
+> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+>> Generated 6 Killed 6 (100%)
+> KILLED 6 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+>> Generated 26 Killed 16 (62%)
+> KILLED 16 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 10 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+>> Generated 7 Killed 5 (71%)
+> KILLED 5 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 2 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+>> Generated 1 Killed 0 (0%)
+> KILLED 0 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 1 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+>> Generated 13 Killed 13 (100%)
+> KILLED 13 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+>> Generated 2 Killed 2 (100%)
+> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+>> Generated 13 Killed 8 (62%)
+> KILLED 8 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 5 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator
+>> Generated 50 Killed 33 (66%)
+> KILLED 33 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 16 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+================================================================================
+- Timings
+================================================================================
+> pre-scan for mutations : < 1 second
+> scan classpath : < 1 second
+> coverage and dependency analysis : < 1 second
+> build mutation tests : < 1 second
+> run mutation analysis : 2 seconds
+--------------------------------------------------------------------------------
+> Total  : 3 seconds
+--------------------------------------------------------------------------------
+> 0 tests took longer than 2000 ms
+> Slowest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest]/[method:testCreateAuthorWithoutPhoto()]) took 23 ms
+> Largest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.bookmanagement.model.BookTest]/[method:ensureDescriptionIsSet()]) covered 132 blocks
+================================================================================
+- Statistics
+================================================================================
+>> Line Coverage (for mutated classes only): 133/198 (67%)
+>> 9 tests examined
+>> Generated 118 mutations Killed 83 (70%)
+>> Mutations with no coverage 34. Test strength 99%
+>> Ran 146 tests (1.24 tests per mutation)
+Enhanced functionality available at https://www.arcmutate.com/
+
+Build messages:- 
+* Project uses Spring, but the Arcmutate Spring plugin is not present. (https://docs.arcmutate.com/docs/spring.html)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.170 s
+[INFO] Finished at: 2026-12-29T10:27:41Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] recordCoverage
+[Coverage] Recording coverage results
+[Coverage] Creating parser for PIT Mutation Testing Reports
+[Coverage] Searching for all files in '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract' that match the pattern 'services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] Traversing of symbolic links: enabled
+[Coverage] -> found 1 file
+[Coverage] Successfully parsed file '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] Module Coverage: 100.00% (1/1)
+[Coverage] Package Coverage: 100.00% (4/4)
+[Coverage] File Coverage: 91.67% (11/12)
+[Coverage] Class Coverage: 91.67% (11/12)
+[Coverage] Method Coverage: 74.36% (29/39)
+[Coverage] Line Coverage: 70.11% (61/87)
+[Coverage] Mutation Coverage: 70.34% (83/118)
+[Coverage] Test Strength: 98.81% (83/84)
+[Coverage] Lines of Code: 87
+[Coverage] Successfully processed file 'services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] [-ERROR-] Errors while resolving source files on agent:
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Isbn.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/authormanagement/model/Author.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/StringUtilsCustom.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/FileUtils.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/Photo.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Book.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/authormanagement/model/Bio.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Title.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/Name.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Description.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/genremanagement/model/Genre.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/EntityWithPhoto.java' not found
+[Coverage] Resolving source code files...
+[Coverage] Searching for source code files in '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/src/main/java'
+[Coverage] -> finished resolving of absolute paths (found: 0, not found: 12)
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Checks API] No suitable checks publisher found.
+[Coverage] Obtaining result action of reference build
+[Coverage] Obtaining reference build from reference recorder
+[Coverage] -> Found 'lms-books CI » main #29'
+[Coverage] -> Using reference build 'lms-books-ci/main #29'
+[Coverage] Calculating the code delta...
+[Coverage] -> Git delta calculator successfully created for SCM 'hudson.plugins.git.GitSCM@127e3a22' in working tree '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[Coverage] -> Using commit '8cc9ea8' as latest commit for build 'lms-books CI » demo/ci-fail-contract #3'
+[Coverage] -> Using commit '3d32c3a' as latest commit for build 'lms-books CI » main #29'
+[Coverage] -> Invoking Git delta calculator for determining the changes between commits '8cc9ea8' and '3d32c3a' in repository '/var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract'
+[Coverage] -> Start scanning for differences between commits...
+[Coverage] -> 1 files contain changes
+[Coverage] -> Creating the Git diff file
+[Coverage] -> Git code delta successfully calculated
+[Coverage] Preprocessing code changes...
+[Coverage] Successfully mapped SCM paths to coverage report paths
+[Coverage] Successfully verified that the coverage data matches with the code delta
+[Coverage] Obtaining code changes for files...
+[Coverage] Obtaining indirect coverage changes...
+[Coverage] Obtaining coverage delta for files...
+[Coverage] Calculating coverage deltas...
+[Coverage] No quality gates have been set - skipping
+[Coverage] Storing source code files...
+[Coverage] Storing 12 source code files for 'coverage:mutation' (0 already stored)
+[Coverage] -> 0 files transferred, 0 already stored, 12 not found, 0 not permitted, 0 skipped
+[Coverage] Finished coverage processing - adding the action to the build...
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Contract tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Ppact-tests test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running CDC.consumer.BooksCDCDefinitionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T10:27:43.675Z  WARN 9439 --- [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/var/jenkins_home/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/var/jenkins_home/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-29T10:27:43.681Z  INFO 9439 --- [           main] CDC.consumer.BooksCDCDefinitionTest      : Starting BooksCDCDefinitionTest using Java 21.0.13.1 with PID 9439 (started by jenkins in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books)
+2026-12-29T10:27:43.682Z  INFO 9439 --- [           main] CDC.consumer.BooksCDCDefinitionTest      : The following 2 profiles are active: "bootstrap", "test"
+2026-12-29T10:27:43.683Z DEBUG 9439 --- [           main] o.s.boot.SpringApplication               : Loading source class pt.psoft.g1.psoftg1.bookmanagement.api.BookRabbitmqController,interface pt.psoft.g1.psoftg1.bookmanagement.services.BookService
+2026-12-29T10:27:43.770Z DEBUG 9439 --- [           main] s.c.a.AnnotationConfigApplicationContext : Refreshing org.springframework.context.annotation.AnnotationConfigApplicationContext@59dc36d4
+2026-12-29T10:27:43.777Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalConfigurationAnnotationProcessor'
+2026-12-29T10:27:43.783Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.internalCachingMetadataReaderFactory'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-29T10:27:44.192Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerProcessor'
+2026-12-29T10:27:44.194Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerFactory'
+2026-12-29T10:27:44.195Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalAutowiredAnnotationProcessor'
+2026-12-29T10:27:44.196Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalCommonAnnotationProcessor'
+2026-12-29T10:27:44.198Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalPersistenceAnnotationProcessor'
+2026-12-29T10:27:44.220Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.test.context.support.internalDynamicPropertyRegistrarBeanInitializer'
+2026-12-29T10:27:44.223Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'bookRabbitmqController'
+2026-12-29T10:27:44.227Z DEBUG 9439 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Autowiring by type from bean name 'bookRabbitmqController' via constructor to bean named 'pt.psoft.g1.psoftg1.bookmanagement.services.BookService#0'
+2026-12-29T10:27:44.233Z DEBUG 9439 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Starting beans in phase -2147483647
+2026-12-29T10:27:44.233Z DEBUG 9439 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Successfully started bean 'springBootLoggingLifecycle'
+2026-12-29T10:27:44.235Z  INFO 9439 --- [           main] CDC.consumer.BooksCDCDefinitionTest      : Started BooksCDCDefinitionTest in 0.674 seconds (process running for 1.165)
+2026-12-29T10:27:44.237Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 0, parentContextCount = 0, hitCount = 0, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.238Z DEBUG 9439 --- [           main] DependencyInjectionTestExecutionListener : Performing dependency injection for test class CDC.consumer.BooksCDCDefinitionTest
+2026-12-29T10:27:44.239Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 1, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.243Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 2, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.248Z DEBUG 9439 --- [           main] sContextBeforeModesTestExecutionListener : Before test method: class [BooksCDCDefinitionTest], method [testBookUpdated], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:44.249Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 3, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.253Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 4, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.266Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 5, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.351Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 6, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.353Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 7, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.353Z  WARN 9439 --- [       Thread-1] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+2026-12-29T10:27:44.353Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 8, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.354Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 9, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.355Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 10, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.355Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 11, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.357Z DEBUG 9439 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test method: class [BooksCDCDefinitionTest], method [testBookUpdated], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:44.362Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 12, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.363Z DEBUG 9439 --- [           main] DependencyInjectionTestExecutionListener : Performing dependency injection for test class CDC.consumer.BooksCDCDefinitionTest
+2026-12-29T10:27:44.363Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 13, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.364Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 14, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.368Z DEBUG 9439 --- [           main] sContextBeforeModesTestExecutionListener : Before test method: class [BooksCDCDefinitionTest], method [testBookCreated], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:44.368Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 15, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.369Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 16, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.370Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 17, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.371Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 18, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.378Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 19, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.378Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 20, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.378Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 21, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.379Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 22, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.379Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 23, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.379Z DEBUG 9439 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test method: class [BooksCDCDefinitionTest], method [testBookCreated], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:44.380Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 24, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.381Z DEBUG 9439 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@71dd4624 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 25, missCount = 1, failureCount = 0]
+2026-12-29T10:27:44.381Z DEBUG 9439 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test class: class [BooksCDCDefinitionTest], class annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:44.385Z  INFO 9439 --- [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to default directory
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.159 s -- in CDC.consumer.BooksCDCDefinitionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.341 s
+[INFO] Finished at: 2026-12-29T10:27:44Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Publish pacts)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ ls target/pacts/lms-books-book-events-consumer-lms-books-book-events-provider.json
++ ./mvnw pact:publish -DPACT_BROKER_URL=http://pact-broker:9292 -Dpact.participant.version=8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7 -Dpact.participant.branch=demo/ci-fail-contract
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- pact:4.6.15:publish (default-cli) @ LMSBooks ---
+Publishing 'lms-books-book-events-consumer-lms-books-book-events-provider.json' ... 
+OK
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.569 s
+[INFO] Finished at: 2026-12-29T10:27:46Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Provider verification)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Ppact-producer-tests verify -Dpact.verifier.publishResults=true -DPACT_BROKER_URL=http://pact-broker:9292 -Dpact.participant.version=8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7 -Dpact.participant.branch=demo/ci-fail-contract
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ LMSBooks ---
+[INFO] Building jar: /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/LMSBooks-2.0.2.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ LMSBooks ---
+[INFO] Layout: ZIP
+[INFO] Replacing main artifact /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/LMSBooks-2.0.2.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/LMSBooks-2.0.2.jar.original
+[INFO] 
+[INFO] --- failsafe:3.6.1:integration-test (default) @ LMSBooks ---
+[WARNING]  Parameter 'skipTests' is deprecated: use skipITs instead
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [pact.verifier.publishResults] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running CDC.producer.BooksProducerFromPactBrokerCDCIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-29T10:27:49.062Z  WARN 9637 --- [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/var/jenkins_home/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/var/jenkins_home/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-29T10:27:49.068Z  INFO 9637 --- [           main] C.p.BooksProducerFromPactBrokerCDCIT     : Starting BooksProducerFromPactBrokerCDCIT using Java 21.0.13.1 with PID 9637 (started by jenkins in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books)
+2026-12-29T10:27:49.068Z  INFO 9637 --- [           main] C.p.BooksProducerFromPactBrokerCDCIT     : The following 1 profile is active: "test"
+2026-12-29T10:27:49.069Z DEBUG 9637 --- [           main] o.s.boot.SpringApplication               : Loading source class pt.psoft.g1.psoftg1.bookmanagement.infrastructure.publishers.impl.BookEventsRabbitmqPublisherImpl,interface pt.psoft.g1.psoftg1.bookmanagement.services.BookService,class pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQPMapperImpl
+2026-12-29T10:27:49.151Z DEBUG 9637 --- [           main] s.c.a.AnnotationConfigApplicationContext : Refreshing org.springframework.context.annotation.AnnotationConfigApplicationContext@72324965
+2026-12-29T10:27:49.158Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalConfigurationAnnotationProcessor'
+2026-12-29T10:27:49.164Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.internalCachingMetadataReaderFactory'
+2026-12-29T10:27:49.189Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.boot.test.context.ImportsContextCustomizer$ImportsCleanupPostProcessor'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-29T10:27:49.716Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerProcessor'
+2026-12-29T10:27:49.718Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerFactory'
+2026-12-29T10:27:49.720Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalAutowiredAnnotationProcessor'
+2026-12-29T10:27:49.721Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalCommonAnnotationProcessor'
+2026-12-29T10:27:49.724Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalPersistenceAnnotationProcessor'
+2026-12-29T10:27:49.748Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.test.context.support.internalDynamicPropertyRegistrarBeanInitializer'
+2026-12-29T10:27:49.751Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'bookEventsRabbitmqPublisherImpl'
+2026-12-29T10:27:49.753Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'bookViewAMQPMapperImpl'
+2026-12-29T10:27:49.754Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Autowiring by type from bean name 'bookEventsRabbitmqPublisherImpl' via constructor to bean named 'bookViewAMQPMapperImpl'
+2026-12-29T10:27:49.757Z DEBUG 9637 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'pt.psoft.g1.psoftg1.TestConfig'
+2026-12-29T10:27:49.762Z DEBUG 9637 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Starting beans in phase -2147483647
+2026-12-29T10:27:49.762Z DEBUG 9637 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Successfully started bean 'springBootLoggingLifecycle'
+2026-12-29T10:27:49.767Z  INFO 9637 --- [           main] C.p.BooksProducerFromPactBrokerCDCIT     : Started BooksProducerFromPactBrokerCDCIT in 0.809 seconds (process running for 1.743)
+2026-12-29T10:27:49.770Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 0, parentContextCount = 0, hitCount = 0, missCount = 1, failureCount = 0]
+2026-12-29T10:27:49.771Z DEBUG 9637 --- [           main] DependencyInjectionTestExecutionListener : Performing dependency injection for test class CDC.producer.BooksProducerFromPactBrokerCDCIT
+2026-12-29T10:27:49.772Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 1, missCount = 1, failureCount = 0]
+2026-12-29T10:27:49.776Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 2, missCount = 1, failureCount = 0]
+2026-12-29T10:27:49.782Z DEBUG 9637 --- [           main] sContextBeforeModesTestExecutionListener : Before test method: class [BooksProducerFromPactBrokerCDCIT], method [testTemplate], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:49.784Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 3, missCount = 1, failureCount = 0]
+2026-12-29T10:27:49.790Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 4, missCount = 1, failureCount = 0]
+2026-12-29T10:27:49.798Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 5, missCount = 1, failureCount = 0]
+
+Verifying a pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider
+
+  Notices:
+    1) The pact at http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785 is being verified because the pact content belongs to the consumer versions matching the following criteria:
+    * latest version from branch 'demo/ci-fail-contract' (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7)
+    * consumer version(s) currently deployed to dev (3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5)
+    * latest version from the main branch 'main' (3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5)
+
+  [from Pact Broker http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/cyU1QiU1RCU1QmIlNUQ9ZGVtbyUyRmNpLWZhaWwtY29udHJhY3QmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTUmcyU1QiU1RCU1QmN2JTVEPTEzJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTEz]
+  a book created event
+
+  Test Name: CDC.consumer.BooksCDCDefinitionTest.testBookCreated(List)
+
+2026-12-29T10:27:49.859Z  WARN 9637 --- [       Thread-2] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    generates a message which
+Send Book event to AMQP Broker: title
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a book created event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "title",
+        -  "version": "1"
+        +  "version": 1
+        }
+
+
+
+2026-12-29T10:27:51.654Z  WARN 9637 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-29T10:27:51.654Z  WARN 9637 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a book updated event
+2026-12-29T10:27:51.655Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 6, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.655Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 7, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.655Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 8, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.656Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 9, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.656Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 10, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.657Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 11, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.657Z DEBUG 9637 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test method: class [BooksProducerFromPactBrokerCDCIT], method [testTemplate], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:51.663Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 12, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.664Z DEBUG 9637 --- [           main] DependencyInjectionTestExecutionListener : Performing dependency injection for test class CDC.producer.BooksProducerFromPactBrokerCDCIT
+2026-12-29T10:27:51.664Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 13, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.664Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 14, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.665Z DEBUG 9637 --- [           main] sContextBeforeModesTestExecutionListener : Before test method: class [BooksProducerFromPactBrokerCDCIT], method [testTemplate], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:51.665Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 15, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.666Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 16, missCount = 1, failureCount = 0]
+2026-12-29T10:27:51.667Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 17, missCount = 1, failureCount = 0]
+
+Verifying a pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider
+
+  Notices:
+    1) The pact at http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785 is being verified because the pact content belongs to the consumer versions matching the following criteria:
+    * latest version from branch 'demo/ci-fail-contract' (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7)
+    * consumer version(s) currently deployed to dev (3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5)
+    * latest version from the main branch 'main' (3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5)
+
+  [from Pact Broker http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/cyU1QiU1RCU1QmIlNUQ9ZGVtbyUyRmNpLWZhaWwtY29udHJhY3QmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTUmcyU1QiU1RCU1QmN2JTVEPTEzJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTEz]
+  a book updated event
+
+  Test Name: CDC.consumer.BooksCDCDefinitionTest.testBookUpdated(List)
+
+    generates a message which
+Send Book event to AMQP Broker: title
+      has a matching body (FAILED)
+      has matching metadata (OK)
+
+Failures:
+
+1) a book updated event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "updated title"
+        +  "version": 1
+        }
+
+
+
+2026-12-29T10:27:52.828Z  INFO 9637 --- [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Failed(results=[{attribute=body, description=Actual map is missing the following keys: title, identifier=$, diff={
+  "authorIds": [
+-    1
++    0
+  ],
+  "description": "description",
+  "genre": "Infantil",
+  "isbn": "6475803429671",
+-  "title": "title",
+-  "version": "1"
++  "version": 1
+}, interactionDescription=a book created event, interactionId=2b5cb1521796ba6a6904a9f651fad6081bba8f82}, {interactionId=2b5cb1521796ba6a6904a9f651fad6081bba8f82, exception=java.lang.AssertionError: Pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider - Generates message 'a book created event'  
+Failures:
+
+1) a book created event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "title",
+        -  "version": "1"
+        +  "version": 1
+        }
+
+
+, description=Test method has failed with an exception, interactionDescription=a book created event}, {attribute=body, description=Actual map is missing the following keys: title, identifier=$, diff={
+  "authorIds": [
+-    1
++    0
+  ],
+  "description": "description",
+  "genre": "Infantil",
+  "isbn": "6475803429671",
+-  "title": "updated title"
++  "version": 1
+}, interactionDescription=a book updated event, interactionId=e41990156752bf1b3cde4a07a2c5042279a004b5}, {interactionId=e41990156752bf1b3cde4a07a2c5042279a004b5, exception=java.lang.AssertionError: Pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider - Generates message 'a book updated event'  
+Failures:
+
+1) a book updated event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "updated title"
+        +  "version": 1
+        }
+
+
+, description=Test method has failed with an exception, interactionDescription=a book updated event}], description=Body had differences, Test method has failed with an exception: Pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider - Generates message 'a book created event'  
+Failures:
+
+1) a book created event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "title",
+        -  "version": "1"
+        +  "version": 1
+        }
+
+
+, Body had differences, Test method has failed with an exception: Pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider - Generates message 'a book updated event'  
+Failures:
+
+1) a book updated event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "updated title"
+        +  "version": 1
+        }
+
+
+)' for consumer 'Consumer(name=lms-books-book-events-consumer)'
+2026-12-29T10:27:52.828Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 18, missCount = 1, failureCount = 0]
+2026-12-29T10:27:52.829Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 19, missCount = 1, failureCount = 0]
+2026-12-29T10:27:52.829Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 20, missCount = 1, failureCount = 0]
+2026-12-29T10:27:52.829Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 21, missCount = 1, failureCount = 0]
+2026-12-29T10:27:52.830Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 22, missCount = 1, failureCount = 0]
+2026-12-29T10:27:52.830Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 23, missCount = 1, failureCount = 0]
+2026-12-29T10:27:52.830Z DEBUG 9637 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test method: class [BooksProducerFromPactBrokerCDCIT], method [testTemplate], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-29T10:27:52.832Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 24, missCount = 1, failureCount = 0]
+2026-12-29T10:27:52.832Z DEBUG 9637 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@52b32622 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 25, missCount = 1, failureCount = 0]
+2026-12-29T10:27:52.832Z DEBUG 9637 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test class: class [BooksProducerFromPactBrokerCDCIT], class annotated with @DirtiesContext [false] with mode [null]
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 4.454 s <<< FAILURE! -- in CDC.producer.BooksProducerFromPactBrokerCDCIT
+[ERROR] CDC.producer.BooksProducerFromPactBrokerCDCIT.testTemplate(Pact, Interaction, PactVerificationContext)[1] -- Time elapsed: 1.884 s <<< FAILURE!
+java.lang.AssertionError: 
+Pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider - Generates message 'a book created event'  
+Failures:
+
+1) a book created event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "title",
+        -  "version": "1"
+        +  "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at CDC.producer.BooksProducerFromPactBrokerCDCIT.testTemplate(BooksProducerFromPactBrokerCDCIT.java:71)
+
+[ERROR] CDC.producer.BooksProducerFromPactBrokerCDCIT.testTemplate(Pact, Interaction, PactVerificationContext)[2] -- Time elapsed: 1.166 s <<< FAILURE!
+java.lang.AssertionError: 
+Pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider - Generates message 'a book updated event'  
+Failures:
+
+1) a book updated event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "updated title"
+        +  "version": 1
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at CDC.producer.BooksProducerFromPactBrokerCDCIT.testTemplate(BooksProducerFromPactBrokerCDCIT.java:71)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   BooksProducerFromPactBrokerCDCIT.testTemplate:71 Pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider - Generates message 'a book created event'  
+Failures:
+
+1) a book created event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "title",
+        -  "version": "1"
+        +  "version": 1
+        }
+
+
+
+[ERROR]   BooksProducerFromPactBrokerCDCIT.testTemplate:71 Pact between lms-books-book-events-consumer (8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7) and lms-books-book-events-provider - Generates message 'a book updated event'  
+Failures:
+
+1) a book updated event: generates a message which has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: title
+
+        {
+          "authorIds": [
+        -    1
+        +    0
+          ],
+          "description": "description",
+          "genre": "Infantil",
+          "isbn": "6475803429671",
+        -  "title": "updated title"
+        +  "version": 1
+        }
+
+
+
+[INFO] 
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.6.1:verify (default) @ LMSBooks ---
+[WARNING]  Parameter 'skipTests' is deprecated: use skipITs instead
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.928 s
+[INFO] Finished at: 2026-12-29T10:27:52Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.6.1:verify (default) on project LMSBooks: There are test failures.
+[ERROR] 
+[ERROR] See /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books/target/failsafe-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (can-i-deploy)
+Stage "can-i-deploy" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+Stage "Package" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image build)
+Stage "Image build" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image scan)
+Stage "Image scan" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image run check)
+Stage "Image run check" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image publish)
+Stage "Image publish" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image verify)
+Stage "Image verify" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Record deployment)
+Stage "Record deployment" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+Post stage
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/s-books-ci_demo_ci-fail-contract/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ REPORTS=target/ci-reports/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7
++ mkdir -p target/ci-reports/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7
++ [ -e target/checkstyle-result.xml ]
++ cp -R target/checkstyle-result.xml target/ci-reports/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7/
++ [ -e target/pmd.xml ]
++ cp -R target/pmd.xml target/ci-reports/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7/
++ [ -e target/surefire-reports ]
++ cp -R target/surefire-reports target/ci-reports/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7/
++ [ -e target/failsafe-reports ]
++ cp -R target/failsafe-reports target/ci-reports/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7/
++ [ -e target/pit-reports ]
++ cp -R target/pit-reports target/ci-reports/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7/
++ [ -e target/pacts ]
++ cp -R target/pacts target/ci-reports/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7/
++ [ -e target/pact-broker ]
++ [ -e target/image ]
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

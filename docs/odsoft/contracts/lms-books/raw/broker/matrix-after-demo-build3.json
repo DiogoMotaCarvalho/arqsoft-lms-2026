@@ -1,0 +1,1893 @@
+{
+    "summary": {
+        "deployable": false,
+        "reason": "The verification for the pact between any version of lms-books-book-events-consumer and any version of lms-books-book-events-provider failed\nThe verification for the pact between any version of lms-books-book-events-consumer and any version of lms-books-book-events-provider failed\nThe verification for the pact between any version of lms-books-book-events-consumer and any version of lms-books-book-events-provider failed\nThe verification for the pact between any version of lms-books-book-events-consumer and any version of lms-books-book-events-provider failed",
+        "success": 12,
+        "failed": 4,
+        "unknown": 0
+    },
+    "notices": [
+        {
+            "type": "error",
+            "text": "The verification for the pact between any version of lms-books-book-events-consumer and any version of lms-books-book-events-provider failed"
+        },
+        {
+            "type": "error",
+            "text": "The verification for the pact between any version of lms-books-book-events-consumer and any version of lms-books-book-events-provider failed"
+        },
+        {
+            "type": "error",
+            "text": "The verification for the pact between any version of lms-books-book-events-consumer and any version of lms-books-book-events-provider failed"
+        },
+        {
+            "type": "error",
+            "text": "The verification for the pact between any version of lms-books-book-events-consumer and any version of lms-books-book-events-provider failed"
+        }
+    ],
+    "matrix": [
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7",
+                    "branch": "demo/ci-fail-contract",
+                    "branches": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7",
+                    "branch": "demo/ci-fail-contract",
+                    "branches": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:27:46+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": false,
+                "verifiedAt": "2026-12-29T10:27:52+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPThjYzllYThkMGU4MzFkZjZhNGI3MmI4MmEyNDIwOGM2YWZhZGYyYTc/verification-results/203"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7",
+                    "branch": "demo/ci-fail-contract",
+                    "branches": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [
+                        {
+                            "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                            "name": "dev",
+                            "displayName": "Dev",
+                            "production": false,
+                            "createdAt": "2026-12-29T10:20:52+00:00",
+                            "_links": {
+                                "self": {
+                                    "title": "Environment",
+                                    "name": "dev",
+                                    "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                                }
+                            }
+                        }
+                    ],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:27:46+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:24:57+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPThjYzllYThkMGU4MzFkZjZhNGI3MmI4MmEyNDIwOGM2YWZhZGYyYTc/verification-results/202"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7",
+                    "branch": "demo/ci-fail-contract",
+                    "branches": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "06fd71de6dae985476293265d43e88f51e451304",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/06fd71de6dae985476293265d43e88f51e451304"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:27:46+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:24:04+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPThjYzllYThkMGU4MzFkZjZhNGI3MmI4MmEyNDIwOGM2YWZhZGYyYTc/verification-results/201"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7",
+                    "branch": "demo/ci-fail-contract",
+                    "branches": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "cc1f76541890ceb52b3772ddbf98a8acbb1f0f35",
+                    "branch": "local-test",
+                    "branches": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:27:46+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:20:25+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPThjYzllYThkMGU4MzFkZjZhNGI3MmI4MmEyNDIwOGM2YWZhZGYyYTc/verification-results/200"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [
+                        {
+                            "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                            "name": "dev",
+                            "displayName": "Dev",
+                            "production": false,
+                            "createdAt": "2026-12-29T10:20:52+00:00",
+                            "_links": {
+                                "self": {
+                                    "title": "Environment",
+                                    "name": "dev",
+                                    "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                                }
+                            }
+                        }
+                    ],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7",
+                    "branch": "demo/ci-fail-contract",
+                    "branches": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:24:50+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": false,
+                "verifiedAt": "2026-12-29T10:27:52+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTNkMzJjM2E3MDdjZmQ5MzkwYTdmYzZiMTkzMzdjZmJhNTBjMmY2ZDU/verification-results/203"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [
+                        {
+                            "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                            "name": "dev",
+                            "displayName": "Dev",
+                            "production": false,
+                            "createdAt": "2026-12-29T10:20:52+00:00",
+                            "_links": {
+                                "self": {
+                                    "title": "Environment",
+                                    "name": "dev",
+                                    "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                                }
+                            }
+                        }
+                    ],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [
+                        {
+                            "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                            "name": "dev",
+                            "displayName": "Dev",
+                            "production": false,
+                            "createdAt": "2026-12-29T10:20:52+00:00",
+                            "_links": {
+                                "self": {
+                                    "title": "Environment",
+                                    "name": "dev",
+                                    "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                                }
+                            }
+                        }
+                    ],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:24:50+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:24:57+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTNkMzJjM2E3MDdjZmQ5MzkwYTdmYzZiMTkzMzdjZmJhNTBjMmY2ZDU/verification-results/202"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [
+                        {
+                            "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                            "name": "dev",
+                            "displayName": "Dev",
+                            "production": false,
+                            "createdAt": "2026-12-29T10:20:52+00:00",
+                            "_links": {
+                                "self": {
+                                    "title": "Environment",
+                                    "name": "dev",
+                                    "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                                }
+                            }
+                        }
+                    ],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "06fd71de6dae985476293265d43e88f51e451304",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/06fd71de6dae985476293265d43e88f51e451304"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:24:50+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:24:04+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTNkMzJjM2E3MDdjZmQ5MzkwYTdmYzZiMTkzMzdjZmJhNTBjMmY2ZDU/verification-results/201"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [
+                        {
+                            "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                            "name": "dev",
+                            "displayName": "Dev",
+                            "production": false,
+                            "createdAt": "2026-12-29T10:20:52+00:00",
+                            "_links": {
+                                "self": {
+                                    "title": "Environment",
+                                    "name": "dev",
+                                    "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                                }
+                            }
+                        }
+                    ],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "cc1f76541890ceb52b3772ddbf98a8acbb1f0f35",
+                    "branch": "local-test",
+                    "branches": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:24:50+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:20:25+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTNkMzJjM2E3MDdjZmQ5MzkwYTdmYzZiMTkzMzdjZmJhNTBjMmY2ZDU/verification-results/200"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "06fd71de6dae985476293265d43e88f51e451304",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/06fd71de6dae985476293265d43e88f51e451304"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7",
+                    "branch": "demo/ci-fail-contract",
+                    "branches": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:23:56+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/06fd71de6dae985476293265d43e88f51e451304"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": false,
+                "verifiedAt": "2026-12-29T10:27:52+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTA2ZmQ3MWRlNmRhZTk4NTQ3NjI5MzI2NWQ0M2U4OGY1MWU0NTEzMDQ/verification-results/203"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "06fd71de6dae985476293265d43e88f51e451304",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/06fd71de6dae985476293265d43e88f51e451304"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [
+                        {
+                            "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                            "name": "dev",
+                            "displayName": "Dev",
+                            "production": false,
+                            "createdAt": "2026-12-29T10:20:52+00:00",
+                            "_links": {
+                                "self": {
+                                    "title": "Environment",
+                                    "name": "dev",
+                                    "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                                }
+                            }
+                        }
+                    ],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:23:56+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/06fd71de6dae985476293265d43e88f51e451304"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:24:57+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTA2ZmQ3MWRlNmRhZTk4NTQ3NjI5MzI2NWQ0M2U4OGY1MWU0NTEzMDQ/verification-results/202"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "06fd71de6dae985476293265d43e88f51e451304",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/06fd71de6dae985476293265d43e88f51e451304"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "06fd71de6dae985476293265d43e88f51e451304",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/06fd71de6dae985476293265d43e88f51e451304"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:23:56+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/06fd71de6dae985476293265d43e88f51e451304"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:24:04+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTA2ZmQ3MWRlNmRhZTk4NTQ3NjI5MzI2NWQ0M2U4OGY1MWU0NTEzMDQ/verification-results/201"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "06fd71de6dae985476293265d43e88f51e451304",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/06fd71de6dae985476293265d43e88f51e451304"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "cc1f76541890ceb52b3772ddbf98a8acbb1f0f35",
+                    "branch": "local-test",
+                    "branches": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:23:56+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/06fd71de6dae985476293265d43e88f51e451304"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:20:25+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTA2ZmQ3MWRlNmRhZTk4NTQ3NjI5MzI2NWQ0M2U4OGY1MWU0NTEzMDQ/verification-results/200"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "cc1f76541890ceb52b3772ddbf98a8acbb1f0f35",
+                    "branch": "local-test",
+                    "branches": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7",
+                    "branch": "demo/ci-fail-contract",
+                    "branches": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "demo/ci-fail-contract",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "demo/ci-fail-contract",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/demo%2Fci-fail-contract/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/8cc9ea8d0e831df6a4b72b82a24208c6afadf2a7"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:20:02+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": false,
+                "verifiedAt": "2026-12-29T10:27:52+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPWNjMWY3NjU0MTg5MGNlYjUyYjM3NzJkZGJmOThhOGFjYmIxZjBmMzU/verification-results/203"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "cc1f76541890ceb52b3772ddbf98a8acbb1f0f35",
+                    "branch": "local-test",
+                    "branches": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [
+                        {
+                            "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                            "name": "dev",
+                            "displayName": "Dev",
+                            "production": false,
+                            "createdAt": "2026-12-29T10:20:52+00:00",
+                            "_links": {
+                                "self": {
+                                    "title": "Environment",
+                                    "name": "dev",
+                                    "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                                }
+                            }
+                        }
+                    ],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/3d32c3a707cfd9390a7fc6b19337cfba50c2f6d5"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:20:02+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:24:57+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPWNjMWY3NjU0MTg5MGNlYjUyYjM3NzJkZGJmOThhOGFjYmIxZjBmMzU/verification-results/202"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "cc1f76541890ceb52b3772ddbf98a8acbb1f0f35",
+                    "branch": "local-test",
+                    "branches": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "06fd71de6dae985476293265d43e88f51e451304",
+                    "branch": "main",
+                    "branches": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "main",
+                            "latest": false,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "main",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/main/versions/06fd71de6dae985476293265d43e88f51e451304"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/06fd71de6dae985476293265d43e88f51e451304"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:20:02+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:24:04+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPWNjMWY3NjU0MTg5MGNlYjUyYjM3NzJkZGJmOThhOGFjYmIxZjBmMzU/verification-results/201"
+                    }
+                }
+            }
+        },
+        {
+            "consumer": {
+                "name": "lms-books-book-events-consumer",
+                "version": {
+                    "number": "cc1f76541890ceb52b3772ddbf98a8acbb1f0f35",
+                    "branch": "local-test",
+                    "branches": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-consumer"
+                    }
+                }
+            },
+            "provider": {
+                "name": "lms-books-book-events-provider",
+                "version": {
+                    "number": "cc1f76541890ceb52b3772ddbf98a8acbb1f0f35",
+                    "branch": "local-test",
+                    "branches": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "branchVersions": [
+                        {
+                            "name": "local-test",
+                            "latest": true,
+                            "_links": {
+                                "self": {
+                                    "title": "Branch version",
+                                    "name": "local-test",
+                                    "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/branches/local-test/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                                }
+                            }
+                        }
+                    ],
+                    "environments": [],
+                    "_links": {
+                        "self": {
+                            "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider/versions/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                        }
+                    },
+                    "tags": []
+                },
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacticipants/lms-books-book-events-provider"
+                    }
+                }
+            },
+            "pact": {
+                "createdAt": "2026-12-29T10:20:02+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/version/cc1f76541890ceb52b3772ddbf98a8acbb1f0f35"
+                    }
+                }
+            },
+            "verificationResult": {
+                "success": true,
+                "verifiedAt": "2026-12-29T10:20:25+00:00",
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPWNjMWY3NjU0MTg5MGNlYjUyYjM3NzJkZGJmOThhOGFjYmIxZjBmMzU/verification-results/200"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,107 @@
+{
+    "_embedded": {
+        "environments": [
+            {
+                "uuid": "46a763ce-62fa-434d-92a8-30c6a17d43f9",
+                "name": "dev",
+                "displayName": "Dev",
+                "production": false,
+                "createdAt": "2026-12-29T10:20:52+00:00",
+                "_links": {
+                    "self": {
+                        "title": "Environment",
+                        "name": "dev",
+                        "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+                    },
+                    "pb:currently-deployed-deployed-versions": {
+                        "title": "Versions currently deployed to Dev environment",
+                        "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9/deployed-versions/currently-deployed"
+                    },
+                    "pb:currently-supported-released-versions": {
+                        "title": "Versions released and supported in Dev environment",
+                        "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9/released-versions/currently-supported"
+                    },
+                    "pb:environments": {
+                        "title": "Environments",
+                        "href": "http://localhost:9292/environments"
+                    }
+                }
+            },
+            {
+                "uuid": "db68e4b3-a1d3-4272-ab00-795f0f68ad17",
+                "name": "production",
+                "displayName": "Production",
+                "production": true,
+                "createdAt": "2026-12-29T10:18:26+00:00",
+                "_links": {
+                    "self": {
+                        "title": "Environment",
+                        "name": "production",
+                        "href": "http://localhost:9292/environments/db68e4b3-a1d3-4272-ab00-795f0f68ad17"
+                    },
+                    "pb:currently-deployed-deployed-versions": {
+                        "title": "Versions currently deployed to Production environment",
+                        "href": "http://localhost:9292/environments/db68e4b3-a1d3-4272-ab00-795f0f68ad17/deployed-versions/currently-deployed"
+                    },
+                    "pb:currently-supported-released-versions": {
+                        "title": "Versions released and supported in Production environment",
+                        "href": "http://localhost:9292/environments/db68e4b3-a1d3-4272-ab00-795f0f68ad17/released-versions/currently-supported"
+                    },
+                    "pb:environments": {
+                        "title": "Environments",
+                        "href": "http://localhost:9292/environments"
+                    }
+                }
+            },
+            {
+                "uuid": "e9909370-84ce-400c-b99c-bd2685110fb5",
+                "name": "test",
+                "displayName": "Test",
+                "production": false,
+                "createdAt": "2026-12-29T10:18:26+00:00",
+                "_links": {
+                    "self": {
+                        "title": "Environment",
+                        "name": "test",
+                        "href": "http://localhost:9292/environments/e9909370-84ce-400c-b99c-bd2685110fb5"
+                    },
+                    "pb:currently-deployed-deployed-versions": {
+                        "title": "Versions currently deployed to Test environment",
+                        "href": "http://localhost:9292/environments/e9909370-84ce-400c-b99c-bd2685110fb5/deployed-versions/currently-deployed"
+                    },
+                    "pb:currently-supported-released-versions": {
+                        "title": "Versions released and supported in Test environment",
+                        "href": "http://localhost:9292/environments/e9909370-84ce-400c-b99c-bd2685110fb5/released-versions/currently-supported"
+                    },
+                    "pb:environments": {
+                        "title": "Environments",
+                        "href": "http://localhost:9292/environments"
+                    }
+                }
+            }
+        ]
+    },
+    "_links": {
+        "self": {
+            "title": "Environments",
+            "href": "http://localhost:9292/environments"
+        },
+        "pb:environments": [
+            {
+                "title": "Environment",
+                "name": "dev",
+                "href": "http://localhost:9292/environments/46a763ce-62fa-434d-92a8-30c6a17d43f9"
+            },
+            {
+                "title": "Environment",
+                "name": "production",
+                "href": "http://localhost:9292/environments/db68e4b3-a1d3-4272-ab00-795f0f68ad17"
+            },
+            {
+                "title": "Environment",
+                "name": "test",
+                "href": "http://localhost:9292/environments/e9909370-84ce-400c-b99c-bd2685110fb5"
+            }
+        ]
+    }
+}
