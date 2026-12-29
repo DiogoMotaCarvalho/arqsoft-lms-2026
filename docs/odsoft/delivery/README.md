@@ -93,7 +93,9 @@ Bypass: a Jenkins administrator can always answer an input and can replay or edi
 
 ## Controlled failure
 
-`docs/odsoft/ci/demo/ci-fail-smoke.patch` changes the default smoke password. Login returns 401, so `Smoke dev` fails for both services, and staging and prod are not deployed. To run it on a pipeline: apply the patch on `main`, start the build, and revert the commit after the run.
+`docs/odsoft/ci/demo/ci-fail-smoke.patch` changes the default smoke ISBN to `9789720706387`, which the seeded data do not contain. The lms-books book request returns 404, so `Smoke dev` fails, and staging and prod are not deployed. The lms-authnusers smoke test does not request a book and still passes, so the same commit can serve as a normal lms-authnusers run. The rehearsal (build 7) used an earlier variant of the patch that changed the password and failed both services.
+
+The patch ran on `main` as commit `0e612b0`; commit `be0e086` reverted it. Each commit tag can be published only once (`image-publish.sh` refuses to overwrite it), so every pipeline run that reaches the image stages needs a new commit.
 
 ## Evidence
 
@@ -112,10 +114,24 @@ The job `delivery-rehearsal` runs the delivery stages of `services/lms-authnuser
 | Smoke failure in dev | Login 401, `Smoke dev` fails, `FAILURE`; staging and prod service versions identical. | `raw/rehearsal/build-7-smoke-failure.txt`, `build-7-smoke-failure-state.txt` |
 | Scripts on the dev stack | smoke pass, wrong ISBN fails (404), unknown service fails, digest match and mismatch. | `raw/local/smoke-dev.txt` |
 
-### Multibranch runs on `main` (pending)
+### Multibranch runs on `main`
 
-These runs need the commits on `origin/main`, because the multibranch jobs read the Jenkinsfile from Git. Results go to `raw/pipeline/`.
+Jenkins was rebuilt from the main checkout at `feb26c2` (which contains the merge `da1a7d3`). The builds were started by the admin user with `APPROVAL_TIMEOUT_MINUTES=2` for lms-authnusers. Files are in `raw/pipeline/`.
 
-1. `lms-books-ci` on `main`: full run to prod with the digest check (A).
-2. `lms-authnusers-ci` on `main` with `APPROVAL_TIMEOUT_MINUTES=2`: approve, reject, timeout, and the `developer` attempt.
-3. `lms-books-ci` with `ci-fail-smoke.patch` on `main`: dev smoke fails; staging and prod unchanged.
+| Check | Build | Commit | Result | Files |
+|---|---|---|---|---|
+| B: approve | lms-authnusers-ci/main #50 | `feb26c2` | Email to the requestor `admin@lms.local`. `Approved by Release approver`. Prod deployed; read-only smoke passes; digest check: published, service and tasks all `lms-authnusers@sha256:794b80df…`. `SUCCESS`. | `authnusers-50-approve.txt`, `authnusers-50-approval-email.eml`, `authnusers-50-approve-prod.txt` |
+| B: user outside `RELEASE_APPROVERS` | lms-authnusers-ci/main #54 | `0e612b0` | `developer`: approve 400 `You need to be approver to submit this.`, abort 400, stop 403; the build keeps waiting. | `authnusers-54-non-approver.txt` |
+| B: reject | lms-authnusers-ci/main #54 | `0e612b0` | `approver` aborts the input: `Rejected by Release approver`, `ABORTED`. Prod service versions identical before and after. | `authnusers-54-reject.txt`, `authnusers-54-reject-prod.txt` |
+| Smoke failure in dev (A) | lms-books-ci/main #54 | `0e612b0` | `FAIL: GET http://lms-remote:10081/api/books/9789720706387 returned 404`; `Deploy staging` and later stages skipped; `FAILURE`. Staging and prod service versions identical before and after. | `books-54-smoke-failure.txt`, `books-54-smoke-failure-state.txt` |
+| A: full run to prod | – | – | **Not obtained.** See below. | – |
+| B: timeout | – | – | **Not obtained** on a multibranch build. See below; the rehearsal (build 5) shows the behaviour. | – |
+
+Failed attempts, kept as evidence of the cause:
+
+- lms-books #50 and lms-authnusers #49 (`feb26c2`) were stopped by the Jenkins restart.
+- lms-books #51 (`feb26c2`): `Image verify` failed with `reading HTTP CONNECT: unexpected EOF` on `ghcr.io`. The commit tag was already published, so lms-books #52 on the same commit could not publish again.
+- lms-authnusers #51 (`feb26c2`): `Commit tag … already points to sha256:794b80df…. Refusing to overwrite it`. lms-authnusers #53 (`0e612b0`): `docker login ghcr.io` timed out.
+- lms-books #56 and lms-authnusers #56 (`be0e086`): the GHCR login before `Deploy staging` and `Deploy dev` timed out (`Client.Timeout exceeded while awaiting headers`). Files: `books-56-ghcr-login-timeout.txt`, `authnusers-56-ghcr-login-timeout.txt`. Both commit tags are now published, so these commits cannot run again.
+
+The GHCR connection goes through the Docker Desktop proxy of the host machine and failed intermittently. Commit `d20597c` retries the deploy login three times. The A full run and the B timeout run need one new commit on `main` that contains `d20597c` (one lms-books run, one lms-authnusers run with `APPROVAL_TIMEOUT_MINUTES=2` and no answer).

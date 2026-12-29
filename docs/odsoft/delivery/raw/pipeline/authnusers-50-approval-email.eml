@@ -1,0 +1,27 @@
+Return-Path: <jenkins@lms.local>
+Received: from 756da2332d11 (lms-p2-jenkins.lms-ci. [172.24.0.6])
+        by ba097cd1a625 (Mailpit) with SMTP
+        for <admin@lms.local>; Tue, 29 Dec 2026 18:54:47 +0000 (UTC)
+Date: Tue, 29 Dec 2026 18:54:47 +0000 (UTC)
+From: jenkins@lms.local
+To: admin@lms.local
+Message-ID: <1099670593.1.1798570487563@756da2332d11>
+Subject: Approval needed: lms-authnusers
+ feb26c271f0db53329e88cf37683da06f5147505 to prod
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_0_1840203074.1798570487540"
+X-Jenkins-Job: main
+
+------=_Part_0_1840203074.1798570487540
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+lms-authnusers commit feb26c271f0db53329e88cf37683da06f5147505 passed the staging smoke test.
+
+Image: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:794b80df784fa8d157cad29d6486b0734d75fbb594fb2aa2a41c1debaf7b2601
+Staging: http://localhost:9082/actuator/health
+Approve or reject (release approvers: approver): http://localhost:8080/job/lms-authnusers-ci/job/main/50/input/
+Build: http://localhost:8080/job/lms-authnusers-ci/job/main/50/
+The request expires after 2 minutes; prod is then left unchanged.
+------=_Part_0_1840203074.1798570487540--
