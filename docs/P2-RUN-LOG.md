@@ -18,6 +18,8 @@
 - 2026-12-29: #37 views drawn, pushed and referenced from add.md and the ADRs; commented 'needs human review'.
 - 2026-12-29: #53 implementation merged (`da1a7d3`); sent back for real Jenkins evidence runs.
 - 2026-12-29: #53 real-pipeline evidence for B approve, B reject, refused developer and A smoke failure merged (`230ec5d`); demo commit `0e612b0` and revert `be0e086` on main. Remaining: A full run to prod and B timeout.
+- 2026-12-29: #53 B timeout evidence merged (`d4c460f`). A full run failed again on GHCR in `Image verify`. `load-campaign` job registered by a JCasC reload (startup timing, not a config error). dev and prod stacks removed.
+- 2026-12-29: Orchestrator authorized one push (plus at most 2 follow-ups) adding a retry to the `Image verify` GHCR login, to obtain the A full run.
 
 ## Issue status
 
@@ -56,6 +58,7 @@
 - #36: ADR 0003 keeps Traefik as the ODSOFT edge only; ADR 0007 sends a compensation that fails 3 times to the DLQ for manual action.
 - #53: `release-approvers` is the global variable `RELEASE_APPROVERS=approver` (no groups in the Jenkins user DB); `developer` has no Job/Cancel; `deploy.sh` deploys one service via `DEPLOY_SERVICE`; smoke test uses login in every environment; approval wait outside the lock, build timeout 90 min; smoke failure demo changes the password.
 - Orchestrator: authorized #53 to push only the demo-patch commit and its revert to main, because Jenkins reads main.
+- Orchestrator: retry the GHCR login in `Image verify` as well, because the proxy failures are environmental and a published tag cannot be rebuilt.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
