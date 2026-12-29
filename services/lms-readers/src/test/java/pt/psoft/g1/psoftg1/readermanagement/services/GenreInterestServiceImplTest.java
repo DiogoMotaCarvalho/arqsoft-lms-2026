@@ -56,6 +56,32 @@ class GenreInterestServiceImplTest {
                         new GenreInterestReply("Romance", "Thriller", 0));
     }
 
+    @Test
+    void ensureCommandWithoutTargetIsRejected() {
+        service.replaceGenre("saga-1", new GenreInterestCommand("Romance", null));
+
+        verify(outbox)
+                .sendCommand(
+                        "process.replies",
+                        "CommandRejected",
+                        "saga-1",
+                        new GenreInterestRejection(
+                                "ReplaceGenreInterest", "Source and target genres must differ"));
+    }
+
+    @Test
+    void ensureCommandWithTheSameGenreIsRejected() {
+        service.replaceGenre("saga-1", new GenreInterestCommand("Romance", "Romance"));
+
+        verify(outbox)
+                .sendCommand(
+                        "process.replies",
+                        "CommandRejected",
+                        "saga-1",
+                        new GenreInterestRejection(
+                                "ReplaceGenreInterest", "Source and target genres must differ"));
+    }
+
     private static ReaderDetails reader(int sequence, List<String> interests) {
         return new ReaderDetails(
                 new ReaderNumber(2025, sequence),

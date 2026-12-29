@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
@@ -99,11 +98,9 @@ class GenreInterestIntegrationTest {
     @Test
     void ensureCommandThatFailsThreeTimesIsAnsweredWithFailureAndDeadLettered() {
         readerRepository.save(reader(3, List.of("Infantil")));
-        Map<String, Object> withoutTarget = new HashMap<>();
-        withoutTarget.put("sourceGenreId", "Infantil");
-        withoutTarget.put("targetGenreId", null);
-
-        send("saga-failed", withoutTarget);
+        send(
+                "saga-failed",
+                Map.of("sourceGenreId", "Infantil", "targetGenreId", "X".repeat(300)));
 
         MessageEnvelope reply = receive();
         assertThat(reply.type()).isEqualTo("CommandFailed");

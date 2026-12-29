@@ -21,6 +21,19 @@ public class GenreInterestServiceImpl implements GenreInterestService {
     @Override
     @Transactional
     public void replaceGenre(String sagaId, GenreInterestCommand command) {
+        if (command.isValid()) {
+            replaceValidGenre(sagaId, command);
+        } else {
+            outbox.sendCommand(
+                    REPLIES_KEY,
+                    COMMAND_REJECTED,
+                    sagaId,
+                    new GenreInterestRejection(
+                            REPLACE_GENRE_INTEREST, "Source and target genres must differ"));
+        }
+    }
+
+    private void replaceValidGenre(String sagaId, GenreInterestCommand command) {
         List<ReaderDetails> readers =
                 readerRepository.findByInterestGenreId(command.sourceGenreId());
         long updated =
