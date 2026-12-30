@@ -1,0 +1,7 @@
+environment: dev
+flag: books.summary
+strategy: [{"name":"default","constraints":[],"variants":[{"name":"A","weight":500,"stickiness":"userId"},{"name":"B","weight":500,"stickiness":"userId"}]}]
+users per variant: A=247 B=253 (B share .506)
+sticky assignment rate: 1
+variant A: requests=1839 avg_ms=2.427029907558454 p95_ms=3.3064999999999998 error_rate=0 avg_payload_bytes=348
+variant B: requests=1761 avg_ms=2.4328688245315147 p95_ms=3.221 error_rate=0 avg_payload_bytes=348

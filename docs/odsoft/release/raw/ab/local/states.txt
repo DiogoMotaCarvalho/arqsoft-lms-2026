@@ -1,0 +1,30 @@
+# flag state
+{"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"default","constraints":[]}]}
+[{"name":"default","constraints":[],"variants":[{"name":"A","weight":500,"stickiness":"userId"},{"name":"B","weight":500,"stickiness":"userId"}]}]
+# three requests per user, flag in the A/B state
+user 1001,ab.user001@example.org request 1: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1001,ab.user001@example.org request 2: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1001,ab.user001@example.org request 3: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1002,ab.user002@example.org request 1: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1002,ab.user002@example.org request 2: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1002,ab.user002@example.org request 3: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1003,ab.user003@example.org request 1: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1003,ab.user003@example.org request 2: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1003,ab.user003@example.org request 3: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1004,ab.user004@example.org request 1: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1004,ab.user004@example.org request 2: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1004,ab.user004@example.org request 3: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1005,ab.user005@example.org request 1: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1005,ab.user005@example.org request 2: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1005,ab.user005@example.org request 3: HTTP/1.1 200  variant=B bytes=348 first_field=authors
+user 1006,ab.user006@example.org request 1: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1006,ab.user006@example.org request 2: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1006,ab.user006@example.org request 3: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+# kill switch: flag off
+2026-12-30T00:34:17.584Z dev books.summary off
+user 1001,ab.user001@example.org request 1: HTTP/1.1 404  variant= bytes=47 first_field=message
+user 1002,ab.user002@example.org request 1: HTTP/1.1 404  variant= bytes=47 first_field=message
+# flag back to the A/B state
+2026-12-30T00:34:25.322Z dev books.summary on for every user, variants [{"name":"default","constraints":[],"variants":[{"name":"A","weight":500,"stickiness":"userId"},{"name":"B","weight":500,"stickiness":"userId"}]}]
+user 1001,ab.user001@example.org request 1: HTTP/1.1 200  variant=A bytes=348 first_field=isbn
+user 1002,ab.user002@example.org request 1: HTTP/1.1 200  variant=B bytes=348 first_field=authors
