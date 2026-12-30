@@ -75,4 +75,27 @@ Expected sequence in prod: two new tasks start next to the old ones; after the s
 | File | Content |
 |---|---|
 | `raw/local/rollback-test.txt` | `infra/stack/rollback-test.sh` on a local single-node Swarm (busybox, same update and rollback configuration): a healthy update ends `completed`; an unhealthy update ends `rollback_completed`, `rollout-status.sh` exits 3 and the previous specification runs again. The run contained one more step, removed afterwards: a redeploy of the same release after the rollback started a new update. This is the reason for the image comparison in `deploy.sh`. |
-| `raw/jenkins/` | Pending: the Jenkins run of `ci-fail-health.patch` on the stand-in host (build log, `rollback.txt`, task history, restored digest, Mailpit email, k6 result at 0.5 × Y during the failed update). |
+| `raw/jenkins/` | Stand-in host run of `ci-fail-health.patch` (section below). |
+
+## Stand-in host run
+
+Demo commit `55958dd` applied `ci-fail-health.patch`; revert commit `53d1cb9` removed it. The patch was corrected first (commit `a496baa`): Spring Boot 4 moved `Health` and `HealthIndicator` to `org.springframework.boot.health.contributor`. Prod ran `lms-books@sha256:dd6852f7…` (lms-books #64) before the run. During the whole run, k6 sent the books workload (`performance/load/books.js`, profile `normal`, `Y=120`, so 60 requests/s: 0.5 × Y of the login workload, because the books workload had no knee below the generator limit) to `lms-prod` from the stand-in host for 8 min. The small blue/green stack `lms-bgtest` of #55 ran on the outer Docker engine at the same time.
+
+Run lms-books-ci/main #67 (commit `a496baa`, which contains the demo; image `lms-books@sha256:a3adfe12…`, started by the admin user):
+
+| Time (UTC) | Event | Source |
+|---|---|---|
+| 02:08:36 | `Deploy prod` starts | `build.txt` |
+| 02:08:43 | Swarm starts the update of `lms-prod_lms-books` (`updating`); the new task is `Starting` next to the two old tasks | `service-timeline.txt` |
+| 02:10:40 (first sample) | The new task is `Failed … dockerexec: unhealthy container` after the start period and 3 failed checks; Swarm reports `rollback_started` | `service-timeline.txt`, `rollback-tasks.txt` |
+| 02:10:41 | `rollback_completed`; the service spec is `lms-books@sha256:dd6852f7…` again | `service-timeline.txt` |
+| 02:10:53 | `rollout-status.sh`: `update state after 110s: rollback_completed`, exit 3; `Deploy prod` fails; `Smoke prod` and `Promote prod tag` are skipped | `console-67.txt`, `rollback.txt` |
+| 02:10:53 | Mailpit receives `Prod deploy rolled back: lms-books a496baa…` with `rollback.txt` and the console link | `rollback-email.eml` |
+
+Results:
+
+- **Rollback without a service gap.** k6: 28,802 requests at 59.96 requests/s, 100 % of the checks passed, `http_req_failed` 0 %, p95 4.82 ms, p99 6.79 ms, max 336.78 ms (`k6.log`, `k6-summary.json`, `k6-raw.csv.gz`). `start-first` kept both old tasks in service while the failing task started; the unhealthy task never received traffic.
+- **Detection time.** 1 min 58 s from the start of the update (02:08:43) to `rollback_completed` (02:10:41), which matches the start period (90 s) plus 3 failed checks at 10 s and the restart of the old specification.
+- **The `prod` tag did not move.** After the run, `lms-books:prod` is still `sha256:dd6852f7…` (`prod-tag-after.txt`).
+
+`attempt-65/` holds a first attempt (lms-books #65, commit `55958dd`): Swarm rolled back in the same way and k6 again saw 0 errors in 28,802 requests, but `rollout-status.sh` could not reach the Docker host because the embedded DNS of the `lms-ci` network stopped resolving `lms-remote`, and the email had no recipient because the build was started by branch indexing and the commit author has no Jenkins account. Commits `6e55422` (static IP addresses and host entries) and `4371606` (mail to commit authors without an account) fixed both.

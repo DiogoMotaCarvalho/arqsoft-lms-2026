@@ -1,0 +1,29 @@
+Return-Path: <jenkins@lms.local>
+Received: from 43dc00fec789 (lms-p2-jenkins.lms-ci. [172.24.0.5])
+        by e82ca426be2c (Mailpit) with SMTP
+        for <admin@lms.local>; Wed, 30 Dec 2026 02:10:53 +0000 (UTC)
+Date: Wed, 30 Dec 2026 02:10:53 +0000 (UTC)
+From: jenkins@lms.local
+To: admin@lms.local
+Message-ID: <1745540781.1.1798596653697@43dc00fec789>
+Subject: Prod deploy rolled back: lms-books
+ a496baadfb0219beb3a51dd23463e2a71c3da71a
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_0_94144337.1798596653668"
+X-Jenkins-Job: main
+X-Jenkins-Result: FAILURE
+
+------=_Part_0_94144337.1798596653668
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+The prod deploy of lms-books commit a496baadfb0219beb3a51dd23463e2a71c3da71a rolled back.
+
+service: lms-prod_lms-books
+state: rollback_completed
+message: rollback completed
+restored image: ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2
+
+Build: http://localhost:8080/job/lms-books-ci/job/main/67/console
+------=_Part_0_94144337.1798596653668--
