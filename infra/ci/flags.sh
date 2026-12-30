@@ -89,6 +89,17 @@ replace_strategy() {
   unleash POST "$FLAG_URL/environments/$UNLEASH_ENVIRONMENT/on" > /dev/null
 }
 
+ab_strategy() {
+  WEIGHT_B="${AB_WEIGHT_B:-500}"
+  echo "{\"name\":\"default\",\"constraints\":[],\"variants\":[\
+{\"name\":\"A\",\"weight\":$((1000 - WEIGHT_B)),\"weightType\":\"variable\",\"stickiness\":\"userId\"},\
+{\"name\":\"B\",\"weight\":$WEIGHT_B,\"weightType\":\"variable\",\"stickiness\":\"userId\"}]}"
+}
+
+ab_state() {
+  unleash GET "$STRATEGIES_URL" | jq -c '[.[] | {name, constraints, variants: [.variants[]? | {name, weight, stickiness}]}]'
+}
+
 internal_strategy() {
   VALUES="$(echo "$USERS" | tr ',' '\n' | jq -R '",\(.)"' | jq -s -c .)"
   echo "{\"name\":\"default\",\"constraints\":[{\"contextName\":\"userId\",\"operator\":\"STR_ENDS_WITH\",\"values\":$VALUES}]}"
@@ -110,6 +121,13 @@ case "$ACTION" in
   on)
     replace_strategy '{"name":"default","constraints":[]}'
     record "on for every user"
+    ;;
+  ab)
+    replace_strategy "$(ab_strategy)"
+    record "on for every user, variants $(ab_state)"
+    ;;
+  ab-state)
+    ab_state
     ;;
   internal)
     replace_strategy "$(internal_strategy)"
