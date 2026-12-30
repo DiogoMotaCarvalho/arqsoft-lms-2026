@@ -109,6 +109,7 @@
 
 ## Problems and workarounds
 
+- Fixed (local, push after #61): lms-authnusers double password encoding (`779a5ac`); gap G3 closed with `GET /api/v2/books/{isbn}` (`genre`→`genreName`) routed by the gateway and covered by a pact (`a3ff3bb`, `9a578f9`). `BooksContractTest` cannot resolve `${unleash.url}` under plain `mvn test` (not a Jenkins stage; open).
 - #41 code was not Spotless-formatted; the lms-books CI format check would fail. Orchestrator formatted it (`7619a7f`).
 - lms-readers `GenreInterestIntegrationTest` (#41) fails intermittently with RabbitMQ connection errors in full `verify` runs; passes alone. Open for follow-up.
 - Disk full during #61 stopped Docker Desktop. Workaround: build cache pruned, k6 raw output must be compressed while it is written, stale `docker.pid` removed in `infra/remote/entrypoint.sh` so the stand-in host survives an engine restart. Unrelated `supabase_*` containers stopped (not removed) to free resources; restart them with `docker start` if needed.
@@ -124,6 +125,6 @@
 ## Needs human review
 
 - #47 gaps: G1 no rolling-update experiment for QS-AVAIL-02; G2 no CI gate for the new services (gate = `./mvnw verify` + `can-i-deploy`); G3 no `/api/v2` path, QS-COMPAT-03 not demonstrated; G5 no ADR for elasticity/rolling update.
-- lms-authnusers `UserService.create` double-encodes passwords (found by #39, not fixed).
+- lms-authnusers `UserService.create` double-encoding: fixed in `779a5ac` (supplied code changed).
 - GLOSSARY.md: 48 P2 terms added by agent (`37bd1d6`); check them, especially prod tag, dark launch, kill switch, flags as code.
 - #37 diagrams (aligned with code in `8218c3a`): `docs/arqsoft/views/` (10 PNGs + `lms-arq-views.drawio`). Check L3 component names, the `/api/lendings/reports/*` placeholder, the 'revert MarkCopyLost' label and the deployment view against `infra/stack/arqsoft.yml` after #38.
