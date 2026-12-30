@@ -1,0 +1,10 @@
+lms-mono_app.1.u6n0y13bq0il808it8kgv6ir1 lms-monolith:6a3b13c Up About a minute (healthy)
+lms-mono_db.1.3ktco37vc4myujh841y1mtlxu postgres:16-alpine Up 2 minutes (healthy)
+lms-p2-jenkins lms-p2-jenkins:local Up 20 hours
+lms-p2-pact-broker pactfoundation/pact-broker:3.3.1-pactbroker2.125.0 Up 20 hours
+lms-p2-pact-broker-db postgres:17.6-alpine Up 20 hours (healthy)
+lms-p2-remote lms-p2-remote:local Up 20 hours
+lms-p2-mailpit axllent/mailpit:v1.27 Up 20 hours (healthy)
+otel-collector otel/opentelemetry-collector-contrib:0.119.0 Up 24 hours
+stacks on lms-p2-remote:
+NAME      SERVICES

@@ -1,0 +1,42 @@
+time="2026-12-30T22:09:17Z" level=warning msg="setup: registration 0 never accepted a lending" source=console
+time="2026-12-30T22:09:17Z" level=warning msg="setup: registration 1 never accepted a lending" source=console
+time="2026-12-30T22:09:17Z" level=warning msg="setup: registration 2 never accepted a lending" source=console
+time="2026-12-30T22:09:17Z" level=warning msg="setup: registration 3 never accepted a lending" source=console
+time="2026-12-30T22:09:17Z" level=warning msg="setup: registration 4 never accepted a lending" source=console
+time="2026-12-30T22:09:17Z" level=warning msg="setup: registration 5 never accepted a lending" source=console
+time="2026-12-30T22:09:18Z" level=warning msg="setup: registration 6 never accepted a lending" source=console
+time="2026-12-30T22:09:18Z" level=warning msg="setup: registration 7 never accepted a lending" source=console
+time="2026-12-30T22:09:32Z" level=info msg="setup: 100 readers ready after 108 registrations" source=console
+time="2026-12-30T22:14:02Z" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=load
+
+     ✓ books_by_title served
+     ✓ book_by_isbn served
+     ✓ create_lending served
+     ✓ return_lending served
+     ✓ login served
+
+     checks.........................: 100.00% 272722 out of 272722
+     data_received..................: 233 MB  282 kB/s
+     data_sent......................: 244 MB  296 kB/s
+     dropped_iterations.............: 16931   20.504741/s
+     http_req_blocked...............: min=459ns    med=3.12µs  avg=6.93µs   p(50)=3.12µs  p(95)=6.95µs   p(99)=131.79µs max=10.15ms
+     http_req_connecting............: min=0s       med=0s      avg=2.73µs   p(50)=0s      p(95)=0s       p(99)=91.98µs  max=10.05ms
+     http_req_duration..............: min=548.2µs  med=1.1s    avg=935.5ms  p(50)=1.1s    p(95)=2.15s    p(99)=2.49s    max=3.82s  
+       { expected_response:true }...: min=548.2µs  med=1.1s    avg=935.5ms  p(50)=1.1s    p(95)=2.15s    p(99)=2.49s    max=3.82s  
+     ✗ { phase:load }...............: min=548.2µs  med=1.16s   avg=956.13ms p(50)=1.16s   p(95)=2.15s    p(99)=2.49s    max=3.82s  
+     http_req_failed................: 0.00%   0 out of 273147
+     ✓ { phase:load }...............: 0.00%   0 out of 267174
+     http_req_receiving.............: min=5.16µs   med=49.5µs  avg=139.57µs p(50)=49.5µs  p(95)=447.15µs p(99)=1.85ms   max=21.82ms
+     http_req_sending...............: min=1.91µs   med=11.33µs avg=14.2µs   p(50)=11.33µs p(95)=28.25µs  p(99)=49.95µs  max=11.25ms
+     http_req_tls_handshaking.......: min=0s       med=0s      avg=0s       p(50)=0s      p(95)=0s       p(99)=0s       max=0s     
+     http_req_waiting...............: min=519.66µs med=1.1s    avg=935.35ms p(50)=1.1s    p(95)=2.15s    p(99)=2.49s    max=3.82s  
+     http_reqs......................: 273147  330.801995/s
+     iteration_duration.............: min=594.62µs med=1.2s    avg=1.05s    p(50)=1.2s    p(95)=2.71s    p(99)=3.8s     max=5.89s  
+     iterations.....................: 242869  294.133011/s
+     lms_failed.....................: 0.00%   0 out of 272722
+     ✓ { phase:load }...............: 0.00%   0 out of 267174
+     lms_lending_rejected...........: 18.71%  6874 out of 36727
+     vus............................: 4       min=0                max=1000
+     vus_max........................: 1000    min=50               max=1000
+
+time="2026-12-30T22:23:02Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"
