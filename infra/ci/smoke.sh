@@ -22,7 +22,7 @@ else
   exit 1
 fi
 
-BOOKS_URL="http://$SMOKE_HOST:$BOOKS_PORT"
+BOOKS_URL="http://$SMOKE_HOST:${SMOKE_BOOKS_PORT:-$BOOKS_PORT}"
 USERS_URL="http://$SMOKE_HOST:$USERS_PORT"
 
 pass() {

@@ -37,42 +37,66 @@ x-db-healthcheck: &db-healthcheck
   timeout: 3s
   retries: 5
 
+x-books: &books
+  environment:
+    <<: *app-environment
+    SPRING_DATASOURCE_URL: "jdbc:postgresql://books-db:5432/books"
+    FILE_UPLOAD_DIR: /tmp/uploads
+    UNLEASH_URL: "http://unleash:4242/api/"
+    UNLEASH_ENVIRONMENT: production
+    JAVA_TOOL_OPTIONS: "-Djava.io.tmpdir=/home/app -XX:-UsePerfData"
+  secrets:
+    - source: books_db_password
+      target: spring.datasource.password
+    - source: rabbitmq_password
+      target: spring.rabbitmq.password
+    - source: jwt_private_key
+      target: jwt-private.pem
+    - source: jwt_public_key
+      target: jwt-public.pem
+    - source: unleash_client_token
+      target: unleash.api-token
+  volumes:
+    - books-uploads:/tmp
+  networks:
+    - books-data
+    - messaging
+    - flags
+    - edge
+  healthcheck: *app-healthcheck
+
 services:
   lms-books:
+    <<: *books
     image: ${BOOKS_IMAGE}
-    environment:
-      <<: *app-environment
-      SPRING_DATASOURCE_URL: "jdbc:postgresql://books-db:5432/books"
-      FILE_UPLOAD_DIR: /tmp/uploads
-      UNLEASH_URL: "http://unleash:4242/api/"
-      UNLEASH_ENVIRONMENT: production
-      JAVA_TOOL_OPTIONS: "-Djava.io.tmpdir=/home/app -XX:-UsePerfData"
-    secrets:
-      - source: books_db_password
-        target: spring.datasource.password
-      - source: rabbitmq_password
-        target: spring.rabbitmq.password
-      - source: jwt_private_key
-        target: jwt-private.pem
-      - source: jwt_public_key
-        target: jwt-public.pem
-      - source: unleash_client_token
-        target: unleash.api-token
-    volumes:
-      - books-uploads:/tmp
     ports:
       - "${BOOKS_DIRECT_PORT}:8080"
-    networks:
-      - books-data
-      - messaging
-      - flags
-      - edge
-    healthcheck: *app-healthcheck
     deploy:
       <<: *app-deploy
+      replicas: ${BOOKS_REPLICAS}
       labels:
         traefik.enable: "true"
         traefik.http.services.lms-books.loadbalancer.server.port: "8080"
+
+  lms-books-blue:
+    <<: *books
+    image: ${BLUE_IMAGE}
+    deploy:
+      <<: *app-deploy
+      replicas: ${BLUE_REPLICAS}
+      labels:
+        traefik.enable: "true"
+        traefik.http.services.lms-books-blue.loadbalancer.server.port: "8080"
+
+  lms-books-green:
+    <<: *books
+    image: ${GREEN_IMAGE}
+    deploy:
+      <<: *app-deploy
+      replicas: ${GREEN_REPLICAS}
+      labels:
+        traefik.enable: "true"
+        traefik.http.services.lms-books-green.loadbalancer.server.port: "8080"
 
   lms-authnusers:
     image: ${USERS_IMAGE}

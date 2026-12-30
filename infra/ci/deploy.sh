@@ -8,7 +8,7 @@ OUT_DIR="${3:-target/deploy/$ENV_NAME}"
 STACK="lms-$ENV_NAME"
 STACK_DIR="$(cd "$(dirname "$0")/../stack" && pwd)"
 ENV_FILE="$STACK_DIR/env/$ENV_NAME.env"
-REGISTRY="ghcr.io/${GHCR_NAMESPACE:-diogomotacarvalho}"
+REGISTRY="${REGISTRY:-ghcr.io/${GHCR_NAMESPACE:-diogomotacarvalho}}"
 DEPLOY_HOST="${DEPLOY_HOST:-localhost}"
 TIMEOUT_SECONDS="${DEPLOY_TIMEOUT_SECONDS:-300}"
 DEPLOY_SERVICE="${DEPLOY_SERVICE:-all}"
@@ -27,6 +27,7 @@ if [ -f "$ENV_FILE" ]; then
   export ENV_NAME STACK_NAME
   FALLBACK_TAG="${FALLBACK_TAG:-main}"
   STACK_FILES="${STACK_FILES:-lms.yml}"
+  BLUE_GREEN="${BLUE_GREEN:-no}"
 else
   echo "Unknown environment $ENV_NAME: $ENV_FILE does not exist"
   exit 1
@@ -115,17 +116,45 @@ keep_running() {
   fi
 }
 
+colour_image() {
+  case "$DEPLOY_SERVICE" in
+    "lms-books-$1")
+      resolve lms-books
+      ;;
+    *)
+      running_colour_image "$1"
+      ;;
+  esac
+}
+
+running_colour_image() {
+  if [ "$BLUE_GREEN" = yes ] && docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' "${STACK}_lms-books-$1" > "$WORK_DIR/running" 2> /dev/null; then
+    cat "$WORK_DIR/running"
+  else
+    echo "$BOOKS_IMAGE"
+  fi
+}
+
+replicas_of() {
+  if [ "$BLUE_GREEN" = yes ] && docker service inspect -f '{{.Spec.Mode.Replicated.Replicas}}' "${STACK}_$1" > "$WORK_DIR/replicas" 2> /dev/null; then
+    cat "$WORK_DIR/replicas"
+  else
+    echo "$2"
+  fi
+}
+
 record_update_start() {
   if docker service inspect "${STACK}_$1" > /dev/null 2>&1; then
     docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' "${STACK}_$1" > "$WORK_DIR/$1.image"
     docker service inspect -f '{{if .UpdateStatus}}{{.UpdateStatus.StartedAt}}{{end}}' "${STACK}_$1" > "$WORK_DIR/$1.started"
+    docker service inspect -f '{{.Spec.Mode.Replicated.Replicas}}' "${STACK}_$1" > "$WORK_DIR/$1.replicas"
   else
     : > "$WORK_DIR/$1.image"
   fi
 }
 
 wait_for_rollout() {
-  if [ -s "$WORK_DIR/$1.image" ] && [ "$(cat "$WORK_DIR/$1.image")" != "$2" ]; then
+  if [ -s "$WORK_DIR/$1.image" ] && [ "$(cat "$WORK_DIR/$1.image")" != "$2" ] && [ "$3" -gt 0 ] && [ "$(cat "$WORK_DIR/$1.replicas")" -gt 0 ]; then
     ROLLOUT_TIMEOUT_SECONDS="$TIMEOUT_SECONDS" \
       sh "$CI_DIR/rollout-status.sh" "${STACK}_$1" "$(cat "$WORK_DIR/$1.started")" "$OUT_DIR"
   else
@@ -140,11 +169,14 @@ running_tasks() {
 is_converged() {
   READY="$(running_tasks "$1" | grep -c "^$2 Running" || true)"
   TOTAL="$(running_tasks "$1" | grep -c . || true)"
-  test "$READY" -eq "$APP_REPLICAS" && test "$TOTAL" -eq "$APP_REPLICAS"
+  test "$READY" -eq "$3" && test "$TOTAL" -eq "$3"
 }
 
 all_converged() {
-  is_converged lms-books "$BOOKS_IMAGE" && is_converged lms-authnusers "$USERS_IMAGE"
+  is_converged lms-books "$BOOKS_IMAGE" "$BOOKS_REPLICAS" \
+    && is_converged lms-books-blue "$BLUE_IMAGE" "$BLUE_REPLICAS" \
+    && is_converged lms-books-green "$GREEN_IMAGE" "$GREEN_REPLICAS" \
+    && is_converged lms-authnusers "$USERS_IMAGE" "$APP_REPLICAS"
 }
 
 wait_for_instances() {
@@ -154,7 +186,7 @@ wait_for_instances() {
     ELAPSED=$((ELAPSED + 5))
   done
   if all_converged; then
-    echo "All $APP_REPLICAS instances of each application service run the resolved images after ${ELAPSED}s"
+    echo "All instances of each application service run the resolved images after ${ELAPSED}s"
   else
     echo "Instances did not converge within ${TIMEOUT_SECONDS}s"
     docker stack ps "$STACK" --no-trunc
@@ -189,20 +221,31 @@ verify_endpoint() {
 check_docker_host
 BOOKS_IMAGE="$(resolve_for lms-books)"
 USERS_IMAGE="$(resolve_for lms-authnusers)"
-export BOOKS_IMAGE USERS_IMAGE
+BLUE_IMAGE="$(colour_image blue)"
+GREEN_IMAGE="$(colour_image green)"
+BOOKS_REPLICAS="${BOOKS_REPLICAS:-$(replicas_of lms-books "$APP_REPLICAS")}"
+BLUE_REPLICAS="${BLUE_REPLICAS:-$(replicas_of lms-books-blue 0)}"
+GREEN_REPLICAS="${GREEN_REPLICAS:-$(replicas_of lms-books-green 0)}"
+export BOOKS_IMAGE USERS_IMAGE BLUE_IMAGE GREEN_IMAGE BOOKS_REPLICAS BLUE_REPLICAS GREEN_REPLICAS
 check_secrets
 record_update_start lms-books
+record_update_start lms-books-blue
+record_update_start lms-books-green
 record_update_start lms-authnusers
 
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DIR/rollback.txt" "$OUT_DIR/rollback-tasks.txt"
 docker stack deploy --with-registry-auth --detach=true $(compose_files) "$STACK"
-wait_for_rollout lms-books "$BOOKS_IMAGE"
-wait_for_rollout lms-authnusers "$USERS_IMAGE"
+wait_for_rollout lms-books "$BOOKS_IMAGE" "$BOOKS_REPLICAS"
+wait_for_rollout lms-books-blue "$BLUE_IMAGE" "$BLUE_REPLICAS"
+wait_for_rollout lms-books-green "$GREEN_IMAGE" "$GREEN_REPLICAS"
+wait_for_rollout lms-authnusers "$USERS_IMAGE" "$APP_REPLICAS"
 wait_for_instances
 
 : > "$OUT_DIR/deployed.txt"
 verify_service lms-books "$BOOKS_IMAGE"
+verify_service lms-books-blue "$BLUE_IMAGE"
+verify_service lms-books-green "$GREEN_IMAGE"
 verify_service lms-authnusers "$USERS_IMAGE"
 retry verify_endpoint "$BOOKS_PORT"
 retry verify_endpoint "$USERS_PORT"
