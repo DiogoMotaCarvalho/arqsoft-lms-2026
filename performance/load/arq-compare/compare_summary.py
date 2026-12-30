@@ -42,7 +42,9 @@ def read_points(raw_path):
 
 
 def parse_time(text):
-    return datetime.fromisoformat(re.sub(r'(\.\d{6})\d*', r'\1', text).replace('Z', '+00:00'))
+    match = re.match(r'([^.Z+]*)(?:\.(\d+))?(.*)', text)
+    fraction = (match.group(2) or '').ljust(6, '0')[:6]
+    return datetime.fromisoformat(f'{match.group(1)}.{fraction}{match.group(3).replace("Z", "+00:00")}')
 
 
 def run_metrics(run_dir):

@@ -139,14 +139,14 @@ run_once() {
   set -- docker run --rm --name k6-arq-compare --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT_DIR:/out" \
     -e "BASE_URL=$BASE_URL" -e "PROFILE=$PROFILE" -e "MIX=$MIX" -e "Y=${Y:-0}" -e "RUN_ID=$CONFIG-r$1-$(date +%s)" \
     -e "WARMUP_SECONDS=${WARMUP_SECONDS:-60}" -e "READERS=${READERS:-100}" \
-    -e "STEPS=${STEPS:-5,10,20,30,40,60,80,100,130,160,200}" -e "STEP_SECONDS=${STEP_SECONDS:-60}" \
+    -e "STEPS=${STEPS:-25,50,100,150,200,250,300,400,500,600,800,1000,1200}" -e "STEP_SECONDS=${STEP_SECONDS:-60}" \
     "$K6_IMAGE" run --quiet --summary-export "/out/run-$1-summary.json" --out "json=/out/run-$1/raw.json.gz" \
     /scripts/arq-compare/compare.js
   echo "$*" > "$RUN_DIR/command.txt"
   STATUS=0
   "$@" > "$RUN_DIR/k6.log" 2>&1 || STATUS=$?
   kill "$SAMPLER"
-  echo "k6 run $1 finished with exit code $STATUS" | tee -a "$OUT_DIR/command.txt"
+  echo "k6 run ${RUN_DIR##*-} finished with exit code $STATUS" | tee -a "$OUT_DIR/command.txt"
 }
 
 configure
@@ -155,7 +155,7 @@ mkdir -p "$OUT_DIR"
 ensure_disk
 {
   echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "command: RUNS=$RUNS MIX=$MIX Y=${Y:-} READERS=${READERS:-100} $0 $CONFIG"
+  echo "command: RUNS=$RUNS MIX=$MIX Y=${Y:-} READERS=${READERS:-100} STEPS=${STEPS:-25,50,100,150,200,250,300,400,500,600,800,1000,1200} $0 $CONFIG"
   echo "repository commit: $(git -C "$REPO_DIR" rev-parse HEAD)"
   echo "deployed commit: $(deployed_sha)"
   echo "k6 image: $K6_IMAGE"

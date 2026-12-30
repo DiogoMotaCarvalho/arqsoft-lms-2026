@@ -50,7 +50,7 @@ A 403 with an empty body counts as a server error, because the monolith reports 
 
 | Profile | Definition | Output |
 |---|---|---|
-| Knee (`*-knee`) | Steps of 60 s at constant arrival rates of 5, 10, 20, 30, 40, 60, 80, 100, 130, 160 and 200 iterations per second | Y = target rate of the first step with p95 > 500 ms or errors > 1% (P2-ORCHESTRATION §2), median of 3 runs |
+| Knee (`*-knee`) | Steps of 60 s at constant arrival rates of 25, 50, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1,000 and 1,200 iterations per second | Y = target rate of the first step with p95 > 500 ms or errors > 1% (P2-ORCHESTRATION §2), median of 3 runs |
 | Peak | Rise from 0.2 × Y to 1.5 × Y in 2 min, hold 5 min, fall to 0.2 × Y in 30 s, hold 5 min (quality-scenarios §1.3) | Separate results for the 1.5 × Y hold (120–420 s), the 0.2 × Y hold (450–750 s) and the whole load phase |
 
 Y is expressed in iterations per second. A `lend_and_return` iteration sends two requests, so the request rate is about 1.15 × the iteration rate with `MIX=full`. The peak campaigns of all configurations use the Y of `mono-x1-knee`.
