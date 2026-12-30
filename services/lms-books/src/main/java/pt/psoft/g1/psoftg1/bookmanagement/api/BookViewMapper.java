@@ -24,6 +24,11 @@ public abstract class BookViewMapper extends MapperInterface {
 
     public abstract List<BookView> toBookView(List<Book> bookList);
 
+    @Mapping(target = "genreName", source = "genre")
+    @Mapping(target = "authors", expression = "java(mapAuthors(book.getAuthors()))")
+    @Mapping(target = "_links", expression = "java(mapLinks(book))")
+    public abstract BookV2View toBookV2View(Book book);
+
     protected List<String> mapAuthors(List<Author> authors) {
         return authors.stream().map(Author::getName).collect(Collectors.toList());
     }
