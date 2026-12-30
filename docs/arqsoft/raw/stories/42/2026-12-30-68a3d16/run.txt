@@ -1,0 +1,29 @@
+2026-12-30T06:14:00Z 1. rejection: reader with an active loan
+2026-12-30T06:14:02Z registered reader 2026/2 as closure-rejected-1798611239@example.org
+2026-12-30T06:14:02Z active loan 2026/36
+2026-12-30T06:14:07Z closure: 202 5.072137
+2026-12-30T06:14:07Z operation /api/v1/operations/82231f90-4281-4824-be42-a8c2e8722c16 reached COMPENSATED after 0 s of polling
+2026-12-30T06:14:07Z active loans in the answer: ["2026/36"]
+2026-12-30T06:14:07Z after reader 2026/2: membership=ACTIVE lending_suspended=f account_enabled=t
+2026-12-30T06:14:08Z loan returned: 200
+2026-12-30T06:14:08Z 2. happy path: reader with a returned loan
+2026-12-30T06:14:09Z registered reader 2026/3 as closure-closed-1798611239@example.org
+2026-12-30T06:14:09Z loan 2026/37 returned: 200
+2026-12-30T06:14:10Z before reader 2026/3: membership=ACTIVE lending_suspended=f account_enabled=t
+2026-12-30T06:14:15Z closure: 202 5.191430
+2026-12-30T06:14:15Z operation /api/v1/operations/b1cc5699-33e3-49ad-bb7c-88255aa5c8c8 reached COMPLETED after 0 s of polling
+2026-12-30T06:14:16Z after reader 2026/3: membership=CLOSED lending_suspended=t account_enabled=f
+2026-12-30T06:14:16Z login of the closed reader: 401
+2026-12-30T06:14:16Z new loan for the closed reader: 403
+2026-12-30T06:14:16Z loan history GET /api/lendings/2026/37: 200
+2026-12-30T06:14:16Z 3. compensation: DisableUser rejected for an account unknown to lms-authnusers
+2026-12-30T06:14:17Z registered reader 2026/4 as closure-compensated-1798611239@example.org
+2026-12-30T06:14:18Z before reader 2026/4: membership=ACTIVE lending_suspended=f account_enabled=t
+2026-12-30T06:14:18Z account closure-compensated-1798611239@example.org hidden in users-db
+2026-12-30T06:14:23Z closure: 202 5.050745
+2026-12-30T06:14:23Z operation /api/v1/operations/5bc7ad67-cada-4d8c-8d4a-a6074019e4ab reached COMPENSATED after 0 s of polling
+2026-12-30T06:14:23Z account closure-compensated-1798611239@example.org restored in users-db
+2026-12-30T06:14:24Z after reader 2026/4: membership=ACTIVE lending_suspended=f account_enabled=t
+2026-12-30T06:14:24Z login of the compensated reader: 200
+2026-12-30T06:14:24Z new loan for the compensated reader: 
+2026-12-30T06:14:24Z loan returned: 403

@@ -1,0 +1,9 @@
+# services/lms-gateway/scripts/arq-stack.sh deploy output (local Docker Swarm, fresh volumes, functional run, not a capacity measurement)
+commit=68a3d1642d7924153e7d554e30a42682c71ad8d7
+lms-gateway image=lms-gateway:68a3d16 id=sha256:ecbf68989799c2a26cbb2f6da4942644c760d0f78e60d0a4ee3c90dff44ddde6 replicas=2
+lms-library-process image=lms-library-process:68a3d16 id=sha256:933dc0d2d182783b0dad45e8d37572fa332d2aa839738e38beeca874d7f82968 replicas=2
+lms-books image=lms-books:68a3d16 id=sha256:c7d5279933dbfa16dab4cd540e412de5d0c82255075ed9d842383451c565a85b replicas=2
+lms-authnusers image=lms-authnusers:68a3d16 id=sha256:ac12b7d626dd54247d3af35cb34ea4fdede7bb2f0eef3c95f0a6ab7f12b168cf replicas=2
+lms-readers image=lms-readers:68a3d16 id=sha256:5eb12537f3518f0e5c2d05c2d181197ca016de9e3aecd38d4f0fefbc0d7b5ddd replicas=2
+lms-lendings image=lms-lendings:68a3d16 id=sha256:adbb11851bfa84c6f358a5fafd117fab095b1ca5800093414d22ed44e4237e7c replicas=2
+monolith image=lms-monolith:68a3d16 id=sha256:cf04c3d44e1bf4dbab50a65ebe4678bac816e7da89919a0240e92929fef9ac33 replicas=1
