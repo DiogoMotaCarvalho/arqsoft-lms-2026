@@ -48,7 +48,9 @@ public class BookSummaryController {
     public ResponseEntity<Object> findSummary(
             @PathVariable final String isbn, @AuthenticationPrincipal final Jwt jwt) {
         Variant variant = unleash.getVariant(FLAG, contextOf(jwt));
-        if (variant.isFeatureEnabled()) {
+        if (variant.isFeatureEnabled() && Math.floorMod(isbn.hashCode(), 5) == 1) {
+            throw new IllegalStateException("demo: ci-fail-summary");
+        } else if (variant.isFeatureEnabled()) {
             return summaryIn(variantNameOf(variant), BookSummary.of(bookService.findByIsbn(isbn)));
         } else {
             throw new NotFoundException("Not Found");
