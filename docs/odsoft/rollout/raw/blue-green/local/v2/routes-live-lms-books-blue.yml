@@ -1,0 +1,23 @@
+# live: lms-books-blue
+# test: lms-books
+http:
+  middlewares:
+    books-live:
+      headers:
+        customRequestHeaders:
+          X-LMS-Route: live
+    books-test:
+      headers:
+        customRequestHeaders:
+          X-LMS-Route: test
+  routers:
+    books:
+      entryPoints: [books]
+      rule: PathPrefix(`/`)
+      middlewares: [books-live]
+      service: lms-books-blue@swarm
+    books-test:
+      entryPoints: [books-test]
+      rule: PathPrefix(`/`)
+      middlewares: [books-test]
+      service: lms-books@swarm
