@@ -16,7 +16,7 @@ The statement requires a 25% performance gain "under high demand (above Y reques
 
 > **Y** is the capacity knee of the baseline: the lowest constant request rate, in requests per second, at which the 95th percentile latency exceeds 500 ms or the error rate exceeds 1%, measured with the k6 setup of issue #48 on the hot paths of §1.4.
 
-The step profile, scripts and result table of the baseline measurement are in `docs/arqsoft/assessment.md` §6. The value of Y used by the experiments is the median knee of the `mono-x1-knee` campaign of #45 (`docs/arqsoft/performance.md` §2.3), measured on the protocol data set and expressed in k6 iterations per second. Measured value of Y: pending.
+The step profile, scripts and result table of the baseline measurement are in `docs/arqsoft/assessment.md` §6. The value of Y used by the experiments is the median knee of the `mono-x1-knee` campaign of #45 (`docs/arqsoft/performance.md` §2.3), measured on the protocol data set and expressed in k6 iterations per second. Measured value of Y: **400 iterations per second** (about 460 requests per second with `MIX=full`), the knee of each of the three runs of `mono-x1-knee` on the monolith `p2-arqsoft-baseline` (`6a3b13c`), raw results in `performance/results/arq-compare-mono-x1-knee/2026-12-30-6a3b13c/summary.md`. At 400 iterations per second the latency stays low (p95 77–78 ms); the error limit is exceeded by 409 answers of the monolith lending path (1.69–1.76%). The latency-only knee is 600 iterations per second.
 
 **High demand** is any constant or ramped load above Y. Y is a symbol until issues #34 and #45 measure it; the measured value, the commit SHA and the raw results are then recorded in the results of #45 and referenced here.
 
