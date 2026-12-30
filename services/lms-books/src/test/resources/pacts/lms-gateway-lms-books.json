@@ -130,6 +130,134 @@
       },
       "transport": "http",
       "type": "Synchronous/HTTP"
+    },
+    {
+      "comments": {
+        "testname": "pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayRoutesTheV2BookPath(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "a v2 request for a book by ISBN",
+      "key": "ea99d204",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "the book 9782826012092 exists"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Authorization": [
+            "Bearer eyJhbGciOiJSUzI1NiJ9.e30.c2lnbmF0dXJl"
+          ]
+        },
+        "matchingRules": {
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "Bearer .+"
+                }
+              ]
+            }
+          }
+        },
+        "method": "GET",
+        "path": "/api/v2/books/9782826012092"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "authors": [
+              "Manuel Antonio Pina"
+            ],
+            "description": "Um c\u00E3o detetive",
+            "genreName": "Infantil",
+            "isbn": "9782826012092",
+            "title": "O Inspetor Max"
+          },
+          "contentType": "application/json; charset=UTF-8",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json; charset=UTF-8"
+          ],
+          "ETag": [
+            "\"0\""
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.authors[0]": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.description": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.genreName": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.isbn": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.title": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json(;\\s?charset=[\\w\\-]+)?"
+                }
+              ]
+            },
+            "ETag": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "\"?\\d+\"?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
     }
   ],
   "metadata": {

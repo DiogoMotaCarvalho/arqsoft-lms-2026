@@ -60,6 +60,7 @@ class LegacyPathRoutingTest {
         "POST, /api/authors, books",
         "GET, /api/authors/1/books, books",
         "GET, /api/authors/1/coauthors, books",
+        "GET, /api/v2/books/9789720706386, books",
         "POST, /api/public/login, authnusers",
         "POST, /api/public/register, authnusers",
         "POST, /api/admin/users, authnusers",

@@ -22,6 +22,8 @@ class BooksApiContractTest {
 
     private static final String BOOK = "/api/books/9782826012092";
 
+    private static final String BOOK_V2 = "/api/v2/books/9782826012092";
+
     @Pact(consumer = "lms-gateway")
     V4Pact bookByIsbn(PactDslWithProvider builder) {
         return builder.given("the book 9782826012092 exists")
@@ -53,6 +55,39 @@ class BooksApiContractTest {
             assertThat(response.statusCode()).isEqualTo(200);
             assertThat(response.headers().firstValue("ETag")).contains("\"0\"");
             assertThat(response.body()).contains("\"isbn\":\"9782826012092\"");
+        }
+    }
+
+    @Pact(consumer = "lms-gateway")
+    V4Pact bookByIsbnV2(PactDslWithProvider builder) {
+        return builder.given("the book 9782826012092 exists")
+                .uponReceiving("a v2 request for a book by ISBN")
+                .path(BOOK_V2)
+                .method("GET")
+                .matchHeader("Authorization", HttpContract.BEARER, Gateway.TOKEN)
+                .willRespondWith()
+                .status(200)
+                .matchHeader("ETag", HttpContract.ETAG, "\"0\"")
+                .body(
+                        new PactDslJsonBody()
+                                .stringType("isbn", "9782826012092")
+                                .stringType("title", "O Inspetor Max")
+                                .stringType("genreName", "Infantil")
+                                .stringType("description", "Um cão detetive")
+                                .array("authors")
+                                .stringType("Manuel Antonio Pina")
+                                .closeArray())
+                .toPact(V4Pact.class);
+    }
+
+    @Test
+    @PactTestFor(pactMethod = "bookByIsbnV2")
+    void ensureGatewayRoutesTheV2BookPath(MockServer mockServer) throws Exception {
+        try (Gateway gateway = Gateway.routing("books", mockServer.getUrl())) {
+            HttpResponse<String> response = gateway.get(BOOK_V2);
+
+            assertThat(response.statusCode()).isEqualTo(200);
+            assertThat(response.body()).contains("\"genreName\":\"Infantil\"");
         }
     }
 }

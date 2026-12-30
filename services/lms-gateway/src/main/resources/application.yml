@@ -43,7 +43,7 @@ spring:
               uri: ${lms.routes.books}
               order: 30
               predicates:
-                - Path=/api/books,/api/books/**,/api/authors,/api/authors/**
+                - Path=/api/books,/api/books/**,/api/authors,/api/authors/**,/api/v2/books/**
             - id: authnusers
               uri: ${lms.routes.authnusers}
               order: 30
