@@ -1,0 +1,27 @@
+date: 2026-12-30T02:26:50Z
+command: RUNS=3 ENV_NAME=staging STACK=lms-staging SCALE_SERVICE= Y= DURATION= STEP_START=20 STEP_INCREMENT=20 STEP_COUNT=10 STEP_HOLD= performance/run-campaign.sh Y-STEP-login login step ed12566d0e3c70e57e2ffb6a6cfddb05d05fa575
+repository commit: f8a10b3bd8eb887ff42f9c95910a35b52dce7542
+deployed commit: ed12566
+k6 image: grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755
+service: lms-staging_books-db postgres:16-alpine
+service: lms-staging_lms-authnusers ghcr.io/diogomotacarvalho/lms-authnusers@sha256:dd09e99080fdd98d6ff6191140cfcd23d0e2500b39695bcf9024364628c451f4
+service: lms-staging_lms-books ghcr.io/diogomotacarvalho/lms-books@sha256:c9e7a018e2564b8e93327b89594a8600cb223000af52d6c7690f3d0621edfdea
+service: lms-staging_rabbitmq rabbitmq:3-management-alpine
+service: lms-staging_unleash unleashorg/unleash-server:8.4.0
+service: lms-staging_unleash-db postgres:16-alpine
+service: lms-staging_users-db postgres:16-alpine
+before the seed: 55 GB free on /System/Volumes/Data
+k6 seed finished with exit code 0
+k6 warmup finished with exit code 0
+before run-1: 55 GB free on /System/Volumes/Data
+start of run-1: other containers on the local engine: otel-collector 
+k6 run-1 finished with exit code 99
+end of run-1: other containers on the local engine: otel-collector 
+before run-2: 55 GB free on /System/Volumes/Data
+start of run-2: other containers on the local engine: otel-collector 
+k6 run-2 finished with exit code 99
+end of run-2: other containers on the local engine: otel-collector 
+before run-3: 54 GB free on /System/Volumes/Data
+start of run-3: other containers on the local engine: otel-collector 
+k6 run-3 finished with exit code 99
+end of run-3: other containers on the local engine: otel-collector 
