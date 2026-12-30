@@ -66,7 +66,7 @@ sample_stats() {
   while true; do
     NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     docker stats --no-stream --format "{{.Name}},{{.CPUPerc}},{{.MemUsage}},{{.MemPerc}}" \
-      | grep "^${STACK}_" | sed "s/^/$NOW,/" >> "$1" || true
+      | grep -E "^(${STACK}_|k6-$CAMPAIGN-)" | sed "s/^/$NOW,/" >> "$1" || true
     sleep "$STATS_INTERVAL_SECONDS"
   done
 }
