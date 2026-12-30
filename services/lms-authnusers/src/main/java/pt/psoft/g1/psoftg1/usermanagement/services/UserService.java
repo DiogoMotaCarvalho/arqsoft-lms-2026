@@ -71,33 +71,26 @@ public class UserService implements UserDetailsService {
             }
         }
 
-        User user;
-        switch (request.getRole()) {
-            case Role.READER:
-                {
-                    user =
+        final User user =
+                switch (request.getRole()) {
+                    case Role.READER ->
                             Reader.newReader(
                                     request.getUsername(),
                                     request.getPassword(),
                                     request.getName());
-                    break;
-                }
-            case Role.LIBRARIAN:
-                {
-                    user =
+                    case Role.LIBRARIAN ->
                             Librarian.newLibrarian(
                                     request.getUsername(),
                                     request.getPassword(),
                                     request.getName());
-                    break;
-                }
-            default:
-                {
-                    return null;
-                }
-        }
+                    default -> null;
+                };
 
-        return userRepo.save(user);
+        if (user != null) {
+            return userRepo.save(user);
+        } else {
+            return null;
+        }
     }
 
     @Transactional
