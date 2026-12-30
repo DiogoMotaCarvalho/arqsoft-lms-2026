@@ -1,0 +1,14 @@
+--- state 1: created, off (dark launch)
+{"name":"books.summary","environment":"production","enabled":false,"strategies":[{"name":"default","constraints":[{"values":[",maria@gmail.com",",admin@gmail.com"],"operator":"STR_ENDS_WITH","contextName":"userId"}]}]}
+19:35:49 GET summary as 1,maria@gmail.com: {"message":"Not found","details":["Not Found"]} -> 404
+19:35:49 GET summary as 2,other@gmail.com: {"message":"Not found","details":["Not Found"]} -> 404
+2026-12-29T19:35:50.175Z local57 books.summary on for the users maria@gmail.com
+--- state 2: internal users only
+{"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"default","constraints":[{"values":[",maria@gmail.com"],"operator":"STR_ENDS_WITH","contextName":"userId"}]}]}
+19:35:57 GET summary as 1,maria@gmail.com: {"isbn":"9789720706386","title":"O País das Pessoas de Pernas Para o Ar","authors":["Manuel Antonio Pina"],"genre":"Infantil","excerpt":"Fazendo uso do humor e do nonsense, o livro reúne quatro histórias divertidas e com múltiplos significados: um país onde as pessoas vivem de pernas para o ar, que nos é apresentado por um passarinho c..."} -> 200
+19:35:57 GET summary as 2,other@gmail.com: {"message":"Not found","details":["Not Found"]} -> 404
+2026-12-29T19:35:57.587Z local57 books.summary on for every user
+--- state 3: every user
+{"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"default","constraints":[]}]}
+19:36:04 GET summary as 1,maria@gmail.com: {"isbn":"9789720706386","title":"O País das Pessoas de Pernas Para o Ar","authors":["Manuel Antonio Pina"],"genre":"Infantil","excerpt":"Fazendo uso do humor e do nonsense, o livro reúne quatro histórias divertidas e com múltiplos significados: um país onde as pessoas vivem de pernas para o ar, que nos é apresentado por um passarinho c..."} -> 200
+19:36:04 GET summary as 2,other@gmail.com: {"isbn":"9789720706386","title":"O País das Pessoas de Pernas Para o Ar","authors":["Manuel Antonio Pina"],"genre":"Infantil","excerpt":"Fazendo uso do humor e do nonsense, o livro reúne quatro histórias divertidas e com múltiplos significados: um país onde as pessoas vivem de pernas para o ar, que nos é apresentado por um passarinho c..."} -> 200

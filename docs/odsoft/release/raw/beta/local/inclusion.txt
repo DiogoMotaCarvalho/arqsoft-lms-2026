@@ -1,0 +1,4 @@
+beta list (infra/ci/flags/books.summary.beta): maria@gmail.com
+flag state: {"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"default","constraints":[{"values":[",maria@gmail.com"],"operator":"STR_ENDS_WITH","contextName":"userId"}]}]}
+00:21:40 GET summary as beta user maria@gmail.com -> 200
+00:21:40 GET summary as other user manuel@gmail.com -> 404

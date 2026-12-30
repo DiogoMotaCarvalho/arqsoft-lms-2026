@@ -1,0 +1,37 @@
+{
+  "url": "http://host.docker.internal:8099/api/books/9789720706386/summary",
+  "duration": "60s",
+  "vusPerAudience": 2,
+  "beta": {
+    "expectedStatus": 200,
+    "requests": 586,
+    "requestsPerSecond": 9.760196266554207,
+    "expectedStatusRate": 1,
+    "unexpectedStatus": 0,
+    "failedRate": 0,
+    "serverErrors": 0,
+    "latencyMs": {
+      "avg": 3.693290948805458,
+      "p50": 3.3281255,
+      "p90": 5.111375000000002,
+      "p95": 6.5852609999999965,
+      "max": 23.532041
+    }
+  },
+  "rest": {
+    "expectedStatus": 404,
+    "requests": 586,
+    "requestsPerSecond": 9.760196266554207,
+    "expectedStatusRate": 1,
+    "unexpectedStatus": 0,
+    "failedRate": 0,
+    "serverErrors": 0,
+    "latencyMs": {
+      "avg": 3.677625769624574,
+      "p50": 3.341521,
+      "p90": 5.0162915,
+      "p95": 5.942281499999996,
+      "max": 15.324542
+    }
+  }
+}

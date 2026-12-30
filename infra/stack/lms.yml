@@ -10,7 +10,11 @@ x-app-deploy: &app-deploy
   update_config:
     parallelism: 1
     order: start-first
+    failure_action: rollback
     monitor: 30s
+  rollback_config:
+    parallelism: 1
+    order: start-first
   restart_policy:
     condition: any
     delay: 5s
@@ -40,6 +44,8 @@ services:
       <<: *app-environment
       SPRING_DATASOURCE_URL: "jdbc:postgresql://books-db:5432/books"
       FILE_UPLOAD_DIR: /tmp/uploads
+      UNLEASH_URL: "http://unleash:4242/api/"
+      UNLEASH_ENVIRONMENT: production
       JAVA_TOOL_OPTIONS: "-Djava.io.tmpdir=/home/app -XX:-UsePerfData"
     secrets:
       - source: books_db_password
@@ -50,6 +56,8 @@ services:
         target: jwt-private.pem
       - source: jwt_public_key
         target: jwt-public.pem
+      - source: unleash_client_token
+        target: unleash.api-token
     volumes:
       - books-uploads:/tmp
     ports:
@@ -57,6 +65,7 @@ services:
     networks:
       - books-data
       - messaging
+      - flags
     healthcheck: *app-healthcheck
     deploy: *app-deploy
 
@@ -116,6 +125,57 @@ services:
     deploy:
       replicas: 1
 
+  unleash:
+    image: unleashorg/unleash-server:8.4.0
+    command:
+      - sh
+      - -c
+      - >-
+        export DATABASE_URL="postgres://unleash:$$(cat /run/secrets/unleash_db_password)@unleash-db:5432/unleash"
+        INIT_ADMIN_API_TOKENS="$$(cat /run/secrets/unleash_admin_token)"
+        INIT_CLIENT_API_TOKENS="$$(cat /run/secrets/unleash_client_token)"
+        && exec node dist/server.js
+    environment:
+      DATABASE_SSL: "false"
+      LOG_LEVEL: warn
+    secrets:
+      - unleash_db_password
+      - unleash_admin_token
+      - unleash_client_token
+    ports:
+      - "${UNLEASH_PORT}:4242"
+    networks:
+      - flags
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:4242/health | grep -q GOOD"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 60s
+    deploy:
+      replicas: 1
+
+  unleash-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: unleash
+      POSTGRES_USER: unleash
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - source: unleash_db_password
+        target: db_password
+    volumes:
+      - unleash-db-data:/var/lib/postgresql/data
+    networks:
+      - flags
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unleash"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    deploy:
+      replicas: 1
+
   rabbitmq:
     image: rabbitmq:3-management-alpine
     secrets:
@@ -140,12 +200,15 @@ networks:
     driver: overlay
   messaging:
     driver: overlay
+  flags:
+    driver: overlay
 
 volumes:
   books-uploads:
   books-db-data:
   users-db-data:
   rabbitmq-data:
+  unleash-db-data:
 
 secrets:
   books_db_password:
@@ -166,3 +229,12 @@ secrets:
   jwt_public_key:
     external: true
     name: lms-${ENV_NAME}-jwt-public-key
+  unleash_db_password:
+    external: true
+    name: lms-${ENV_NAME}-unleash-db-password
+  unleash_admin_token:
+    external: true
+    name: lms-${ENV_NAME}-unleash-admin-token
+  unleash_client_token:
+    external: true
+    name: lms-${ENV_NAME}-unleash-client-token
