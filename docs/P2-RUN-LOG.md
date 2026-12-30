@@ -28,6 +28,7 @@
 - 2026-12-30 02:15 UTC: Heartbeat. Batch pushed to origin/main (head a496baa). #57/#59/#60 prod evidence committed (212e7f9); #54 controlled failure (lms-books #67) running. #55, #56, #58 phase 1 merged into lane/odsoft-delivery; #61 tooling and Y (books: not reached below L = 6,000 req/s; login: 120 req/s provisional) merged. All other sub-agents idle, waiting for the stand-in host lock. Run-log edits buffered while the push agent works in the main checkout.
 - 2026-12-30 ~03:00 UTC: Batch on origin/main (`f8a10b3`). #54, #57, #59, #60 closed with prod evidence. Stand-in host was recreated (DNS fix `6e55422`), SSH host key re-pinned, Docker re-bootstrapped. #61 granted the lock to finish its campaigns.
 - 2026-12-30 04:15 UTC: Heartbeat. #61: login Y final = 140 req/s (3/3 runs, k6 CPU ≤ 22 %); ES-LOAD-01 done; ES-SCALE-01 on run 2 of 3 (scaler reached 4 instances). Other agents idle, waiting for the lock. main holds unpushed code fixes until #61 ends.
+- 2026-12-30 ~05:00 UTC: #61 closed (ES-LOAD-01 criterion not met, reported honestly). Lanes merged into main (`790334d`). Push agent holds the lock for #55, #56, #58 evidence. In parallel, the ARQSOFT functional runs (#38–#44) start on the local Swarm of the outer engine.
 
 ## Issue status
 
@@ -36,7 +37,7 @@
 | 33 | arqsoft | closed | `661a2d3`, `docs/arqsoft/quality-scenarios.md` |
 | 34 | arqsoft | open: analysis merged (`fb7bae6`), Y + db-stop runs queued for the lock | tag `p2-arqsoft-baseline` → `6a3b13c` |
 | 48 | odsoft-measure | closed | `20793b8`, `b010d7a`, `677f612`; `docs/odsoft/protocol/README.md` |
-| 61 | odsoft-measure | tooling merged (`202d1cd`); campaigns (~2 h 45 min) queued for the lock | |
+| 61 | – | closed | `docs/odsoft/load/`, Y login 140 req/s, books > L 6,000 req/s |
 | 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
 | 38 | arqsoft | closed | `docs/arqsoft/decomposition.md`, `docs/arqsoft/raw/38-lms-arq/`, merge `b68a9f2` |
@@ -106,6 +107,7 @@
 - #60: variant B = same fields, authors and genre first (same payload size); flag on without variants → A; 50/50 split by user; k6 reads the variant from `X-Books-Summary-Variant`.
 - Push agent: `prod` tag bootstrapped from approved digests (authnusers `794b80df` #50, books `6ca70024` #58); quality-gate warnings fixed in code rather than resetting the gate; A/B prod run used 500 JWTs signed with the prod key because seed readers cannot log in (double-encoding defect); #54 load at 60 req/s books workload.
 - #61: Y books = not reached below generator limit L = 6,000 req/s; scaling campaigns use the login workload on lms-authnusers.
+- Orchestrator: ARQSOFT functional runs (smoke, convergence, staleness, saga demos, pacts) run on the outer engine in parallel with ODSOFT Jenkins functional evidence; capacity measurements (#45, #46, #62) stay exclusive. lms-arq runs on the local Swarm of the same machine, as in #38.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
