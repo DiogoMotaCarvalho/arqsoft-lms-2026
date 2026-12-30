@@ -53,7 +53,7 @@
 | 55 | odsoft-delivery-55 (child) | phase 1 (Traefik first, blue/green) in progress | |
 | 59 | odsoft-delivery-59 (child) | phase 1 in progress | |
 | 60 | odsoft-delivery-60 (child) | phase 1 in progress | |
-| 62 | odsoft-measure-62 (child) | phase 1 in progress | |
+| 62 | odsoft-measure-62 (child) | phase 1 done (child/62, merge after #61 lane); phase 2 ≈ 70 min under the lock | `docs/odsoft/continuity/README.md` |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
@@ -99,6 +99,7 @@
 - #45: monolith Y measured by the #45 `mono-x1-knee` campaign on the protocol data set (also cited by #34); mix 40/30/15/15 with lend-and-return; extra campaigns `arq-x2-knee` and `MIX=reads`; report in `docs/arqsoft/performance.md`.
 - #46: scripts in `performance/resilience/arq-avail/`; own driver (ODSOFT runner depends on ODSOFT env files); elasticity scales lms-books.
 - User (2026-12-30): if more disk space is needed, the orchestrator may clear `~/Library/Caches/JetBrains`; nothing else. `caffeinate -dimsu` started for 5 days to keep the laptop awake.
+- #62: own `continuity.sh` (does not change `run-campaign.sh`); CONT-01/02 in staging, CONT-03 rollback in prod; injection 60 s after k6 start; health-cmd override as fallback failure.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
