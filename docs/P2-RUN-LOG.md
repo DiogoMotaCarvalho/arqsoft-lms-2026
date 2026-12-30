@@ -92,6 +92,7 @@
 - #43: lost lending = return date today + outcome LOST; BlockReader on an already blocked reader succeeds; no new lending event.
 - #45: monolith Y measured by the #45 `mono-x1-knee` campaign on the protocol data set (also cited by #34); mix 40/30/15/15 with lend-and-return; extra campaigns `arq-x2-knee` and `MIX=reads`; report in `docs/arqsoft/performance.md`.
 - #46: scripts in `performance/resilience/arq-avail/`; own driver (ODSOFT runner depends on ODSOFT env files); elasticity scales lms-books.
+- User (2026-12-30): if more disk space is needed, the orchestrator may clear `~/Library/Caches/JetBrains`; nothing else. `caffeinate -dimsu` started for 5 days to keep the laptop awake.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
