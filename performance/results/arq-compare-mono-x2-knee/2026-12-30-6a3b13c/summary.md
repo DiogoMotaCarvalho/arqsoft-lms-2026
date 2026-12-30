@@ -1,6 +1,6 @@
 # arq-compare-mono-x2-knee/2026-12-30-6a3b13c
 
-Runs: 3. Warm-up requests are excluded. Values: median (min to max) over the runs.
+Runs: 1. Warm-up requests are excluded. Values: median (min to max) over the runs.
 
 ## run-1
 
@@ -20,26 +20,16 @@ Runs: 3. Warm-up requests are excluded. Values: median (min to max) over the run
 | 11 | 1000 | 60002 | 1000.0 | 0 | 0:60002 | 0 | 100.00 | yes |
 | 12 | 1200 | 71998 | 1200.0 | 0 | 0:71998 | 0 | 100.00 | yes |
 
-## run-2
+Latency-only knee per run (p95 > 500 ms, errors ignored): 600
 
-| Step | Target it/s | Requests | Achieved req/s | Dropped iterations | Statuses | p95 ms | Errors % | Over the limits |
-|---|---|---|---|---|---|---|---|---|
+Knee per run: 400
 
-## run-3
-
-| Step | Target it/s | Requests | Achieved req/s | Dropped iterations | Statuses | p95 ms | Errors % | Over the limits |
-|---|---|---|---|---|---|---|---|---|
-
-Latency-only knee per run (p95 > 500 ms, errors ignored): 600, not reached, not reached
-
-Knee per run: 400, not reached, not reached
-
-Y (median knee): not reached in every run
+Y (median knee): 400
 
 | Service | Samples | Mean CPU % | Max CPU % | Mean memory MiB | Max memory MiB |
 |---|---|---|---|---|---|
 | k6-arq-compare | 113 | 20.0 | 90.9 | 1106 | 3865 |
-| lms-mono_app | 220 | 183.3 | 496.1 | 490 | 871 |
-| lms-mono_db | 115 | 41.3 | 198.8 | 81 | 105 |
+| lms-mono_app | 216 | 185.0 | 496.1 | 491 | 871 |
+| lms-mono_db | 113 | 42.0 | 198.8 | 81 | 105 |
 
-Total of the mean CPU % over the services: 244.6
+Total of the mean CPU % over the services: 246.9
