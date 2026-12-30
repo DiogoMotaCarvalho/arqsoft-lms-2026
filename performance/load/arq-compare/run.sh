@@ -80,6 +80,10 @@ remove_stack() {
   until [ -z "$(docker network ls -q --filter "label=com.docker.stack.namespace=$1")" ]; do
     sleep 5
   done
+  until [ -z "$(docker network ls -q --filter "name=^${1}_")" ]; do
+    sleep 5
+  done
+  sleep 10
   docker volume ls -q --filter "name=^${1}_" | xargs -r docker volume rm > /dev/null
   echo "Stack $1 and its volumes removed"
 }
