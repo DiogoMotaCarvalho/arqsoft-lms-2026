@@ -78,7 +78,9 @@ public class Book extends EntityWithPhoto {
         if (genre == null) throw new IllegalArgumentException("Genre cannot be null");
         setGenre(genre);
         if (authors == null) throw new IllegalArgumentException("Author list is null");
-        if (authors.isEmpty()) throw new IllegalArgumentException("Author list is empty");
+        if (authors.isEmpty()) {
+            throw new IllegalArgumentException("Author list is empty");
+        }
 
         setAuthors(authors);
         setPhotoInternal(photoURI);
@@ -125,7 +127,9 @@ public class Book extends EntityWithPhoto {
             setAuthors(authors);
         }
 
-        if (photoURI != null) setPhotoInternal(photoURI);
+        if (photoURI != null) {
+            setPhotoInternal(photoURI);
+        }
     }
 
     public void reclassify(Genre target) {

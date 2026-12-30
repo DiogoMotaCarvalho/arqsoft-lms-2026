@@ -40,7 +40,9 @@ public class BookCopy {
 
     @Version @Getter private Long version;
 
-    protected BookCopy() {}
+    protected BookCopy() {
+        // required by JPA
+    }
 
     public BookCopy(String isbn, int sequence) {
         if (sequence > 0) {

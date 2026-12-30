@@ -25,7 +25,9 @@ public class Genre {
     @Getter
     private String mergedInto;
 
-    protected Genre() {}
+    protected Genre() {
+        // required by JPA
+    }
 
     public Genre(String genre) {
         setGenre(genre);
@@ -59,6 +61,7 @@ public class Genre {
         this.mergedInto = null;
     }
 
+    @Override
     public String toString() {
         return genre;
     }
