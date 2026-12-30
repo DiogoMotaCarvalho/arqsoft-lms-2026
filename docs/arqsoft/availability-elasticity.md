@@ -13,7 +13,7 @@ Status: method defined; runs pending (§6).
 | Load generator | `grafana/k6:0.54.0` pinned by digest (`performance/resilience/arq-avail/lib.sh`), host network, same host as the stack |
 | Workload | `performance/load/arq-avail/mix.js`: 40% `GET /api/books/{isbn}`, 30% `GET /api/books?title=`, 20% `GET /api/lendings/2024/1`, 10% `POST /api/lendings` for readers registered in the setup |
 | Success | HTTP 200 for reads; 201, or 403 with a business body, for lending creation; every request has a 10 s timeout |
-| Y | Capacity knee of `lms-arq` with two instances, measured in #45; passed as the environment variable `Y` |
+| Y | Capacity knee of the monolith (`mono-x1-knee` of #45, quality-scenarios §1.2); passed as the environment variable `Y` |
 | Normal load | Constant arrival rate of 0.5 × Y (`PROFILE=normal`) |
 | Peak profile | 0.2 × Y → 1.5 × Y in 2 min, hold 5 min, → 0.2 × Y in 30 s, hold 5 min (`PROFILE=peak`, same stages as `performance/load/lib.js`) |
 | Resource sampling | `docker stats` of every `lms-arq_` container every 5 s (`stats.csv`) |
@@ -86,7 +86,7 @@ Pending. The interpretation compares failure propagation with the monolith datab
 Prerequisites: the `stand-in-host` lock; `lms-arq` deployed at the commit under test; no other stack under load.
 
 ```sh
-Y=<lms-arq Y of #45> performance/resilience/arq-avail/kill-instance.sh
-Y=<lms-arq Y of #45> performance/resilience/arq-avail/stop-books.sh
-Y=<lms-arq Y of #45> performance/resilience/arq-avail/elasticity.sh
+Y=<knee of mono-x1 of #45> performance/resilience/arq-avail/kill-instance.sh
+Y=<knee of mono-x1 of #45> performance/resilience/arq-avail/stop-books.sh
+Y=<knee of mono-x1 of #45> performance/resilience/arq-avail/elasticity.sh
 ```

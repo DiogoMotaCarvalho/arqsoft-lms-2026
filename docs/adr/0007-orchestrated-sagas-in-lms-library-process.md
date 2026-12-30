@@ -8,11 +8,11 @@ The user stories that change data in more than one service run as orchestrated s
 
 | Story | Steps (owner) |
 |---|---|
-| #41 genre consolidation | Mark genre `MERGED` (lms-books) → reassign books (lms-books) → rewrite interests (lms-readers) → finalize (lms-books) |
+| #41 genre consolidation | `ConsolidateGenre`: mark the genre `MERGED` and reassign its books (lms-books) → `ReplaceGenreInterest` (lms-readers) → `FinalizeGenreMerge` (lms-books) |
 | #42 membership closure | `SuspendLending` (lms-lendings) → `CloseMembership` (lms-readers) → `DisableUser` (lms-authnusers) |
 | #43 lost copy | `CloseLendingAsLost` (lms-lendings) → `MarkCopyLost` (lms-books) → `BlockReader` (lms-readers) |
 
-The compensations are defined in each story's spec. The process API waits up to 5 s for the outcome and answers 200 (completed), 409 (rejected and compensated) or 202 with `Location: /api/v1/operations/{id}` (`docs/arqsoft/add.md` §4.2).
+The compensations are `RevertGenreConsolidation` (#41), `ReopenMembership` and `ResumeLending` (#42), and `RestoreLostCopy` and `ReopenLending` (#43); they are described in `docs/arqsoft/saga-41-genre-consolidation.md`, `saga-42-membership-closure.md` and `saga-43-lost-copy.md`. The process API waits up to 5 s for the outcome and answers 200 (completed), 409 (rejected and compensated) or 202 with `Location: /api/v1/operations/{id}` (`docs/arqsoft/add.md` §4.2).
 
 ## Drivers
 
@@ -36,7 +36,7 @@ The compensations are defined in each story's spec. The process API waits up to 
 
 - Saga latency against one local transaction: the 5 s bound can be exceeded under load, and the client then receives 202 (add.md §10, R3).
 - A compensation can itself fail; it is retried, and after 3 failures its message goes to the dead-letter queue and needs manual action.
-- Other requests can observe the intermediate states (no isolation between sagas). Soft states such as `MERGED` and `SUSPENDED` make this explicit.
+- Other requests can observe the intermediate states (no isolation between sagas). Soft states such as a `MERGED` genre and a suspended lending (`lending_suspended` on the reader replica of lms-lendings) make this explicit.
 
 ## Revisit when
 

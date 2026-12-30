@@ -169,9 +169,9 @@ Single-service read and write paths (for example `GET /api/books/{isbn}`) go fro
 
 | Story | Process endpoint | Steps (owner) | Compensation |
 |---|---|---|---|
-| #41 | `POST /api/v1/genres/{id}/consolidation` | Mark genre `MERGED` (soft state) in lms-books → reassign books in lms-books → rewrite interests in lms-readers → finalize the merge in lms-books | Defined in the #41 spec; the soft state allows a revert before finalization. |
-| #42 | `POST /api/v1/readers/{n}/membership-closure` | `SuspendLending` (lms-lendings, rejected when loans are active) → `CloseMembership` (lms-readers) → `DisableUser` (lms-authnusers) | Defined in the #42 spec, in reverse order of the completed steps. |
-| #43 | `POST /api/v1/lendings/{n}/loss` | `CloseLendingAsLost` (lms-lendings) → `MarkCopyLost` (lms-books) → `BlockReader` (lms-readers) | Defined in the #43 spec. |
+| #41 | `POST /api/v1/genres/{id}/consolidation` | `ConsolidateGenre`: mark the genre `MERGED` (soft state) and reassign its books (lms-books) → `ReplaceGenreInterest` (lms-readers) → `FinalizeGenreMerge` (lms-books) | `RevertGenreConsolidation`; the soft state allows a revert before finalization (`saga-41-genre-consolidation.md` §2). |
+| #42 | `POST /api/v1/readers/{n}/membership-closure` | `SuspendLending` (lms-lendings, rejected when loans are active) → `CloseMembership` (lms-readers) → `DisableUser` (lms-authnusers) | `ReopenMembership`, then `ResumeLending`, in reverse order of the completed steps (`saga-42-membership-closure.md`). |
+| #43 | `POST /api/v1/lendings/{n}/loss` | `CloseLendingAsLost` (lms-lendings) → `MarkCopyLost` (lms-books) → `BlockReader` (lms-readers) | `RestoreLostCopy`, then `ReopenLending`, in reverse order of the completed steps (`saga-43-lost-copy.md`). |
 
 The process API waits up to 5 s for the outcome of the saga. It answers 200 when the saga completes and 409 when a step is rejected and the compensations finish. Otherwise it answers 202 with `Location: /api/v1/operations/{id}`, which the client polls. The 5 s bound equals the longest interval without a successful response accepted by QS-AVAIL-01, so that a client never waits longer than the availability scenarios allow.
 
@@ -281,7 +281,7 @@ The outbox poller runs in every instance. Instances claim outbox rows with a row
 | QS-AVAIL-03 | Unrelated endpoints ≤ 1% errors; pending sagas complete after recovery | pending #46 | pending | pending |
 | QS-ELAST-01 | Scale-up after 1 min with p95 > 500 ms | pending #46 | pending | pending |
 | QS-ELAST-02 | Scale-down after 3 min below 0.5 × Y; resource release | pending #46 | pending | pending |
-| QS-COMPAT-01..03 | CI gate, additive changes, `/api/v2` | pending #39 and pipeline evidence | pending | pending |
+| QS-COMPAT-01..03 | CI gate, additive changes, `/api/v2` | QS-COMPAT-01 and QS-COMPAT-02: contract break and additive demonstrations of #44 (`contracts.md` §4, §6); QS-COMPAT-03: no `/api/v2` path exists | 01, 02: yes (build gate, not the image publication); 03: not demonstrated | `traceability.md` §4 |
 | C-API-LED | Layers identifiable | Satisfied by design (§2.4) | yes | none |
 
 Revision rules decided before the measurement, so that the results do not bias the choice:
