@@ -31,6 +31,7 @@
 - 2026-12-30 ~05:00 UTC: #61 closed (ES-LOAD-01 criterion not met, reported honestly). Lanes merged into main (`790334d`). Push agent holds the lock for #55, #56, #58 evidence. In parallel, the ARQSOFT functional runs (#38–#44) start on the local Swarm of the outer engine.
 - 2026-12-30 06:15 UTC: Heartbeat. Push agent: #55 and #56 controlled-failure demos pushed and reverted (origin/main ad782dc); #58 next. ARQSOFT runner: lms-arq up (15 services), saga demos in progress with compensation fixes (dad423d, 67f0cf0, 68a3d16). Disk 46 GB free.
 - 2026-12-30 ~07:30 UTC: #55, #56, #58 closed with prod evidence (origin/main `a329d76`). Traefik upgraded to v3.6.25 for Docker Engine 29. #62 phase 2 granted the lock. ARQSOFT functional runs (#38–#44) all met on branch `arq-runs`; copy-status ordering fix in progress before #45.
+- 2026-12-30 ~09:00 UTC: ARQSOFT functional runs and the copy-ordering fixes (lms-books `aa005c3`, lms-lendings `48d2ee5`) merged into local main (`4570ea3`); push held until #62 campaigns end (lms-books change would redeploy staging). lms-arq deployed on `48d2ee5`.
 
 ## Issue status
 
@@ -111,6 +112,7 @@
 - #61: Y books = not reached below generator limit L = 6,000 req/s; scaling campaigns use the login workload on lms-authnusers.
 - Orchestrator: ARQSOFT functional runs (smoke, convergence, staleness, saga demos, pacts) run on the outer engine in parallel with ODSOFT Jenkins functional evidence; capacity measurements (#45, #46, #62) stay exclusive. lms-arq runs on the local Swarm of the same machine, as in #38.
 - Push agent: rollout background traffic 70 req/s (0.5 × Y_login); #58 at 140 req/s; `ci-fail-summary.patch` uses hashCode mod 5 = 1 so unit tests pass; prod seed readers still cannot log in (registered before the fix), JWTs signed with the prod key used instead.
+- ARQSOFT runner: copy status ordered by lending number (DB sequence) instead of occurredAt; report projection uses its own processed-message key; stale `LENT` copies repaired once with SQL (recorded in `repair.txt`); evidence folders named by the deployed image SHA.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
