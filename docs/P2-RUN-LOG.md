@@ -25,6 +25,8 @@
 - 2026-12-29 20:15 UTC: Heartbeat. #61 books step campaign rerun at 100–1000 req/s (no knee at 10–100). #40, #41, #44 committing steadily. main holds unpushed merges (#39, run log) until the campaigns end.
 - 2026-12-29 ~21:15–22:30 UTC: The Mac disk filled (3 GB uncompressed k6 raw file from #61); the Docker VM stopped. Orchestrator restarted Docker Desktop (force-killed a hung backend), pruned the build cache (35 GB freed; 36 GB free), stopped the unrelated `supabase_*` containers of another project, and restarted the stand-in host's inner Docker after removing a stale pid file. lms-staging came back 2/2 with the same digests.
 - 2026-12-30 00:20 UTC: The user reported that `caffeinate` does not keep the company laptop awake. To shorten the critical path, all host-independent work started in parallel (phase 1 of #55, #59, #60, #62; draft of #47). Only stand-in host runs stay serialized.
+- 2026-12-30 02:15 UTC: Heartbeat. Batch pushed to origin/main (head a496baa). #57/#59/#60 prod evidence committed (212e7f9); #54 controlled failure (lms-books #67) running. #55, #56, #58 phase 1 merged into lane/odsoft-delivery; #61 tooling and Y (books: not reached below L = 6,000 req/s; login: 120 req/s provisional) merged. All other sub-agents idle, waiting for the stand-in host lock. Run-log edits buffered while the push agent works in the main checkout.
+- 2026-12-30 ~03:00 UTC: Batch on origin/main (`f8a10b3`). #54, #57, #59, #60 closed with prod evidence. Stand-in host was recreated (DNS fix `6e55422`), SSH host key re-pinned, Docker re-bootstrapped. #61 granted the lock to finish its campaigns.
 
 ## Issue status
 
@@ -45,14 +47,14 @@
 | 44 | main (local) + child/44 | contracts incl. #41 merged locally; 12 pacts verified, can-i-deploy yes at `1f1d15d`; #42/#43 add their own | `docs/arqsoft/contracts.md` |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
-| 54 | odsoft-delivery | code merged into lane (prod.env conflict with #57 resolved); push and prod rollback evidence wait until the #61 campaigns end | |
-| 57 | odsoft-delivery | code merged into lane (`6ab106d`); push and prod evidence wait until the #61 campaigns end | |
+| 54 | – | closed | `docs/odsoft/health-rollback/` (lms-books #67) |
+| 57 | – | closed | `docs/odsoft/feature-flags/raw/prod/` |
 | 45 | main (local) | phase 1 merged (`316bd3f`); phase 2 runs ≈ 6.5–7 h under the lock | `docs/arqsoft/performance.md` |
 | 46 | main (local) | phase 1 merged (`5233ded`); phase 2 ≈ 30 min after #45 Y | `docs/arqsoft/availability-elasticity.md` |
 | 47 | main (local) | draft merged (`f2d819a`): matrix, path checker, 11 consistency fixes; pending cells await measurements | `docs/arqsoft/traceability.md` |
 | 55 | odsoft-delivery-55 (child) | phase 1 (Traefik first, blue/green) in progress | |
-| 59 | odsoft-delivery (lane) | phase 1 merged into lane (`813acb9`); prod run ≈ 3 min after #57 prod setup | `docs/odsoft/release/beta.md` |
-| 60 | odsoft-delivery (lane) | phase 1 merged into lane (`d79f868`); prod run ≈ 15 min after #57 prod setup | `docs/odsoft/release/ab.md` |
+| 59 | – | closed | `docs/odsoft/release/raw/beta/prod/` |
+| 60 | – | closed | `docs/odsoft/release/raw/ab/prod/` |
 | 62 | odsoft-measure-62 (child) | phase 1 done (child/62, merge after #61 lane); phase 2 ≈ 70 min under the lock | `docs/odsoft/continuity/README.md` |
 | others | – | waiting for blockers | |
 
@@ -101,6 +103,8 @@
 - User (2026-12-30): if more disk space is needed, the orchestrator may clear `~/Library/Caches/JetBrains`; nothing else. `caffeinate -dimsu` started for 5 days to keep the laptop awake.
 - #62: own `continuity.sh` (does not change `run-campaign.sh`); CONT-01/02 in staging, CONT-03 rollback in prod; injection 60 s after k6 start; health-cmd override as fallback failure.
 - #60: variant B = same fields, authors and genre first (same payload size); flag on without variants → A; 50/50 split by user; k6 reads the variant from `X-Books-Summary-Variant`.
+- Push agent: `prod` tag bootstrapped from approved digests (authnusers `794b80df` #50, books `6ca70024` #58); quality-gate warnings fixed in code rather than resetting the gate; A/B prod run used 500 JWTs signed with the prod key because seed readers cannot log in (double-encoding defect); #54 load at 60 req/s books workload.
+- #61: Y books = not reached below generator limit L = 6,000 req/s; scaling campaigns use the login workload on lms-authnusers.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
