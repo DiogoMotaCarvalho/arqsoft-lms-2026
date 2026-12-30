@@ -24,6 +24,7 @@ services:
       - ghcr_push_token
       - ghcr_pull_token
       - pact_broker_password
+      - unleash_admin_token
       - remote_ssh_key
       - remote_known_hosts
     group_add:
@@ -123,6 +124,8 @@ secrets:
     environment: GHCR_PULL_TOKEN
   pact_broker_password:
     environment: PACT_BROKER_PASSWORD
+  unleash_admin_token:
+    environment: UNLEASH_ADMIN_TOKEN
   admin_public_key:
     file: ../remote/keys/admin.pub
   remote_ssh_key:

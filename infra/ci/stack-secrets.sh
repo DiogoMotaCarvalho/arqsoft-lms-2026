@@ -26,5 +26,8 @@ printf '%s' "$BOOKS_DB_PASSWORD" | create books-db-password
 printf '%s' "$USERS_DB_PASSWORD" | create users-db-password
 printf '%s' "$RABBITMQ_PASSWORD" | create rabbitmq-password
 printf 'default_user = lms\ndefault_pass = %s\n' "$RABBITMQ_PASSWORD" | create rabbitmq-conf
+printf '%s' "$UNLEASH_DB_PASSWORD" | create unleash-db-password
+printf '*:*.%s' "$UNLEASH_ADMIN_TOKEN" | create unleash-admin-token
+printf 'default:production.%s' "$UNLEASH_CLIENT_TOKEN" | create unleash-client-token
 create jwt-private-key < "$JWT_PRIVATE_KEY_FILE"
 create jwt-public-key < "$JWT_PUBLIC_KEY_FILE"

@@ -1,0 +1,28 @@
+Tue Dec 29 19:38:55 UTC 2026
+9e003f10fba5ef30898012c33f4ee58486979e3f
+1. Deploy release v1 (healthy)
+Spec: HEALTHY=yes RELEASE=v1 
+2. Update to release v2 (healthy): expect completed
+lms-rollback-test_app update state after 45s: completed
+lms-rollback-test_app update completed: busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+Spec: HEALTHY=yes RELEASE=v2 
+3. Update to release v3 (health check fails): expect rollback to v2
+lms-rollback-test_app update state after 80s: rollback_completed
+ROLLBACK: lms-rollback-test_app failed the update and Swarm restored the previous version
+service: lms-rollback-test_app
+state: rollback_completed
+message: rollback completed
+restored image: busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+lms-rollback-test_app.1 busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662 Shutdown Shutdown 4 seconds ago 
+lms-rollback-test_app.1 busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662 Shutdown Failed 6 seconds ago "task: non-zero exit (137): dockerexec: unhealthy container"
+lms-rollback-test_app.1 busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662 Running Running about a minute ago 
+lms-rollback-test_app.1 busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662 Shutdown Shutdown about a minute ago 
+lms-rollback-test_app.2 busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662 Shutdown Starting 1 second ago 
+lms-rollback-test_app.2 busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662 Shutdown Failed 44 seconds ago "task: non-zero exit (137): dockerexec: unhealthy container"
+lms-rollback-test_app.2 busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662 Running Running 2 minutes ago 
+lms-rollback-test_app.2 busybox:1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662 Shutdown Shutdown about a minute ago 
+rollout-status exit code: 3
+Spec: HEALTHY=yes RELEASE=v2 
+4. Redeploy release v2 (no change): expect no false rollback
+Update start unchanged: no
+PASS: rollback test

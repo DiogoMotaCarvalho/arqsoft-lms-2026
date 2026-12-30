@@ -45,7 +45,7 @@ One parameter selects the path; both Jenkinsfiles contain the same stages, and `
 
 ## Deploy of one service
 
-Each pipeline publishes only its own image for a commit. `deploy.sh` therefore reads `DEPLOY_SERVICE`. The named service is resolved to the digest of its commit tag. The other application service keeps the image that it runs in that stack. When the stack does not run it yet, the script uses its `main` tag. Without `DEPLOY_SERVICE`, the script deploys both services at one commit, as before (`infra/stack/deploy-test.sh` is unchanged). Evidence: `raw/local/deploy-one-service.txt`.
+Each pipeline publishes only its own image for a commit. `deploy.sh` therefore reads `DEPLOY_SERVICE`. The named service is resolved to the digest of its commit tag. The other application service keeps the image that it runs in that stack. When the stack does not run it yet, the script uses its `main` tag in dev and staging and its `prod` tag in prod (see `docs/odsoft/health-rollback/README.md`). Without `DEPLOY_SERVICE`, the script deploys both services at one commit, as before (`infra/stack/deploy-test.sh` is unchanged). Evidence: `raw/local/deploy-one-service.txt`.
 
 ## Smoke tests
 

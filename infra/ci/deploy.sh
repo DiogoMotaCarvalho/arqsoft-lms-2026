@@ -12,6 +12,7 @@ REGISTRY="ghcr.io/${GHCR_NAMESPACE:-diogomotacarvalho}"
 DEPLOY_HOST="${DEPLOY_HOST:-localhost}"
 TIMEOUT_SECONDS="${DEPLOY_TIMEOUT_SECONDS:-300}"
 DEPLOY_SERVICE="${DEPLOY_SERVICE:-all}"
+CI_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
@@ -23,6 +24,7 @@ if [ -f "$ENV_FILE" ]; then
   . "$ENV_FILE"
   set +a
   export ENV_NAME
+  FALLBACK_TAG="${FALLBACK_TAG:-main}"
 else
   echo "Unknown environment $ENV_NAME: $ENV_FILE does not exist"
   exit 1
@@ -100,8 +102,26 @@ keep_running() {
     echo "$1 keeps the running image $(cat "$WORK_DIR/running")" >&2
     cat "$WORK_DIR/running"
   else
-    echo "$1 does not run in $STACK: using the main tag" >&2
-    resolve "$1" main
+    echo "$1 does not run in $STACK: using the $FALLBACK_TAG tag" >&2
+    resolve "$1" "$FALLBACK_TAG"
+  fi
+}
+
+record_update_start() {
+  if docker service inspect "${STACK}_$1" > /dev/null 2>&1; then
+    docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' "${STACK}_$1" > "$WORK_DIR/$1.image"
+    docker service inspect -f '{{if .UpdateStatus}}{{.UpdateStatus.StartedAt}}{{end}}' "${STACK}_$1" > "$WORK_DIR/$1.started"
+  else
+    : > "$WORK_DIR/$1.image"
+  fi
+}
+
+wait_for_rollout() {
+  if [ -s "$WORK_DIR/$1.image" ] && [ "$(cat "$WORK_DIR/$1.image")" != "$2" ]; then
+    ROLLOUT_TIMEOUT_SECONDS="$TIMEOUT_SECONDS" \
+      sh "$CI_DIR/rollout-status.sh" "${STACK}_$1" "$(cat "$WORK_DIR/$1.started")" "$OUT_DIR"
+  else
+    echo "${STACK}_$1 has no rolling update to follow"
   fi
 }
 
@@ -163,11 +183,16 @@ BOOKS_IMAGE="$(resolve_for lms-books)"
 USERS_IMAGE="$(resolve_for lms-authnusers)"
 export BOOKS_IMAGE USERS_IMAGE
 check_secrets
-
-docker stack deploy --with-registry-auth --detach=true -c "$STACK_DIR/lms.yml" "$STACK"
-wait_for_instances
+record_update_start lms-books
+record_update_start lms-authnusers
 
 mkdir -p "$OUT_DIR"
+rm -f "$OUT_DIR/rollback.txt" "$OUT_DIR/rollback-tasks.txt"
+docker stack deploy --with-registry-auth --detach=true -c "$STACK_DIR/lms.yml" "$STACK"
+wait_for_rollout lms-books "$BOOKS_IMAGE"
+wait_for_rollout lms-authnusers "$USERS_IMAGE"
+wait_for_instances
+
 : > "$OUT_DIR/deployed.txt"
 verify_service lms-books "$BOOKS_IMAGE"
 verify_service lms-authnusers "$USERS_IMAGE"

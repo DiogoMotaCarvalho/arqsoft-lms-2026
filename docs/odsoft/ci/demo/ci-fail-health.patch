@@ -1,0 +1,43 @@
+diff --git a/infra/stack/lms.yml b/infra/stack/lms.yml
+index 88881ed..f59747b 100644
+--- a/infra/stack/lms.yml
++++ b/infra/stack/lms.yml
+@@ -21,6 +21,7 @@ x-app-deploy: &app-deploy
+ 
+ x-app-environment: &app-environment
+   SPRING_PROFILES_ACTIVE: bootstrap
++  LMS_ENVIRONMENT: ${ENV_NAME}
+   SPRING_JPA_HIBERNATE_DDL_AUTO: update
+   SPRING_CONFIG_IMPORT: "configtree:/run/secrets/"
+   SPRING_DATASOURCE_USERNAME: lms
+diff --git a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/DemoHealthIndicator.java b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/DemoHealthIndicator.java
+new file mode 100644
+index 0000000..c09b10c
+--- /dev/null
++++ b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/DemoHealthIndicator.java
+@@ -0,0 +1,25 @@
++package pt.psoft.g1.psoftg1.configuration;
++
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.boot.actuate.health.Health;
++import org.springframework.boot.actuate.health.HealthIndicator;
++import org.springframework.stereotype.Component;
++
++@Component
++public class DemoHealthIndicator implements HealthIndicator {
++
++    private final String environment;
++
++    public DemoHealthIndicator(@Value("${LMS_ENVIRONMENT:local}") String environment) {
++        this.environment = environment;
++    }
++
++    @Override
++    public Health health() {
++        if ("prod".equals(environment)) {
++            return Health.down().withDetail("demo", "ci-fail-health").build();
++        } else {
++            return Health.up().build();
++        }
++    }
++}

@@ -149,6 +149,8 @@ public class SecurityConfig {
                 // .requestMatchers(HttpMethod.GET, "/api/books/top5").hasRole(Role.LIBRARIAN)
                 .requestMatchers(HttpMethod.GET, "/api/books/{isbn}/photo")
                 .hasAnyRole(Role.LIBRARIAN, Role.READER)
+                .requestMatchers(HttpMethod.GET, "/api/books/{isbn}/summary")
+                .hasAnyRole(Role.LIBRARIAN, Role.READER)
                 .requestMatchers(HttpMethod.DELETE, "/api/books/{isbn}/photo")
                 .hasRole(Role.LIBRARIAN)
                 // .requestMatchers(HttpMethod.GET, "/api/books/suggestions").hasRole(Role.READER)

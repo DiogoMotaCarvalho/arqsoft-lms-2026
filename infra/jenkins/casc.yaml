@@ -100,6 +100,11 @@ credentials:
               description: "Pact Broker basic auth, contract publish, verify and can-i-deploy"
               username: "${PACT_BROKER_USERNAME}"
               password: "${pact_broker_password}"
+          - string:
+              scope: GLOBAL
+              id: "unleash-admin-token"
+              description: "Unleash admin API token secret of the stack environments, flags as code"
+              secret: "${unleash_admin_token}"
           - basicSSHUserPrivateKey:
               scope: GLOBAL
               id: "remote-ssh"
