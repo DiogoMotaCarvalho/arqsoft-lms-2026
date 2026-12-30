@@ -331,7 +331,7 @@ The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is th
           stages {
             stage('Deploy prod') {
               steps {
-                deployTo('prod')
+                blueGreenDeployTo('prod')
               }
               post {
                 failure {
@@ -344,7 +344,7 @@ The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is th
                 smokeTest('prod', '--read-only')
                 dir(env.SERVICE_DIR) {
                   remoteDocker {
-                    sh 'sh "$WORKSPACE/infra/ci/digest-check.sh" prod "$SERVICE_NAME" target/image/published.txt'
+                    sh 'sh "$WORKSPACE/infra/ci/digest-check.sh" prod "$(cat target/deploy/prod/live.txt)" target/image/published.txt'
                   }
                   script {
                     currentBuild.description = "commit ${env.GIT_COMMIT} prod ${readFile('target/image/published.txt').trim()}"
@@ -398,10 +398,23 @@ def deployTo(String environmentName) {
     remoteDocker {
       sh "DEPLOY_SERVICE=\"\$SERVICE_NAME\" sh \"\$WORKSPACE/infra/ci/deploy.sh\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
     }
-    withCredentials([string(credentialsId: 'unleash-admin-token', variable: 'UNLEASH_ADMIN_TOKEN')]) {
-      withEnv(["DEPLOY_HOST=${env.REMOTE_HOST}", "FLAGS_LOG=target/deploy/${environmentName}/flags.log"]) {
-        sh "sh \"\$WORKSPACE/infra/ci/flags.sh\" ${environmentName}"
-      }
+    applyFlags(environmentName)
+  }
+}
+
+def blueGreenDeployTo(String environmentName) {
+  dir(env.SERVICE_DIR) {
+    remoteDocker {
+      sh "K6_LOCAL=yes sh \"\$WORKSPACE/infra/ci/bluegreen.sh\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
+    }
+    applyFlags(environmentName)
+  }
+}
+
+def applyFlags(String environmentName) {
+  withCredentials([string(credentialsId: 'unleash-admin-token', variable: 'UNLEASH_ADMIN_TOKEN')]) {
+    withEnv(["DEPLOY_HOST=${env.REMOTE_HOST}", "FLAGS_LOG=target/deploy/${environmentName}/flags.log"]) {
+      sh "sh \"\$WORKSPACE/infra/ci/flags.sh\" ${environmentName}"
     }
   }
 }
