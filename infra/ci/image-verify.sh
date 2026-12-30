@@ -10,7 +10,8 @@ PUBLISHED_DIGEST="${PUBLISHED_REF#*@}"
 IMAGE="${PUBLISHED_REF%@*}"
 
 docker image ls --format '{{.Repository}}:{{.Tag}}' "$IMAGE" | grep -v ':<none>$' | xargs -r docker image rm > /dev/null
-docker pull "$PUBLISHED_REF"
+. "$(dirname "$0")/retry.sh"
+retry docker pull "$PUBLISHED_REF"
 PULLED_REFS="$(docker image inspect -f '{{range .RepoDigests}}{{println .}}{{end}}' "$PUBLISHED_REF")"
 echo "Pushed: $PUBLISHED_DIGEST"
 echo "Pulled: $PULLED_REFS"
