@@ -65,10 +65,15 @@ report() {
   cat "$OUT_DIR/ab.txt"
 }
 
+strip_tokens() {
+  jq 'del(.setup_data)' "$OUT_DIR/summary.json" > "$OUT_DIR/summary.tmp" && mv "$OUT_DIR/summary.tmp" "$OUT_DIR/summary.json"
+}
+
 mkdir -p "$OUT_DIR"
 if [ -n "${K6_BIN:-}" ]; then
   run_native_k6
 else
   run_k6
 fi
+strip_tokens
 report
