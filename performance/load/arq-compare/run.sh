@@ -88,13 +88,13 @@ deploy_fresh() {
   remove_stack lms-mono
   remove_stack lms-arq
   if [ "$STACK" = "lms-mono" ]; then
-    MONO_PORT="$MONO_PORT" "$MONO_STACK_SCRIPT" deploy "$REPLICAS"
+    MONO_PORT="$MONO_PORT" sh "$MONO_STACK_SCRIPT" deploy "$REPLICAS"
     seed_monolith
   else
-    "$ARQ_STACK_SCRIPT" secrets
+    sh "$ARQ_STACK_SCRIPT" secrets
     build_arq
-    ARQ_PORT="$ARQ_PORT" ARQ_REPLICAS="$REPLICAS" "$ARQ_STACK_SCRIPT" deploy
-    ARQ_PORT="$ARQ_PORT" "$ARQ_SEED_SCRIPT"
+    ARQ_PORT="$ARQ_PORT" ARQ_REPLICAS="$REPLICAS" sh "$ARQ_STACK_SCRIPT" deploy
+    ARQ_PORT="$ARQ_PORT" sh "$ARQ_SEED_SCRIPT"
   fi
 }
 
@@ -102,7 +102,7 @@ build_arq() {
   if [ -n "${SKIP_BUILD:-}" ]; then
     echo "SKIP_BUILD set: the images of $(deployed_sha) are reused"
   else
-    "$ARQ_STACK_SCRIPT" build
+    sh "$ARQ_STACK_SCRIPT" build
   fi
 }
 
@@ -124,7 +124,7 @@ sample_stats() {
   while true; do
     NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     docker stats --no-stream --format "{{.Name}},{{.CPUPerc}},{{.MemUsage}},{{.MemPerc}}" \
-      | grep "^${STACK}_" | sed "s/^/$NOW,/" >> "$1" || true
+      | grep -E "^(${STACK}_|k6-arq-compare)" | sed "s/^/$NOW,/" >> "$1" || true
     sleep "${STATS_INTERVAL_SECONDS:-5}"
   done
 }
@@ -136,7 +136,7 @@ run_once() {
   docker service ls --filter "name=${STACK}_" --format "{{.Name}} {{.Replicas}} {{.Image}}" > "$RUN_DIR/instances.txt"
   sample_stats "$RUN_DIR/stats.csv" &
   SAMPLER=$!
-  set -- docker run --rm --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT_DIR:/out" \
+  set -- docker run --rm --name k6-arq-compare --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT_DIR:/out" \
     -e "BASE_URL=$BASE_URL" -e "PROFILE=$PROFILE" -e "MIX=$MIX" -e "Y=${Y:-0}" -e "RUN_ID=$CONFIG-r$1-$(date +%s)" \
     -e "WARMUP_SECONDS=${WARMUP_SECONDS:-60}" -e "READERS=${READERS:-100}" \
     -e "STEPS=${STEPS:-5,10,20,30,40,60,80,100,130,160,200}" -e "STEP_SECONDS=${STEP_SECONDS:-60}" \
@@ -167,7 +167,7 @@ while [ "$RUN" -le "$RUNS" ]; do
   run_once "$RUN"
   RUN=$((RUN + 1))
 done
-python3 "$HERE/compare_summary.py" "$OUT_DIR" "$PROFILE" > "$OUT_DIR/summary.md"
+STEP_SECONDS="${STEP_SECONDS:-60}" python3 "$HERE/compare_summary.py" "$OUT_DIR" "$PROFILE" > "$OUT_DIR/summary.md"
 if [ "$PROFILE" = "peak" ]; then
   sh "$PERF_DIR/summarize.sh" "$OUT_DIR" > "$OUT_DIR/summary-k6.md"
 else

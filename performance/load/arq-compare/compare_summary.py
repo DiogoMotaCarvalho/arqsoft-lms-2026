@@ -1,6 +1,7 @@
 import csv
 import gzip
 import json
+import os
 import re
 import statistics
 import sys
@@ -11,6 +12,7 @@ from pathlib import Path
 P95_LIMIT_MS = 500.0
 ERROR_LIMIT = 0.01
 PATHS = ['book_by_isbn', 'books_by_title', 'login', 'create_lending', 'return_lending']
+STEP_SECONDS = float(os.environ.get('STEP_SECONDS', '60'))
 WINDOWS = {'hold': (120.0, 420.0), 'low': (450.0, 750.0)}
 UNITS = {'B': 1, 'KiB': 1024, 'MiB': 1024 ** 2, 'GiB': 1024 ** 3, 'kB': 1000, 'MB': 1000 ** 2, 'GB': 1000 ** 3}
 
@@ -61,6 +63,10 @@ def run_metrics(run_dir):
             for key in keys:
                 failures[key][0] += int(value)
                 failures[key][1] += 1
+        elif entry['metric'] == 'dropped_iterations':
+            durations[('dropped', step_key(tags))].append(value)
+        elif entry['metric'] == 'http_reqs' and path in PATHS:
+            durations[('status', step_key(tags), tags.get('status'))].append(value)
         elif entry['metric'] == 'lms_lending_rejected':
             rejected[0] += int(value)
             rejected[1] += 1
@@ -144,15 +150,17 @@ def print_knee(runs):
         knee = None
         print(f'## {run.name}')
         print()
-        print('| Step | Target rps | Requests | p95 ms | Errors % | Over the limits |')
-        print('|---|---|---|---|---|---|')
+        print('| Step | Target it/s | Requests | Achieved req/s | Dropped iterations | Statuses | p95 ms | Errors % | Over the limits |')
+        print('|---|---|---|---|---|---|---|---|---|')
         for key in steps:
             over = percentile(durations[key], 0.95) > P95_LIMIT_MS or rate(failures[key]) > ERROR_LIMIT
             if over and knee is None:
                 knee = int(key[1])
             else:
                 pass
-            print(f'| {key[0]} | {key[1]} | {len(durations[key])} | {percentile(durations[key], 0.95):.0f} '
+            statuses = ' '.join(f'{k[2]}:{len(v)}' for k, v in sorted(durations.items(), key=lambda item: str(item[0])) if k[0] == 'status' and k[1] == key)
+            print(f'| {key[0]} | {key[1]} | {len(durations[key])} | {len(durations[key]) / STEP_SECONDS:.1f} '
+                  f'| {sum(durations[("dropped", key)]):.0f} | {statuses} | {percentile(durations[key], 0.95):.0f} '
                   f'| {100 * rate(failures[key]):.2f} | {"yes" if over else "no"} |')
         print()
         knees.append(knee)
