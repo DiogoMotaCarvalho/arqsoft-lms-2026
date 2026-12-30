@@ -6,7 +6,7 @@ status: accepted
 
 All service-to-service traffic goes through one RabbitMQ broker. HTTP is used only from clients to the gateway and from the gateway to the process and system APIs (ADR 0009).
 
-- **Domain events** are published to the topic exchange `lms.events` with the routing key `<service>.<aggregate>.<event>` (for example `books.copy.lost`, `readers.reader.blocked`, `lendings.lending.returned`). Consumers bind by pattern; the publisher does not know them.
+- **Domain events** are published to the topic exchange `lms.events` with the routing key `<service>.<aggregate>.<event>` (for example `books.copy.status-changed`, `readers.reader.status-changed`, `lendings.lending.returned`; the full list is in `docs/arqsoft/messaging.md` §1). Consumers bind by pattern; the publisher does not know them.
 - **Commands and replies** go through the direct exchange `lms.commands`. A check that needs data of another context is a command validated by the data owner. For example, lms-lendings rejects `SuspendLending` when the reader has active loans. No service reads another service's data to decide.
 - Every message has the envelope `messageId`, `correlationId`, `type`, `version`, `occurredAt`, `payload`.
 - A message that fails 3 times goes to a dead-letter queue.
