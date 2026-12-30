@@ -100,6 +100,24 @@ ab_state() {
   unleash GET "$STRATEGIES_URL" | jq -c '[.[] | {name, constraints, variants: [.variants[]? | {name, weight, stickiness}]}]'
 }
 
+rollout_strategy() {
+  echo "{\"name\":\"flexibleRollout\",\"constraints\":[],\"parameters\":{\"rollout\":\"$1\",\"stickiness\":\"userId\",\"groupId\":\"$FLAG\"}}"
+}
+
+set_rollout() {
+  ROLLOUT_ID="$(unleash GET "$STRATEGIES_URL" | jq -r '[.[] | select(.name == "flexibleRollout")] | if length == 1 then .[0].id else empty end')"
+  if [ -n "$ROLLOUT_ID" ]; then
+    unleash PUT "$STRATEGIES_URL/$ROLLOUT_ID" "$(rollout_strategy "$1")" > /dev/null
+    unleash POST "$FLAG_URL/environments/$UNLEASH_ENVIRONMENT/on" > /dev/null
+  else
+    replace_strategy "$(rollout_strategy "$1")"
+  fi
+}
+
+rollout_state() {
+  unleash GET "$STRATEGIES_URL" | jq -c '[.[] | {name, rollout: .parameters.rollout, stickiness: .parameters.stickiness, groupId: .parameters.groupId}]'
+}
+
 internal_strategy() {
   VALUES="$(echo "$USERS" | tr ',' '\n' | jq -R '",\(.)"' | jq -s -c .)"
   echo "{\"name\":\"default\",\"constraints\":[{\"contextName\":\"userId\",\"operator\":\"STR_ENDS_WITH\",\"values\":$VALUES}]}"
@@ -129,6 +147,14 @@ case "$ACTION" in
   ab-state)
     ab_state
     ;;
+  rollout)
+    PERCENT="$4"
+    set_rollout "$PERCENT"
+    record "on for $PERCENT% of the users by userId, strategy $(rollout_state)"
+    ;;
+  rollout-state)
+    rollout_state
+    ;;
   internal)
     replace_strategy "$(internal_strategy)"
     record "on for the users $USERS"
@@ -146,7 +172,7 @@ case "$ACTION" in
     state
     ;;
   *)
-    echo "Usage: flags.sh <env> [apply | on <flag> | internal <flag> <user,user> | off <flag> | state <flag>]"
+    echo "Usage: flags.sh <env> [apply | on <flag> | internal <flag> <user,user> | rollout <flag> <percent> | off <flag> | state <flag>]"
     exit 1
     ;;
 esac
