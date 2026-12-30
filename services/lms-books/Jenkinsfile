@@ -212,7 +212,11 @@ pipeline {
                 sh '''
                   export DOCKER_CONFIG="$WORKSPACE/.docker-ghcr-push"
                   trap 'docker logout ghcr.io; rm -rf "$DOCKER_CONFIG"' EXIT
-                  printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+                  . "$WORKSPACE/infra/ci/retry.sh"
+                  ghcr_login() {
+                    printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+                  }
+                  retry ghcr_login
                   "$WORKSPACE/infra/ci/image-publish.sh" "$IMAGE_NAME" "$GIT_COMMIT" main target/image/published.txt
                 '''
               }
