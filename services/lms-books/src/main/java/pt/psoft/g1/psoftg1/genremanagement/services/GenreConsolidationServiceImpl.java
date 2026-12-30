@@ -1,6 +1,15 @@
 package pt.psoft.g1.psoftg1.genremanagement.services;
 
-import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.*;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.COMMAND_REJECTED;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.CONSOLIDATE_GENRE;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.FINALIZE_GENRE_MERGE;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.GENRE_CONSOLIDATED;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.GENRE_CONSOLIDATION_REVERTED;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.GENRE_MERGED;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.GENRE_MERGED_KEY;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.GENRE_MERGE_FINALIZED;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.REPLIES_KEY;
+import static pt.psoft.g1.psoftg1.genremanagement.services.GenreMessages.REVERT_GENRE_CONSOLIDATION;
 
 import java.util.List;
 import java.util.Optional;

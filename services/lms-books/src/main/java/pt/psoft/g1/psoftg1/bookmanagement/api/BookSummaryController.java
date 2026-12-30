@@ -42,8 +42,8 @@ public class BookSummaryController {
 
     @Operation(
             summary =
-                    "Gets the summary of a Book, when the books.summary flag is on, in the format of"
-                            + " the A/B variant of the user")
+                    "Gets the summary of a Book, when the books.summary flag is on,"
+                            + " in the format of the A/B variant of the user")
     @GetMapping("/{isbn}/summary")
     public ResponseEntity<Object> findSummary(
             @PathVariable final String isbn, @AuthenticationPrincipal final Jwt jwt) {
