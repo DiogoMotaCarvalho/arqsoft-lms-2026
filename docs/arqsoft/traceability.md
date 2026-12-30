@@ -23,22 +23,22 @@ This document links every quality scenario and every multi-service user story of
 | QS-PERF-02 | 0008, 0004 | §3.2, §5 | `c4-l3-lms-lendings.png` | I-REPLICA, I-READMODEL | T-REPLICA, T-READMODEL, T-LOAD | pending: `performance/results/arq-compare-arq-x2/<YYYY-MM-DD>-<short-sha>/summary.md` against pending: `performance/results/arq-compare-arq-x2-reads/<YYYY-MM-DD>-<short-sha>/summary.md` |
 | QS-AVAIL-01 | 0004, 0009 (two instances); 0003 | §6.1–6.3 | `deployment-lms-arq.png` | I-STACK (`replicas`, health checks, restart) | T-AVAIL | pending: `performance/results/arq-avail-kill-lendings/<YYYY-MM-DD>-<short-sha>/summary.md` |
 | QS-AVAIL-02 | none specific; add.md §6.1 rolling update | §6.1 | `deployment-lms-arq.png` | I-STACK (`update_config`, `failure_action: rollback`) | none | Gap G1: no ARQSOFT experiment and no run script exist (§5) |
-| QS-AVAIL-03 | 0005, 0006, 0007, 0004 | §3, §4 | `flow-events.png`, `flow-commands.png`, `c4-l2-containers.png` | I-KIT, I-REPLICA, I-SAGA | T-KIT, T-REPLICA, T-SAGA | pending: `performance/results/arq-avail-stop-books/<YYYY-MM-DD>-<short-sha>/summary.md` (with `convergence/convergence.log`); pending: `docs/arqsoft/raw/39-messaging/<YYYY-MM-DD>-<short-sha>/convergence.log`; baseline contrast pending: `performance/results/arq-baseline-db-stop/<YYYY-MM-DD>-<short-sha>/x<replicas>/summary.md` |
+| QS-AVAIL-03 | 0005, 0006, 0007, 0004 | §3, §4 | `flow-events.png`, `flow-commands.png`, `c4-l2-containers.png` | I-KIT, I-REPLICA, I-SAGA | T-KIT, T-REPLICA, T-SAGA | pending: `performance/results/arq-avail-stop-books/<YYYY-MM-DD>-<short-sha>/summary.md` (with `convergence/convergence.log`); `docs/arqsoft/raw/39-messaging/2026-12-30-7f75b3c/convergence.log`; baseline contrast pending: `performance/results/arq-baseline-db-stop/<YYYY-MM-DD>-<short-sha>/x<replicas>/summary.md` |
 | QS-ELAST-01 | none specific; add.md §6.1 script-driven scaling | §6.1 | `deployment-lms-arq.png` | I-SCALE | T-SCALE | pending: `performance/results/arq-elasticity/<YYYY-MM-DD>-<short-sha>/scale.log`, `replicas.csv`, `summary.md` |
 | QS-ELAST-02 | none specific; add.md §6.1 | §6.1 | `deployment-lms-arq.png` | I-SCALE | T-SCALE | pending: `performance/results/arq-elasticity/<YYYY-MM-DD>-<short-sha>/scale.log`, `replicas.csv`, `stats.csv` |
 | QS-COMPAT-01 | 0005, 0009 | §4.4 | `flow-events.png`, `flow-commands.png` | I-PACT | T-PACT | `docs/arqsoft/raw/44-contracts/2026-12-29-a9fa160-contract-break/` with `docs/arqsoft/demo/arq-contract-break.patch` (verification and `can-i-deploy` fail). Gap G2: the failure stops `./mvnw verify` and `can-i-deploy`, not an image publication pipeline (§5). |
-| QS-COMPAT-02 | 0003, 0009, 0004 | §3.4 | `c4-l2-containers.png` | I-PACT, I-GW | T-PACT, T-GW | `docs/arqsoft/raw/44-contracts/2026-12-29-0b43922/`, `docs/arqsoft/raw/44-contracts/2026-12-29-1f1d15d/`; additive case `docs/arqsoft/demo/arq-contract-additive.patch` (local run only, `contracts.md` §6) |
+| QS-COMPAT-02 | 0003, 0009, 0004 | §3.4 | `c4-l2-containers.png` | I-PACT, I-GW | T-PACT, T-GW | `docs/arqsoft/raw/44-contracts/2026-12-29-0b43922/`, `docs/arqsoft/raw/44-contracts/2026-12-29-1f1d15d/`, `docs/arqsoft/raw/44-contracts/2026-12-30-a97da31/`; additive case `docs/arqsoft/demo/arq-contract-additive.patch` (local run only, `contracts.md` §6) |
 | QS-COMPAT-03 | 0009, 0003 | §2.3 | none | I-GW, I-PACT | T-GW, T-PACT | `GET /api/v2/books/{isbn}` (`BookV2Controller`) renames `genre` to `genreName`; `GET /api/books/{isbn}` keeps `genre`. Evidence: `BookV2ControllerTest`, the v1 and v2 interactions of `lms-gateway-lms-books.json` (`BooksApiContractTest`, verified by `BooksContractTest`), the v2 row of `LegacyPathRoutingTest`. Gap G3 closed (§5) |
-| C-API-LED | 0009, 0007, 0003 | §2.3–2.4 | `c4-l1-context.png`, `c4-l2-containers.png`, `c4-l3-lms-library-process.png` | I-GW, I-SAGA | T-GW, T-SAGA | `docs/arqsoft/raw/38-lms-arq/2026-12-29-77c4a03/`, `docs/arqsoft/raw/38-lms-arq/2026-12-29-b5e3fd2/` (smoke through the gateway); inspection of the views |
+| C-API-LED | 0009, 0007, 0003 | §2.3–2.4 | `c4-l1-context.png`, `c4-l2-containers.png`, `c4-l3-lms-library-process.png` | I-GW, I-SAGA | T-GW, T-SAGA | `docs/arqsoft/raw/38-lms-arq/2026-12-29-77c4a03/`, `docs/arqsoft/raw/38-lms-arq/2026-12-29-b5e3fd2/`, `docs/arqsoft/raw/38-lms-arq/2026-12-30-7f75b3c/` (smoke through the gateway); inspection of the views |
 
 ### 2.2 User Stories
 
 | Story | ADR | Design (add.md) | View | Implementation | Tests | Evidence |
 |---|---|---|---|---|---|---|
-| #41 genre consolidation | 0007, 0005, 0006 | §4.2 | `seq-41-genre-consolidation.png`, `flow-commands.png` | I-SAGA, I-41 | T-SAGA, T-41, T-PACT | pending: `docs/arqsoft/raw/stories/41/<YYYY-MM-DD>-<short-sha>/genre-consolidation.log` |
-| #42 membership closure | 0007, 0005, 0006 | §4.2 | `seq-42-membership-closure.png`, `flow-commands.png` | I-SAGA, I-42 | T-SAGA, T-42, T-PACT | pending: `docs/arqsoft/raw/stories/42/<YYYY-MM-DD>-<short-sha>/membership-closure.log` |
-| #43 lost book copy | 0007, 0005, 0006, 0004 (`BookCopy`) | §3.2, §4.2 | `seq-43-lost-copy.png`, `flow-commands.png` | I-SAGA, I-43 | T-SAGA, T-43, T-PACT | pending: `docs/arqsoft/raw/stories/43/<YYYY-MM-DD>-<short-sha>/lost-copy.log` |
-| Reports (CQRS, #40) | 0008 | §5 | `c4-l3-lms-lendings.png` | I-READMODEL | T-READMODEL | pending: `performance/results/arq-cqrs-staleness/<YYYY-MM-DD>T<HHMM>Z-<short-sha>/summary.json` |
+| #41 genre consolidation | 0007, 0005, 0006 | §4.2 | `seq-41-genre-consolidation.png`, `flow-commands.png` | I-SAGA, I-41 | T-SAGA, T-41, T-PACT | `docs/arqsoft/raw/stories/41/2026-12-30-7f75b3c/genre-consolidation.log` |
+| #42 membership closure | 0007, 0005, 0006 | §4.2 | `seq-42-membership-closure.png`, `flow-commands.png` | I-SAGA, I-42 | T-SAGA, T-42, T-PACT | `docs/arqsoft/raw/stories/42/2026-12-30-7f75b3c/membership-closure.log` |
+| #43 lost book copy | 0007, 0005, 0006, 0004 (`BookCopy`) | §3.2, §4.2 | `seq-43-lost-copy.png`, `flow-commands.png` | I-SAGA, I-43 | T-SAGA, T-43, T-PACT | `docs/arqsoft/raw/stories/43/2026-12-30-7f75b3c/lost-copy.log` |
+| Reports (CQRS, #40) | 0008 | §5 | `c4-l3-lms-lendings.png` | I-READMODEL | T-READMODEL | `performance/results/arq-cqrs-staleness/2026-12-30T0639Z-7f75b3c/summary.json` |
 
 ### 2.3 ADR Coverage
 
@@ -116,11 +116,6 @@ Each row is filled mechanically when the run script writes its result. The scrip
 |---|---|---|
 | #34 | `performance/results/arq-baseline-knee/<YYYY-MM-DD>-<short-sha>/x<replicas>/run-<n>/steps.md` (local date, not UTC; SHA of `p2-arqsoft-baseline`) | `performance/load/arq-baseline/knee.sh` |
 | #34 | `performance/results/arq-baseline-db-stop/<YYYY-MM-DD>-<short-sha>/x<replicas>/summary.md` (local date) | `performance/resilience/arq-baseline-db-stop/db-stop.sh` |
-| #39 | `docs/arqsoft/raw/39-messaging/<YYYY-MM-DD>-<short-sha>/convergence.log` | `services/lms-gateway/scripts/convergence.sh` |
-| #40 | `performance/results/arq-cqrs-staleness/<YYYY-MM-DD>T<HHMM>Z-<short-sha>/summary.json` | `services/lms-gateway/scripts/cqrs-staleness.py` |
-| #41 | `docs/arqsoft/raw/stories/41/<YYYY-MM-DD>-<short-sha>/genre-consolidation.log` | `services/lms-gateway/scripts/genre-consolidation.sh` |
-| #42 | `docs/arqsoft/raw/stories/42/<YYYY-MM-DD>-<short-sha>/membership-closure.log` | `services/lms-gateway/scripts/membership-closure.sh` |
-| #43 | `docs/arqsoft/raw/stories/43/<YYYY-MM-DD>-<short-sha>/lost-copy.log` | `services/lms-gateway/scripts/lost-copy.sh` |
 | #45 | `performance/results/arq-compare-mono-x1-knee/<YYYY-MM-DD>-<short-sha>/summary.md` (gives Y) | `performance/load/arq-compare/run.sh` |
 | #45 | `performance/results/arq-compare-mono-x2-knee/<YYYY-MM-DD>-<short-sha>/summary.md` | idem |
 | #45 | `performance/results/arq-compare-arq-x2-knee/<YYYY-MM-DD>-<short-sha>/summary.md` | idem |

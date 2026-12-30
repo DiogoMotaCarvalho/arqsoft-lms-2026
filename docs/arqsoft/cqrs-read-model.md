@@ -43,7 +43,9 @@ flowchart LR
 
 The queue `lendings.reports` follows the conventions of #39: durable, dead-letter queue `lendings.reports.dlq`, three attempts, `processed_message` for the message id. Events may arrive in any order across publishers: a lending of a book that is not yet described keeps a null genre, is counted in the top 5, and is left out of the genre reports until the book event arrives, as the inner join of the monolith does.
 
-The payloads of `BookCreated`/`BookUpdated` (`isbn`, `title`, `genre`, `authors`, `description`, `version`, routing key `books.book.created|updated`) and of `GenreMerged` (`sourceGenre`, `targetGenre`, routing key `books.genre.merged`) are the contracts expected by this consumer. lms-books does not publish book events yet; until it does, the genre reports contain only lendings whose book has been described by a replayed or future book event. The contract tests of #44 pin both payloads.
+The payloads of `BookCreated`/`BookUpdated` (`isbn`, `title`, `genre`, `authors`, `description`, `version`, routing key `books.book.created|updated`) and of `GenreMerged` (`sourceGenre`, `targetGenre`, routing key `books.genre.merged`) are the contracts expected by this consumer. The contract tests of #44 pin both payloads.
+
+Since #41 (commit `5d7d9d2`) lms-books publishes `BookCreated` and `BookUpdated` through its outbox. The books of the `bootstrap` profile are inserted without events, so their lendings keep a null genre and are left out of the genre reports.
 
 ## 4. Staleness
 
@@ -88,11 +90,26 @@ A lending committed between the read of the write model and the deletion of the 
 | Paths, response shape, roles (MockMvc) | `.../reportmanagement/api/ReportControllerIntegrationTest.java` |
 | Lending to report through RabbitMQ only, genre merge, rebuild, MongoDB aggregations (Testcontainers PostgreSQL, RabbitMQ, MongoDB) | `.../reportmanagement/ReadModelIntegrationTest.java` |
 | Gateway routes | `services/lms-gateway/src/test/java/pt/psoft/g1/psoftg1/routing/LegacyPathRoutingTest.java` |
-| Staleness in lms-arq | `performance/results/arq-cqrs-staleness/` |
+| Staleness in lms-arq | `performance/results/arq-cqrs-staleness/2026-12-30T0503Z-81c4c93/` (images `4d92188`), `performance/results/arq-cqrs-staleness/2026-12-30T0612Z-68a3d16/`, `performance/results/arq-cqrs-staleness/2026-12-30T0639Z-7f75b3c/` |
+| Genre reports with data | `genre-reports.txt` and `genre-rounds/` in each staleness folder |
+
+### 7.1 Results
+
+End-to-end staleness, 30 rounds each, time from the `201` of `POST /api/lendings` to the visible count in `GET /api/books/top5`, all rounds visible:
+
+| Run | min | p50 | p95 | max | mean |
+|---|---|---|---|---|---|
+| `81c4c93` (images `4d92188`) | 346 ms | 470 ms | 492 ms | 505 ms | 466 ms |
+| `68a3d16` | 69 ms | 444 ms | 1,315 ms | 1,345 ms | 480 ms |
+| `7f75b3c` | 318 ms | 471 ms | 494 ms | 496 ms | 464 ms |
+
+The median is near the outbox poll delay of 500 ms, as section 4 expects. In the run on `68a3d16` two rounds took about 1.3 s; that run shared the host with other workloads (`docker-ps.txt`), so the tail is not a capacity result.
+
+Genre reports: after the 30 rounds on the default book `9789720706386` (a `bootstrap` book), `GET /api/genres/lendingsPerMonthLastTwelveMonths` and `GET /api/genres/lendingsAverageDurationPerMonth` answer `404`. After three lendings of `9781000009996`, a book that `seed.sh` created through the API, both answer `200` with the genre `Thriller`. Acceptance of #40: met for the books that lms-books announces; the `bootstrap` books stay without a genre (section 8).
 
 ## 8. Known limits
 
-- lms-books publishes no book events yet, so the genre of a book reaches the read model only after lms-books implements `books.book.*`. The top 5 is complete without it.
+- The books of the `bootstrap` profile of lms-books have no `BookCreated` event, so their lendings have no genre in the read model and are not in the genre reports. lms-books cannot replay its book events. The top 5 is complete without the genre.
 - MongoDB writes are outside the PostgreSQL transaction of the idempotent consumer. A failure between the two repeats the message; set-based writes make the repetition harmless.
 - One MongoDB instance on one host (ADR 0008, R5). If it stops, the reports fail and the projection sends its messages to `lendings.reports.dlq` after three attempts; lendings continue. After MongoDB returns, a rebuild restores the facts; the dead-lettered book events must be moved back to the queue.
 - The rebuild is not atomic with concurrent writes (section 5).

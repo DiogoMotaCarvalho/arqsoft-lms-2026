@@ -131,9 +131,22 @@ The reply consumer tests hand the example message to the real `SagaReplyListener
 | lms-readers: close, reopen, rejection, `ReaderStatusChanged` (unit and Testcontainers) | `services/lms-readers/src/test/java/pt/psoft/g1/psoftg1/readermanagement/services/MembershipServiceImplTest.java`, `…/model/ReaderDetailsTest.java`, `…/messaging/MembershipIntegrationTest.java` |
 | lms-authnusers: disable, unknown account, login refused with `401` after `DisableUser` (unit and Testcontainers) | `services/lms-authnusers/src/test/java/pt/psoft/g1/psoftg1/usermanagement/services/AccountDisablingServiceTest.java`, `…/messaging/AccountStatusIntegrationTest.java` |
 | Message pacts | §4; pact files in `services/<provider>/src/test/resources/pacts/` |
-| Demonstration on `lms-arq`: rejection with an active loan, happy path (login `401`, new loan refused, loan history `200`), compensation with `users-db` paused | `services/lms-gateway/scripts/membership-closure.sh`; results in `docs/arqsoft/raw/stories/42/<date>-<sha>/` |
+| Demonstration on `lms-arq`: rejection with an active loan, happy path (login `401`, new loan refused, loan history `200`), compensation with an account that lms-authnusers does not know | `services/lms-gateway/scripts/membership-closure.sh`; results in `docs/arqsoft/raw/stories/42/<date>-<sha>/` |
+| Demonstration runs of 30 December 2026 | `docs/arqsoft/raw/stories/42/2026-12-30-68a3d16/`, `docs/arqsoft/raw/stories/42/2026-12-30-7f75b3c/` (deployed code) |
 
 `./mvnw verify` with Testcontainers: lms-lendings 293, lms-readers 128, lms-library-process 99, lms-authnusers 66 tests (after the merge of `main`), no failure. For lms-authnusers the Checkstyle (132) and PMD (33) counts are equal to those before the change, and the mutation score of the model classes stays at 67 % (threshold 66 %).
+
+### 5.1 Results on `7f75b3c`
+
+| Case | Answer | Outcome |
+|---|---|---|
+| Reader with an active loan | `409` in 0.8 s, `COMPENSATED` at `SuspendLending`, `activeLoans` = `["2026/36"]` | Membership `ACTIVE`, lending not suspended, account enabled |
+| Reader with a returned loan | `200` in 1.9 s, `COMPLETED` | Membership `CLOSED`, lending suspended, account disabled; login `401`; new loan `403`; loan history `GET /api/lendings/2026/37` `200` |
+| `DisableUser` rejected: the account is renamed in `users-db` during the request | `409` in 2.5 s, `COMPENSATED` | `ReopenMembership` and `ResumeLending` ran: membership `ACTIVE`, lending not suspended; after the rename is undone the account is enabled and the login answers `200` |
+
+Acceptance of #42: met. After the compensation the script lends `9789723716160` to the reader; the lending is refused because lms-books keeps the only copy `LENT` after the happy-path lending was created and returned within one second (`messaging.md` §8). This is a defect of the copy status, not of the saga.
+
+The demonstration first paused `users-db` for the compensation case. In the run on `4d92188` Swarm stopped the lms-authnusers replicas during the pause, the interrupted `DisableUser` was answered with `CommandFailed`, and the saga compensated; the redelivered command then disabled the account at 05:14:21, one second after the compensation (`UserDisabled` in the outbox of lms-authnusers). The reader ended with an `ACTIVE` membership and a disabled account. Commit `dad423d` requeues an interrupted command, and commit `67f0cf0` makes the compensation case use an unknown account (`CommandRejected`), which is deterministic.
 
 ## 6. Known limits
 

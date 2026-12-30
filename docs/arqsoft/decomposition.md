@@ -58,6 +58,26 @@ Routes are in `services/lms-gateway/src/main/resources/application.yml`. The low
 |---|---|
 | Smoke test, image ids, seed counts (commit `77c4a03`) | `docs/arqsoft/raw/38-lms-arq/2026-12-29-77c4a03/` |
 | Smoke test, image ids (commit `b5e3fd2`) | `docs/arqsoft/raw/38-lms-arq/2026-12-29-b5e3fd2/` |
+| Deployment, seed and smoke test, first run of 30 December (commit `4d92188`) | `docs/arqsoft/raw/38-lms-arq/2026-12-30-4d92188/` |
+| Deployment, seed and smoke test after the fixes of the saga runs (commit `68a3d16`) | `docs/arqsoft/raw/38-lms-arq/2026-12-30-68a3d16/` |
+| Deployment on new volumes, seed and smoke test of the deployed code (commit `7f75b3c`) | `docs/arqsoft/raw/38-lms-arq/2026-12-30-7f75b3c/` |
+
+Each folder holds `stack.txt` (output of `arq-stack.sh deploy`: commit, image tag and image id of each service, replicas), `seed.txt`, `smoke.txt` and `docker-ps.txt` (the containers of the host during the run). The runs are functional runs on the local Docker Desktop Swarm, not capacity measurements; other containers ran on the same host at the same time (`docker-ps.txt`).
+
+### 5.1 Results of 30 December 2026
+
+| Item | Result |
+|---|---|
+| Deployment | Every application service healthy after 60–70 s; two replicas of each new service, one monolith |
+| Seed | 1,000 books and 2,000 copies through the gateway; readers and lendings by the `seed` profile |
+| Smoke test | 15 checks, 0 failures, on `4d92188`, `68a3d16` and `7f75b3c` |
+| Acceptance of #38 | Met: the stack builds from the repository, deploys, is seeded, and every path family answers through the gateway |
+
+Observations during the runs:
+
+- The Maven wrappers of lms-gateway, lms-lendings, lms-library-process and lms-readers were not executable in Git, so `arq-stack.sh build` stopped. Commit `4d92188` sets the executable bit.
+- The volumes of the run of 29 December held the database passwords of the earlier secrets, which no longer existed after the Swarm was initialized again. The services failed with `password authentication failed`. The stack volumes were removed and the data was seeded again.
+- The monolith fails its first start when `monolith-db` is not ready yet (`Unable to determine Dialect without JDBC metadata`); Swarm restarts it and the second start succeeds. During an update, this first failure can trigger the rollback of the monolith service; a second `arq-stack.sh deploy` completes it.
 
 ## 6. Known limits
 

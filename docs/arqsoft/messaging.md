@@ -123,6 +123,22 @@ In `lms-arq` the host, user and password come from `SPRING_RABBITMQ_HOST`, `SPRI
 | Account command creates an account that can log in, dead-letter queue | `services/lms-authnusers/src/test/java/pt/psoft/g1/psoftg1/messaging/MessagingIntegrationTest.java` |
 | Notification sent once for a lending of lms-lendings, dead-letter queue | `monolith/src/test/java/pt/psoft/g1/psoftg1/notificationmanagement/infrastructure/messaging/LendingEventsConsumerIT.java` |
 | Experiment: stop lms-books, create a lending, restart lms-books, measure the convergence of the copy status | `services/lms-gateway/scripts/convergence.sh`; results in `docs/arqsoft/raw/39-messaging/<date>-<sha>/` |
+| Experiment runs of 30 December 2026 | `docs/arqsoft/raw/39-messaging/2026-12-30-81c4c93/` (images `4d92188`), `docs/arqsoft/raw/39-messaging/2026-12-30-68a3d16/`, `docs/arqsoft/raw/39-messaging/2026-12-30-7f75b3c/` |
+
+### 7.1 Results of the convergence experiment
+
+| Run | `POST /api/lendings` with lms-books stopped | Copy `LENT` in lms-books after the scale-up | Copy `AVAILABLE` after the return |
+|---|---|---|---|
+| `81c4c93` (images `4d92188`) | `201` | 17 s | 2 s |
+| `68a3d16` | `201` | 18 s | 2 s |
+| `7f75b3c` | `201` | 15 s | 1 s |
+
+The lending service accepts the lending while lms-books has no running container. The `LendingCreated` event waits in `books.lendings` and lms-books applies it after its start; the convergence time is mainly the start time of lms-books. At the end of each run every queue is empty (`queues.txt`). Acceptance of #39: met.
+
+Observations:
+
+- The first run on `4d92188` was not valid. The script waited for the tasks with the desired state `running`, which drops to zero before the containers stop, so the lending was applied by a stopping container. Commit `81c4c93` waits until no lms-books container runs. The invalid run was not kept.
+- While lms-books is stopped, `GET /api/books/{isbn}/copies` answers `500` through the gateway (the gateway cannot resolve `lms-books`), not `503`.
 
 ## 8. Known limits
 
@@ -133,3 +149,5 @@ In `lms-arq` the host, user and password come from `SPRING_RABBITMQ_HOST`, `SPRI
 - The commands and replies of the lost copy saga (#43) and the `ReaderStatusChanged` event are listed in `docs/arqsoft/saga-43-lost-copy.md`.
 - The commands, replies and the `ReaderStatusChanged` event of the membership closure saga (#42), and the outbox added to lms-authnusers for its replies, are listed in `docs/arqsoft/saga-42-membership-closure.md`.
 - The kit is copied in each service (`shared.messaging`), as the issue asks; a change must be repeated in every copy.
+- lms-books applies `LendingCreated` and `LendingReturned` in arrival order, and `giveBack` on an `AVAILABLE` copy changes nothing. When a lending is created and returned within about one second, the two events can arrive in reverse order (two lms-lendings replicas publish from the same outbox, and two lms-books replicas consume). The copy then stays `LENT` in lms-books and in the copy replica of lms-lendings without an active lending. This happened in the membership closure runs of 30 December (copy `9789723716160-1`, `docs/arqsoft/raw/stories/42/2026-12-30-7f75b3c/`). A correction needs per-copy ordering, for example the lending number of the last applied event on the copy; it is not done.
+- `CommandFailureRecoverer` (lms-readers, lms-authnusers) requeues a command whose handler was interrupted by a shutdown (commit `dad423d`). Before, the interruption counted as a failure: the participant answered `CommandFailed`, the saga compensated, and the redelivered command was then applied by the other replica.
