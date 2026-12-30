@@ -1,0 +1,312 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< pt.ipp.isep:LMSGateway >-----------------------
+[INFO] Building LMSGateway 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSGateway ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSGateway ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSGateway ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSGateway ---
+[INFO] skip non existing resourceDirectory /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-gateway/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSGateway ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSGateway ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.ReadersApiContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:41:35.025Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.4 with PID 42758 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-gateway)
+2026-12-30T06:41:35.027Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:41:35.505Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8a384137-fd89-3658-87df-b713990ed8a9
+2026-12-30T06:41:35.805Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-12-30T06:41:35.827Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-12-30T06:41:35.828Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-12-30T06:41:35.916Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-30T06:41:35.917Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-30T06:41:35.917Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-30T06:41:35.917Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-30T06:41:35.917Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-30T06:41:35.918Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-30T06:41:35.918Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-30T06:41:35.918Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-30T06:41:35.918Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-30T06:41:35.919Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-30T06:41:35.919Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-30T06:41:35.919Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-12-30T06:41:35.919Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-30T06:41:35.920Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-30T06:41:35.920Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-30T06:41:36.134Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30T06:41:36.284Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 51154 (http)
+2026-12-30T06:41:36.313Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 1.516 seconds (process running for 2.669)
+2026-12-30T06:41:36.429Z ERROR 42758 --- [LMS-Gateway] [ctor-http-nio-2] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+2026-12-30T06:41:36.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-30T06:41:36.512Z  INFO 42758 --- [LMS-Gateway] [ netty-shutdown] o.s.boot.reactor.netty.GracefulShutdown  : Graceful shutdown complete
+2026-12-30T06:41:38.556Z  WARN 42758 --- [LMS-Gateway] [      Thread-17] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+2026-12-30T06:41:38.674Z  INFO 42758 --- [LMS-Gateway] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.596 s -- in pt.psoft.g1.psoftg1.contracts.ReadersApiContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.AuthnUsersApiContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:41:38.899Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.4 with PID 42758 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-gateway)
+2026-12-30T06:41:38.900Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:41:38.987Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8a384137-fd89-3658-87df-b713990ed8a9
+2026-12-30T06:41:39.022Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-12-30T06:41:39.030Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-12-30T06:41:39.030Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-12-30T06:41:39.039Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-30T06:41:39.039Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-30T06:41:39.039Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-30T06:41:39.039Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-30T06:41:39.039Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-30T06:41:39.039Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-30T06:41:39.040Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-30T06:41:39.040Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-30T06:41:39.040Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-30T06:41:39.040Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-30T06:41:39.040Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-30T06:41:39.040Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-12-30T06:41:39.040Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-30T06:41:39.040Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-30T06:41:39.041Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-30T06:41:39.073Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30T06:41:39.092Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 51162 (http)
+2026-12-30T06:41:39.105Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.227 seconds (process running for 5.461)
+2026-12-30T06:41:39.123Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-30T06:41:39.123Z  INFO 42758 --- [LMS-Gateway] [ netty-shutdown] o.s.boot.reactor.netty.GracefulShutdown  : Graceful shutdown complete
+2026-12-30T06:41:41.343Z  INFO 42758 --- [LMS-Gateway] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.495 s -- in pt.psoft.g1.psoftg1.contracts.AuthnUsersApiContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.BooksApiContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:41:41.386Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.4 with PID 42758 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-gateway)
+2026-12-30T06:41:41.387Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:41:41.459Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8a384137-fd89-3658-87df-b713990ed8a9
+2026-12-30T06:41:41.490Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-12-30T06:41:41.501Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-12-30T06:41:41.502Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-12-30T06:41:41.510Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-30T06:41:41.510Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-30T06:41:41.510Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-30T06:41:41.510Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-30T06:41:41.510Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-30T06:41:41.510Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-30T06:41:41.510Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-30T06:41:41.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-30T06:41:41.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-30T06:41:41.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-30T06:41:41.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-30T06:41:41.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-12-30T06:41:41.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-30T06:41:41.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-30T06:41:41.511Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-30T06:41:41.540Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30T06:41:41.555Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 51170 (http)
+2026-12-30T06:41:41.566Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.202 seconds (process running for 7.922)
+2026-12-30T06:41:41.573Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-30T06:41:41.574Z  INFO 42758 --- [LMS-Gateway] [ netty-shutdown] o.s.boot.reactor.netty.GracefulShutdown  : Graceful shutdown complete
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:41:43.857Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.4 with PID 42758 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-gateway)
+2026-12-30T06:41:43.857Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:41:43.956Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8a384137-fd89-3658-87df-b713990ed8a9
+2026-12-30T06:41:43.998Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-12-30T06:41:44.005Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-12-30T06:41:44.006Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-12-30T06:41:44.015Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-30T06:41:44.015Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-30T06:41:44.015Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-30T06:41:44.015Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-30T06:41:44.015Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-30T06:41:44.015Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-30T06:41:44.016Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-30T06:41:44.058Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30T06:41:44.080Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 51193 (http)
+2026-12-30T06:41:44.095Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.282 seconds (process running for 10.451)
+2026-12-30T06:41:44.110Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-30T06:41:44.111Z  INFO 42758 --- [LMS-Gateway] [ netty-shutdown] o.s.boot.reactor.netty.GracefulShutdown  : Graceful shutdown complete
+2026-12-30T06:41:46.323Z  INFO 42758 --- [LMS-Gateway] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.986 s -- in pt.psoft.g1.psoftg1.contracts.BooksApiContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:41:46.381Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.4 with PID 42758 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-gateway)
+2026-12-30T06:41:46.381Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:41:46.489Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8a384137-fd89-3658-87df-b713990ed8a9
+2026-12-30T06:41:46.524Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-12-30T06:41:46.529Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-12-30T06:41:46.530Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-12-30T06:41:46.538Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-30T06:41:46.538Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-30T06:41:46.538Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-30T06:41:46.538Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-30T06:41:46.538Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-30T06:41:46.538Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-30T06:41:46.538Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-30T06:41:46.539Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-30T06:41:46.539Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-30T06:41:46.539Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-30T06:41:46.539Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-30T06:41:46.539Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-12-30T06:41:46.539Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-30T06:41:46.539Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-30T06:41:46.539Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-30T06:41:46.567Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30T06:41:46.585Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 51204 (http)
+2026-12-30T06:41:46.597Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.242 seconds (process running for 12.953)
+2026-12-30T06:41:46.607Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-30T06:41:46.607Z  INFO 42758 --- [LMS-Gateway] [ netty-shutdown] o.s.boot.reactor.netty.GracefulShutdown  : Graceful shutdown complete
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:41:48.859Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.4 with PID 42758 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-gateway)
+2026-12-30T06:41:48.859Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:41:48.932Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8a384137-fd89-3658-87df-b713990ed8a9
+2026-12-30T06:41:48.971Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-12-30T06:41:48.976Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-12-30T06:41:48.976Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-12-30T06:41:48.983Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-30T06:41:48.983Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-30T06:41:48.983Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-30T06:41:48.983Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-30T06:41:48.983Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-30T06:41:48.983Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-30T06:41:48.983Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-30T06:41:48.984Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-30T06:41:48.984Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-30T06:41:48.984Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-30T06:41:48.984Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-30T06:41:48.984Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-12-30T06:41:48.984Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-30T06:41:48.984Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-30T06:41:48.984Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-30T06:41:49.007Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30T06:41:49.022Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 51215 (http)
+2026-12-30T06:41:49.033Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.202 seconds (process running for 15.389)
+2026-12-30T06:41:49.043Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-30T06:41:49.044Z  INFO 42758 --- [LMS-Gateway] [ netty-shutdown] o.s.boot.reactor.netty.GracefulShutdown  : Graceful shutdown complete
+2026-12-30T06:41:51.261Z  INFO 42758 --- [LMS-Gateway] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.931 s -- in pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LendingsApiContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:41:51.331Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Starting ForkedBooter v3.6.1 using Java 21.0.4 with PID 42758 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-gateway)
+2026-12-30T06:41:51.331Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:41:51.418Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8a384137-fd89-3658-87df-b713990ed8a9
+2026-12-30T06:41:51.452Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-12-30T06:41:51.457Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-12-30T06:41:51.457Z  WARN 42758 --- [LMS-Gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-30T06:41:51.464Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-30T06:41:51.465Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-30T06:41:51.465Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-30T06:41:51.465Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-12-30T06:41:51.465Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-30T06:41:51.465Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-30T06:41:51.465Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-30T06:41:51.493Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30T06:41:51.509Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 51227 (http)
+2026-12-30T06:41:51.521Z  INFO 42758 --- [LMS-Gateway] [           main] o.a.maven.surefire.booter.ForkedBooter   : Started ForkedBooter in 0.229 seconds (process running for 17.877)
+2026-12-30T06:41:51.533Z  INFO 42758 --- [LMS-Gateway] [           main] o.s.boot.reactor.netty.GracefulShutdown  : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-30T06:41:51.534Z  INFO 42758 --- [LMS-Gateway] [ netty-shutdown] o.s.boot.reactor.netty.GracefulShutdown  : Graceful shutdown complete
+2026-12-30T06:41:53.671Z  INFO 42758 --- [LMS-Gateway] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.403 s -- in pt.psoft.g1.psoftg1.contracts.LendingsApiContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.718 s
+[INFO] Finished at: 2026-12-30T06:41:54Z
+[INFO] ------------------------------------------------------------------------
