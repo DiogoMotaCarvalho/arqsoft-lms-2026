@@ -1,6 +1,6 @@
 FROM jenkins/jenkins:lts-jdk21
 
-ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
+ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false -Dhudson.tasks.MailSender.SEND_TO_UNKNOWN_USERS=true"
 ENV CASC_JENKINS_CONFIG=/var/jenkins_conf/casc.yaml
 
 USER root
