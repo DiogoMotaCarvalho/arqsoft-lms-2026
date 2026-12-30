@@ -1,0 +1,12 @@
+lms-books commit: cd722b4dea5d1ce45960635b744ba14feccf1bd3 (no lms-books code change in #58)
+jar sha256 (clean, commit above): eef9481705ee51dd9388d255eec23acb6674bca7eb18c004be5aab013725d92a
+jar sha256 (failure, commit above + docs/odsoft/ci/demo/ci-fail-summary.patch): 2e3fc7ebbd2285c0ad52d909bfe53a1011867304139485de5c4643a58e872496
+lms-books process, clean run: 87383 Wed Dec 30 01:35:42 2026    
+lms-books process, failure run: 91716 Wed Dec 30 01:41:17 2026    
+lms-books options: profile bootstrap (in-memory H2, bootstrap data), unleash.environment=production, refresh 5 s
+unleash image: sha256:f618b247ef7d85ba7fc3ea93ae0dd34ef44bf6cb574c7e3e7e58c6c975781b5e (unleashorg/unleash-server:8.4.0)
+k6: k6 v2.3.0 (commit/devel, go1.27.1, darwin/arm64) (native)
+users: 200 synthetic JWT subjects <1000+i>,prog.user<i>@example.org, role READER, signed with the development key
+books: the 10 bootstrap ISBNs; ci-fail-summary fails 2 of them (9789722328296, 9789896378905)
+parameters: rate 120 req/s (Y provisional), steps 10 25 50 100, step 30 s, refresh wait 7 s, before/after 15 s, verify 15 s
+date: 2026-12-30T01:44:12Z
