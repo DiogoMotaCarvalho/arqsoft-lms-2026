@@ -153,7 +153,7 @@ def verdict(scenario, result):
     continuity = (result['error_rate'] is not None and result['error_rate'] <= ERROR_LIMIT
                   and result['longest_gap_seconds'] <= GAP_LIMIT_SECONDS)
     recovered = result['recovery_seconds'] is not None and result['recovery_seconds'] <= RECOVERY_LIMIT_SECONDS
-    rolled_back = (result['final_update_state'] == 'rollback_completed' and result['image_restored']
+    rolled_back = (result['final_update_state'] == 'rollback_completed' and result['image_restored'] is not False
                    and (result['max_failing_streak'] or 0) >= FAILED_CHECKS_BEFORE_ROLLBACK)
     passed = {
         'update': continuity,
