@@ -364,7 +364,7 @@ The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is th
                         printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
                       }
                       retry ghcr_login
-                      "$WORKSPACE/infra/ci/image-promote.sh" target/image/published.txt prod
+                      sh "$WORKSPACE/infra/ci/image-promote.sh" target/image/published.txt prod
                     '''
                   }
                 }
