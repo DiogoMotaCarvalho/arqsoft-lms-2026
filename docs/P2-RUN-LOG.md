@@ -51,7 +51,7 @@
 | 46 | main (local) | phase 1 merged (`5233ded`); phase 2 ≈ 30 min after #45 Y | `docs/arqsoft/availability-elasticity.md` |
 | 47 | main (local) | draft merged (`f2d819a`): matrix, path checker, 11 consistency fixes; pending cells await measurements | `docs/arqsoft/traceability.md` |
 | 55 | odsoft-delivery-55 (child) | phase 1 (Traefik first, blue/green) in progress | |
-| 59 | odsoft-delivery-59 (child) | phase 1 in progress | |
+| 59 | odsoft-delivery (lane) | phase 1 merged into lane (`813acb9`); prod run ≈ 3 min after #57 prod setup | `docs/odsoft/release/beta.md` |
 | 60 | odsoft-delivery-60 (child) | phase 1 in progress | |
 | 62 | odsoft-measure-62 (child) | phase 1 done (child/62, merge after #61 lane); phase 2 ≈ 70 min under the lock | `docs/odsoft/continuity/README.md` |
 | others | – | waiting for blockers | |
@@ -120,4 +120,5 @@
 
 - #47 gaps: G1 no rolling-update experiment for QS-AVAIL-02; G2 no CI gate for the new services (gate = `./mvnw verify` + `can-i-deploy`); G3 no `/api/v2` path, QS-COMPAT-03 not demonstrated; G5 no ADR for elasticity/rolling update.
 - lms-authnusers `UserService.create` double-encodes passwords (found by #39, not fixed).
-- #37 diagrams: `docs/arqsoft/views/` (10 PNGs + `lms-arq-views.drawio`). Check L3 component names, the `/api/lendings/reports/*` placeholder, the 'revert MarkCopyLost' label and the deployment view against `infra/stack/arqsoft.yml` after #38.
+- GLOSSARY.md: 48 P2 terms added by agent (`37bd1d6`); check them, especially prod tag, dark launch, kill switch, flags as code.
+- #37 diagrams (aligned with code in `8218c3a`): `docs/arqsoft/views/` (10 PNGs + `lms-arq-views.drawio`). Check L3 component names, the `/api/lendings/reports/*` placeholder, the 'revert MarkCopyLost' label and the deployment view against `infra/stack/arqsoft.yml` after #38.
