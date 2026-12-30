@@ -30,7 +30,12 @@ services:
     group_add:
       - ${DOCKER_GID:-0}
     networks:
-      - ci
+      ci:
+        ipv4_address: 172.24.0.5
+    extra_hosts:
+      - "lms-remote:172.24.0.3"
+      - "pact-broker:172.24.0.6"
+      - "mailpit:172.24.0.4"
     restart: unless-stopped
 
   mailpit:
@@ -42,7 +47,8 @@ services:
       MP_SMTP_AUTH_ACCEPT_ANY: "true"
       MP_SMTP_AUTH_ALLOW_INSECURE: "true"
     networks:
-      - ci
+      ci:
+        ipv4_address: 172.24.0.4
     restart: unless-stopped
 
   pact-broker-db:
@@ -60,7 +66,8 @@ services:
       retries: 20
       start_period: 5s
     networks:
-      - ci
+      ci:
+        ipv4_address: 172.24.0.2
     restart: unless-stopped
 
   pact-broker:
@@ -81,7 +88,10 @@ services:
       pact-broker-db:
         condition: service_healthy
     networks:
-      - ci
+      ci:
+        ipv4_address: 172.24.0.6
+    extra_hosts:
+      - "pact-broker-db:172.24.0.2"
     restart: unless-stopped
 
   lms-remote:
@@ -105,12 +115,17 @@ services:
     secrets:
       - admin_public_key
     networks:
-      - ci
+      ci:
+        ipv4_address: 172.24.0.3
     restart: unless-stopped
 
 networks:
   ci:
     name: lms-ci
+    ipam:
+      config:
+        - subnet: 172.24.0.0/16
+          gateway: 172.24.0.1
 
 volumes:
   jenkins_home:
