@@ -32,6 +32,7 @@
 - 2026-12-30 06:15 UTC: Heartbeat. Push agent: #55 and #56 controlled-failure demos pushed and reverted (origin/main ad782dc); #58 next. ARQSOFT runner: lms-arq up (15 services), saga demos in progress with compensation fixes (dad423d, 67f0cf0, 68a3d16). Disk 46 GB free.
 - 2026-12-30 ~07:30 UTC: #55, #56, #58 closed with prod evidence (origin/main `a329d76`). Traefik upgraded to v3.6.25 for Docker Engine 29. #62 phase 2 granted the lock. ARQSOFT functional runs (#38–#44) all met on branch `arq-runs`; copy-status ordering fix in progress before #45.
 - 2026-12-30 ~09:00 UTC: ARQSOFT functional runs and the copy-ordering fixes (lms-books `aa005c3`, lms-lendings `48d2ee5`) merged into local main (`4570ea3`); push held until #62 campaigns end (lms-books change would redeploy staging). lms-arq deployed on `48d2ee5`.
+- 2026-12-30 ~10:30 UTC: #62 closed (all three continuity scenarios pass 3/3). main pushed (`461175d`). #39–#44 closed with lms-arq evidence. #45 phase 2 started with exclusive use of the machine (ODSOFT stacks removed during the runs).
 
 ## Issue status
 
@@ -44,12 +45,12 @@
 | 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
 | 38 | arqsoft | closed | `docs/arqsoft/decomposition.md`, `docs/arqsoft/raw/38-lms-arq/`, merge `b68a9f2` |
-| 39 | arqsoft | code merged into main locally (`aa30650`, not pushed); convergence experiment needs an lms-arq run | |
-| 40 | main (local) | code merged (`99b42ce`, not pushed); staleness run needs lms-arq; genre reports need #41 book events | `docs/arqsoft/cqrs-read-model.md` |
-| 41 | main (local) | code merged (`92ccca7`); demo needs lms-arq | `docs/arqsoft/saga-41-genre-consolidation.md` |
-| 42 | main (local) | code merged (`b486edc`); demo needs lms-arq | `docs/arqsoft/saga-42-membership-closure.md` |
-| 43 | main (local) | code merged (`f58734c`); demo needs lms-arq | `docs/arqsoft/saga-43-lost-copy.md` |
-| 44 | main (local) + child/44 | contracts incl. #41 merged locally; 12 pacts verified, can-i-deploy yes at `1f1d15d`; #42/#43 add their own | `docs/arqsoft/contracts.md` |
+| 39 | – | closed | see issue comment |
+| 40 | – | closed | see issue comment |
+| 41 | – | closed | see issue comment |
+| 42 | – | closed | see issue comment |
+| 43 | – | closed | see issue comment |
+| 44 | – | closed | see issue comment |
 | 37 | main | done, open for human review | `docs/arqsoft/views/` (`75d8ed3`, `1eec9d3`) |
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | – | closed | `docs/odsoft/health-rollback/` (lms-books #67) |
@@ -60,7 +61,7 @@
 | 55 | – | closed | see issue comment |
 | 59 | – | closed | `docs/odsoft/release/raw/beta/prod/` |
 | 60 | – | closed | `docs/odsoft/release/raw/ab/prod/` |
-| 62 | odsoft-measure-62 (child) | phase 1 done (child/62, merge after #61 lane); phase 2 ≈ 70 min under the lock | `docs/odsoft/continuity/README.md` |
+| 62 | – | closed | see issue comment |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
@@ -113,6 +114,8 @@
 - Orchestrator: ARQSOFT functional runs (smoke, convergence, staleness, saga demos, pacts) run on the outer engine in parallel with ODSOFT Jenkins functional evidence; capacity measurements (#45, #46, #62) stay exclusive. lms-arq runs on the local Swarm of the same machine, as in #38.
 - Push agent: rollout background traffic 70 req/s (0.5 × Y_login); #58 at 140 req/s; `ci-fail-summary.patch` uses hashCode mod 5 = 1 so unit tests pass; prod seed readers still cannot log in (registered before the fix), JWTs signed with the prod key used instead.
 - ARQSOFT runner: copy status ordered by lending number (DB sequence) instead of occurredAt; report projection uses its own processed-message key; stale `LENT` copies repaired once with SQL (recorded in `repair.txt`); evidence folders named by the deployed image SHA.
+- #62: books workload at 70 req/s; CONT-03 on staging because prod releases through blue/green; failure injected with `--health-cmd 'exit 1'`.
+- Orchestrator: ODSOFT staging/prod stacks removed during #45 to keep the machine exclusive; later pipelines redeploy them.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
