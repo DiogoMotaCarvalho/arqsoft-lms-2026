@@ -24,10 +24,10 @@ import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.junit.jupiter.Container;
@@ -160,7 +160,9 @@ class GenreConsolidationSagaIntegrationTest {
                         () -> {
                             MessageEnvelope command =
                                     codec.read(
-                                            rabbitTemplate.receive(BOOKS_PROBE, TIMEOUT_MS).getBody());
+                                            rabbitTemplate
+                                                    .receive(BOOKS_PROBE, TIMEOUT_MS)
+                                                    .getBody());
                             reply(
                                     command.correlationId(),
                                     "CommandRejected",
@@ -169,7 +171,10 @@ class GenreConsolidationSagaIntegrationTest {
 
         mockMvc.perform(
                         post("/api/v1/genres/Romance/consolidation")
-                                .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_LIBRARIAN")))
+                                .with(
+                                        jwt().authorities(
+                                                        new SimpleGrantedAuthority(
+                                                                "ROLE_LIBRARIAN")))
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content("{\"targetGenreId\":\"Poesia\"}"))
                 .andExpect(status().isConflict())
@@ -181,7 +186,10 @@ class GenreConsolidationSagaIntegrationTest {
         await().atMost(Duration.ofMillis(TIMEOUT_MS))
                 .until(
                         () ->
-                                sagaRepository.findBySagaId(saga.getSagaId()).orElseThrow().getStatus()
+                                sagaRepository
+                                                .findBySagaId(saga.getSagaId())
+                                                .orElseThrow()
+                                                .getStatus()
                                         == status);
         return sagaRepository.findBySagaId(saga.getSagaId()).orElseThrow();
     }
