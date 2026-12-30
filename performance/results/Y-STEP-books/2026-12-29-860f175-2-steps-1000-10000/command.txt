@@ -1,0 +1,25 @@
+date: 2026-12-29T22:29:59Z
+command: RUNS=3 ENV_NAME=staging STACK=lms-staging SCALE_SERVICE= Y= DURATION= STEP_START=1000 STEP_INCREMENT=1000 STEP_COUNT=10 STEP_HOLD= performance/run-campaign.sh Y-STEP-books books step 860f175c0d5cc4e645ea5132d45768c8a1f3483d
+repository commit: fb62b6046eceb944990a41e91de9f1735f64aa6d
+deployed commit: 860f175
+k6 image: grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755
+service: lms-staging_books-db postgres:16-alpine
+service: lms-staging_lms-authnusers ghcr.io/diogomotacarvalho/lms-authnusers@sha256:da2e51deb69e9a9e5f91f95da60b59ea05178a80661a6871caf1e457915b579a
+service: lms-staging_lms-books ghcr.io/diogomotacarvalho/lms-books@sha256:6ca700246e723b5ec60eda91ad41abe7586ad5f0bb5b7ebb08a423940698771a
+service: lms-staging_rabbitmq rabbitmq:3-management-alpine
+service: lms-staging_users-db postgres:16-alpine
+before the seed: 47 GB free on /System/Volumes/Data
+k6 seed finished with exit code 0
+k6 warmup finished with exit code 0
+before run-1: 46 GB free on /System/Volumes/Data
+start of run-1: other containers on the local engine: hardcore_wilson trusting_jones testcontainers-ryuk-80455ef0-e1a7-4c96-b368-b8d737b370ad otel-collector 
+k6 run-1 finished with exit code 0
+end of run-1: other containers on the local engine: otel-collector 
+before run-2: 46 GB free on /System/Volumes/Data
+start of run-2: other containers on the local engine: otel-collector 
+k6 run-2 finished with exit code 0
+end of run-2: other containers on the local engine: amazing_mcnulty testcontainers-ryuk-fbe7a376-68b6-4c02-ae19-20e4151316e2 otel-collector 
+before run-3: 46 GB free on /System/Volumes/Data
+start of run-3: other containers on the local engine: amazing_mcnulty testcontainers-ryuk-fbe7a376-68b6-4c02-ae19-20e4151316e2 otel-collector 
+k6 run-3 finished with exit code 0
+end of run-3: other containers on the local engine: otel-collector 

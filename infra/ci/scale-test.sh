@@ -48,7 +48,7 @@ scenario() {
   INITIAL="$2"
   EXPECTED="$3"
   echo "$INITIAL" > "$REPLICAS_FILE"
-  SCALE_NOW="$4" TICKS="$5" Y=100 INTERVAL_SECONDS=10 \
+  SCALE_NOW="$4" TICKS="$5" Y=100 INTERVAL_SECONDS=10 WINDOW_LINES=1000000 \
     "$CI_DIR/scale.sh" test books "$WORK_DIR/$NAME.json" "$WORK_DIR/$NAME.log"
   ACTUAL="$(cat "$REPLICAS_FILE")"
   if [ "$ACTUAL" = "$EXPECTED" ]; then

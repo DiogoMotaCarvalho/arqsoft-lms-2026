@@ -1,0 +1,1 @@
+Run 1 ran with no other heavy container on the local engine. During runs 2 and 3, another stack (lms-bgtest, 10 services, with its own k6 traffic container) ran on the local engine of the same machine (command.txt). The knees of runs 2 (120 req/s) and 3 (80 req/s) are therefore affected by a competing load; run 1 (140 req/s) is not.

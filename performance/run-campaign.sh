@@ -9,6 +9,8 @@ RUNS="${RUNS:-3}"
 ENV_NAME="${ENV_NAME:-staging}"
 K6_IMAGE="grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755"
 STATS_INTERVAL_SECONDS=5
+MIN_FREE_GB="${MIN_FREE_GB:-15}"
+DATA_VOLUME="${DATA_VOLUME:-/System/Volumes/Data}"
 
 PERF_DIR="$(cd "$(dirname "$0")" && pwd)"
 STACK="${STACK:-lms-$ENV_NAME}"
@@ -50,8 +52,8 @@ k6() {
   STATUS=0
   docker start -a "$CONTAINER" > "$OUT_DIR/$NAME.log" 2>&1 || STATUS=$?
   docker cp "$CONTAINER:/tmp/summary.json" "$OUT_DIR/$NAME-summary.json" > /dev/null 2>&1 || true
-  if docker cp "$CONTAINER:/tmp/raw.json" "$OUT_DIR/$NAME-raw.json" > /dev/null 2>&1; then
-    gzip -f "$OUT_DIR/$NAME-raw.json"
+  if docker cp "$CONTAINER:/tmp/raw.json.gz" "$OUT_DIR/$NAME-raw.json.gz" > /dev/null 2>&1; then
+    "$PERF_DIR/compact-raw.sh" "$OUT_DIR/$NAME-raw.json.gz"
   else
     echo "k6 $NAME wrote no raw output"
   fi
@@ -64,7 +66,7 @@ sample_stats() {
   while true; do
     NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     docker stats --no-stream --format "{{.Name}},{{.CPUPerc}},{{.MemUsage}},{{.MemPerc}}" \
-      | grep "^${STACK}_" | sed "s/^/$NOW,/" >> "$1" || true
+      | grep -E "^(${STACK}_|k6-$CAMPAIGN-)" | sed "s/^/$NOW,/" >> "$1" || true
     sleep "$STATS_INTERVAL_SECONDS"
   done
 }
@@ -77,10 +79,10 @@ instance_counts() {
 }
 
 follow_metrics() {
-  until docker exec "k6-$CAMPAIGN-$1-$$" test -f /tmp/raw.json > /dev/null 2>&1; do
+  until docker exec "k6-$CAMPAIGN-$1-$$" test -f /tmp/live.json > /dev/null 2>&1; do
     sleep 1
   done
-  docker exec "k6-$CAMPAIGN-$1-$$" tail -n +1 -f /tmp/raw.json > "$2" 2> /dev/null
+  docker exec "k6-$CAMPAIGN-$1-$$" sh -c 'tail -n +1 -f /tmp/live.json | grep --line-buffered -E "\"metric\":\"http_req(s|_duration)\""' > "$2" 2> /dev/null
 }
 
 start_scaler() {
@@ -100,8 +102,24 @@ stop_scaler() {
   kill "$FOLLOWER" 2> /dev/null || true
 }
 
+check_free_disk() {
+  FREE_GB="$(df -g "$DATA_VOLUME" | awk 'NR == 2 { print $4 }')"
+  if [ "$FREE_GB" -ge "$MIN_FREE_GB" ]; then
+    echo "$1: $FREE_GB GB free on $DATA_VOLUME" | tee -a "$OUT_DIR/command.txt"
+  else
+    echo "$1: only $FREE_GB GB free on $DATA_VOLUME, below $MIN_FREE_GB GB: campaign aborted" | tee -a "$OUT_DIR/command.txt"
+    exit 1
+  fi
+}
+
+other_containers() {
+  echo "$1: other containers on the local engine: $(docker --host "${LOCAL_DOCKER_HOST:-unix://$HOME/.docker/run/docker.sock}" ps --format '{{.Names}}' 2> /dev/null | grep -v '^lms-p2' | tr '\n' ' ')" >> "$OUT_DIR/command.txt"
+}
+
 measured_run() {
   RUN="run-$1"
+  check_free_disk "before $RUN"
+  other_containers "start of $RUN"
   if [ -n "$SCALE_SERVICE" ]; then
     start_scaler "$RUN"
   else
@@ -110,9 +128,14 @@ measured_run() {
   instance_counts "before $RUN"
   sample_stats "$OUT_DIR/$RUN-stats.csv" &
   SAMPLER=$!
-  k6 "$WORKLOAD.js" "$RUN" "$PROFILE" run --summary-export /tmp/summary.json --out json=/tmp/raw.json
+  if [ -n "$SCALE_SERVICE" ]; then
+    k6 "$WORKLOAD.js" "$RUN" "$PROFILE" run --summary-export /tmp/summary.json --out json=/tmp/raw.json.gz --out json=/tmp/live.json
+  else
+    k6 "$WORKLOAD.js" "$RUN" "$PROFILE" run --summary-export /tmp/summary.json --out json=/tmp/raw.json.gz
+  fi
   kill "$SAMPLER"
   instance_counts "after $RUN"
+  other_containers "end of $RUN"
   if [ -n "$SCALE_SERVICE" ]; then
     stop_scaler "$RUN"
   else
@@ -131,6 +154,7 @@ ensure_seed_password
   docker service ls --filter "name=${STACK}_" --format "service: {{.Name}} {{.Image}}"
 } > "$OUT_DIR/command.txt"
 
+check_free_disk "before the seed"
 k6 seed.js seed "$PROFILE" run
 k6 "$WORKLOAD.js" warmup warmup run
 I=1
