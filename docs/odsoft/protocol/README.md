@@ -178,3 +178,7 @@ Not yet measured. The step campaigns `Y-STEP-books` and `Y-STEP-login` (#61) rec
 ## 12. Authorship and reuse
 
 Written by group 1 for ODSOFT P2, version 1.1 (version 1.0 with the scaling script, the campaign names and the generated tables added). The stack is a parameter (`STACK`) of the runner and of the scaling script. ARQSOFT #45 reuses `performance/load/`, `performance/run-campaign.sh`, `performance/summarize.sh` and this procedure, and cites this version.
+
+### 8.2 Continuity campaigns
+
+ES-CONT-01, ES-CONT-02 and ES-CONT-03 run with `Y=<y> performance/resilience/continuity/continuity.sh <update|kill|rollback> <workload> <sha>` (Jenkins job `continuity-campaign`, `performance/resilience/continuity/Jenkinsfile`, under the same lock). The script uses the seed, the warm-up and the normal profile of this protocol, injects the failure 60 s after the start of each run and writes its raw results to `performance/results/continuity-ES-CONT-0<n>-<workload>/`. Method and results: `docs/odsoft/continuity/README.md`.
