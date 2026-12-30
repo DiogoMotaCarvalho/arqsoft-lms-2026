@@ -1,0 +1,15 @@
+2026-12-30T06:39:52Z 1. rejection
+2026-12-30T06:39:52Z same genre: 400 0.182548
+2026-12-30T06:39:54Z unknown target: 409 1.389835
+2026-12-30T06:39:54Z 2. happy path Romance -> Thriller
+2026-12-30T06:39:54Z before: books(Romance)=200 books(Thriller)=201 readers(Romance)=100 readers(Thriller)=100 genre(Romance)=ACTIVE
+2026-12-30T06:39:58Z consolidation: 200 3.245272
+2026-12-30T06:39:58Z operation reached COMPLETED within the wait
+2026-12-30T06:39:58Z after: books(Romance)=0 books(Thriller)=401 readers(Romance)=0 readers(Thriller)=200 genre(Romance)=
+2026-12-30T06:39:58Z 3. compensation Infantil -> Fantasia with the writes to reader_genre_interest failing
+2026-12-30T06:39:59Z before: books(Infantil)=203 books(Fantasia)=204 readers(Infantil)=101 readers(Fantasia)=101 genre(Infantil)=ACTIVE
+2026-12-30T06:39:59Z fault injected: every write to reader_genre_interest in readers-db fails
+2026-12-30T06:40:04Z consolidation: 202 5.106660
+2026-12-30T06:40:11Z operation /api/v1/operations/7b25f402-e949-47bb-8757-fcf958973f04 reached COMPENSATED after 7 s of polling
+2026-12-30T06:40:11Z fault removed from reader_genre_interest
+2026-12-30T06:40:11Z after: books(Infantil)=203 books(Fantasia)=204 readers(Infantil)=101 readers(Fantasia)=101 genre(Infantil)=ACTIVE

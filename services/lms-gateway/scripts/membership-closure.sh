@@ -81,6 +81,7 @@ close_membership() {
 
 wait_for_operation() {
   if grep -q "\"status\":\"$2\"" "$OUT_DIR/$1.json"; then
+    cp "$OUT_DIR/$1.json" "$OUT_DIR/$1-operation.json"
     log "operation reached $2 within the wait"
     return 0
   fi

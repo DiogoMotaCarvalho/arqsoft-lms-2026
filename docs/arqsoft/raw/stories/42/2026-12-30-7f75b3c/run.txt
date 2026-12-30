@@ -1,0 +1,30 @@
+2026-12-30T06:40:12Z 1. rejection: reader with an active loan
+2026-12-30T06:40:13Z registered reader 2026/3 as closure-rejected-1798612812@example.org
+2026-12-30T06:40:13Z active loan 2026/36
+2026-12-30T06:40:14Z closure: 409 0.758410
+2026-12-30T06:40:14Z operation reached COMPENSATED within the wait
+services/lms-gateway/scripts/membership-closure.sh: line 110: /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/docs/arqsoft/raw/stories/42/2026-12-30-7f75b3c/rejection-operation.json: No such file or directory
+2026-12-30T06:40:14Z active loans in the answer: 
+2026-12-30T06:40:15Z after reader 2026/3: membership=ACTIVE lending_suspended=f account_enabled=t
+2026-12-30T06:40:15Z loan returned: 200
+2026-12-30T06:40:15Z 2. happy path: reader with a returned loan
+2026-12-30T06:40:17Z registered reader 2026/4 as closure-closed-1798612812@example.org
+2026-12-30T06:40:17Z loan 2026/37 returned: 200
+2026-12-30T06:40:17Z before reader 2026/4: membership=ACTIVE lending_suspended=f account_enabled=t
+2026-12-30T06:40:19Z closure: 200 1.925394
+2026-12-30T06:40:19Z operation reached COMPLETED within the wait
+2026-12-30T06:40:20Z after reader 2026/4: membership=CLOSED lending_suspended=t account_enabled=f
+2026-12-30T06:40:20Z login of the closed reader: 401
+2026-12-30T06:40:20Z new loan for the closed reader: 403
+2026-12-30T06:40:20Z loan history GET /api/lendings/2026/37: 200
+2026-12-30T06:40:20Z 3. compensation: DisableUser rejected for an account unknown to lms-authnusers
+2026-12-30T06:40:21Z registered reader 2026/5 as closure-compensated-1798612812@example.org
+2026-12-30T06:40:22Z before reader 2026/5: membership=ACTIVE lending_suspended=f account_enabled=t
+2026-12-30T06:40:22Z account closure-compensated-1798612812@example.org hidden in users-db
+2026-12-30T06:40:24Z closure: 409 2.474909
+2026-12-30T06:40:24Z operation reached COMPENSATED within the wait
+2026-12-30T06:40:25Z account closure-compensated-1798612812@example.org restored in users-db
+2026-12-30T06:40:25Z after reader 2026/5: membership=ACTIVE lending_suspended=f account_enabled=t
+2026-12-30T06:40:25Z login of the compensated reader: 200
+2026-12-30T06:40:25Z new loan for the compensated reader: 
+2026-12-30T06:40:25Z loan returned: 403
