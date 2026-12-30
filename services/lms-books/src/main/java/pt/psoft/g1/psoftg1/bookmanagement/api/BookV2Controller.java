@@ -21,7 +21,7 @@ public class BookV2Controller {
     private final BookViewMapper bookViewMapper;
 
     @Operation(summary = "Gets a specific Book by isbn, with the genre in genreName")
-    @GetMapping(value = "/{isbn}")
+    @GetMapping("/{isbn}")
     public ResponseEntity<BookV2View> findByIsbn(@PathVariable final String isbn) {
         final var book = bookService.findByIsbn(isbn);
         return ResponseEntity.ok()
