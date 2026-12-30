@@ -21,7 +21,7 @@ The Traefik service, the routes volume, `router.sh show | apply | wait`, the `X-
 
 ```mermaid
 flowchart LR
-  client[Clients, k6 at 0.5 x Y] -->|:8081 router books| traefik[traefik v3.3.4]
+  client[Clients, k6 at 0.5 x Y] -->|:8081 router books| traefik[traefik v3.6.25]
   ci[canary.sh] -->|:8083 router books-test| traefik
   ci -->|router.sh apply: weighted service books-canary-N| traefik
   ci -->|router.sh log-since: access log| traefik

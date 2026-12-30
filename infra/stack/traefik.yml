@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: traefik:v3.3.4@sha256:cc11989f418e2cfe5e60fc40c92c1813be847f58eda15eced7d5ac890255ad9e
+    image: traefik:v3.6.25@sha256:31267173a15b4944e797a76ffd9c419707c8d8b32fe5b610f80cd0cfa05f372d
     entrypoint: ["sh", "-c"]
     command:
       - >-
@@ -14,6 +14,7 @@ services:
         --providers.swarm.endpoint=unix:///var/run/docker.sock
         --providers.swarm.exposedByDefault=false
         --providers.swarm.network=${STACK_NAME}_edge
+        '--providers.swarm.constraints=Label(`com.docker.stack.namespace`,`${STACK_NAME}`)'
         --providers.swarm.refreshSeconds=5
         --providers.file.directory=/dynamic
         --providers.file.watch=true

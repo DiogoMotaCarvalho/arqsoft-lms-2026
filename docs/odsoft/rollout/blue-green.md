@@ -8,7 +8,7 @@ Traefik is the router in front of lms-books in prod. It is the first deliverable
 
 ```mermaid
 flowchart LR
-  client[Clients] -->|:8081 entrypoint books| traefik[traefik v3.3.4]
+  client[Clients] -->|:8081 entrypoint books| traefik[traefik v3.6.25]
   ci[bluegreen.sh] -->|:8083 entrypoint books-test| traefik
   ci -->|router.sh: write /dynamic/routes.yml| traefik
   traefik -->|router books, header X-LMS-Route: live| live[lms-books-green x2]
@@ -19,7 +19,7 @@ flowchart LR
 
 | Element | Value | Location |
 |---|---|---|
-| Router | `traefik:v3.3.4`, pinned by digest, 1 replica on a manager node, `start-first` update | `infra/stack/traefik.yml` |
+| Router | `traefik:v3.6.25`, pinned by digest, 1 replica on a manager node, `start-first` update | `infra/stack/traefik.yml` |
 | Backends | Swarm provider. Each colour has the label `traefik.http.services.lms-books-<colour>.loadbalancer.server.port=8080`. Refresh every 5 s. | `infra/stack/lms.yml` |
 | Routes | File provider on the volume `traefik-dynamic`. The live colour is the file `/dynamic/routes.yml`. A restart of Traefik keeps the file. | `infra/stack/traefik.yml` |
 | Route changes | `router.sh <env> show \| apply <file> \| wait <router> <service>`. `apply` writes the file atomically. `wait` reads the Traefik API until the router is enabled on the expected service. | `infra/ci/router.sh` |
