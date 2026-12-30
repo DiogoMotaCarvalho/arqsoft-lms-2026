@@ -1,0 +1,9 @@
+$ DOCKER_HOST=ssh://lms-remote DEPLOY_HOST=localhost killswitch.sh prod docs/odsoft/feature-flags/raw/prod/killswitch   (2026-12-30T01:14:07Z)
+2026-12-30T01:14:11.238Z prod books.summary off
+environment: prod
+flag: books.summary
+off sent at (epoch ms): 1798593250985
+first 404 at (epoch ms): 1798593255857
+probe: {"url":"http://localhost:8081/api/books/9789720706386/summary","requests":67,"ok":66,"notFound":1,"lastOkMs":1798593255735,"first404Ms":1798593255857}
+kill switch time (ms): 4872
+exit 0

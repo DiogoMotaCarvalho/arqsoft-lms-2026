@@ -93,10 +93,25 @@ diogo: the beta list as code (`infra/ci/flags/books.summary.beta`), the `beta` c
 | `raw/beta/local/flags.log` | UTC timestamps of the flag changes. |
 | `raw/beta/local/runtime.txt` | Commit, jar SHA-256, process start, image digests, JWT subjects. |
 
-## 8. Stand-in host run (pending)
+## 8. Stand-in host run
 
-1. Prerequisites of #57 §10 (Unleash secrets, Jenkins credential, pipeline run that deploys and runs `flags.sh prod`).
-2. `docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' lms-prod_lms-books` and `docker service ps lms-prod_lms-books` before.
-3. `DEPLOY_HOST=<host> sh infra/ci/beta.sh prod docs/odsoft/release/raw/beta/prod` (logs in as `maria@gmail.com` and `manuel@gmail.com` through lms-authnusers).
-4. The same two commands after, to show that digest and tasks did not change.
-5. `flags.sh prod off books.summary` to leave prod dark for the other release strategies.
+Image of the run: lms-books-ci/main #64, commit `0cb8e5d`, `lms-books@sha256:dd6852f7…` in `lms-prod` (2 instances). The run started from the laptop: `flags.sh` reached the prod Unleash through an SSH tunnel to port 8242 of the stand-in host, and the k6 container ran on the stand-in host (`DOCKER_HOST=ssh://lms-remote`, `--network host`). The small blue/green stack `lms-bgtest` of #55 ran on the outer Docker engine at the same time.
+
+Inclusion (`raw/beta/prod/inclusion.txt`): after `flags.sh prod beta books.summary` the flag is on with `userId STR_ENDS_WITH ,maria@gmail.com`; the beta user receives **200** and the other user **404**.
+
+Load per audience (`raw/beta/prod/beta.json`, 60 s, 2 virtual users each):
+
+| Audience | Requests | Requests/s | Expected status | Errors (failed / 5xx) | p50 ms | p90 ms | p95 ms | max ms |
+|---|---|---|---|---|---|---|---|---|
+| beta (200) | 570 | 9.47 | 100 % | 0 / 0 | 6.3 | 16.7 | 20.8 | 148.0 |
+| rest (404) | 574 | 9.53 | 100 % | 0 / 0 | 5.5 | 14.8 | 21.1 | 265.8 |
+
+Every threshold of section 3 passed. The latencies are higher than in the local run because the requests cross the Swarm ingress and two instances, but the two audiences stay within about 1 ms at p50 and p95. The conclusions of section 5 hold; the run adds the confirmation that the exclusion holds with two instances that poll Unleash independently.
+
+The image and the two tasks of `lms-prod_lms-books` did not change (`runtime-before.txt`, `runtime-after.txt`). After the run, `flags.sh prod off books.summary` left the flag off (`after-off.txt`).
+
+| Path | Content |
+|---|---|
+| `raw/beta/prod/run.txt`, `inclusion.txt`, `beta.json`, `k6.log`, `flags.log` | Output of `beta.sh prod`. |
+| `raw/beta/prod/runtime-before.txt`, `runtime-after.txt` | Image and tasks before and after. |
+| `raw/beta/prod/after-off.txt` | Flag state after the beta. |

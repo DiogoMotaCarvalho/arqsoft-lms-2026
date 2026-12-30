@@ -1,0 +1,26 @@
+$ k6 run seed.js (BOOKS_URL=http://localhost:8081, USERS_URL=http://localhost:8082, on the stand-in host)   (2026-12-30T01:16:03Z)
+time="2026-12-30T01:17:54Z" level=info msg="Seed complete" source=console
+
+     ✓ reader created
+     ✓ author created
+     ✓ book created
+
+     checks.........................: 100.00% 1700 out of 1700
+     data_received..................: 920 kB  8.3 kB/s
+     data_sent......................: 1.1 MB  9.9 kB/s
+     http_req_blocked...............: avg=5.11µs  min=1µs     med=2.7µs   max=356.08µs p(90)=4.16µs   p(95)=5.2µs   
+     http_req_connecting............: avg=1.16µs  min=0s      med=0s      max=152.54µs p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=64.97ms min=1.24ms  med=5.96ms  max=450.24ms p(90)=206.03ms p(95)=210.38ms
+       { expected_response:true }...: avg=65ms    min=1.24ms  med=5.96ms  max=450.24ms p(90)=206.03ms p(95)=210.39ms
+     http_req_failed................: 0.05%   1 out of 1702
+     http_req_receiving.............: avg=61.39µs min=17.29µs med=55.62µs max=1.42ms   p(90)=89.45µs  p(95)=101.62µs
+     http_req_sending...............: avg=14.93µs min=3.45µs  med=11.66µs max=1.02ms   p(90)=17.24µs  p(95)=21.41µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s      med=0s      max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=64.9ms  min=1.22ms  med=5.89ms  max=450.17ms p(90)=205.96ms p(95)=210.28ms
+     http_reqs......................: 1702    15.354625/s
+     iteration_duration.............: avg=1m50s   min=1m50s   med=1m50s   max=1m50s    p(90)=1m50s    p(95)=1m50s   
+     iterations.....................: 1       0.009022/s
+     vus............................: 1       min=1            max=1
+     vus_max........................: 1       min=1            max=1
+
+exit 0

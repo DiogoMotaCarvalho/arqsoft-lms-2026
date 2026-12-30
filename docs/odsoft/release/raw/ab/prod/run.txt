@@ -1,0 +1,9 @@
+$ DOCKER_HOST=ssh://lms-remote AB_TOKENS_FILE=<500 JWTs> AB_USERS=500 AB_DURATION=3m DEPLOY_HOST=localhost ab-test.sh prod docs/odsoft/release/raw/ab/prod   (2026-12-30T01:19:24Z)
+environment: prod
+flag: books.summary
+strategy: [{"name":"default","constraints":[],"variants":[{"name":"A","weight":500,"stickiness":"userId"},{"name":"B","weight":500,"stickiness":"userId"}]}]
+users per variant: A=244 B=256 (B share .512)
+sticky assignment rate: 1
+variant A: requests=1758 avg_ms=3.5046012093287793 p95_ms=5.745890999999999 error_rate=0 avg_payload_bytes=139.79180887372013
+variant B: requests=1843 avg_ms=3.5473928827997785 p95_ms=5.792896199999999 error_rate=0 avg_payload_bytes=139.79001627780792
+exit 0

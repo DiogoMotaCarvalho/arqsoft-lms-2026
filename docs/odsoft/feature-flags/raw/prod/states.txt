@@ -1,0 +1,45 @@
+$ docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' lms-prod_lms-books   (2026-12-30T01:13:51Z)
+ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2
+$ docker service ps lms-prod_lms-books --no-trunc --filter desired-state=running
+1tng1qd5ukqz2y79u3quchh0m lms-prod_lms-books.1 ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2 Running about a minute ago
+z2abggs5013h6wkv7hy39d9tq lms-prod_lms-books.2 ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2 Running about a minute ago
+
+## S0 dark launch (2026-12-30T01:13:51Z)
+$ flags.sh prod state books.summary
+{"name":"books.summary","environment":"production","enabled":false,"strategies":[]}
+$ GET /api/books/9789720706386/summary
+404 maria@gmail.com: {"message":"Not found","details":["Not Found"]}
+404 manuel@gmail.com: {"message":"Not found","details":["Not Found"]}
+
+$ flags.sh prod internal books.summary maria@gmail.com
+2026-12-30T01:13:52.386Z prod books.summary on for the users maria@gmail.com
+
+## S1 internal users (2026-12-30T01:13:59Z)
+$ flags.sh prod state books.summary
+{"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"default","constraints":[{"values":[",maria@gmail.com"],"operator":"STR_ENDS_WITH","contextName":"userId"}]}]}
+$ GET /api/books/9789720706386/summary
+200 maria@gmail.com: {"isbn":"9789720706386","title":"O País das Pessoas de Pernas Para o Ar","authors":["Manuel Antonio Pina"],"genre":"Infantil","excerpt":"Fazendo uso do humor e
+404 manuel@gmail.com: {"message":"Not found","details":["Not Found"]}
+
+$ flags.sh prod on books.summary
+2026-12-30T01:13:59.812Z prod books.summary on for every user
+
+## S2 every user (2026-12-30T01:14:06Z)
+$ flags.sh prod state books.summary
+{"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"default","constraints":[]}]}
+$ GET /api/books/9789720706386/summary
+200 maria@gmail.com: {"isbn":"9789720706386","title":"O País das Pessoas de Pernas Para o Ar","authors":["Manuel Antonio Pina"],"genre":"Infantil","excerpt":"Fazendo uso do humor e
+200 manuel@gmail.com: {"isbn":"9789720706386","title":"O País das Pessoas de Pernas Para o Ar","authors":["Manuel Antonio Pina"],"genre":"Infantil","excerpt":"Fazendo uso do humor e
+
+## S3 killed (2026-12-30T01:14:16Z)
+$ flags.sh prod state books.summary
+{"name":"books.summary","environment":"production","enabled":false,"strategies":[{"name":"default","constraints":[]}]}
+$ GET /api/books/9789720706386/summary
+404 maria@gmail.com: {"message":"Not found","details":["Not Found"]}
+404 manuel@gmail.com: {"message":"Not found","details":["Not Found"]}
+
+$ docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' lms-prod_lms-books   (2026-12-30T01:14:17Z)
+ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2
+$ docker service ps lms-prod_lms-books --no-trunc --filter desired-state=running
+1tng1qd5ukqz2y79u3quchh0m lms-prod_lms-books.1 ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2 Running 2 minutes ago
+z2abggs5013h6wkv7hy39d9tq lms-prod_lms-books.2 ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2 Running 2 minutes ago

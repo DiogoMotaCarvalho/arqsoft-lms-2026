@@ -126,14 +126,33 @@ An earlier run of the same scenario in the same JVM gave a p95 of 5.06 ms (A) an
 4. To end the experiment with A: `flags.sh prod on books.summary` (every user receives A). To end with B, change the default format in `BookSummaryController` in a normal pipeline run and then run `on`. In both cases the A/B strategy is removed.
 5. At any time `flags.sh prod off books.summary` removes the feature for both groups (kill switch of #57).
 
-## 8. Stand-in host run (pending)
+## 8. Stand-in host run
 
-1. Push. The lms-books pipeline deploys the image of this change to dev, staging and prod, and runs `flags.sh <env>`. Record the build number, the commit and the prod digest.
-2. Seed the prod data if it is not present (`performance/load/seed.js`, `SEED_PASSWORD`).
-3. `flags.sh prod on books.summary`, then `flags.sh prod ab books.summary`, then `flags.sh prod ab-state books.summary`.
-4. `docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' lms-prod_lms-books` and `docker service ps lms-prod_lms-books`.
-5. `SEED_PASSWORD=... AB_USERS=500 AB_DURATION=3m DEPLOY_HOST=<host> sh infra/ci/ab-test.sh prod docs/odsoft/release/raw/ab/prod`.
-6. Repeat step 4 to show that the digest and the tasks did not change, then `flags.sh prod on books.summary`.
+Image of the run: lms-books-ci/main #64, commit `0cb8e5d`, `lms-books@sha256:dd6852f7…` in `lms-prod` (2 instances). The run started from the laptop: `flags.sh` reached the prod Unleash through an SSH tunnel to port 8242 of the stand-in host, and the k6 container ran on the stand-in host (`DOCKER_HOST=ssh://lms-remote`, `--network host`). The small blue/green stack `lms-bgtest` of #55 ran on the outer Docker engine at the same time.
+
+Preparation:
+
+- The prod data were seeded with `performance/load/seed.js` (1,700 checks passed, `raw/ab/prod/seed.txt`).
+- The seed readers cannot log in on lms-authnusers (401 for `seed.reader001@example.org`; the double password encoding of lms-authnusers is recorded in the load report). The run therefore used `AB_TOKENS_FILE` with 500 JWTs for the subjects `<1000+i>,ab.user<i>@example.org`, signed with the prod JWT key from the git-ignored `infra/stack/local.secrets.env`, as in the local run. A test request with such a token returned 200 and the header `X-Books-Summary-Variant`. The tokens were not committed.
+- `flags.sh prod on`, `ab` and `ab-state` (`raw/ab/prod/flags-setup.txt`): variants A and B, weight 500 each, stickiness `userId`.
+
+Result (`raw/ab/prod/ab.txt`, 500 users, 20 requests/s, 3 min):
+
+| Metric | A | B |
+|---|---|---|
+| Users | 244 | 256 (51.2 %) |
+| Requests | 1,758 | 1,843 |
+| Average latency | 3.50 ms | 3.55 ms |
+| p95 latency | 5.75 ms | 5.79 ms |
+| Error rate | 0 % | 0 % |
+| Payload | 139.8 bytes | 139.8 bytes |
+| Stickiness | 100 % of 3,601 requests | |
+
+Interpretation: the deviation of B from 250 users is 6 (z ≈ 0.54), consistent with 50/50. Every request kept the variant of its user, with two instances that evaluate the flag separately. The difference between the variants is below 0.05 ms, as in the local run, so the conclusion of section 5 does not change. The payload is smaller than in the local run because the seed books have short descriptions.
+
+The image and the tasks of `lms-prod_lms-books` did not change (`runtime-before.txt`, `runtime-after.txt`). After the run, `flags.sh prod on books.summary` removed the variants (`after-on.txt`).
+
+Two earlier attempts of the same session produced no data and are not kept: a shell quoting error passed `"on books.summary"` as one argument to `flags.sh`, and the login of the seed readers failed with 401.
 
 ## 9. Evidence
 
@@ -144,6 +163,10 @@ An earlier run of the same scenario in the same JVM gave a p95 of 5.06 ms (A) an
 | `raw/ab/local/states.txt` | Flag state and strategy, three requests for each of six users (variant, status, size, first field), kill switch and reapplied A/B. |
 | `raw/ab/local/flags.log` | Timestamps of the flag changes. |
 | `raw/ab/local/runtime.txt` | Commit, jar SHA-256, process start (one JVM for every state), Unleash image and k6 version. |
+| `raw/ab/prod/ab.txt`, `summary.json`, `k6.log`, `run.txt` | Result of the stand-in host run (section 8). |
+| `raw/ab/prod/flags-setup.txt`, `flags.log`, `after-on.txt` | Flag changes of the run. |
+| `raw/ab/prod/runtime-before.txt`, `runtime-after.txt` | Image and tasks of `lms-prod_lms-books` before and after. |
+| `raw/ab/prod/seed.txt` | Seed of the prod data. |
 
 The local k6 ran natively (`K6_BIN=k6`) against `http://[::1]:10081`. On the local machine, another container published `127.0.0.1:10081`, and the k6 container could not reach the jar through `host.docker.internal`. The stand-in host run uses the pinned k6 container.
 

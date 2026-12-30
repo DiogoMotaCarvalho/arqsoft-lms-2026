@@ -1,0 +1,6 @@
+$ flags.sh prod on books.summary
+2026-12-30T01:19:17.134Z prod books.summary on for every user
+$ flags.sh prod ab books.summary
+2026-12-30T01:19:17.367Z prod books.summary on for every user, variants [{"name":"default","constraints":[],"variants":[{"name":"A","weight":500,"stickiness":"userId"},{"name":"B","weight":500,"stickiness":"userId"}]}]
+$ flags.sh prod ab-state books.summary
+[{"name":"default","constraints":[],"variants":[{"name":"A","weight":500,"stickiness":"userId"},{"name":"B","weight":500,"stickiness":"userId"}]}]

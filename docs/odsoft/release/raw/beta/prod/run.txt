@@ -1,0 +1,43 @@
+$ DOCKER_HOST=ssh://lms-remote DEPLOY_HOST=localhost beta.sh prod docs/odsoft/release/raw/beta/prod   (2026-12-30T01:14:31Z)
+2026-12-30T01:14:32.457Z prod books.summary on for the beta list books.summary.beta: maria@gmail.com
+beta list (infra/ci/flags/books.summary.beta): maria@gmail.com
+flag state: {"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"default","constraints":[{"values":[",maria@gmail.com"],"operator":"STR_ENDS_WITH","contextName":"userId"}]}]}
+01:14:39 GET summary as beta user maria@gmail.com -> 200
+01:14:39 GET summary as other user manuel@gmail.com -> 404
+{
+  "url": "http://localhost:8081/api/books/9789720706386/summary",
+  "duration": "60s",
+  "vusPerAudience": 2,
+  "beta": {
+    "expectedStatus": 200,
+    "requests": 570,
+    "requestsPerSecond": 9.468104677421861,
+    "expectedStatusRate": 1,
+    "unexpectedStatus": 0,
+    "failedRate": 0,
+    "serverErrors": 0,
+    "latencyMs": {
+      "avg": 9.43960130350877,
+      "p50": 6.2856665,
+      "p90": 16.7369205,
+      "p95": 20.8102709,
+      "max": 148.004334
+    }
+  },
+  "rest": {
+    "expectedStatus": 404,
+    "requests": 574,
+    "requestsPerSecond": 9.534547517263418,
+    "expectedStatusRate": 1,
+    "unexpectedStatus": 0,
+    "failedRate": 0,
+    "serverErrors": 0,
+    "latencyMs": {
+      "avg": 8.259768015679434,
+      "p50": 5.475395499999999,
+      "p90": 14.829716900000001,
+      "p95": 21.13033694999999,
+      "max": 265.75775
+    }
+  }
+}exit 0

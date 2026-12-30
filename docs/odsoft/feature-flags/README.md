@@ -103,10 +103,26 @@ Unleash marks a release flag as potentially stale after 40 days; this marks the 
 
 The local runs used the lms-books jar of commit `f5538db` with an in-memory database and a local Unleash 8.4.0 with Postgres (Docker Compose, removed afterwards). The JWTs were signed with the development key of lms-books. The k6 container reached the jar through `host.docker.internal` (`PROBE_BOOKS_URL`). The stand-in host run (prod, image digest before and after each state) is listed in §10.
 
-## 10. Stand-in host run (pending)
+## 10. Stand-in host run
 
-1. `infra/ci/stack-secrets.sh <env> infra/stack/local.secrets.env` for dev, staging and prod (creates the three Unleash secrets).
-2. Recreate Jenkins (`docker compose up -d` in `infra/jenkins`) so that the credential `unleash-admin-token` exists.
-3. Push; the lms-books pipeline deploys and runs `flags.sh <env>` for each environment. Record the build number, commit and prod digest.
-4. In prod: `flags.sh prod state books.summary` and a request as `maria@gmail.com` (S0, 404); `flags.sh prod internal books.summary maria@gmail.com` and requests as two users (S1); `flags.sh prod on books.summary` (S2); `killswitch.sh prod docs/odsoft/feature-flags/raw/prod/killswitch` (S3).
-5. Before and after the steps: `docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' lms-prod_lms-books` and `docker service ps lms-prod_lms-books` to show that digest and tasks did not change.
+Image of the run: lms-books-ci/main #64, commit `0cb8e5d`, `lms-books@sha256:dd6852f7…` in `lms-prod` (2 instances). The run started from the laptop: `flags.sh` reached the prod Unleash through an SSH tunnel to port 8242 of the stand-in host, and the k6 container ran on the stand-in host (`DOCKER_HOST=ssh://lms-remote`, `--network host`). The small blue/green stack `lms-bgtest` of #55 ran on the outer Docker engine at the same time.
+
+The pipeline created the flag in every environment: `Flag books.summary created in dev|staging|prod, off` (console of #64).
+
+| State | Flag (from `flags.sh prod state`) | `maria@gmail.com` | `manuel@gmail.com` |
+|---|---|---|---|
+| S0 dark launch | off, no strategy | 404 | 404 |
+| S1 internal (`internal … maria@gmail.com`) | on, `userId STR_ENDS_WITH ,maria@gmail.com` | 200 + summary | 404 |
+| S2 every user (`on`) | on, no constraint | 200 + summary | 200 + summary |
+| S3 killed (`killswitch.sh prod`) | off, strategy kept | 404 | 404 |
+
+Kill switch in prod: off sent at 1798593250985 ms, first 404 at 1798593255857 ms, **4,872 ms**. The probe received 66 × 200 and then 404. The off time comes from the laptop clock and the first 404 from the stand-in host clock; their offset was 16–23 ms (`clock-offset.txt`), below 0.5 % of the result. The result is below the bound of one refresh interval (5 s) plus one request.
+
+The service image and the two task IDs of `lms-prod_lms-books` are identical before S0 and after S3 (`states.txt`, first and last block): the exposure changed four times without a deployment.
+
+| Path | Content |
+|---|---|
+| `raw/prod/states.txt` | Image and tasks before and after; flag state and responses of both users in S0–S3. |
+| `raw/prod/killswitch-run.txt`, `raw/prod/killswitch/` | Kill-switch result, probe result and log, flags log. |
+| `raw/prod/flags.log` | UTC timestamps of the state changes. |
+| `raw/prod/clock-offset.txt` | Offset between the two clocks of the measurement. |

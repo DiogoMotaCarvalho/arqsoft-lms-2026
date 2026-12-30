@@ -1,0 +1,5 @@
+$ docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' lms-prod_lms-books   (2026-12-30T01:14:31Z)
+ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2
+$ docker service ps lms-prod_lms-books --no-trunc --filter desired-state=running
+1tng1qd5ukqz2y79u3quchh0m lms-prod_lms-books.1 ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2 Running 2 minutes ago
+z2abggs5013h6wkv7hy39d9tq lms-prod_lms-books.2 ghcr.io/diogomotacarvalho/lms-books@sha256:dd6852f7a84d5fdbbfe5cc940eb562a007cf5ec67b271ce44fa6155b8ba503e2 Running 2 minutes ago
