@@ -1,0 +1,11 @@
+# After the 30 rounds on 9789720706386 (a bootstrap book, inserted without a BookCreated event): genre reports 404
+GET /api/genres/lendingsPerMonthLastTwelveMonths -> 404
+{"message":"Not found","details":["No genres to show"]}
+GET /api/genres/lendingsAverageDurationPerMonth?startDate=2026-01-01&endDate=2026-12-31 -> 404
+{"message":"Not found","details":["No objects match the provided criteria"]}
+
+# After 3 staleness rounds on 9781000009996 (created by seed.sh through the API, so announced as BookCreated with genre Thriller)
+GET /api/genres/lendingsPerMonthLastTwelveMonths -> 200
+{"items":[{"lendingsCount":[{"genre":"Thriller","value":3}],"month":12,"year":2026}]}
+GET /api/genres/lendingsAverageDurationPerMonth?startDate=2026-01-01&endDate=2026-12-31 -> 200
+{"items":[{"durationAverages":[{"genre":"Thriller","value":0.0}],"month":12,"year":2026}]}
