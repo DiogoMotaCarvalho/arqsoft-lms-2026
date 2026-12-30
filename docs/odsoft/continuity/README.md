@@ -2,7 +2,7 @@
 
 Rubric item: ODSOFT NFR 7. Supports 3.7 and 4.1. Protocol: `docs/odsoft/protocol/README.md` (version 1.1), scenarios ES-CONT-01, ES-CONT-02 and ES-CONT-03.
 
-Status: method and tooling fixed and checked with synthetic data. The campaigns on the stand-in host are pending. Every result cell below marked "pending" is filled from `performance/results/continuity-*/*/summary.md`, which is generated from the raw data.
+Status: measured on 2026-12-30 on the stand-in host, staging, lms-books image `3dedb8b`, 3 runs per campaign. Every number below comes from `performance/results/continuity-ES-CONT-0<n>-books/2026-12-30-3dedb8b/summary.md`, which `summarize.sh` generates from the raw data.
 
 ## 1. Question
 
@@ -14,7 +14,7 @@ Does a supplied service stay available while it is updated, while one of its ins
 |---|---|---|---|
 | ES-CONT-01 | Rolling update: `docker service update --detach --force <stack>_<service>` | staging | Errors ≤ 1%; no gap > 5 s without a successful response |
 | ES-CONT-02 | One instance killed: `docker kill <container>` of one healthy task | staging | Errors ≤ 1%; no gap > 5 s; full healthy instance count reached ≤ 60 s after the kill |
-| ES-CONT-03 | Failing release: the image built from `docs/odsoft/ci/demo/ci-fail-health.patch` with `LMS_ENVIRONMENT=prod` (`ROLLBACK_IMAGE`), or, without that image, `docker service update --health-cmd 'exit 1'` | prod | Swarm starts the rollback after 3 failed health checks; the previous specification serves requests again (`rollback_completed`, image restored). Errors and gaps are recorded, not judged |
+| ES-CONT-03 | Failing release: the image built from `docs/odsoft/ci/demo/ci-fail-health.patch` with `LMS_ENVIRONMENT=prod` (`ROLLBACK_IMAGE`), or, without that image, `docker service update --health-cmd 'exit 1'` | staging (see 3.5) | Swarm starts the rollback after 3 failed health checks; the previous specification serves requests again (`rollback_completed`, image restored). Errors and gaps are recorded, not judged |
 
 Scope and duration of each failure:
 
@@ -97,19 +97,55 @@ The campaign stops before the seed or a run when less than 15 GB are free (`MIN_
 | `k6 inspect -e PROFILE=normal -e Y=9700 -e MAX_VUS=2000 performance/load/books.js` | constant-arrival-rate, 4,850 req/s, 5 min, 2,000 VUs |
 | `performance/resilience/continuity/test-analyze.sh` (synthetic raw points and events: kill within limits, kill with an 8 s gap, kill with 71 s recovery, rolling update, rollback with and without health logs) | passed |
 
+### 3.5 Choices of the measured campaigns
+
+| Choice | Value | Reason |
+|---|---|---|
+| Workload and rate | books, `Y=140`, so 70 req/s | The step campaign did not reach a knee of the books workload below the generator limit of about 6,000 req/s, so 0.5 × Y of books is not defined. Y = 140 req/s is the knee of the login workload, the lowest measured knee of the supplied services. 70 req/s is the rate of the rollout runs of #55, so the results are comparable. The books workload is used because lms-books is the service that receives the update, the kill and the failing release; the login workload would measure lms-authnusers, which is not disturbed. |
+| Authentication | Bootstrap reader in `setup()` | Readers seeded before the password fix cannot log in. No token is stored. |
+| Environment of ES-CONT-03 | staging, service `lms-staging_lms-books` | In prod, lms-books runs as `lms-books-blue` behind Traefik (#55). A prod release is a blue/green switch, not a rolling update of one service, so a service-level rollback in prod would not be the prod release path, and it would disturb the live colour. Staging uses the same stack file, health check, `update_config` and `rollback_config` as the prod service, so the Swarm mechanism under test is identical. |
+| Failing release | `docker service update --health-cmd 'exit 1'` | A patched image is not built for the campaign. The injection changes the service specification exactly as a broken release does: new tasks never become healthy. The Swarm rollback restores the previous specification, including the health check. |
+
 ## 4. Results
 
-| Campaign | Runs | Errors (%) median [min, max] | Longest gap (s) median [min, max] | Recovery (s) median [min, max] | Rollback | Verdict |
-|---|---|---|---|---|---|---|
-| ES-CONT-01 books | pending | pending | pending | pending | – | pending |
-| ES-CONT-02 books | pending | pending | pending | pending | – | pending |
-| ES-CONT-03 books | pending | pending | pending | pending | pending | pending |
+Median [min, max] over 3 runs. 21,000 requests per run in ES-CONT-01 and ES-CONT-02 (5 min), 29,401 in ES-CONT-03 (7 min). 0 to 1 dropped iterations per run.
 
-## 5. Interpretation (story 4)
+| Campaign | Errors (%) | Failed requests after injection | Longest gap (s) | Recovery (s) | Lowest healthy | Rollback | Verdict |
+|---|---|---|---|---|---|---|---|
+| ES-CONT-01 update | 0 [0, 0] | 0, 0, 0 | 0.153 [0.132, 0.412] | 57.8 [53.0, 59.5] (end of the update) | 2/2 | – | pass ×3 |
+| ES-CONT-02 kill | 0.01 [0, 0.01] | 2, 1, 2 | 0.052 [0.050, 0.071] | 18.6 [18.0, 19.5] | 1/2 | – | pass ×3 |
+| ES-CONT-03 rollback | 0 [0, 0] | 0, 0, 0 | 0.061 [0.059, 0.067] | 120.2 [120.2, 233.2] (`rollback_completed`) | 2/2 | `rollback_completed`, image unchanged, FailingStreak 3 | pass ×3 |
 
-Pending the results. The interpretation addresses at least the following points.
+ES-CONT-03 details: `rollback_started` 114.5 s, 114.8 s and 227.8 s after the injection; `rollback_completed` 5 to 6 s later. In run 3, Swarm replaced the first unhealthy task and started the rollback after the second one failed, so the rollback took one more failure cycle (about 113 s).
 
-- Expected source of errors in ES-CONT-02: requests in flight on the killed instance, and requests that the routing mesh sends to the killed instance before Swarm removes it from the load balancer. Swarm does not drain connections on `docker kill`.
-- Expected behaviour of ES-CONT-01: `start-first` keeps the old instance until the new one is healthy, so the healthy count does not fall below the replica count. Errors can still occur when the old task stops with open connections.
-- Failures that the measurement does not detect: functional defects with a healthy process and correct status codes, failures after the monitor window, latency degradation that stays below the error definition (latency is recorded but not judged here), and failures of the database or the broker.
-- Limits: one stand-in host runs the services, the load generator and the orchestrator, so the load generator competes for CPU with the services; the watcher resolution is 1 s; 3 runs give a range, not a confidence interval.
+p95 of the load phase: ES-CONT-01 7.9, 8.4 and 80.0 ms; ES-CONT-02 5.8, 5.7 and 5.0 ms.
+
+Acceptance:
+
+| Criterion | ES-CONT-01 | ES-CONT-02 | ES-CONT-03 |
+|---|---|---|---|
+| Errors ≤ 1% | met (0%) | met (≤ 0.01%) | met (0%, recorded) |
+| No gap > 5 s | met (≤ 0.41 s) | met (≤ 0.07 s) | met (≤ 0.07 s, recorded) |
+| Full healthy count ≤ 60 s | not judged; update ended in ≤ 59.5 s | met (≤ 19.5 s) | not judged |
+| Rollback after 3 failed checks, previous version serves | – | – | met: every failed task has `FailingStreak` 3, the state is `rollback_completed`, and the old tasks served all requests |
+
+## 5. Interpretation
+
+- **ES-CONT-01.** `start-first` keeps the old task until the new task is healthy, so the healthy count never fell below 2 and no request failed. The update of 2 tasks took 53 to 60 s, mainly the start-up of each new task and the 30 s monitor window. The p95 of 80 ms in run 3 shows that the start of a JVM next to the running tasks slows the responses on the shared host, but it stays far below 500 ms.
+- **ES-CONT-02.** `docker kill` does not drain connections. The 1 to 2 failed requests per run are the requests in flight on the killed task or routed to it by the routing mesh before Swarm removed it. The remaining task served all other requests, so the longest gap stayed below the spacing of a few requests (70 req/s gives about 14 ms between requests). Swarm started a new task after about 5 s (restart delay) and it was healthy about 18.6 s after the kill.
+- **ES-CONT-03.** The broken tasks never received traffic, because a task in the `starting` health state is not added to the routing mesh, and the old tasks stayed up (`start-first`). Swarm detected each failure after 3 consecutive failed checks: during the 90 s start period Docker checks every 5 s (start interval), and a failure counts only after the start period. The rollback time is dominated by the start period (about 115 s from injection to the first rollback). Run 3 shows that Swarm can replace a failed task once before it starts the rollback, which doubles the time; the previous version served requests during the whole interval.
+
+Failures that these measurements do not detect:
+
+- Functional defects with a healthy process and correct status codes; the workload checks only the status.
+- Failures after the 30 s monitor window: Swarm restarts the task with the same image, without a rollback.
+- Latency degradation below the error definition: latency is recorded (p95 above) but not judged here.
+- Database or broker failures (out of scope), and failures of the Traefik routing used in prod.
+
+Threats to validity:
+
+- One stand-in host runs the services, the load generator and the orchestrator. The load generator competes with the services for CPU.
+- The ARQSOFT stack `lms-arq` (15 services) ran on the outer engine during all runs, mostly idle; the `other containers` lines of each `command.txt` record it at the start and end of every run.
+- The rate of 70 req/s is low compared to the capacity of lms-books. A failure at a higher rate can fail more in-flight requests; the error rate per in-flight request is expected to stay similar.
+- ES-CONT-03 ran in staging with a health-command injection, not with the patched image in prod. The Swarm mechanism is the same; the blue/green release path of prod is evaluated in #55.
+- The watcher resolution is 1 s; 3 runs give a range, not a confidence interval.

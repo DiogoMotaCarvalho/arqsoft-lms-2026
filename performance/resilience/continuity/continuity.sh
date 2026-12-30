@@ -100,6 +100,10 @@ k6() {
   echo "k6 $NAME finished with exit code $STATUS" | tee -a "$OUT_DIR/command.txt"
 }
 
+other_containers() {
+  echo "$1: other containers on the local engine: $(docker --host "${LOCAL_DOCKER_HOST:-unix://$HOME/.docker/run/docker.sock}" ps --format '{{.Names}}' 2> /dev/null | grep -v '^lms-p2' | tr '\n' ' ')" >> "$OUT_DIR/command.txt"
+}
+
 mark() {
   echo "$("$HERE/clock.sh") $2" >> "$1"
 }
@@ -109,6 +113,7 @@ measured_run() {
   EVENTS="$OUT_DIR/$RUN-events.txt"
   : > "$EVENTS"
   check_free_disk "before $RUN"
+  other_containers "start of $RUN"
   "$HERE/healthy.sh" "${STACK}_$SERVICE" > /dev/null
   mark "$EVENTS" "clock-offset $("$HERE/clock-offset.sh")"
   mark "$EVENTS" "replicas $(docker service inspect -f '{{.Spec.Mode.Replicated.Replicas}}' "${STACK}_$SERVICE")"
@@ -126,6 +131,7 @@ measured_run() {
   touch "$OUT_DIR/$RUN.stop"
   wait "$WATCHER" || true
   rm -f "$OUT_DIR/$RUN.stop"
+  other_containers "end of $RUN"
   "$HERE/evidence.sh" "${STACK}_$SERVICE" > "$OUT_DIR/$RUN-tasks.txt" 2>&1 || true
 }
 
