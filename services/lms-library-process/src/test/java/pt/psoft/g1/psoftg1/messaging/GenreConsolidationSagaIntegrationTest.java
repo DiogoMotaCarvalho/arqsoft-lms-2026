@@ -2,12 +2,17 @@ package pt.psoft.g1.psoftg1.messaging;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.core.AmqpAdmin;
@@ -19,8 +24,12 @@ import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -47,6 +56,7 @@ import pt.psoft.g1.psoftg1.shared.messaging.MessageEnvelope;
             "spring.rabbitmq.listener.simple.retry.max-attempts=3",
             "spring.rabbitmq.listener.simple.retry.initial-interval=100ms"
         })
+@AutoConfigureMockMvc
 @DirtiesContext
 class GenreConsolidationSagaIntegrationTest {
 
@@ -73,6 +83,8 @@ class GenreConsolidationSagaIntegrationTest {
     @Autowired private RabbitTemplate rabbitTemplate;
 
     @Autowired private AmqpAdmin amqpAdmin;
+
+    @Autowired private MockMvc mockMvc;
 
     @BeforeEach
     void bindParticipantProbes() {
@@ -141,6 +153,30 @@ class GenreConsolidationSagaIntegrationTest {
         awaitStatus(saga, SagaStatus.COMPENSATED);
     }
 
+    @Test
+    void ensureOutcomeKnownWithinTheWaitIsAnsweredWithConflict() throws Exception {
+        CompletableFuture<Void> booksParticipant =
+                CompletableFuture.runAsync(
+                        () -> {
+                            MessageEnvelope command =
+                                    codec.read(
+                                            rabbitTemplate.receive(BOOKS_PROBE, TIMEOUT_MS).getBody());
+                            reply(
+                                    command.correlationId(),
+                                    "CommandRejected",
+                                    Map.of("command", "ConsolidateGenre", "reason", "unknown"));
+                        });
+
+        mockMvc.perform(
+                        post("/api/v1/genres/Romance/consolidation")
+                                .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_LIBRARIAN")))
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"targetGenreId\":\"Poesia\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status").value("COMPENSATED"));
+        booksParticipant.join();
+    }
+
     private SagaInstance awaitStatus(SagaInstance saga, SagaStatus status) {
         await().atMost(Duration.ofMillis(TIMEOUT_MS))
                 .until(
@@ -160,7 +196,11 @@ class GenreConsolidationSagaIntegrationTest {
     }
 
     private void reply(SagaInstance saga, String type, Object payload) {
-        MessageEnvelope envelope = codec.envelope(type, saga.getSagaId(), payload, Instant.now());
+        reply(saga.getSagaId(), type, payload);
+    }
+
+    private void reply(String sagaId, String type, Object payload) {
+        MessageEnvelope envelope = codec.envelope(type, sagaId, payload, Instant.now());
         rabbitTemplate.send(
                 Exchanges.COMMANDS,
                 "process.replies",
