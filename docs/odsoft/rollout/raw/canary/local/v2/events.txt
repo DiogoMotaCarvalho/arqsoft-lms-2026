@@ -1,0 +1,16 @@
+1798593588 traffic started on the live route at 60 req/s
+1798593588 deploy v2 to lms-books-canary with 1 instance(s)
+1798593624 lms-books-canary runs v2
+1798593627 lms-books-canary reports UP through the test route after 0s
+1798593628 lms-books-canary passed the smoke test through the test route
+1798593629 phase step-10: weights lms-books=90 lms-books-canary=10
+1798593660 step 10% passed
+1798593663 phase step-50: weights lms-books=50 lms-books-canary=50
+1798593693 step 50% passed
+1798593696 phase step-100: weights lms-books=0 lms-books-canary=100
+1798593727 step 100% passed
+1798593727 phase promotion: update lms-books to the canary image localhost:5056/lms-books@sha256:a4a867ab2487dbe2453993fd132a6f29bf245634880c8b3073b719f26ffd5eef
+1798593773 promoted: lms-books runs v2 and receives 100%
+1798593803 lms-canarytest_lms-books-canary scaled to 0
+1798593803 phase after
+1798593823 traffic stopped

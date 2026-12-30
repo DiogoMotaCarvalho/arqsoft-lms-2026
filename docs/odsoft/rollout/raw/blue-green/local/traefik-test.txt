@@ -1,0 +1,17 @@
+1. Deploy Traefik with the default routes and two backends
+PASS: port 18081 serves lms-books
+http:
+  routers:
+    books:
+      entryPoints: [books]
+      rule: PathPrefix(`/`)
+      service: lms-books@swarm
+
+2. Apply routes: books -> other, books-test -> lms-books
+Applied /var/folders/mz/8qwxysl53gd7gtkn1fchpk640000gp/T/tmp.N4PwhMHv7R/routes.yml to lms-traefik-test_traefik
+Router books serves other@swarm after 2s
+PASS: port 18081 serves other
+PASS: port 18083 serves lms-books
+3. Restart Traefik: the applied routes survive
+PASS: port 18081 serves other
+Traefik test passed

@@ -1,0 +1,11 @@
+1798593953 traffic started on the live route at 60 req/s
+1798593953 deploy v3fail to lms-books-canary with 1 instance(s)
+1798594001 lms-books-canary runs v3fail
+1798594004 lms-books-canary reports UP through the test route after 0s
+1798594004 lms-books-canary passed the smoke test through the test route
+1798594006 phase step-10: weights lms-books-blue=90 lms-books-canary=10
+1798594036 phase rollback: step 10% failed: lms-books-canary requests=182 errors=182 error%=100.00% p95_ms=7.0
+1798594040 rolled back: lms-books-canary receives 0%
+1798594070 lms-canarytest_lms-books-canary scaled to 0
+1798594070 phase after
+1798594090 traffic stopped

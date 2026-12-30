@@ -1,0 +1,8 @@
+1798594942 traffic started on http://localhost:8158/api/books/{isbn}/summary at 120 req/s
+1798594942 phase before: books.summary at 0%
+1798594957 phase step-10: books.summary on for 10% of the users
+1798594995 phase revocation: step 10% failed (limits: error% <= 1, p95_ms <= 500, requests >= 10): requests=3600 status200=242 status404=3314 errors=44 error%=1.22 exposed%=6.7 users=200 exposed_users=16 p95_ms=5.0
+1798594995 books.summary revoked to 0%
+1798595017 safe state verified: every request gets 404
+1798595017 phase after: books.summary at 0%
+1798595032 traffic stopped

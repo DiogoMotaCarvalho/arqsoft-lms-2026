@@ -5,6 +5,12 @@ pipeline {
     pollSCM('H/5 * * * *')
   }
 
+  parameters {
+    choice(name: 'ROLLOUT', choices: ['bluegreen', 'canary'], description: 'Rollout strategy of the prod stage: blue/green (#55) or canary (#56)')
+    string(name: 'ROLLOUT_TRAFFIC_RATE', defaultValue: '', description: 'Background k6 traffic on the live route during the prod rollout, in req/s (0.5 x Y for the evidence runs); empty for none')
+    string(name: 'CANARY_STEP_SECONDS', defaultValue: '60', description: 'Duration of each canary step in seconds')
+  }
+
   options {
     buildDiscarder(logRotator(numToKeepStr: '30'))
     disableConcurrentBuilds()
@@ -331,7 +337,7 @@ The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is th
           stages {
             stage('Deploy prod') {
               steps {
-                deployTo('prod')
+                rolloutDeployTo('prod')
               }
               post {
                 failure {
@@ -344,7 +350,7 @@ The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is th
                 smokeTest('prod', '--read-only')
                 dir(env.SERVICE_DIR) {
                   remoteDocker {
-                    sh 'sh "$WORKSPACE/infra/ci/digest-check.sh" prod "$SERVICE_NAME" target/image/published.txt'
+                    sh 'sh "$WORKSPACE/infra/ci/digest-check.sh" prod "$(cat target/deploy/prod/live.txt)" target/image/published.txt'
                   }
                   script {
                     currentBuild.description = "commit ${env.GIT_COMMIT} prod ${readFile('target/image/published.txt').trim()}"
@@ -398,10 +404,26 @@ def deployTo(String environmentName) {
     remoteDocker {
       sh "DEPLOY_SERVICE=\"\$SERVICE_NAME\" sh \"\$WORKSPACE/infra/ci/deploy.sh\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
     }
-    withCredentials([string(credentialsId: 'unleash-admin-token', variable: 'UNLEASH_ADMIN_TOKEN')]) {
-      withEnv(["DEPLOY_HOST=${env.REMOTE_HOST}", "FLAGS_LOG=target/deploy/${environmentName}/flags.log"]) {
-        sh "sh \"\$WORKSPACE/infra/ci/flags.sh\" ${environmentName}"
+    applyFlags(environmentName)
+  }
+}
+
+def rolloutDeployTo(String environmentName) {
+  def script = params.ROLLOUT == 'canary' ? 'canary.sh' : 'bluegreen.sh'
+  dir(env.SERVICE_DIR) {
+    remoteDocker {
+      withEnv(["BLUEGREEN_TRAFFIC_RATE=${params.ROLLOUT_TRAFFIC_RATE ?: ''}", "CANARY_TRAFFIC_RATE=${params.ROLLOUT_TRAFFIC_RATE ?: ''}", "CANARY_STEP_SECONDS=${params.CANARY_STEP_SECONDS ?: '60'}"]) {
+        sh "K6_LOCAL=yes sh \"\$WORKSPACE/infra/ci/${script}\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
       }
+    }
+    applyFlags(environmentName)
+  }
+}
+
+def applyFlags(String environmentName) {
+  withCredentials([string(credentialsId: 'unleash-admin-token', variable: 'UNLEASH_ADMIN_TOKEN')]) {
+    withEnv(["DEPLOY_HOST=${env.REMOTE_HOST}", "FLAGS_LOG=target/deploy/${environmentName}/flags.log"]) {
+      sh "sh \"\$WORKSPACE/infra/ci/flags.sh\" ${environmentName}"
     }
   }
 }
