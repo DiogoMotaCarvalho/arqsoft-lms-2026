@@ -1,0 +1,36 @@
+time="2026-12-30T20:29:18Z" level=info msg="setup: 100 readers ready after 100 registrations" source=console
+
+     ✓ book_by_isbn served
+     ✓ books_by_title served
+     ✗ create_lending served
+      ↳  84% — ✓ 34200 / ✗ 6181
+     ✗ return_lending served
+      ↳  99% — ✓ 29172 / ✗ 65
+     ✗ login served
+      ↳  54% — ✓ 20272 / ✗ 17091
+
+     checks.........................: 92.29% 279616 out of 302953
+     data_received..................: 180 MB 188 kB/s
+     data_sent......................: 193 MB 201 kB/s
+     dropped_iterations.............: 53318  55.511064/s
+     http_req_blocked...............: min=542ns    med=4.41µs  avg=762.13µs p(50)=4.41µs  p(95)=32.12µs  p(99)=7.54ms  max=1.31s   
+     http_req_connecting............: min=0s       med=0s      avg=648.49µs p(50)=0s      p(95)=0s       p(99)=4.02ms  max=453.59ms
+     http_req_duration..............: min=786.95µs med=43.49ms avg=1.05s    p(50)=43.49ms p(95)=4.18s    p(99)=16.61s  max=33.4s   
+       { expected_response:true }...: min=786.95µs med=29.17ms avg=636.08ms p(50)=29.17ms p(95)=3.11s    p(99)=8.87s   max=29.91s  
+     ✗ { phase:load }...............: min=786.95µs med=44.43ms avg=1.06s    p(50)=44.43ms p(95)=4.2s     p(99)=16.66s  max=33.4s   
+     http_req_failed................: 7.70%  23448 out of 304146
+     ✗ { phase:load }...............: 7.73%  23348 out of 301908
+     http_req_receiving.............: min=5.66µs   med=57.58µs avg=8.06ms   p(50)=57.58µs p(95)=13.95ms  p(99)=208.7ms max=4.23s   
+     http_req_sending...............: min=2.33µs   med=16.58µs avg=1.09ms   p(50)=16.58µs p(95)=484.15µs p(99)=17.33ms max=3.12s   
+     http_req_tls_handshaking.......: min=0s       med=0s      avg=0s       p(50)=0s      p(95)=0s       p(99)=0s      max=0s      
+     http_req_waiting...............: min=753.91µs med=42.62ms avg=1.04s    p(50)=42.62ms p(95)=4.14s    p(99)=16.61s  max=33.4s   
+     http_reqs......................: 304146 316.656062/s
+     iteration_duration.............: min=857.33µs med=58.62ms avg=1.16s    p(50)=58.62ms p(95)=4.78s    p(99)=17.56s  max=33.4s   
+     iterations.....................: 273918 285.184731/s
+     lms_failed.....................: 7.70%  23337 out of 302953
+     ✗ { phase:load }...............: 7.74%  23337 out of 301216
+     lms_lending_rejected...........: 12.29% 4963 out of 40382
+     vus............................: 2643   min=0                max=3126
+     vus_max........................: 6000   min=1200             max=6000
+
+time="2026-12-30T20:43:19Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}, http_req_failed{phase:load}, lms_failed{phase:load}' have been crossed"
