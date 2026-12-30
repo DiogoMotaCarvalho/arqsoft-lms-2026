@@ -92,7 +92,6 @@ deploy_fresh() {
     seed_monolith
   else
     sh "$ARQ_STACK_SCRIPT" secrets
-    build_arq
     ARQ_PORT="$ARQ_PORT" ARQ_REPLICAS="$REPLICAS" sh "$ARQ_STACK_SCRIPT" deploy
     ARQ_PORT="$ARQ_PORT" sh "$ARQ_SEED_SCRIPT"
   fi
@@ -133,6 +132,7 @@ run_once() {
   RUN_DIR="$OUT_DIR/run-$1"
   mkdir -p "$RUN_DIR"
   ensure_disk
+  deploy_fresh > "$RUN_DIR/deploy.txt" 2>&1
   docker service ls --filter "name=${STACK}_" --format "{{.Name}} {{.Replicas}} {{.Image}}" > "$RUN_DIR/instances.txt"
   sample_stats "$RUN_DIR/stats.csv" &
   SAMPLER=$!
@@ -161,7 +161,11 @@ ensure_disk
   echo "k6 image: $K6_IMAGE"
   echo "host: $(uname -sm), $(docker info --format '{{.NCPU}} CPUs, {{.MemTotal}} bytes')"
 } > "$OUT_DIR/command.txt"
-deploy_fresh > "$OUT_DIR/deploy.txt" 2>&1
+if [ "$STACK" = "lms-arq" ]; then
+  build_arq > "$OUT_DIR/build.txt" 2>&1
+else
+  echo "The monolith image is built by the deploy of each run"
+fi
 RUN=1
 while [ "$RUN" -le "$RUNS" ]; do
   run_once "$RUN"

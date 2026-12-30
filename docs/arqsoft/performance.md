@@ -21,7 +21,7 @@ Only one stack runs during a campaign. The runner removes both stacks and their 
 | Host | The stand-in host (ADR 0002). k6 and the stack share the machine. |
 | k6 | `grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755`, host network |
 | Data set | Protocol seed (`performance/load/seed.js`): 200 authors, 1,000 books (`lib.js` ISBNs and titles), 500 user accounts. `lms-arq` also receives 2 copies per book (`services/lms-gateway/scripts/seed.sh`) and the `seed` profile of lms-readers and lms-lendings (500 readers, 2,000 lendings). |
-| Reset | Stack and volumes removed and the data set seeded again before each configuration. The three runs of one configuration share the data set. |
+| Reset | Stack and volumes removed, the stack deployed again and the data set seeded again before each run. A run that overloads the stack therefore cannot affect the next run. |
 | Warm-up | 60 s at the low rate of the profile, tagged `phase=warmup`, excluded from every result. |
 | Runs | 3 per configuration. Each value is reported as the median, with minimum and maximum. |
 | Resources | `docker stats` every 5 s for every container of the stack (`stats.csv`). |
