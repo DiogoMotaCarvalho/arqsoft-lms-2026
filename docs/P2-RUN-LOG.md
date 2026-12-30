@@ -52,7 +52,7 @@
 | 47 | main (local) | draft merged (`f2d819a`): matrix, path checker, 11 consistency fixes; pending cells await measurements | `docs/arqsoft/traceability.md` |
 | 55 | odsoft-delivery-55 (child) | phase 1 (Traefik first, blue/green) in progress | |
 | 59 | odsoft-delivery (lane) | phase 1 merged into lane (`813acb9`); prod run ≈ 3 min after #57 prod setup | `docs/odsoft/release/beta.md` |
-| 60 | odsoft-delivery-60 (child) | phase 1 in progress | |
+| 60 | odsoft-delivery (lane) | phase 1 merged into lane (`d79f868`); prod run ≈ 15 min after #57 prod setup | `docs/odsoft/release/ab.md` |
 | 62 | odsoft-measure-62 (child) | phase 1 done (child/62, merge after #61 lane); phase 2 ≈ 70 min under the lock | `docs/odsoft/continuity/README.md` |
 | others | – | waiting for blockers | |
 
@@ -100,6 +100,7 @@
 - #46: scripts in `performance/resilience/arq-avail/`; own driver (ODSOFT runner depends on ODSOFT env files); elasticity scales lms-books.
 - User (2026-12-30): if more disk space is needed, the orchestrator may clear `~/Library/Caches/JetBrains`; nothing else. `caffeinate -dimsu` started for 5 days to keep the laptop awake.
 - #62: own `continuity.sh` (does not change `run-campaign.sh`); CONT-01/02 in staging, CONT-03 rollback in prod; injection 60 s after k6 start; health-cmd override as fallback failure.
+- #60: variant B = same fields, authors and genre first (same payload size); flag on without variants → A; 50/50 split by user; k6 reads the variant from `X-Books-Summary-Variant`.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
