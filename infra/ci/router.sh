@@ -12,8 +12,17 @@ container() {
   docker ps -q --filter "label=com.docker.swarm.service.name=${STACK}_traefik" --filter health=healthy | head -n 1
 }
 
+healthy_container() {
+  ELAPSED=0
+  while [ -z "$(container)" ] && [ "$ELAPSED" -lt "$TIMEOUT_SECONDS" ]; do
+    sleep 1
+    ELAPSED=$((ELAPSED + 1))
+  done
+  container
+}
+
 traefik_exec() {
-  CONTAINER="$(container)"
+  CONTAINER="$(healthy_container)"
   if [ -n "$CONTAINER" ]; then
     docker exec -i "$CONTAINER" "$@"
   else
@@ -32,7 +41,9 @@ apply() {
 }
 
 router_service() {
-  traefik_exec wget -qO- "http://localhost:8080/api/http/routers/$1@file" 2> /dev/null | sed -n 's/.*"service":"\([^"]*\)".*/\1/p'
+  traefik_exec wget -qO- "http://localhost:8080/api/http/routers/$1@file" 2> /dev/null \
+    | grep '"status":"enabled"' \
+    | sed -n 's/.*"service":"\([^"]*\)".*/\1/p'
 }
 
 wait_for() {

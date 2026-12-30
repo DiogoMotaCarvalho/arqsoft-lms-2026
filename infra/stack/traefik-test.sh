@@ -66,6 +66,7 @@ wait_name() {
 }
 
 mkdir -p "$OUT_DIR"
+docker volume rm "${STACK}_traefik-dynamic" > /dev/null 2>&1 || true
 {
   echo "1. Deploy Traefik with the default routes and two backends"
   docker stack deploy --detach=true -c "$STACK_DIR/traefik.yml" -c "$WORK_DIR/apps.yml" "$STACK" > /dev/null
