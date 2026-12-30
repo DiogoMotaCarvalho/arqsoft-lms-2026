@@ -140,6 +140,10 @@ After each change both timers restart, so the next change needs a new full perio
 
 The k6 image is pinned by version and digest: `grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755`. The runner copies the scripts into the k6 container with `docker cp`, so it works with a local or a remote `DOCKER_HOST`. The container uses the host network and reaches the published ports on `localhost`.
 
+### 8.2 Continuity campaigns
+
+ES-CONT-01, ES-CONT-02 and ES-CONT-03 run with `Y=<y> performance/resilience/continuity/continuity.sh <update|kill|rollback> <workload> <sha>` (Jenkins job `continuity-campaign`, `performance/resilience/continuity/Jenkinsfile`, under the same lock). The script uses the seed, the warm-up and the normal profile of this protocol, injects the failure 60 s after the start of each run and writes its raw results to `performance/results/continuity-ES-CONT-0<n>-<workload>/`. Method and results: `docs/odsoft/continuity/README.md`.
+
 ## 9. Raw results
 
 Each campaign writes to `performance/results/<campaign>/<YYYY-MM-DD>-<short-sha>/`:
