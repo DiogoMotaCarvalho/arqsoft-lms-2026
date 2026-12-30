@@ -7,6 +7,8 @@ pipeline {
 
   parameters {
     choice(name: 'ROLLOUT', choices: ['bluegreen', 'canary'], description: 'Rollout strategy of the prod stage: blue/green (#55) or canary (#56)')
+    string(name: 'ROLLOUT_TRAFFIC_RATE', defaultValue: '', description: 'Background k6 traffic on the live route during the prod rollout, in req/s (0.5 x Y for the evidence runs); empty for none')
+    string(name: 'CANARY_STEP_SECONDS', defaultValue: '60', description: 'Duration of each canary step in seconds')
   }
 
   options {
@@ -410,7 +412,9 @@ def rolloutDeployTo(String environmentName) {
   def script = params.ROLLOUT == 'canary' ? 'canary.sh' : 'bluegreen.sh'
   dir(env.SERVICE_DIR) {
     remoteDocker {
-      sh "K6_LOCAL=yes sh \"\$WORKSPACE/infra/ci/${script}\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
+      withEnv(["BLUEGREEN_TRAFFIC_RATE=${params.ROLLOUT_TRAFFIC_RATE ?: ''}", "CANARY_TRAFFIC_RATE=${params.ROLLOUT_TRAFFIC_RATE ?: ''}", "CANARY_STEP_SECONDS=${params.CANARY_STEP_SECONDS ?: '60'}"]) {
+        sh "K6_LOCAL=yes sh \"\$WORKSPACE/infra/ci/${script}\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
+      }
     }
     applyFlags(environmentName)
   }

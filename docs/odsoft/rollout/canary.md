@@ -161,6 +161,8 @@ Evidence from the stand-in host and Jenkins (`ROLLOUT=canary`, 0.5 × Y) goes to
 | Variable | Default | Meaning |
 |---|---|---|
 | `ROLLOUT` (pipeline parameter) | `bluegreen` | `canary` runs `canary.sh` in the prod stage |
+| `ROLLOUT_TRAFFIC_RATE` (pipeline parameter) | empty | Sets `CANARY_TRAFFIC_RATE` and `BLUEGREEN_TRAFFIC_RATE` for the prod rollout |
+| `CANARY_STEP_SECONDS` (pipeline parameter) | 60 | Sets `CANARY_STEP_SECONDS` for the prod rollout |
 | `CANARY_STEPS` | `10 50 100` | Canary weights in percent |
 | `CANARY_STEP_SECONDS` | 60 | Duration of each step (the evidence runs use 30) |
 | `CANARY_REPLICAS` | 1 | Instances of `lms-books-canary` |
