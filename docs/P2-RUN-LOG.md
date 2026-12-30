@@ -29,6 +29,8 @@
 - 2026-12-30 ~03:00 UTC: Batch on origin/main (`f8a10b3`). #54, #57, #59, #60 closed with prod evidence. Stand-in host was recreated (DNS fix `6e55422`), SSH host key re-pinned, Docker re-bootstrapped. #61 granted the lock to finish its campaigns.
 - 2026-12-30 04:15 UTC: Heartbeat. #61: login Y final = 140 req/s (3/3 runs, k6 CPU ≤ 22 %); ES-LOAD-01 done; ES-SCALE-01 on run 2 of 3 (scaler reached 4 instances). Other agents idle, waiting for the lock. main holds unpushed code fixes until #61 ends.
 - 2026-12-30 ~05:00 UTC: #61 closed (ES-LOAD-01 criterion not met, reported honestly). Lanes merged into main (`790334d`). Push agent holds the lock for #55, #56, #58 evidence. In parallel, the ARQSOFT functional runs (#38–#44) start on the local Swarm of the outer engine.
+- 2026-12-30 06:15 UTC: Heartbeat. Push agent: #55 and #56 controlled-failure demos pushed and reverted (origin/main ad782dc); #58 next. ARQSOFT runner: lms-arq up (15 services), saga demos in progress with compensation fixes (dad423d, 67f0cf0, 68a3d16). Disk 46 GB free.
+- 2026-12-30 ~07:30 UTC: #55, #56, #58 closed with prod evidence (origin/main `a329d76`). Traefik upgraded to v3.6.25 for Docker Engine 29. #62 phase 2 granted the lock. ARQSOFT functional runs (#38–#44) all met on branch `arq-runs`; copy-status ordering fix in progress before #45.
 
 ## Issue status
 
@@ -54,7 +56,7 @@
 | 45 | main (local) | phase 1 merged (`316bd3f`); phase 2 runs ≈ 6.5–7 h under the lock | `docs/arqsoft/performance.md` |
 | 46 | main (local) | phase 1 merged (`5233ded`); phase 2 ≈ 30 min after #45 Y | `docs/arqsoft/availability-elasticity.md` |
 | 47 | main (local) | draft merged (`f2d819a`): matrix, path checker, 11 consistency fixes; pending cells await measurements | `docs/arqsoft/traceability.md` |
-| 55 | odsoft-delivery-55 (child) | phase 1 (Traefik first, blue/green) in progress | |
+| 55 | – | closed | see issue comment |
 | 59 | – | closed | `docs/odsoft/release/raw/beta/prod/` |
 | 60 | – | closed | `docs/odsoft/release/raw/ab/prod/` |
 | 62 | odsoft-measure-62 (child) | phase 1 done (child/62, merge after #61 lane); phase 2 ≈ 70 min under the lock | `docs/odsoft/continuity/README.md` |
@@ -108,6 +110,7 @@
 - Push agent: `prod` tag bootstrapped from approved digests (authnusers `794b80df` #50, books `6ca70024` #58); quality-gate warnings fixed in code rather than resetting the gate; A/B prod run used 500 JWTs signed with the prod key because seed readers cannot log in (double-encoding defect); #54 load at 60 req/s books workload.
 - #61: Y books = not reached below generator limit L = 6,000 req/s; scaling campaigns use the login workload on lms-authnusers.
 - Orchestrator: ARQSOFT functional runs (smoke, convergence, staleness, saga demos, pacts) run on the outer engine in parallel with ODSOFT Jenkins functional evidence; capacity measurements (#45, #46, #62) stay exclusive. lms-arq runs on the local Swarm of the same machine, as in #38.
+- Push agent: rollout background traffic 70 req/s (0.5 × Y_login); #58 at 140 req/s; `ci-fail-summary.patch` uses hashCode mod 5 = 1 so unit tests pass; prod seed readers still cannot log in (registered before the fix), JWTs signed with the prod key used instead.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
 
 ## Problems and workarounds
