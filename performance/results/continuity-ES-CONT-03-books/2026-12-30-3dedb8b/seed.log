@@ -1,0 +1,34 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/seed.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 30m30s max duration (incl. graceful stop):
+              * seed: 1 iterations shared among 1 VUs (maxDuration: 30m0s, gracefulStop: 30s)
+
+time="2026-12-30T07:31:07Z" level=info msg="Seed marker found: the data set is already present" source=console
+
+     data_received..................: 1.5 kB 11 kB/s
+     data_sent......................: 855 B  6.4 kB/s
+     http_req_blocked...............: avg=801.25µs min=159.33µs med=801.25µs max=1.44ms   p(90)=1.31ms   p(95)=1.37ms  
+     http_req_connecting............: avg=332.58µs min=121.66µs med=332.58µs max=543.5µs  p(90)=501.31µs p(95)=522.4µs 
+     http_req_duration..............: avg=65.62ms  min=32.37ms  med=65.62ms  max=98.87ms  p(90)=92.22ms  p(95)=95.54ms 
+       { expected_response:true }...: avg=65.62ms  min=32.37ms  med=65.62ms  max=98.87ms  p(90)=92.22ms  p(95)=95.54ms 
+     http_req_failed................: 0.00%  0 out of 2
+     http_req_receiving.............: avg=114.2µs  min=82.75µs  med=114.2µs  max=145.66µs p(90)=139.37µs p(95)=142.52µs
+     http_req_sending...............: avg=398.31µs min=47.54µs  med=398.31µs max=749.08µs p(90)=678.92µs p(95)=714µs   
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=65.11ms  min=32.24ms  med=65.11ms  max=97.97ms  p(90)=91.4ms   p(95)=94.68ms 
+     http_reqs......................: 2      14.944374/s
+     iteration_duration.............: avg=133.65ms min=133.65ms med=133.65ms max=133.65ms p(90)=133.65ms p(95)=133.65ms
+     iterations.....................: 1      7.472187/s
+
+
+running (00m00.1s), 0/1 VUs, 1 complete and 0 interrupted iterations
+seed ✓ [ 100% ] 1 VUs  00m00.1s/30m0s  1/1 shared iters
