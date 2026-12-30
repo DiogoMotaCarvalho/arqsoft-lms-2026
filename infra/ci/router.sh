@@ -6,6 +6,7 @@ ACTION="$2"
 
 STACK="${STACK:-lms-$ENV_NAME}"
 ROUTES=/dynamic/routes.yml
+ACCESS_LOG=/var/log/traefik/access.json
 TIMEOUT_SECONDS="${ROUTER_TIMEOUT_SECONDS:-30}"
 
 container() {
@@ -60,6 +61,14 @@ wait_for() {
   fi
 }
 
+log_lines() {
+  traefik_exec sh -c "touch $ACCESS_LOG && wc -l < $ACCESS_LOG" | tr -d ' '
+}
+
+log_since() {
+  traefik_exec tail -n "+$(($1 + 1))" "$ACCESS_LOG"
+}
+
 case "$ACTION" in
   show)
     show
@@ -70,8 +79,14 @@ case "$ACTION" in
   wait)
     wait_for "$3" "$4"
     ;;
+  log-lines)
+    log_lines
+    ;;
+  log-since)
+    log_since "$3"
+    ;;
   *)
-    echo "Usage: router.sh <env> show | apply <routes.yml> | wait <router> <service>"
+    echo "Usage: router.sh <env> show | apply <routes.yml> | wait <router> <service> | log-lines | log-since <line>"
     exit 1
     ;;
 esac

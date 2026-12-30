@@ -17,6 +17,15 @@ services:
         --providers.swarm.refreshSeconds=5
         --providers.file.directory=/dynamic
         --providers.file.watch=true
+        --accesslog=true
+        --accesslog.filepath=/var/log/traefik/access.json
+        --accesslog.format=json
+        --accesslog.fields.defaultmode=drop
+        --accesslog.fields.names.RouterName=keep
+        --accesslog.fields.names.ServiceName=keep
+        --accesslog.fields.names.DownstreamStatus=keep
+        --accesslog.fields.names.Duration=keep
+        --accesslog.fields.headers.defaultmode=drop
     environment:
       DEFAULT_ROUTES: |
         http:
