@@ -98,6 +98,16 @@ services:
         traefik.enable: "true"
         traefik.http.services.lms-books-green.loadbalancer.server.port: "8080"
 
+  lms-books-canary:
+    <<: *books
+    image: ${CANARY_IMAGE}
+    deploy:
+      <<: *app-deploy
+      replicas: ${CANARY_REPLICAS}
+      labels:
+        traefik.enable: "true"
+        traefik.http.services.lms-books-canary.loadbalancer.server.port: "8080"
+
   lms-authnusers:
     image: ${USERS_IMAGE}
     environment:

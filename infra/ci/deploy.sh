@@ -176,6 +176,7 @@ all_converged() {
   is_converged lms-books "$BOOKS_IMAGE" "$BOOKS_REPLICAS" \
     && is_converged lms-books-blue "$BLUE_IMAGE" "$BLUE_REPLICAS" \
     && is_converged lms-books-green "$GREEN_IMAGE" "$GREEN_REPLICAS" \
+    && is_converged lms-books-canary "$CANARY_IMAGE" "$CANARY_REPLICAS" \
     && is_converged lms-authnusers "$USERS_IMAGE" "$APP_REPLICAS"
 }
 
@@ -223,14 +224,17 @@ BOOKS_IMAGE="$(resolve_for lms-books)"
 USERS_IMAGE="$(resolve_for lms-authnusers)"
 BLUE_IMAGE="$(colour_image blue)"
 GREEN_IMAGE="$(colour_image green)"
+CANARY_IMAGE="$(colour_image canary)"
 BOOKS_REPLICAS="${BOOKS_REPLICAS:-$(replicas_of lms-books "$APP_REPLICAS")}"
 BLUE_REPLICAS="${BLUE_REPLICAS:-$(replicas_of lms-books-blue 0)}"
 GREEN_REPLICAS="${GREEN_REPLICAS:-$(replicas_of lms-books-green 0)}"
-export BOOKS_IMAGE USERS_IMAGE BLUE_IMAGE GREEN_IMAGE BOOKS_REPLICAS BLUE_REPLICAS GREEN_REPLICAS
+CANARY_REPLICAS="${CANARY_REPLICAS:-$(replicas_of lms-books-canary 0)}"
+export BOOKS_IMAGE USERS_IMAGE BLUE_IMAGE GREEN_IMAGE CANARY_IMAGE BOOKS_REPLICAS BLUE_REPLICAS GREEN_REPLICAS CANARY_REPLICAS
 check_secrets
 record_update_start lms-books
 record_update_start lms-books-blue
 record_update_start lms-books-green
+record_update_start lms-books-canary
 record_update_start lms-authnusers
 
 mkdir -p "$OUT_DIR"
@@ -239,6 +243,7 @@ docker stack deploy --with-registry-auth --detach=true $(compose_files) "$STACK"
 wait_for_rollout lms-books "$BOOKS_IMAGE" "$BOOKS_REPLICAS"
 wait_for_rollout lms-books-blue "$BLUE_IMAGE" "$BLUE_REPLICAS"
 wait_for_rollout lms-books-green "$GREEN_IMAGE" "$GREEN_REPLICAS"
+wait_for_rollout lms-books-canary "$CANARY_IMAGE" "$CANARY_REPLICAS"
 wait_for_rollout lms-authnusers "$USERS_IMAGE" "$APP_REPLICAS"
 wait_for_instances
 
@@ -246,6 +251,7 @@ wait_for_instances
 verify_service lms-books "$BOOKS_IMAGE"
 verify_service lms-books-blue "$BLUE_IMAGE"
 verify_service lms-books-green "$GREEN_IMAGE"
+verify_service lms-books-canary "$CANARY_IMAGE"
 verify_service lms-authnusers "$USERS_IMAGE"
 retry verify_endpoint "$BOOKS_PORT"
 retry verify_endpoint "$USERS_PORT"
