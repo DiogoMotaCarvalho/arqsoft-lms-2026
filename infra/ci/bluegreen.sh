@@ -233,10 +233,10 @@ switch_to() {
 finish_switch() {
   event "post-switch validation passed"
   echo "$1" > "$OUT_DIR/live.txt"
-  stop_traffic
   echo "Keep $2 for ${STABLE_SECONDS}s as the instant switch-back target"
   sleep "$STABLE_SECONDS"
   event "stable period of ${STABLE_SECONDS}s ended"
+  stop_traffic
   scale_to_zero "$2"
   record_digests after
   echo "Blue/green deploy of $COMMIT finished: live=$1"
