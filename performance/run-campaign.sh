@@ -82,7 +82,8 @@ follow_metrics() {
   until docker exec "k6-$CAMPAIGN-$1-$$" test -f /tmp/live.json > /dev/null 2>&1; do
     sleep 1
   done
-  docker exec "k6-$CAMPAIGN-$1-$$" sh -c 'tail -n +1 -f /tmp/live.json | grep --line-buffered -E "\"metric\":\"http_req(s|_duration)\""' > "$2" 2> /dev/null
+  docker exec "k6-$CAMPAIGN-$1-$$" tail -n +1 -f /tmp/live.json 2> /dev/null \
+    | grep --line-buffered -E '"metric":"http_req(s|_duration)"' > "$2"
 }
 
 start_scaler() {
