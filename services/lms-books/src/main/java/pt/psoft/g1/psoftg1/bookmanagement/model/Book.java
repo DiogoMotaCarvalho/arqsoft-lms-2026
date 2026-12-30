@@ -74,10 +74,16 @@ public class Book extends EntityWithPhoto {
             String photoURI) {
         setTitle(title);
         setIsbn(isbn);
-        if (description != null) setDescription(description);
-        if (genre == null) throw new IllegalArgumentException("Genre cannot be null");
+        if (description != null) {
+            setDescription(description);
+        }
+        if (genre == null) {
+            throw new IllegalArgumentException("Genre cannot be null");
+        }
         setGenre(genre);
-        if (authors == null) throw new IllegalArgumentException("Author list is null");
+        if (authors == null) {
+            throw new IllegalArgumentException("Author list is null");
+        }
         if (authors.isEmpty()) {
             throw new IllegalArgumentException("Author list is empty");
         }
@@ -107,9 +113,10 @@ public class Book extends EntityWithPhoto {
             final Genre genre,
             final List<Author> authors) {
 
-        if (!Objects.equals(this.version, desiredVersion))
+        if (!Objects.equals(this.version, desiredVersion)) {
             throw new StaleObjectStateException(
                     "Object was already modified by another user", this.pk);
+        }
 
         if (title != null) {
             setTitle(title);
