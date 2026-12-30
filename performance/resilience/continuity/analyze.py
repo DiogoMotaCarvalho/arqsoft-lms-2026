@@ -145,8 +145,9 @@ def rollback(events, tasks_path):
 
 def since_inject(events, state):
     inject = first(events, 'inject')
-    moments = [moment for moment, name, value in events if name == 'update-state' and value == state]
-    return round(moments[0] - inject, 3) if moments and inject is not None else None
+    moments = [moment for moment, name, value in events
+               if name == 'update-state' and value == state and inject is not None and moment >= inject]
+    return round(moments[0] - inject, 3) if moments else None
 
 
 def verdict(scenario, result):
