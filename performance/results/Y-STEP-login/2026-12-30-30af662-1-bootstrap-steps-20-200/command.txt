@@ -1,0 +1,25 @@
+date: 2026-12-30T00:06:45Z
+command: RUNS=3 ENV_NAME=staging STACK=lms-staging SCALE_SERVICE= Y= DURATION= STEP_START=20 STEP_INCREMENT=20 STEP_COUNT=10 STEP_HOLD= performance/run-campaign.sh Y-STEP-login login step 30af662a9652fe484d8a6036b2865087270b3618
+repository commit: 2fc5262e2e98bad934a5c7ddb9252b75139f2800
+deployed commit: 30af662
+k6 image: grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755
+service: lms-staging_books-db postgres:16-alpine
+service: lms-staging_lms-authnusers ghcr.io/diogomotacarvalho/lms-authnusers@sha256:da2e51deb69e9a9e5f91f95da60b59ea05178a80661a6871caf1e457915b579a
+service: lms-staging_lms-books ghcr.io/diogomotacarvalho/lms-books@sha256:6ca700246e723b5ec60eda91ad41abe7586ad5f0bb5b7ebb08a423940698771a
+service: lms-staging_rabbitmq rabbitmq:3-management-alpine
+service: lms-staging_users-db postgres:16-alpine
+before the seed: 45 GB free on /System/Volumes/Data
+k6 seed finished with exit code 0
+k6 warmup finished with exit code 0
+before run-1: 45 GB free on /System/Volumes/Data
+start of run-1: other containers on the local engine: otel-collector 
+k6 run-1 finished with exit code 99
+end of run-1: other containers on the local engine: u59-unleash-1 u59-db-1 otel-collector 
+before run-2: 64 GB free on /System/Volumes/Data
+start of run-2: other containers on the local engine: u59-unleash-1 u59-db-1 otel-collector 
+k6 run-2 finished with exit code 99
+end of run-2: other containers on the local engine: lms-bgtest_books-db.1.m7e86u7ndsy2zz9wuucshozln lms-bgtest_users-db.1.xkewn369x5vrdmpwrxdn65k2y lms-bgtest_unleash.1.s2vg13c1fhqjnnx3ntowpdnkm lms-bgtest_traefik.1.0nsys4bncitmnxd3cq2t5ns2i lms-bgtest_rabbitmq.1.qh3mr7o65eo2y943795kqvxnu lms-bgtest_unleash-db.1.gw2uui6nyv9gyralla03qcy3m bg-registry u60-unleash-1 u60-db-1 otel-collector 
+before run-3: 63 GB free on /System/Volumes/Data
+start of run-3: other containers on the local engine: lms-bgtest_books-db.1.m7e86u7ndsy2zz9wuucshozln lms-bgtest_users-db.1.xkewn369x5vrdmpwrxdn65k2y lms-bgtest_unleash.1.s2vg13c1fhqjnnx3ntowpdnkm lms-bgtest_traefik.1.0nsys4bncitmnxd3cq2t5ns2i lms-bgtest_rabbitmq.1.qh3mr7o65eo2y943795kqvxnu lms-bgtest_unleash-db.1.gw2uui6nyv9gyralla03qcy3m bg-registry u60-unleash-1 u60-db-1 otel-collector 
+k6 run-3 finished with exit code 99
+end of run-3: other containers on the local engine: lms-bgtest_lms-books-blue.1.6pdruiibtm7kgw6ig63fsoeex k6-bluegreen-traffic-bgtest-28440 lms-bgtest_lms-books.1.ovazfqkcnc584i8ach3x4f7ui lms-bgtest_lms-authnusers.1.usaiohhtqlx76snoej3btmuhj lms-bgtest_books-db.1.368mf94sbksqlxuoiuphiqgkl lms-bgtest_unleash.1.qqfaa1htxiwwqbdmi2fhb3799 lms-bgtest_users-db.1.m7gk73lyv58mvszpj2vb7zjwz lms-bgtest_unleash-db.1.t8wtwnabcqfiooabxwhidn55c lms-bgtest_traefik.1.myvowrt44n1xjfs26rxzjx4st lms-bgtest_rabbitmq.1.xxws691sg3eua6t1n5kimnq1h bg-registry otel-collector 
