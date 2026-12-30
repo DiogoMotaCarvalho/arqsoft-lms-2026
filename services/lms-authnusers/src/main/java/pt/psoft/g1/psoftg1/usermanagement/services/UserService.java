@@ -28,7 +28,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -50,8 +49,6 @@ public class UserService implements UserDetailsService {
     private final EditUserMapper userEditMapper;
 
     private final ForbiddenNameRepository forbiddenNameRepository;
-
-    private final PasswordEncoder passwordEncoder;
 
     public List<User> findByName(String name) {
         return this.userRepo.findByNameName(name);
@@ -99,10 +96,6 @@ public class UserService implements UserDetailsService {
                     return null;
                 }
         }
-
-        // final User user = userEditMapper.create(request);
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
-        // user.addAuthority(new Role(request.getRole()));
 
         return userRepo.save(user);
     }
