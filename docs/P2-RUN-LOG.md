@@ -38,6 +38,7 @@
 - 2026-12-30 ~10:30 UTC: Paused at the user's request. #45 stopped at a safe point (mono-x1-knee run 3 incomplete, mono-x2-knee complete; committed `802c6e6` on `child/45`, branch pushed for safety). Stacks removed. Heartbeat deleted. Resume from `docs/P2-HANDOVER.md`.
 - 2026-12-30 18:35 UTC: Resumed. Heartbeat recreated (`aut_2c83b3ab60016tPoM9l2irZqKO`). The previous #45 agent lost network during the pause after committing `c0ac136` and `f280d41`. A new agent audits the knee results, reruns invalid campaigns and finishes #45. ODSOFT stacks redeployed by pipelines are removed again for exclusivity.
 - 2026-12-30 20:34 UTC: Heartbeat. #45: mono-x1-knee (`08c5ca8`) and mono-x2-knee (`f4a5030`) rerun and committed; arq-x2-knee running; deploy race fixed (`5c94a2b`). Disk 30 GB free.
+- 2026-12-30 22:34 UTC: Heartbeat. #45: arq-x2-knee done (`4d87176`), Y = 400 it/s recorded (`9e3da8f`), peak mono-x1 done (`4b9cef8`); mono-x2, arq-x2, arq-x2 reads running. Disk 29 GB free.
 
 ## Issue status
 
