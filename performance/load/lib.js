@@ -90,7 +90,7 @@ function normalProfile() {
         timeUnit: '1s',
         duration: __ENV.DURATION || '5m',
         preAllocatedVUs: 50,
-        maxVUs: 500,
+        maxVUs: Number(__ENV.MAX_VUS || 500),
     };
 }
 

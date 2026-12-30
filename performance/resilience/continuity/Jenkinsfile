@@ -1,0 +1,36 @@
+pipeline {
+  agent any
+
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+    disableConcurrentBuilds()
+    timeout(time: 120, unit: 'MINUTES')
+  }
+
+  parameters {
+    choice(name: 'SCENARIO', choices: ['update', 'kill', 'rollback'], description: 'ES-CONT-01 rolling update, ES-CONT-02 one instance killed, ES-CONT-03 failing release with automatic rollback')
+    choice(name: 'ENV_NAME', choices: ['staging', 'prod'], description: 'Environment under load')
+    choice(name: 'WORKLOAD', choices: ['books', 'login'], description: 'k6 workload; books targets lms-books, login targets lms-authnusers')
+    string(name: 'RUNS', defaultValue: '3', description: 'Measured runs')
+    string(name: 'Y', defaultValue: '', description: 'Capacity knee in req/s; the load is 0.5 x Y')
+    string(name: 'MAX_VUS', defaultValue: '500', description: 'Maximum k6 virtual users')
+    string(name: 'ROLLBACK_IMAGE', defaultValue: '', description: 'Image built from docs/odsoft/ci/demo/ci-fail-health.patch; empty to fail the health check with docker service update --health-cmd')
+    string(name: 'COMMIT', defaultValue: '', description: 'Deployed commit under test')
+  }
+
+  stages {
+    stage('Campaign') {
+      steps {
+        lock('stand-in-host') {
+          sh 'ENV_NAME="$ENV_NAME" RUNS="$RUNS" Y="$Y" MAX_VUS="$MAX_VUS" ROLLBACK_IMAGE="$ROLLBACK_IMAGE" performance/resilience/continuity/continuity.sh "$SCENARIO" "$WORKLOAD" "$COMMIT"'
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'performance/results/continuity-*/**', allowEmptyArchive: true
+    }
+  }
+}
