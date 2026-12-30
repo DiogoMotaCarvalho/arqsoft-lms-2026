@@ -5,6 +5,10 @@ pipeline {
     pollSCM('H/5 * * * *')
   }
 
+  parameters {
+    choice(name: 'ROLLOUT', choices: ['bluegreen', 'canary'], description: 'Rollout strategy of the prod stage: blue/green (#55) or canary (#56)')
+  }
+
   options {
     buildDiscarder(logRotator(numToKeepStr: '30'))
     disableConcurrentBuilds()
@@ -331,7 +335,7 @@ The request expires after ${params.APPROVAL_TIMEOUT_MINUTES} minutes; prod is th
           stages {
             stage('Deploy prod') {
               steps {
-                blueGreenDeployTo('prod')
+                rolloutDeployTo('prod')
               }
               post {
                 failure {
@@ -402,10 +406,11 @@ def deployTo(String environmentName) {
   }
 }
 
-def blueGreenDeployTo(String environmentName) {
+def rolloutDeployTo(String environmentName) {
+  def script = params.ROLLOUT == 'canary' ? 'canary.sh' : 'bluegreen.sh'
   dir(env.SERVICE_DIR) {
     remoteDocker {
-      sh "K6_LOCAL=yes sh \"\$WORKSPACE/infra/ci/bluegreen.sh\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
+      sh "K6_LOCAL=yes sh \"\$WORKSPACE/infra/ci/${script}\" ${environmentName} \"\$GIT_COMMIT\" target/deploy/${environmentName}"
     }
     applyFlags(environmentName)
   }
