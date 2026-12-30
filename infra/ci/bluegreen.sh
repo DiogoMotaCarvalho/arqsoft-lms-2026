@@ -38,6 +38,14 @@ k6_docker() {
   fi
 }
 
+k6_network() {
+  if [ "${K6_LOCAL:-no}" = yes ]; then
+    echo "--network ${K6_NETWORK:-lms-ci} --add-host $HOST:$(getent hosts "$HOST" | awk '{print $1}')"
+  else
+    echo "--network host"
+  fi
+}
+
 event() {
   echo "$(date -u +%s) $1" >> "$OUT_DIR/events.txt"
   echo "[$(date -u +%H:%M:%S)] $1"
@@ -121,7 +129,7 @@ k6_create() {
   NAME="$1"
   PORT="$2"
   shift 2
-  k6_docker create --name "$NAME" --network host \
+  k6_docker create --name "$NAME" $(k6_network) \
     -e BOOKS_URL="http://$HOST:$PORT" -e ISBN="$SMOKE_ISBN" -e TOKEN="$(cat "$WORK_DIR/token")" \
     "$@" "$K6_IMAGE" run -q /tmp/bluegreen-load.js > /dev/null
   k6_docker cp "$CI_DIR/bluegreen-load.js" "$NAME:/tmp/bluegreen-load.js" > /dev/null
