@@ -112,9 +112,25 @@ A new saga adds one `SagaDefinition` bean with a `start` method, its message con
 | Orchestrator against PostgreSQL and RabbitMQ | `services/lms-library-process/src/test/java/pt/psoft/g1/psoftg1/messaging/GenreConsolidationSagaIntegrationTest.java` |
 | lms-books handlers (unit and Testcontainers) | `services/lms-books/src/test/java/pt/psoft/g1/psoftg1/genremanagement/services/GenreConsolidationServiceImplTest.java`, `…/messaging/GenreConsolidationIntegrationTest.java` |
 | lms-readers handler, `CommandFailed` and dead letter (unit and Testcontainers) | `services/lms-readers/src/test/java/pt/psoft/g1/psoftg1/readermanagement/services/GenreInterestServiceImplTest.java`, `…/shared/messaging/CommandFailureRecovererTest.java`, `…/messaging/GenreInterestIntegrationTest.java` |
-| Demonstration on `lms-arq`: rejection, happy path, compensation with the readers database paused | `services/lms-gateway/scripts/genre-consolidation.sh`; results in `docs/arqsoft/raw/stories/41/<date>-<sha>/` |
+| Demonstration on `lms-arq`: rejection, happy path, compensation with the writes to `reader_genre_interest` failing | `services/lms-gateway/scripts/genre-consolidation.sh`; results in `docs/arqsoft/raw/stories/41/<date>-<sha>/` |
+| Demonstration runs of 30 December 2026 | `docs/arqsoft/raw/stories/41/2026-12-30-68a3d16/`, `docs/arqsoft/raw/stories/41/2026-12-30-7f75b3c/` (deployed code) |
+
+### 5.1 Results on `7f75b3c`
+
+| Case | Answer | Outcome |
+|---|---|---|
+| Same source and target genre | `400` in 0.2 s | No saga |
+| Unknown target genre `Poesia-41` | `409` in 1.4 s, `COMPENSATED` at `ConsolidateGenre` | Nothing changed |
+| Happy path `Romance` → `Thriller` | `200` in 3.2 s, `COMPLETED` | Books: `Romance` 200 → 0, `Thriller` 201 → 401; reader interests: `Romance` 100 → 0, `Thriller` 100 → 200; genre `Romance` removed |
+| Compensation `Infantil` → `Fantasia`, writes to `reader_genre_interest` failing | `202`, then `COMPENSATED` at `RevertGenreConsolidation` after 7 s | 203 books moved and moved back; all counts equal to the counts before; failure reason `injected fault on reader_genre_interest` |
+
+Acceptance of #41: met. In the run on `68a3d16` every request answered `202` after the wait of 5 s, also when the outcome was known within 1 s; commit `7f75b3c` corrects this (section 6).
+
+The first run on `4d92188` paused the participant database. Swarm then stopped the participant replicas, because their health check failed; the shutdown interrupted the handler, the participant answered `CommandFailed`, and the saga compensated. The command went back to the queue and the other replica applied it after the database returned. Commit `dad423d` requeues an interrupted command and sends no reply. Since then a paused database only delays the command, so the demonstration makes the participant step fail with a statement-level trigger that raises an error on the written table. In that run the saga `5f8ce5f8` was `COMPENSATED` at 05:06:37 and lms-readers committed `GenreInterestReplaced` at 05:06:52, so the reader interests moved although the books were moved back.
 
 ## 6. Known limits
+
+- Up to `68a3d16` the outcome wait of the process API never saw the end of a saga: with `spring.jpa.open-in-view` enabled, the request-scoped persistence context returned the saga that the wait had read first. Commit `7f75b3c` disables open-in-view in lms-library-process; `GenreConsolidationSagaIntegrationTest.ensureOutcomeKnownWithinTheWaitIsAnsweredWithConflict` covers it.
 
 - A failure of `FinalizeGenreMerge` or of `RevertGenreConsolidation` after its retries is logged and leaves the saga in `STARTED` or `COMPENSATING`; it needs manual recovery. Both steps are idempotent, so a resend is safe.
 - Only lms-readers reports technical failures with `CommandFailed`. When lms-books fails a command 3 times, the command goes to `books.genres.dlq` and the operation stays `202` until an operator acts.

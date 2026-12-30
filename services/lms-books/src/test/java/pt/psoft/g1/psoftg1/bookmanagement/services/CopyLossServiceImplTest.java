@@ -151,7 +151,7 @@ class CopyLossServiceImplTest {
 
     private static BookCopy lentCopy() {
         BookCopy copy = new BookCopy(ISBN, 1);
-        copy.lend();
+        copy.lendFor("2026/1");
         return copy;
     }
 }

@@ -1,0 +1,21 @@
+2026-12-30T06:14:24Z 1. rejection: loss of a lending that is not active
+2026-12-30T06:14:25Z before: lending(2025/1)=ACTIVE returned=2025-01-09 copy(9781000000016-1)=AVAILABLE copy-replica=AVAILABLE reader(2025/1)=ACTIVE reader-replica=ACTIVE
+2026-12-30T06:14:30Z loss of 2025/1: 202 5.041129
+2026-12-30T06:14:32Z after: lending(2025/1)=ACTIVE returned=2025-01-09 copy(9781000000016-1)=AVAILABLE copy-replica=AVAILABLE reader(2025/1)=ACTIVE reader-replica=ACTIVE
+2026-12-30T06:14:32Z 2. happy path
+2026-12-30T06:14:32Z lending for 2026/4: 201 {"_links":{"book":{"href":"http://lms-lendings:8080/api/books/9789895702756"},"reader":{"href":"http://lms-lendings:8080/api/readers/2026/4"},"self":{"href":"http://lms-lendings:8080/api/lendings/2026/38"}},"bookTitle":"A Criada Está a Ver","daysOverdue":null,"daysUntilReturn":15,"fineValueInCents":null,"lendingNumber":"2026/38","limitDate":"2027-01-14","outcome":null,"renewalCount":0,"returnedDate":null,"startDate":"2026-12-30"}
+2026-12-30T06:14:38Z before: lending(2026/38)=ACTIVE returned=- copy(9789895702756-1)=LENT copy-replica=LENT reader(2026/4)=ACTIVE reader-replica=ACTIVE
+2026-12-30T06:14:43Z loss of 2026/38: 202 5.060428
+2026-12-30T06:14:44Z operation /api/v1/operations/2d1adb42-1660-4f5b-80cf-8cb4eb513c7d reached COMPLETED after 1 s of polling
+2026-12-30T06:14:44Z reader replica 2026/4 BLOCKED after 0 s
+2026-12-30T06:14:44Z after: lending(2026/38)=LOST returned=2026-12-30 copy(9789895702756-1)=LOST copy-replica=LOST reader(2026/4)=BLOCKED reader-replica=BLOCKED
+2026-12-30T06:14:45Z new lending for 2026/4: 403
+2026-12-30T06:14:45Z history of 2026/38: {"_links":{"book":{"href":"http://lms-lendings:8080/api/books/9789895702756"},"reader":{"href":"http://lms-lendings:8080/api/readers/2026/4"},"self":{"href":"http://lms-lendings:8080/api/lendings/2026/38"}},"bookTitle":"A Criada Está a Ver","daysOverdue":null,"daysUntilReturn":null,"fineValueInCents":null,"lendingNumber":"2026/38","limitDate":"2027-01-14","outcome":"LOST","renewalCount":0,"returnedDate":"2026-12-30","startDate":"2026-12-30"}
+2026-12-30T06:14:45Z 3. compensation with the writes to reader_details failing
+2026-12-30T06:14:45Z lending for 2026/1: 201 {"_links":{"book":{"href":"http://lms-lendings:8080/api/books/9789895612864"},"reader":{"href":"http://lms-lendings:8080/api/readers/2026/1"},"self":{"href":"http://lms-lendings:8080/api/lendings/2026/39"}},"bookTitle":"C e Algoritmos","daysOverdue":null,"daysUntilReturn":21,"fineValueInCents":null,"lendingNumber":"2026/39","limitDate":"2027-01-20","outcome":null,"renewalCount":0,"returnedDate":null,"startDate":"2026-12-30"}
+2026-12-30T06:14:51Z before: lending(2026/39)=ACTIVE returned=- copy(9789895612864-1)=LENT copy-replica=LENT reader(2026/1)=ACTIVE reader-replica=ACTIVE
+2026-12-30T06:14:51Z fault injected: every write to reader_details in readers-db fails
+2026-12-30T06:14:56Z loss of 2026/39: 202 5.125694
+2026-12-30T06:15:01Z operation /api/v1/operations/11b35d4a-da92-490f-9122-e148faf1e8ed reached COMPENSATED after 5 s of polling
+2026-12-30T06:15:01Z fault removed from reader_details
+2026-12-30T06:15:01Z after: lending(2026/39)=ACTIVE returned=- copy(9789895612864-1)=LENT copy-replica=LENT reader(2026/1)=ACTIVE reader-replica=ACTIVE

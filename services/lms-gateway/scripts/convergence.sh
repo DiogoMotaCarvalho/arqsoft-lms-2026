@@ -29,8 +29,7 @@ lent_copies() {
 }
 
 running_tasks() {
-  docker service ps --filter desired-state=running --format '{{.CurrentState}}' "${STACK}_lms-books" \
-    | grep -c '^Running' || true
+  docker ps -q --filter "label=com.docker.swarm.service.name=${STACK}_lms-books" | wc -l | tr -d ' '
 }
 
 wait_for_lent_count() {

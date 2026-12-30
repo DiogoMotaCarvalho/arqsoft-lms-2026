@@ -69,6 +69,16 @@ wait_for_operation() {
   log "operation $LOCATION reached $2 after $(($(date +%s) - START)) s of polling"
 }
 
+inject_fault() {
+  sql readers-db readers "CREATE OR REPLACE FUNCTION lms_injected_fault() RETURNS trigger LANGUAGE plpgsql AS \$\$ BEGIN RAISE EXCEPTION 'injected fault on %', TG_TABLE_NAME; END \$\$; CREATE TRIGGER lms_injected_fault BEFORE INSERT OR UPDATE OR DELETE ON $1 FOR EACH STATEMENT EXECUTE FUNCTION lms_injected_fault()" > /dev/null
+  log "fault injected: every write to $1 in readers-db fails"
+}
+
+remove_fault() {
+  sql readers-db readers "DROP TRIGGER IF EXISTS lms_injected_fault ON $1" > /dev/null
+  log "fault removed from $1"
+}
+
 mkdir -p "$OUT_DIR"
 LIBRARIAN="Authorization: Bearer $(token maria@gmail.com 'Mariaroberta!123')"
 
@@ -82,15 +92,12 @@ log "consolidation: $(consolidate happy-path "$SOURCE" "$TARGET")"
 wait_for_operation happy-path COMPLETED
 snapshot after
 
-log "3. compensation $COMPENSATED_SOURCE -> $COMPENSATED_TARGET with readers-db paused"
+log "3. compensation $COMPENSATED_SOURCE -> $COMPENSATED_TARGET with the writes to reader_genre_interest failing"
 SOURCE="$COMPENSATED_SOURCE"
 TARGET="$COMPENSATED_TARGET"
 snapshot before
-READERS_DB="$(container readers-db)"
-docker pause "$READERS_DB" > /dev/null
-log "paused $READERS_DB"
+inject_fault reader_genre_interest
 log "consolidation: $(consolidate compensation "$SOURCE" "$TARGET")"
 wait_for_operation compensation COMPENSATED
-docker unpause "$READERS_DB" > /dev/null
-log "unpaused $READERS_DB"
+remove_fault reader_genre_interest
 snapshot after

@@ -1,6 +1,7 @@
 package pt.psoft.g1.psoftg1.reportmanagement.infrastructure.messaging;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -44,11 +45,11 @@ class ReportEventsListenerTest {
     @BeforeEach
     @SuppressWarnings("unchecked")
     void applyEveryMessageOnce() {
-        when(idempotentConsumer.consume(any(), any()))
+        when(idempotentConsumer.consume(eq(ReportEventsListener.QUEUE), any(), any()))
                 .thenAnswer(
                         call -> {
-                            MessageEnvelope envelope = codec.read(call.getArgument(0));
-                            ((Consumer<MessageEnvelope>) call.getArgument(1)).accept(envelope);
+                            MessageEnvelope envelope = codec.read(call.getArgument(1));
+                            ((Consumer<MessageEnvelope>) call.getArgument(2)).accept(envelope);
                             return true;
                         });
     }

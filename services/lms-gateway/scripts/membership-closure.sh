@@ -81,6 +81,7 @@ close_membership() {
 
 wait_for_operation() {
   if grep -q "\"status\":\"$2\"" "$OUT_DIR/$1.json"; then
+    cp "$OUT_DIR/$1.json" "$OUT_DIR/$1-operation.json"
     log "operation reached $2 within the wait"
     return 0
   fi
@@ -107,7 +108,7 @@ REJECTED_LOAN=$(lend "$REJECTED_READER")
 log "active loan $REJECTED_LOAN"
 log "closure: $(close_membership rejection "$REJECTED_READER")"
 wait_for_operation rejection COMPENSATED
-log "active loans in the answer: $(tr -d '\n' < "$OUT_DIR/rejection.json" | sed -n 's/.*"activeLoans":\(\[[^]]*\]\).*/\1/p')"
+log "active loans in the answer: $(tr -d '\n' < "$OUT_DIR/rejection-operation.json" | sed -n 's/.*"activeLoans":\(\[[^]]*\]\).*/\1/p')"
 snapshot after "$REJECTED_READER" "$REJECTED_USER"
 log "loan returned: $(give_back "$REJECTED_USER" "$REJECTED_LOAN")"
 
@@ -125,18 +126,17 @@ log "login of the closed reader: $(login_status "$CLOSED_USER")"
 log "new loan for the closed reader: $(lend_status "$CLOSED_READER" happy-path)"
 log "loan history GET /api/lendings/$HISTORY_LOAN: $(curl -s -o "$OUT_DIR/happy-path-history.json" -w '%{http_code}' -H "$LIBRARIAN" "$GATEWAY_URL/api/lendings/$HISTORY_LOAN")"
 
-log "3. compensation: DisableUser fails with users-db paused"
+log "3. compensation: DisableUser rejected for an account unknown to lms-authnusers"
 register compensated
 COMPENSATED_READER="$READER_NUMBER"
 COMPENSATED_USER="$USERNAME"
 snapshot before "$COMPENSATED_READER" "$COMPENSATED_USER"
-USERS_DB="$(container users-db)"
-docker pause "$USERS_DB" > /dev/null
-log "paused $USERS_DB"
+sql users-db users "UPDATE t_user SET username = 'hidden-$COMPENSATED_USER' WHERE username = '$COMPENSATED_USER'" > /dev/null
+log "account $COMPENSATED_USER hidden in users-db"
 log "closure: $(close_membership compensation "$COMPENSATED_READER")"
 wait_for_operation compensation COMPENSATED
-docker unpause "$USERS_DB" > /dev/null
-log "unpaused $USERS_DB"
+sql users-db users "UPDATE t_user SET username = '$COMPENSATED_USER' WHERE username = 'hidden-$COMPENSATED_USER'" > /dev/null
+log "account $COMPENSATED_USER restored in users-db"
 snapshot after "$COMPENSATED_READER" "$COMPENSATED_USER"
 log "login of the compensated reader: $(login_status "$COMPENSATED_USER")"
 COMPENSATED_LOAN=$(lend "$COMPENSATED_READER")

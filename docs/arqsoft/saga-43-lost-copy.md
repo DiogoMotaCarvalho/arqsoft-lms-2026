@@ -125,9 +125,22 @@ The pacts follow `docs/arqsoft/contracts.md`. `lms-library-process` becomes a si
 | lms-books: domain rules of the copy, handler, component test | `services/lms-books/src/test/java/pt/psoft/g1/psoftg1/bookmanagement/model/BookCopyTest.java`, `…/bookmanagement/services/CopyLossServiceImplTest.java`, `…/messaging/CopyLossIntegrationTest.java` |
 | lms-readers: handler, component test | `services/lms-readers/src/test/java/pt/psoft/g1/psoftg1/readermanagement/services/ReaderBlockServiceImplTest.java`, `…/messaging/ReaderBlockIntegrationTest.java` |
 | Contracts | `services/*/src/test/java/pt/psoft/g1/psoftg1/contracts/` (§4); pact files in `services/*/src/test/resources/pacts/` |
-| System-level demonstration on `lms-arq`: rejection, happy path with a refused new lending and the history, compensation with the readers database paused | `services/lms-gateway/scripts/lost-copy.sh`; results in `docs/arqsoft/raw/stories/43/<date>-<sha>/` |
+| System-level demonstration on `lms-arq`: rejection, happy path with a refused new lending and the history, compensation with the writes to `reader_details` failing | `services/lms-gateway/scripts/lost-copy.sh`; results in `docs/arqsoft/raw/stories/43/<date>-<sha>/` |
+| Demonstration runs of 30 December 2026 | `docs/arqsoft/raw/stories/43/2026-12-30-68a3d16/`, `docs/arqsoft/raw/stories/43/2026-12-30-7f75b3c/` (deployed code) |
 
 Run of `./mvnw verify` on `child/43` (Testcontainers PostgreSQL and RabbitMQ): lms-library-process 92, lms-lendings 288, lms-books 150, lms-readers 116, lms-gateway 53 tests, no failure. After the merge of `main` with #41, #42 and #44: lms-library-process 130, lms-books 162, lms-readers 136, lms-lendings 311, lms-gateway 53 tests, no failure. A RabbitMQ Testcontainer sometimes did not start within 60 s while other containers ran on the same host; the affected class (`GenreConsolidationIntegrationTest`, `ReadModelIntegrationTest`) then passed when run again alone. lms-books keeps its ODSOFT gates: PMD 128 and Checkstyle 201 violations (unchanged), PIT mutation score 74 % (threshold 70 %).
+
+### 5.1 Results on `7f75b3c`
+
+| Case | Answer | Outcome |
+|---|---|---|
+| Loss of the returned lending `2025/1` | `409` in 0.9 s, `COMPENSATED` at `CloseLendingAsLost`, `Lending 2025/1 is not active` | Nothing changed |
+| Loss of the active lending `2026/38` | `200` in 2.2 s, `COMPLETED` | Lending `LOST` with return date; copy `9782722203402-1` `LOST` in lms-books and in the copy replica; reader `2026/5` `BLOCKED` in lms-readers and in the reader replica; new lending `403`; the history shows outcome `LOST` |
+| Loss of `2026/39` with the writes to `reader_details` failing | `202`, then `COMPENSATED` at `ReopenLending` after 7 s | Lending `ACTIVE`, copy `LENT` in both places, reader `ACTIVE`; failure reason `injected fault on reader_details` |
+
+Acceptance of #43: met.
+
+The first run on `4d92188` paused the participant database. Swarm then stopped the participant replicas, because their health check failed; the shutdown interrupted the handler, the participant answered `CommandFailed`, and the saga compensated. The command went back to the queue and the other replica applied it after the database returned. Commit `dad423d` requeues an interrupted command and sends no reply. Since then a paused database only delays the command, so the demonstration makes the participant step fail with a statement-level trigger that raises an error on the written table. In that run the saga `97349b7c` was `COMPENSATED` at 05:12:55 and `ReaderBlocked` was committed at 05:13:10, so reader `2025/98` stayed `BLOCKED` after the compensation.
 
 ## 6. Decisions
 

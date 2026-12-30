@@ -1,0 +1,821 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for pt.ipp.isep:LMSLibraryProcess:jar:0.0.1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: au.com.dius.pact.consumer:junit5:jar -> duplicate declaration of version ${pact.version} @ line 72, column 15
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: au.com.dius.pact.provider:junit5:jar -> duplicate declaration of version ${pact.version} @ line 78, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -------------------< pt.ipp.isep:LMSLibraryProcess >--------------------
+[INFO] Building LMSLibraryProcess 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSLibraryProcess ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSLibraryProcess ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSLibraryProcess ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSLibraryProcess ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSLibraryProcess ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSLibraryProcess ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LibraryProcessBrokerContractVerification
+06:24:24.835 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.LibraryProcessBrokerContractVerification]: LibraryProcessBrokerContractVerification does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:24:24.840 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.LibraryProcessContractTest]: LibraryProcessContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:24:24.921 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSLibraryProcess for test class pt.psoft.g1.psoftg1.contracts.LibraryProcessBrokerContractVerification
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:24:25.659Z  WARN 83421 --- [LMS-Library-Process] [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-30T06:24:25.666Z  INFO 83421 --- [LMS-Library-Process] [           main] LibraryProcessBrokerContractVerification : Starting LibraryProcessBrokerContractVerification using Java 21.0.4 with PID 83421 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process)
+2026-12-30T06:24:25.666Z  INFO 83421 --- [LMS-Library-Process] [           main] LibraryProcessBrokerContractVerification : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:24:26.358Z  INFO 83421 --- [LMS-Library-Process] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30T06:24:26.399Z  INFO 83421 --- [LMS-Library-Process] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 3 JPA repository interfaces.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-30T06:24:27.485Z  INFO 83421 --- [LMS-Library-Process] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-30T06:24:27.495Z  INFO 83421 --- [LMS-Library-Process] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-30T06:24:27.496Z  INFO 83421 --- [LMS-Library-Process] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-30T06:24:27.533Z  INFO 83421 --- [LMS-Library-Process] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1774 ms
+2026-12-30T06:24:27.718Z  INFO 83421 --- [LMS-Library-Process] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30T06:24:27.749Z  INFO 83421 --- [LMS-Library-Process] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-30T06:24:27.865Z  INFO 83421 --- [LMS-Library-Process] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30T06:24:27.880Z  INFO 83421 --- [LMS-Library-Process] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-30T06:24:27.983Z  INFO 83421 --- [LMS-Library-Process] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:process user=SA
+2026-12-30T06:24:27.984Z  INFO 83421 --- [LMS-Library-Process] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-30T06:24:28.018Z  INFO 83421 --- [LMS-Library-Process] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:process]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: PROCESS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-30T06:24:28.411Z  INFO 83421 --- [LMS-Library-Process] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30T06:24:28.431Z  INFO 83421 --- [LMS-Library-Process] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30T06:24:28.487Z  INFO 83421 --- [LMS-Library-Process] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-30T06:24:29.309Z  WARN 83421 --- [LMS-Library-Process] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-30T06:24:29.563Z  INFO 83421 --- [LMS-Library-Process] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-30T06:24:29.885Z  INFO 83421 --- [LMS-Library-Process] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 61450 (http) with context path '/'
+2026-12-30T06:24:29.893Z  INFO 83421 --- [LMS-Library-Process] [           main] LibraryProcessBrokerContractVerification : Started LibraryProcessBrokerContractVerification in 4.34 seconds (process running for 5.557)
+2026-12-30T06:24:29.935Z  WARN 83421 --- [LMS-Library-Process] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-30T06:24:29.936Z  WARN 83421 --- [LMS-Library-Process] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a BlockReader command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderBlockCommandsContractTest.ensureBlockReaderBlocksTheReader(List)
+
+2026-12-30T06:24:30.028Z  WARN 83421 --- [LMS-Library-Process] [       Thread-3] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:30.474Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:30.474Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CloseMembership command
+2026-12-30T06:24:30.475Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenMembership command
+2026-12-30T06:24:30.475Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a CloseMembership command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipCommandsContractTest.ensureCloseMembershipClosesTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:30.651Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:30.652Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenMembership command
+2026-12-30T06:24:30.652Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a ReopenMembership command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipCommandsContractTest.ensureReopenMembershipReopensTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:30.777Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:30.778Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a ReplaceGenreInterest command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreInterestCommandsContractTest.ensureReplaceGenreInterestReplacesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:30.902Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json, pact=null)
+
+Verifying a pact between lms-authnusers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-authnusers-lms-library-process.json]
+  a DisableUser command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.AccountStatusCommandsContractTest.ensureDisableUserDisablesTheAccount(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:30.989Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-authnusers-lms-library-process.json, pact=null)
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a CloseLendingAsLost command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest.ensureCloseLendingAsLostClosesTheLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.064Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:31.064Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenLending command
+2026-12-30T06:24:31.065Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ResumeLending command
+2026-12-30T06:24:31.065Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a ReopenLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest.ensureReopenLendingReopensTheLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.176Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:31.177Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ResumeLending command
+2026-12-30T06:24:31.177Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a ResumeLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest.ensureResumeLendingResumesTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.285Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:31.286Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a SuspendLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest.ensureSuspendLendingSuspendsTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.390Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json, pact=null)
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a ConsolidateGenre command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureConsolidateGenreConsolidatesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.479Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:31.479Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a FinalizeGenreMerge command
+2026-12-30T06:24:31.479Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MarkCopyLost command
+2026-12-30T06:24:31.479Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:31.479Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a FinalizeGenreMerge command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureFinalizeGenreMergeFinalizesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.580Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:31.580Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MarkCopyLost command
+2026-12-30T06:24:31.580Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:31.580Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a MarkCopyLost command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureMarkCopyLostMarksTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.657Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:31.657Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:31.658Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a RestoreLostCopy command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureRestoreLostCopyRestoresTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.759Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:31.759Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a RevertGenreConsolidation command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureRevertGenreConsolidationRestoresTheMovedBooks(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:31.891Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json, pact=null)
+2026-12-30T06:24:31.897Z  INFO 83421 --- [LMS-Library-Process] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lost copy saga of the lending 2025/7 completes':SETUP
+
+Verifying a pact between lms-gateway and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-gateway-lms-library-process.json]
+  Given the lost copy saga of the lending 2025/7 completes
+  a report of the loss of the copy of an active lending
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayRoutesTheLossReportToTheProcessApi(MockServer)
+
+  Comments:
+
+2026-12-30T06:24:31.974Z  INFO 83421 --- [LMS-Library-Process] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-30T06:24:31.976Z  INFO 83421 --- [LMS-Library-Process] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-30T06:24:31.980Z  INFO 83421 --- [LMS-Library-Process] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:24:32.129Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-30T06:24:32.130Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a report of the loss of the copy of a returned lending
+2026-12-30T06:24:32.138Z  INFO 83421 --- [LMS-Library-Process] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lost copy saga of the lending 2025/8 is rejected':SETUP
+
+Verifying a pact between lms-gateway and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-gateway-lms-library-process.json]
+  Given the lost copy saga of the lending 2025/8 is rejected
+  a report of the loss of the copy of a returned lending
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayKeepsTheConflictOfARejectedLoss(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 409 (OK)
+      has a matching body (OK)
+2026-12-30T06:24:32.151Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-gateway-lms-library-process.json, pact=null)
+
+Verifying a pact between lms-authnusers (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-authnusers/pact-version/50bda56330e938c2f829f6c7a75290f87bccafc7 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-authnusers/pact-version/50bda56330e938c2f829f6c7a75290f87bccafc7/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTIy]
+  a DisableUser command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.AccountStatusCommandsContractTest.ensureDisableUserDisablesTheAccount(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:32.577Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[78fca67a58a64e5a641f7aec982cb8fff9fccee9])' for consumer 'Consumer(name=lms-authnusers)'
+
+Verifying a pact between lms-books (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE5]
+  a ConsolidateGenre command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureConsolidateGenreConsolidatesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:32.665Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:32.665Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a FinalizeGenreMerge command
+2026-12-30T06:24:32.665Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MarkCopyLost command
+2026-12-30T06:24:32.666Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:32.666Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE5]
+  a FinalizeGenreMerge command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureFinalizeGenreMergeFinalizesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:32.735Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:32.735Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MarkCopyLost command
+2026-12-30T06:24:32.735Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:32.735Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE5]
+  a MarkCopyLost command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureMarkCopyLostMarksTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:32.798Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:32.798Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:32.798Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE5]
+  a RestoreLostCopy command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureRestoreLostCopyRestoresTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:32.862Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:32.862Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE5]
+  a RevertGenreConsolidation command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureRevertGenreConsolidationRestoresTheMovedBooks(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.067Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[491a0d012bcb98b2e85605c65981174750a2400e, 80ec39f7f9dd54a3c7d36800cdc938cd8afc9380, 32f1c778602c515255a1e2efcab0aa6f5571698d, 547450917aa381c0762fe23e3945a86360ed527f, f8126e73ff1a96520fd23187cbc9c4733eb1f985])' for consumer 'Consumer(name=lms-books)'
+2026-12-30T06:24:33.072Z  INFO 83421 --- [LMS-Library-Process] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lost copy saga of the lending 2025/7 completes':SETUP
+
+Verifying a pact between lms-gateway (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-gateway/pact-version/ac5052df36dcf23598c817974b54df24b1949643 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-gateway/pact-version/ac5052df36dcf23598c817974b54df24b1949643/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE0]
+  Given the lost copy saga of the lending 2025/7 completes
+  a report of the loss of the copy of an active lending
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayRoutesTheLossReportToTheProcessApi(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:24:33.085Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-30T06:24:33.086Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a report of the loss of the copy of a returned lending
+2026-12-30T06:24:33.090Z  INFO 83421 --- [LMS-Library-Process] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lost copy saga of the lending 2025/8 is rejected':SETUP
+
+Verifying a pact between lms-gateway (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-gateway/pact-version/ac5052df36dcf23598c817974b54df24b1949643 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-gateway/pact-version/ac5052df36dcf23598c817974b54df24b1949643/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE0]
+  Given the lost copy saga of the lending 2025/8 is rejected
+  a report of the loss of the copy of a returned lending
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayKeepsTheConflictOfARejectedLoss(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 409 (OK)
+      has a matching body (OK)
+2026-12-30T06:24:33.211Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[2b315ad38564ecd57efbf160fb85fa880d6a96f9, f77591486f99188a693e2f6efb8c4200cd69fa07])' for consumer 'Consumer(name=lms-gateway)'
+
+Verifying a pact between lms-lendings (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE3]
+  a CloseLendingAsLost command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest.ensureCloseLendingAsLostClosesTheLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.279Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:33.280Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenLending command
+2026-12-30T06:24:33.280Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ResumeLending command
+2026-12-30T06:24:33.280Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE3]
+  a ReopenLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest.ensureReopenLendingReopensTheLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.337Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:33.337Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ResumeLending command
+2026-12-30T06:24:33.338Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE3]
+  a ResumeLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest.ensureResumeLendingResumesTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.407Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:33.407Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE3]
+  a SuspendLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest.ensureSuspendLendingSuspendsTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.542Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[30ad45c5ab248727d852ef2365077ec6739a8c6a, 8fa41d5623a58bb28ab4e43183ee0b8da22c3da9, 0cf24517bae3fc8ed5357a0238a8a277ee80a49b, 1c5d84d148aff8173aa4d05bd387162becd61245])' for consumer 'Consumer(name=lms-lendings)'
+
+Verifying a pact between lms-readers (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTI2]
+  a BlockReader command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderBlockCommandsContractTest.ensureBlockReaderBlocksTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.621Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:33.622Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CloseMembership command
+2026-12-30T06:24:33.622Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenMembership command
+2026-12-30T06:24:33.622Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTI2]
+  a CloseMembership command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipCommandsContractTest.ensureCloseMembershipClosesTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.691Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:33.691Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenMembership command
+2026-12-30T06:24:33.692Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTI2]
+  a ReopenMembership command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipCommandsContractTest.ensureReopenMembershipReopensTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.781Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:33.781Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-library-process
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTI2]
+  a ReplaceGenreInterest command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreInterestCommandsContractTest.ensureReplaceGenreInterestReplacesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:33.990Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[5da6067110bfe54918348c23c76395d3932f761b, 1c7cf2aa0f728c70baa6b88b47ffc943124586cb, 312741598eb1dfe019738ec64a7d98ff557984a7, af945c30d7db3b644c63ab2bfc13975a575b517c])' for consumer 'Consumer(name=lms-readers)'
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a BlockReader command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderBlockCommandsContractTest.ensureBlockReaderBlocksTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.100Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:34.100Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CloseMembership command
+2026-12-30T06:24:34.100Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenMembership command
+2026-12-30T06:24:34.100Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a CloseMembership command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipCommandsContractTest.ensureCloseMembershipClosesTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.196Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:34.196Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenMembership command
+2026-12-30T06:24:34.196Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a ReopenMembership command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipCommandsContractTest.ensureReopenMembershipReopensTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.282Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:34.282Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a ReplaceGenreInterest command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreInterestCommandsContractTest.ensureReplaceGenreInterestReplacesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.327Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json, pact=null)
+
+Verifying a pact between lms-authnusers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-authnusers-lms-library-process.json]
+  a DisableUser command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.AccountStatusCommandsContractTest.ensureDisableUserDisablesTheAccount(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.375Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-authnusers-lms-library-process.json, pact=null)
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a CloseLendingAsLost command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest.ensureCloseLendingAsLostClosesTheLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.426Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:34.426Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenLending command
+2026-12-30T06:24:34.426Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ResumeLending command
+2026-12-30T06:24:34.426Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a ReopenLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest.ensureReopenLendingReopensTheLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.469Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:34.469Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ResumeLending command
+2026-12-30T06:24:34.469Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a ResumeLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest.ensureResumeLendingResumesTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.522Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-30T06:24:34.522Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a SuspendLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest.ensureSuspendLendingSuspendsTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.598Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json, pact=null)
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a ConsolidateGenre command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureConsolidateGenreConsolidatesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.640Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:34.640Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a FinalizeGenreMerge command
+2026-12-30T06:24:34.640Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MarkCopyLost command
+2026-12-30T06:24:34.640Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:34.640Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a FinalizeGenreMerge command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureFinalizeGenreMergeFinalizesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.697Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:34.697Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MarkCopyLost command
+2026-12-30T06:24:34.697Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:34.698Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a MarkCopyLost command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureMarkCopyLostMarksTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.753Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:34.753Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-30T06:24:34.753Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a RestoreLostCopy command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureRestoreLostCopyRestoresTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.806Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:24:34.806Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a RevertGenreConsolidation command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureRevertGenreConsolidationRestoresTheMovedBooks(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:24:34.867Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json, pact=null)
+2026-12-30T06:24:34.870Z  INFO 83421 --- [LMS-Library-Process] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lost copy saga of the lending 2025/7 completes':SETUP
+
+Verifying a pact between lms-gateway and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-gateway-lms-library-process.json]
+  Given the lost copy saga of the lending 2025/7 completes
+  a report of the loss of the copy of an active lending
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayRoutesTheLossReportToTheProcessApi(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:24:34.881Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-30T06:24:34.881Z  WARN 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a report of the loss of the copy of a returned lending
+2026-12-30T06:24:34.885Z  INFO 83421 --- [LMS-Library-Process] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lost copy saga of the lending 2025/8 is rejected':SETUP
+
+Verifying a pact between lms-gateway and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-gateway-lms-library-process.json]
+  Given the lost copy saga of the lending 2025/8 is rejected
+  a report of the loss of the copy of a returned lending
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayKeepsTheConflictOfARejectedLoss(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 409 (OK)
+      has a matching body (OK)
+2026-12-30T06:24:34.891Z  INFO 83421 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-library-process/target/test-classes/pacts/lms-gateway-lms-library-process.json, pact=null)
+[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.15 s -- in pt.psoft.g1.psoftg1.contracts.LibraryProcessBrokerContractVerification
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.920 s
+[INFO] Finished at: 2026-12-30T06:24:35Z
+[INFO] ------------------------------------------------------------------------

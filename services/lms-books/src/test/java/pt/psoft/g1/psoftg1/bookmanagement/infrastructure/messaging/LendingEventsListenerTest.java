@@ -47,14 +47,14 @@ class LendingEventsListenerTest {
     void ensureCreatedLendingLendsTheCopy() {
         listener().onMessage(message("LendingCreated"));
 
-        verify(bookCopyService).lend(COPY_ID);
+        verify(bookCopyService).lend(COPY_ID, "2026/1");
     }
 
     @Test
     void ensureReturnedLendingGivesTheCopyBack() {
         listener().onMessage(message("LendingReturned"));
 
-        verify(bookCopyService).giveBack(COPY_ID);
+        verify(bookCopyService).giveBack(COPY_ID, "2026/1");
     }
 
     @Test

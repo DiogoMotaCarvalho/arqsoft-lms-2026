@@ -1,0 +1,10 @@
+2026-12-30T05:02:59Z lent copies of 9789720706386 before = 0
+2026-12-30T05:02:59Z scale lms-arq_lms-books to 0
+2026-12-30T05:03:03Z lms-books stopped
+GET copies while lms-books is stopped -> 500
+2026-12-30T05:03:06Z POST /api/lendings while lms-books is stopped -> 201 2026/3
+2026-12-30T05:03:06Z scale lms-arq_lms-books to 2
+2026-12-30T05:03:23Z lent copies of 9789720706386 = 1 after 17 s
+2026-12-30T05:03:23Z PATCH /api/lendings/2026/3 (return)
+2026-12-30T05:03:25Z lent copies of 9789720706386 = 0 after 2 s
+2026-12-30T05:03:25Z evidence in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/docs/arqsoft/raw/39-messaging/2026-12-30-81c4c93

@@ -1,0 +1,21 @@
+2026-12-30T06:40:26Z 1. rejection: loss of a lending that is not active
+2026-12-30T06:40:26Z before: lending(2025/1)=ACTIVE returned=2025-01-09 copy(9781000000016-1)=AVAILABLE copy-replica=AVAILABLE reader(2025/1)=ACTIVE reader-replica=ACTIVE
+2026-12-30T06:40:27Z loss of 2025/1: 409 0.864991
+2026-12-30T06:40:28Z after: lending(2025/1)=ACTIVE returned=2025-01-09 copy(9781000000016-1)=AVAILABLE copy-replica=AVAILABLE reader(2025/1)=ACTIVE reader-replica=ACTIVE
+2026-12-30T06:40:28Z 2. happy path
+2026-12-30T06:40:28Z lending for 2026/5: 201 {"_links":{"book":{"href":"http://lms-lendings:8080/api/books/9782722203402"},"reader":{"href":"http://lms-lendings:8080/api/readers/2026/5"},"self":{"href":"http://lms-lendings:8080/api/lendings/2026/38"}},"bookTitle":"Introdução ao Desenvolvimento Moderno para a Web","daysOverdue":null,"daysUntilReturn":15,"fineValueInCents":null,"lendingNumber":"2026/38","limitDate":"2027-01-14","outcome":null,"renewalCount":0,"returnedDate":null,"startDate":"2026-12-30"}
+2026-12-30T06:40:34Z before: lending(2026/38)=ACTIVE returned=- copy(9782722203402-1)=LENT copy-replica=LENT reader(2026/5)=ACTIVE reader-replica=ACTIVE
+2026-12-30T06:40:37Z loss of 2026/38: 200 2.208069
+2026-12-30T06:40:37Z operation reached COMPLETED within the wait
+2026-12-30T06:40:37Z reader replica 2026/5 BLOCKED after 0 s
+2026-12-30T06:40:37Z after: lending(2026/38)=LOST returned=2026-12-30 copy(9782722203402-1)=LOST copy-replica=LOST reader(2026/5)=BLOCKED reader-replica=BLOCKED
+2026-12-30T06:40:38Z new lending for 2026/5: 403
+2026-12-30T06:40:38Z history of 2026/38: {"_links":{"book":{"href":"http://lms-lendings:8080/api/books/9782722203402"},"reader":{"href":"http://lms-lendings:8080/api/readers/2026/5"},"self":{"href":"http://lms-lendings:8080/api/lendings/2026/38"}},"bookTitle":"Introdução ao Desenvolvimento Moderno para a Web","daysOverdue":null,"daysUntilReturn":null,"fineValueInCents":null,"lendingNumber":"2026/38","limitDate":"2027-01-14","outcome":"LOST","renewalCount":0,"returnedDate":"2026-12-30","startDate":"2026-12-30"}
+2026-12-30T06:40:38Z 3. compensation with the writes to reader_details failing
+2026-12-30T06:40:38Z lending for 2026/1: 201 {"_links":{"book":{"href":"http://lms-lendings:8080/api/books/9789896378905"},"reader":{"href":"http://lms-lendings:8080/api/readers/2026/1"},"self":{"href":"http://lms-lendings:8080/api/lendings/2026/39"}},"bookTitle":"Histórias de Aventureiros e Patifes","daysOverdue":null,"daysUntilReturn":21,"fineValueInCents":null,"lendingNumber":"2026/39","limitDate":"2027-01-20","outcome":null,"renewalCount":0,"returnedDate":null,"startDate":"2026-12-30"}
+2026-12-30T06:40:44Z before: lending(2026/39)=ACTIVE returned=- copy(9789896378905-1)=LENT copy-replica=LENT reader(2026/1)=ACTIVE reader-replica=ACTIVE
+2026-12-30T06:40:44Z fault injected: every write to reader_details in readers-db fails
+2026-12-30T06:40:49Z loss of 2026/39: 202 5.045235
+2026-12-30T06:40:56Z operation /api/v1/operations/c421e52b-124d-4254-8a04-b184e71455ed reached COMPENSATED after 7 s of polling
+2026-12-30T06:40:56Z fault removed from reader_details
+2026-12-30T06:40:56Z after: lending(2026/39)=ACTIVE returned=- copy(9789896378905-1)=LENT copy-replica=LENT reader(2026/1)=ACTIVE reader-replica=ACTIVE

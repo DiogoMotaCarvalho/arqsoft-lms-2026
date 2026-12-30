@@ -22,6 +22,7 @@ import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.amqp.AmqpRejectAndDontRequeueException;
+import org.springframework.amqp.ImmediateRequeueAmqpException;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.core.RabbitOperations;
@@ -82,6 +83,19 @@ class CommandFailureRecovererTest {
                                         message(Exchanges.EVENTS),
                                         new IllegalStateException("database down")))
                 .hasCauseInstanceOf(AmqpRejectAndDontRequeueException.class);
+
+        verify(rabbitTemplate, never()).invoke(any());
+    }
+
+    @Test
+    void ensureCommandInterruptedByShutdownIsRequeuedWithoutReply() {
+        assertThatThrownBy(
+                        () ->
+                                recoverer.recover(
+                                        message(Exchanges.COMMANDS),
+                                        new IllegalStateException(
+                                                "listener failed", new InterruptedException())))
+                .isInstanceOf(ImmediateRequeueAmqpException.class);
 
         verify(rabbitTemplate, never()).invoke(any());
     }

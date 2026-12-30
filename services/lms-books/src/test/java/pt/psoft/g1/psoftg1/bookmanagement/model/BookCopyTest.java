@@ -37,43 +37,9 @@ class BookCopyTest {
     }
 
     @Test
-    void ensureAvailableCopyCanBeLent() {
-        BookCopy copy = new BookCopy(ISBN, 1);
-
-        copy.lend();
-
-        assertEquals(CopyStatus.LENT, copy.getStatus());
-    }
-
-    @Test
-    void ensureLentCopyCannotBeLentAgain() {
-        BookCopy copy = new BookCopy(ISBN, 1);
-        copy.lend();
-
-        assertThrows(IllegalStateException.class, copy::lend);
-    }
-
-    @Test
-    void ensureLentCopyCanBeReturned() {
-        BookCopy copy = new BookCopy(ISBN, 1);
-        copy.lend();
-
-        copy.giveBack();
-
-        assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
-    }
-
-    @Test
-    void ensureAvailableCopyCannotBeReturned() {
-        BookCopy copy = new BookCopy(ISBN, 1);
-
-        assertThrows(IllegalStateException.class, copy::giveBack);
-    }
-
-    @Test
     void ensureLentCopyCanBeMarkedLost() {
         BookCopy copy = new BookCopy(ISBN, 1);
-        copy.lend();
+        copy.lendFor("2026/1");
 
         copy.markLost();
 
@@ -90,14 +56,6 @@ class BookCopyTest {
     }
 
     @Test
-    void ensureLostCopyCannotBeLent() {
-        BookCopy copy = new BookCopy(ISBN, 1);
-        copy.markLost();
-
-        assertThrows(IllegalStateException.class, copy::lend);
-    }
-
-    @Test
     void ensureLostCopyCannotBeMarkedLostAgain() {
         BookCopy copy = new BookCopy(ISBN, 1);
         copy.markLost();
@@ -108,7 +66,7 @@ class BookCopyTest {
     @Test
     void ensureLostCopyCanBeRestoredAsLent() {
         BookCopy copy = new BookCopy(ISBN, 1);
-        copy.lend();
+        copy.lendFor("2026/1");
         copy.markLost();
 
         copy.restoreLost();
@@ -122,6 +80,78 @@ class BookCopyTest {
 
         assertThrows(IllegalStateException.class, copy::restoreLost);
         assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
+    }
+
+    @Test
+    void ensureLendingEventsInOrderLendAndReturnTheCopy() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+
+        copy.lendFor("2026/1");
+        assertEquals(CopyStatus.LENT, copy.getStatus());
+        copy.giveBackFrom("2026/1");
+
+        assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
+    }
+
+    @Test
+    void ensureCreationArrivingAfterItsReturnLeavesTheCopyAvailable() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+
+        copy.giveBackFrom("2026/7");
+        copy.lendFor("2026/7");
+
+        assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
+    }
+
+    @Test
+    void ensureReturnOfAnOlderLendingDoesNotFreeTheCopy() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+        copy.lendFor("2026/8");
+
+        copy.giveBackFrom("2026/7");
+
+        assertEquals(CopyStatus.LENT, copy.getStatus());
+    }
+
+    @Test
+    void ensureCreationOfAnOlderLendingDoesNotLendTheCopy() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+        copy.lendFor("2026/8");
+        copy.giveBackFrom("2026/8");
+
+        copy.lendFor("2026/7");
+
+        assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
+    }
+
+    @Test
+    void ensureLendingsAreOrderedByYearThenSequence() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+        copy.lendFor("2025/900");
+        copy.giveBackFrom("2025/900");
+
+        copy.lendFor("2026/10");
+
+        assertEquals(CopyStatus.LENT, copy.getStatus());
+    }
+
+    @Test
+    void ensureNewerLendingKeepsALentCopyLent() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+        copy.lendFor("2026/1");
+
+        copy.lendFor("2026/2");
+        copy.giveBackFrom("2026/1");
+
+        assertEquals(CopyStatus.LENT, copy.getStatus());
+    }
+
+    @Test
+    void ensureLostCopyCannotBeLentByALendingEvent() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+        copy.markLost();
+
+        assertThrows(IllegalStateException.class, () -> copy.lendFor("2026/1"));
     }
 
     @Test

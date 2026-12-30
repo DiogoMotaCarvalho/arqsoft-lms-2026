@@ -31,7 +31,7 @@ public class ReportEventsListener {
 
     @RabbitListener(queues = QUEUE)
     public void onMessage(Message message) {
-        idempotentConsumer.consume(message.getBody(), this::apply);
+        idempotentConsumer.consume(QUEUE, message.getBody(), this::apply);
     }
 
     private void apply(MessageEnvelope envelope) {

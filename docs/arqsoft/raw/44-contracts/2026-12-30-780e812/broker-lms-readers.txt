@@ -1,0 +1,542 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< pt.ipp.isep:LMSReaders >-----------------------
+[INFO] Building LMSReaders 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSReaders ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSReaders ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSReaders ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSReaders ---
+[INFO] Copying 5 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSReaders ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSReaders ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.ReadersBrokerContractVerification
+06:23:50.969 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.ReadersBrokerContractVerification]: ReadersBrokerContractVerification does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:23:50.973 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.ReadersContractTest]: ReadersContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:23:51.049 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSReaders for test class pt.psoft.g1.psoftg1.contracts.ReadersBrokerContractVerification
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:23:51.789Z  WARN 82966 --- [LMS-Readers] [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-30T06:23:51.798Z  INFO 82966 --- [LMS-Readers] [           main] .g.p.c.ReadersBrokerContractVerification : Starting ReadersBrokerContractVerification using Java 21.0.4 with PID 82966 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers)
+2026-12-30T06:23:51.799Z  INFO 82966 --- [LMS-Readers] [           main] .g.p.c.ReadersBrokerContractVerification : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:23:52.418Z  INFO 82966 --- [LMS-Readers] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30T06:23:52.509Z  INFO 82966 --- [LMS-Readers] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 86 ms. Found 5 JPA repository interfaces.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-30T06:23:53.613Z  INFO 82966 --- [LMS-Readers] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-30T06:23:53.623Z  INFO 82966 --- [LMS-Readers] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-30T06:23:53.624Z  INFO 82966 --- [LMS-Readers] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-30T06:23:53.666Z  INFO 82966 --- [LMS-Readers] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1777 ms
+2026-12-30T06:23:53.839Z  INFO 82966 --- [LMS-Readers] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-30T06:23:53.933Z  INFO 82966 --- [LMS-Readers] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:readers user=SA
+2026-12-30T06:23:53.934Z  INFO 82966 --- [LMS-Readers] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-30T06:23:53.997Z  INFO 82966 --- [LMS-Readers] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30T06:23:54.030Z  INFO 82966 --- [LMS-Readers] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-30T06:23:54.161Z  INFO 82966 --- [LMS-Readers] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30T06:23:54.209Z  INFO 82966 --- [LMS-Readers] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:readers]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: READERS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-30T06:23:54.303Z  WARN 82966 --- [LMS-Readers] [           main] org.hibernate.orm.deprecation            : HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at pt.psoft.g1.psoftg1.readermanagement.model.BirthDate.birthDate.
+2026-12-30T06:23:54.692Z  INFO 82966 --- [LMS-Readers] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30T06:23:54.719Z  INFO 82966 --- [LMS-Readers] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30T06:23:54.805Z  INFO 82966 --- [LMS-Readers] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-30T06:23:55.681Z  WARN 82966 --- [LMS-Readers] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-30T06:23:56.098Z  INFO 82966 --- [LMS-Readers] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-30T06:23:56.501Z  INFO 82966 --- [LMS-Readers] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 61333 (http) with context path '/'
+2026-12-30T06:23:56.509Z  INFO 82966 --- [LMS-Readers] [           main] .g.p.c.ReadersBrokerContractVerification : Started ReadersBrokerContractVerification in 4.844 seconds (process running for 6.029)
+2026-12-30T06:23:56.554Z  WARN 82966 --- [LMS-Readers] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+Verifying a pact between lms-lendings and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-lendings-lms-readers.json]
+  a ReaderRegistered event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderRegisteredFeedsTheReaderReplica(List)
+
+2026-12-30T06:23:56.670Z  WARN 82966 --- [LMS-Readers] [       Thread-3] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.110Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 3 were verified. The following were missing:
+2026-12-30T06:23:57.110Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderStatusChanged event
+2026-12-30T06:23:57.110Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderUpdated event
+
+Verifying a pact between lms-lendings and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-lendings-lms-readers.json]
+  a ReaderStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderStatusChangedRefreshesTheReaderReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.240Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 3 were verified. The following were missing:
+2026-12-30T06:23:57.240Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderUpdated event
+
+Verifying a pact between lms-lendings and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-lendings-lms-readers.json]
+  a ReaderUpdated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderUpdatedRefreshesTheReaderReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.313Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-lendings-lms-readers.json, pact=null)
+2026-12-30T06:23:57.317Z  INFO 82966 --- [LMS-Readers] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the reader 2026/7 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-gateway-lms-readers.json]
+  Given the reader 2026/7 exists
+  a request for a reader by reader number
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersApiContractTest.ensureGatewayKeepsTheV1ReaderPath(MockServer)
+
+  Comments:
+
+2026-12-30T06:23:57.355Z  INFO 82966 --- [LMS-Readers] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-30T06:23:57.355Z  INFO 82966 --- [LMS-Readers] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-30T06:23:57.356Z  INFO 82966 --- [LMS-Readers] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:23:57.408Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-gateway-lms-readers.json, pact=null)
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a CommandRejected reply to ReplaceGenreInterest
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersRepliesContractTest.ensureRejectedInterestReplacementRevertsTheConsolidation(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.507Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:57.508Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreInterestReplaced reply
+2026-12-30T06:23:57.508Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipClosed reply
+2026-12-30T06:23:57.508Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:57.508Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a GenreInterestReplaced reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersRepliesContractTest.ensureGenreInterestReplacedRecordsTheReadersAndFinalizesTheMerge(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.612Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:57.612Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipClosed reply
+2026-12-30T06:23:57.612Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:57.612Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a MembershipClosed reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipRepliesContractTest.ensureMembershipClosedDisablesTheUser(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.693Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:57.693Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:57.693Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a MembershipReopened reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipRepliesContractTest.ensureMembershipReopenedResumesLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.780Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:57.780Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a ReaderBlocked reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderRepliesContractTest.ensureBlockedReaderCompletesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.872Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json, pact=null)
+
+Verifying a pact between lms-authnusers and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-authnusers-lms-readers.json]
+  a CreateReaderAccount command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.AccountCommandsContractTest.ensureCreateReaderAccountCreatesTheAccount(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:57.936Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-authnusers-lms-readers.json, pact=null)
+
+Verifying a pact between lms-authnusers (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-authnusers/pact-version/2ee31c74c5c05151b38267faa99462a79ff78609 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-authnusers/pact-version/2ee31c74c5c05151b38267faa99462a79ff78609/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTIy]
+  a CreateReaderAccount command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.AccountCommandsContractTest.ensureCreateReaderAccountCreatesTheAccount(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.074Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[28189c335e1373a8e5b081e9063877437faa6bce])' for consumer 'Consumer(name=lms-authnusers)'
+2026-12-30T06:23:58.078Z  INFO 82966 --- [LMS-Readers] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the reader 2026/7 exists':SETUP
+
+Verifying a pact between lms-gateway (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-gateway/pact-version/258c898491fa664cce11c440b69241efa8d5022a is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-gateway/pact-version/258c898491fa664cce11c440b69241efa8d5022a/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE0]
+  Given the reader 2026/7 exists
+  a request for a reader by reader number
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersApiContractTest.ensureGatewayKeepsTheV1ReaderPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:23:58.148Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[246485ed9dce602d3a4948e031365bf0fc4a939e])' for consumer 'Consumer(name=lms-gateway)'
+
+Verifying a pact between lms-lendings (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/f73bcca27f09912064d2400d204862163591c604 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/f73bcca27f09912064d2400d204862163591c604/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE3]
+  a ReaderRegistered event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderRegisteredFeedsTheReaderReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.202Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 3 were verified. The following were missing:
+2026-12-30T06:23:58.202Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderStatusChanged event
+2026-12-30T06:23:58.202Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderUpdated event
+
+Verifying a pact between lms-lendings (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/f73bcca27f09912064d2400d204862163591c604 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/f73bcca27f09912064d2400d204862163591c604/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE3]
+  a ReaderStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderStatusChangedRefreshesTheReaderReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.261Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 3 were verified. The following were missing:
+2026-12-30T06:23:58.261Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderUpdated event
+
+Verifying a pact between lms-lendings (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/f73bcca27f09912064d2400d204862163591c604 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/f73bcca27f09912064d2400d204862163591c604/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE3]
+  a ReaderUpdated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderUpdatedRefreshesTheReaderReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.394Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[9f4eff140377a732d3918ad3f8f7a6c986532a73, 5bbf0e298c36a3a1d31748ae2e01f5d6c0731ec3, d9ca7f079ec330f4bea0031513fa4821e14c244e])' for consumer 'Consumer(name=lms-lendings)'
+
+Verifying a pact between lms-library-process (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE1]
+  a CommandRejected reply to ReplaceGenreInterest
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersRepliesContractTest.ensureRejectedInterestReplacementRevertsTheConsolidation(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.457Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:58.457Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreInterestReplaced reply
+2026-12-30T06:23:58.458Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipClosed reply
+2026-12-30T06:23:58.458Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:58.458Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE1]
+  a GenreInterestReplaced reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersRepliesContractTest.ensureGenreInterestReplacedRecordsTheReadersAndFinalizesTheMerge(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.517Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:58.518Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipClosed reply
+2026-12-30T06:23:58.518Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:58.519Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE1]
+  a MembershipClosed reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipRepliesContractTest.ensureMembershipClosedDisablesTheUser(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.571Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:58.571Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:58.571Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE1]
+  a MembershipReopened reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipRepliesContractTest.ensureMembershipReopenedResumesLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.642Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:58.643Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b) and lms-readers
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (780e812dbef6dc5d0e5ab5e3f16502c7a086f06b)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTE1]
+  a ReaderBlocked reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderRepliesContractTest.ensureBlockedReaderCompletesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.793Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[eb42f210cb8b9749b5d83050c5579fb992101e4a, fcbe037f4e4c02142837604a4880cb4292e04722, b75ecf823b680718a743bb6e641a6838cee54893, 736f7788fae579480d16aad91fe238a6d410f137, cb278f32c14b2b6de1fdcfc166c69d2c061fbae8])' for consumer 'Consumer(name=lms-library-process)'
+
+Verifying a pact between lms-lendings and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-lendings-lms-readers.json]
+  a ReaderRegistered event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderRegisteredFeedsTheReaderReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.869Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 3 were verified. The following were missing:
+2026-12-30T06:23:58.869Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderStatusChanged event
+2026-12-30T06:23:58.869Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderUpdated event
+
+Verifying a pact between lms-lendings and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-lendings-lms-readers.json]
+  a ReaderStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderStatusChangedRefreshesTheReaderReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.927Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 3 were verified. The following were missing:
+2026-12-30T06:23:58.927Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderUpdated event
+
+Verifying a pact between lms-lendings and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-lendings-lms-readers.json]
+  a ReaderUpdated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest.ensureReaderUpdatedRefreshesTheReaderReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:58.972Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-lendings-lms-readers.json, pact=null)
+2026-12-30T06:23:58.976Z  INFO 82966 --- [LMS-Readers] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the reader 2026/7 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-gateway-lms-readers.json]
+  Given the reader 2026/7 exists
+  a request for a reader by reader number
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersApiContractTest.ensureGatewayKeepsTheV1ReaderPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:23:58.985Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-gateway-lms-readers.json, pact=null)
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a CommandRejected reply to ReplaceGenreInterest
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersRepliesContractTest.ensureRejectedInterestReplacementRevertsTheConsolidation(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:59.032Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:59.032Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreInterestReplaced reply
+2026-12-30T06:23:59.032Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipClosed reply
+2026-12-30T06:23:59.032Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:59.032Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a GenreInterestReplaced reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReadersRepliesContractTest.ensureGenreInterestReplacedRecordsTheReadersAndFinalizesTheMerge(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:59.095Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:59.096Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipClosed reply
+2026-12-30T06:23:59.096Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:59.096Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a MembershipClosed reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipRepliesContractTest.ensureMembershipClosedDisablesTheUser(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:59.161Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:59.161Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MembershipReopened reply
+2026-12-30T06:23:59.161Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a MembershipReopened reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipRepliesContractTest.ensureMembershipReopenedResumesLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:59.214Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-30T06:23:59.214Z  WARN 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReaderBlocked reply
+
+Verifying a pact between lms-library-process and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json]
+  a ReaderBlocked reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderRepliesContractTest.ensureBlockedReaderCompletesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:59.276Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-library-process-lms-readers.json, pact=null)
+
+Verifying a pact between lms-authnusers and lms-readers
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-authnusers-lms-readers.json]
+  a CreateReaderAccount command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.AccountCommandsContractTest.ensureCreateReaderAccountCreatesTheAccount(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:23:59.325Z  INFO 82966 --- [LMS-Readers] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-readers/target/test-classes/pacts/lms-authnusers-lms-readers.json, pact=null)
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.437 s -- in pt.psoft.g1.psoftg1.contracts.ReadersBrokerContractVerification
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.467 s
+[INFO] Finished at: 2026-12-30T06:23:59Z
+[INFO] ------------------------------------------------------------------------

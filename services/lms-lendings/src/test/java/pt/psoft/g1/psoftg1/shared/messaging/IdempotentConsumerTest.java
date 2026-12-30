@@ -2,6 +2,7 @@ package pt.psoft.g1.psoftg1.shared.messaging;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -58,6 +59,39 @@ class IdempotentConsumerTest {
         assertThat(result).isFalse();
         assertThat(handled).isEmpty();
         verify(processedMessageRepository, never()).save(any(ProcessedMessage.class));
+    }
+
+    @Test
+    void ensureMessageRecordedByAnotherConsumerIsHandledByANamedConsumer() {
+        MessageEnvelope envelope = codec.envelope("CopyStatusChanged", null, Map.of(), NOW);
+        when(processedMessageRepository.existsById("lendings.reports:" + envelope.messageId()))
+                .thenReturn(false);
+
+        boolean result = consumer.consume("lendings.reports", bytes(envelope), handled::add);
+
+        assertThat(result).isTrue();
+        assertThat(handled).containsExactly(envelope);
+        verify(processedMessageRepository)
+                .save(
+                        argThat(
+                                processed ->
+                                        processed
+                                                .getMessageId()
+                                                .equals(
+                                                        "lendings.reports:"
+                                                                + envelope.messageId())));
+    }
+
+    @Test
+    void ensureMessageRedeliveredToANamedConsumerIsIgnored() {
+        MessageEnvelope envelope = codec.envelope("CopyStatusChanged", null, Map.of(), NOW);
+        when(processedMessageRepository.existsById("lendings.reports:" + envelope.messageId()))
+                .thenReturn(true);
+
+        boolean result = consumer.consume("lendings.reports", bytes(envelope), handled::add);
+
+        assertThat(result).isFalse();
+        assertThat(handled).isEmpty();
     }
 
     private byte[] bytes(MessageEnvelope envelope) {

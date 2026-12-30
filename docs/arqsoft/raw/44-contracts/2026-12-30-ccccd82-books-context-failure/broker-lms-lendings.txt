@@ -1,0 +1,529 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< pt.ipp.isep:LMSLendings >-----------------------
+[INFO] Building LMSLendings 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSLendings ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSLendings ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSLendings ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSLendings ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSLendings ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSLendings ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LendingsBrokerContractVerification
+06:19:31.502 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.LendingsBrokerContractVerification]: LendingsBrokerContractVerification does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:19:31.508 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.LendingsContractTest]: LendingsContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:19:31.810 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSLendings for test class pt.psoft.g1.psoftg1.contracts.LendingsBrokerContractVerification
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T06:19:32.797Z  WARN 79180 --- [LMS-Lendings] [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-30T06:19:32.805Z  INFO 79180 --- [LMS-Lendings] [           main] g.p.c.LendingsBrokerContractVerification : Starting LendingsBrokerContractVerification using Java 21.0.4 with PID 79180 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings)
+2026-12-30T06:19:32.805Z  INFO 79180 --- [LMS-Lendings] [           main] g.p.c.LendingsBrokerContractVerification : No active profile set, falling back to 1 default profile: "default"
+2026-12-30T06:19:33.370Z  INFO 79180 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-30T06:19:33.372Z  INFO 79180 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30T06:19:33.411Z  INFO 79180 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.reportmanagement.infrastructure.repositories.MongoCatalogueRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-12-30T06:19:33.412Z  INFO 79180 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.reportmanagement.infrastructure.repositories.MongoLendingFactRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2026-12-30T06:19:33.432Z  INFO 79180 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 52 ms. Found 6 JPA repository interfaces.
+2026-12-30T06:19:33.449Z  INFO 79180 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-30T06:19:33.450Z  INFO 79180 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-12-30T06:19:33.458Z  INFO 79180 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.repositories.impl.SpringDataCopyReplicaRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-12-30T06:19:33.459Z  INFO 79180 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.repositories.impl.SpringDataFineRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-12-30T06:19:33.459Z  INFO 79180 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.repositories.impl.SpringDataLendingRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-12-30T06:19:33.459Z  INFO 79180 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.repositories.impl.SpringDataReaderReplicaRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-12-30T06:19:33.460Z  INFO 79180 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.shared.messaging.OutboxRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-12-30T06:19:33.460Z  INFO 79180 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.shared.messaging.ProcessedMessageRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2026-12-30T06:19:33.471Z  INFO 79180 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 2 MongoDB repository interfaces.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-30T06:19:34.477Z  INFO 79180 --- [LMS-Lendings] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-30T06:19:34.485Z  INFO 79180 --- [LMS-Lendings] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-30T06:19:34.486Z  INFO 79180 --- [LMS-Lendings] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-30T06:19:34.518Z  INFO 79180 --- [LMS-Lendings] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1619 ms
+2026-12-30T06:19:34.662Z  INFO 79180 --- [LMS-Lendings] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-30T06:19:34.743Z  INFO 79180 --- [LMS-Lendings] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:lendings user=SA
+2026-12-30T06:19:34.744Z  INFO 79180 --- [LMS-Lendings] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-30T06:19:34.797Z  INFO 79180 --- [LMS-Lendings] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30T06:19:34.829Z  INFO 79180 --- [LMS-Lendings] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-30T06:19:34.940Z  INFO 79180 --- [LMS-Lendings] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30T06:19:34.979Z  INFO 79180 --- [LMS-Lendings] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:lendings]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: LENDINGS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-30T06:19:35.055Z  WARN 79180 --- [LMS-Lendings] [           main] org.hibernate.orm.deprecation            : HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at pt.psoft.g1.psoftg1.lendingmanagement.model.Lending.limitDate.
+2026-12-30T06:19:35.056Z  WARN 79180 --- [LMS-Lendings] [           main] org.hibernate.orm.deprecation            : HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at pt.psoft.g1.psoftg1.lendingmanagement.model.Lending.returnedDate.
+2026-12-30T06:19:35.057Z  WARN 79180 --- [LMS-Lendings] [           main] org.hibernate.orm.deprecation            : HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at pt.psoft.g1.psoftg1.lendingmanagement.model.Lending.startDate.
+2026-12-30T06:19:35.422Z  INFO 79180 --- [LMS-Lendings] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30T06:19:35.444Z  INFO 79180 --- [LMS-Lendings] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30T06:19:35.505Z  INFO 79180 --- [LMS-Lendings] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-30T06:19:36.128Z  INFO 79180 --- [LMS-Lendings] [           main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|spring-boot|sync", "version": "5.13.0"}, "os": {"type": "Darwin", "name": "Mac OS X", "architecture": "aarch64", "version": "26.7.3"}, "platform": "Java/Eclipse Adoptium/21.0.4+7-LTS"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, maxAdaptiveRetries=null, enableOverloadRetargeting=false, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[io.micrometer.core.instrument.binder.mongodb.MongoMetricsCommandListener@60ebb310], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@11090c52, com.mongodb.Jep395RecordCodecProvider@72448d57, com.mongodb.KotlinCodecProvider@380f934e, EnumCodecProvider{}]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=<hidden>, password=<hidden>}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=<hidden>, password=<hidden>}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[io.micrometer.core.instrument.binder.mongodb.MongoMetricsConnectionPoolListener@59f32d74], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=UNSPECIFIED, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null, timeoutMS=null}
+2026-12-30T06:19:36.150Z  INFO 79180 --- [LMS-Lendings] [localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, cryptd=false, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=28349792, minRoundTripTimeNanos=0}
+2026-12-30T06:19:36.414Z  WARN 79180 --- [LMS-Lendings] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-30T06:19:36.736Z  INFO 79180 --- [LMS-Lendings] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-30T06:19:37.135Z  INFO 79180 --- [LMS-Lendings] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 60556 (http) with context path '/'
+2026-12-30T06:19:37.148Z  INFO 79180 --- [LMS-Lendings] [           main] g.p.c.LendingsBrokerContractVerification : Started LendingsBrokerContractVerification in 4.454 seconds (process running for 6.097)
+2026-12-30T06:19:37.193Z  WARN 79180 --- [LMS-Lendings] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a CommandRejected reply to CloseLendingAsLost
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureRejectedClosureEndsTheSagaCompensated(List)
+
+2026-12-30T06:19:37.284Z  WARN 79180 --- [LMS-Lendings] [       Thread-3] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:37.641Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:37.642Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingClosedAsLost reply
+2026-12-30T06:19:37.642Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReopened reply
+2026-12-30T06:19:37.642Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:37.642Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:37.642Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingClosedAsLost reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureClosedLendingLeadsToMarkCopyLost(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:37.794Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:37.794Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReopened reply
+2026-12-30T06:19:37.794Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:37.794Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:37.795Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingReopened reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureReopenedLendingEndsTheSagaCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:37.890Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:37.890Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:37.890Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:37.890Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingResumed reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingResumedEndsCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:37.980Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:37.980Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:37.980Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingSuspended reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspendedClosesTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:38.053Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:38.054Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingSuspensionRejected reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspensionRejectedEndsCompensatedWithTheLoans(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:38.220Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json, pact=null)
+2026-12-30T06:19:38.230Z  INFO 79180 --- [LMS-Lendings] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lending 2025/4242 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-gateway-lms-lendings.json]
+  Given the lending 2025/4242 exists
+  a request for a lending by lending number
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingsApiContractTest.ensureGatewayKeepsTheV1LendingPath(MockServer)
+
+  Comments:
+
+2026-12-30T06:19:38.270Z  INFO 79180 --- [LMS-Lendings] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-30T06:19:38.270Z  INFO 79180 --- [LMS-Lendings] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-30T06:19:38.274Z  INFO 79180 --- [LMS-Lendings] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:19:38.345Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-gateway-lms-lendings.json, pact=null)
+
+Verifying a pact between lms-books and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-books-lms-lendings.json]
+  a LendingCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingCreatedLendsTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:38.529Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-30T06:19:38.529Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReturned event
+
+Verifying a pact between lms-books and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-books-lms-lendings.json]
+  a LendingReturned event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingReturnedGivesTheCopyBack(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:38.617Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-books-lms-lendings.json, pact=null)
+
+Verifying a pact between lms-books (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-books/pact-version/fcaa9cca6bfcf00588fa3bbf1c2c1ea256e78b19 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-books/pact-version/fcaa9cca6bfcf00588fa3bbf1c2c1ea256e78b19/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTAy]
+  a LendingCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingCreatedLendsTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:38.691Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-30T06:19:38.691Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReturned event
+
+Verifying a pact between lms-books (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-books/pact-version/fcaa9cca6bfcf00588fa3bbf1c2c1ea256e78b19 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-books/pact-version/fcaa9cca6bfcf00588fa3bbf1c2c1ea256e78b19/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9MTAy]
+  a LendingReturned event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingReturnedGivesTheCopyBack(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:38.835Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[276eb80a40db130906cfebb2bef346a7d3a31ffb, 40d9c785bd3f2cbe9341d07a7a8c49a4f1c0e838])' for consumer 'Consumer(name=lms-books)'
+2026-12-30T06:19:38.840Z  INFO 79180 --- [LMS-Lendings] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lending 2025/4242 exists':SETUP
+
+Verifying a pact between lms-gateway (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-gateway/pact-version/55fbc17972f5211b2760382a91ea640b3f57753d is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-gateway/pact-version/55fbc17972f5211b2760382a91ea640b3f57753d/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9OTc]
+  Given the lending 2025/4242 exists
+  a request for a lending by lending number
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingsApiContractTest.ensureGatewayKeepsTheV1LendingPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:19:38.887Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[bb7575a1b3ef5144328855f3c2e617698f0c4687])' for consumer 'Consumer(name=lms-gateway)'
+
+Verifying a pact between lms-library-process (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9OTg]
+  a CommandRejected reply to CloseLendingAsLost
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureRejectedClosureEndsTheSagaCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:38.938Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:38.938Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingClosedAsLost reply
+2026-12-30T06:19:38.939Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReopened reply
+2026-12-30T06:19:38.939Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:38.939Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:38.939Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9OTg]
+  a LendingClosedAsLost reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureClosedLendingLeadsToMarkCopyLost(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:38.994Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:38.995Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReopened reply
+2026-12-30T06:19:38.995Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:38.995Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:38.995Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9OTg]
+  a LendingReopened reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureReopenedLendingEndsTheSagaCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.062Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:39.062Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:39.062Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:39.062Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9OTg]
+  a LendingResumed reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingResumedEndsCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.119Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:39.119Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:39.120Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9OTg]
+  a LendingSuspended reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspendedClosesTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.179Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:39.180Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process (ccccd823f43503396002758368ecc494b3c72064) and lms-lendings
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'arq-runs' (ccccd823f43503396002758368ecc494b3c72064)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b/metadata/cyU1QiU1RCU1QmIlNUQ9YXJxLXJ1bnMmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9OTg]
+  a LendingSuspensionRejected reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspensionRejectedEndsCompensatedWithTheLoans(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.269Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[fa834bc3f50a6bf7ec1ca62366da7a0bbc192220, 9bfebc37b5c9150a2be5472be4fbc7bdfccb7374, 695b80db40e5af2a0e44136f188c795e4f03b9c1, 2c1c23ced53fba0a6b6f2b8af67034a46e82fcce, 4932dd7c96bd613805e2c5109c0e8a650824b215, 8f5f69f87649d91e4d0aab4edd9a5abb3fc3330a])' for consumer 'Consumer(name=lms-library-process)'
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a CommandRejected reply to CloseLendingAsLost
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureRejectedClosureEndsTheSagaCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.317Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:39.317Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingClosedAsLost reply
+2026-12-30T06:19:39.317Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReopened reply
+2026-12-30T06:19:39.317Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:39.318Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:39.318Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingClosedAsLost reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureClosedLendingLeadsToMarkCopyLost(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.397Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:39.398Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReopened reply
+2026-12-30T06:19:39.398Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:39.399Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:39.399Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingReopened reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureReopenedLendingEndsTheSagaCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.485Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:39.485Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2026-12-30T06:19:39.485Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:39.485Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingResumed reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingResumedEndsCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.575Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:39.575Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2026-12-30T06:19:39.575Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingSuspended reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspendedClosesTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.633Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2026-12-30T06:19:39.633Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingSuspensionRejected reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspensionRejectedEndsCompensatedWithTheLoans(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.694Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json, pact=null)
+2026-12-30T06:19:39.698Z  INFO 79180 --- [LMS-Lendings] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lending 2025/4242 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-gateway-lms-lendings.json]
+  Given the lending 2025/4242 exists
+  a request for a lending by lending number
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingsApiContractTest.ensureGatewayKeepsTheV1LendingPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-30T06:19:39.706Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-gateway-lms-lendings.json, pact=null)
+
+Verifying a pact between lms-books and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-books-lms-lendings.json]
+  a LendingCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingCreatedLendsTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.755Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-30T06:19:39.756Z  WARN 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReturned event
+
+Verifying a pact between lms-books and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-books-lms-lendings.json]
+  a LendingReturned event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingReturnedGivesTheCopyBack(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T06:19:39.799Z  INFO 79180 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arq-runs/services/lms-lendings/target/test-classes/pacts/lms-books-lms-lendings.json, pact=null)
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.378 s -- in pt.psoft.g1.psoftg1.contracts.LendingsBrokerContractVerification
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.405 s
+[INFO] Finished at: 2026-12-30T06:19:39Z
+[INFO] ------------------------------------------------------------------------

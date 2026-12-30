@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.AmqpException;
+import org.springframework.amqp.ImmediateRequeueAmqpException;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageBuilder;
 import org.springframework.amqp.core.MessageDeliveryMode;
@@ -40,6 +41,24 @@ public class CommandFailureRecoverer implements MessageRecoverer {
 
     @Override
     public void recover(Message message, Throwable cause) {
+        if (interrupted(cause)) {
+            throw new ImmediateRequeueAmqpException("Command interrupted by a shutdown", cause);
+        } else {
+            reject(message, cause);
+        }
+    }
+
+    private static boolean interrupted(Throwable cause) {
+        boolean interrupted = false;
+        Throwable current = cause;
+        while (current != null && !interrupted) {
+            interrupted = current instanceof InterruptedException;
+            current = current.getCause();
+        }
+        return interrupted;
+    }
+
+    private void reject(Message message, Throwable cause) {
         if (Exchanges.COMMANDS.equals(message.getMessageProperties().getReceivedExchange())) {
             replyFailure(message, cause);
         } else {
