@@ -81,7 +81,7 @@ class LendingEventsContractTest {
     void ensureLendingCreatedLendsTheCopy(List<V4Interaction.AsynchronousMessage> messages) {
         listener.onMessage(amqpMessage(messages));
 
-        verify(bookCopyService).lend(COPY_ID);
+        verify(bookCopyService).lend(COPY_ID, "2026/5");
     }
 
     @Test
@@ -89,7 +89,7 @@ class LendingEventsContractTest {
     void ensureLendingReturnedGivesTheCopyBack(List<V4Interaction.AsynchronousMessage> messages) {
         listener.onMessage(amqpMessage(messages));
 
-        verify(bookCopyService).giveBack(COPY_ID);
+        verify(bookCopyService).giveBack(COPY_ID, "2026/5");
     }
 
     private static DslPart lending(String type) {

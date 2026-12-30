@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -91,7 +92,7 @@ class BookCopyServiceImplTest {
         when(bookRepository.findByIsbn(ISBN)).thenReturn(Optional.of(book));
         when(bookCopyRepository.saveAndFlush(copy)).thenReturn(copy);
 
-        service.lend(ISBN + "-1");
+        service.lend(ISBN + "-1", "2026/1");
 
         assertEquals(CopyStatus.LENT, copy.getStatus());
         verify(outbox)
@@ -105,13 +106,13 @@ class BookCopyServiceImplTest {
     @Test
     void ensureReturnedCopyBecomesAvailableAgain() {
         BookCopy copy = new BookCopy(ISBN, 1);
-        copy.lend();
+        copy.lendFor("2026/1");
         when(bookCopyRepository.findByCopyId(ISBN + "-1")).thenReturn(Optional.of(copy));
         Book book = book();
         when(bookRepository.findByIsbn(ISBN)).thenReturn(Optional.of(book));
         when(bookCopyRepository.saveAndFlush(copy)).thenReturn(copy);
 
-        service.giveBack(ISBN + "-1");
+        service.giveBack(ISBN + "-1", "2026/1");
 
         assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
         verify(outbox)
@@ -125,10 +126,10 @@ class BookCopyServiceImplTest {
     @Test
     void ensureCopyAlreadyInTheTargetStatusIsLeftUnchanged() {
         BookCopy copy = new BookCopy(ISBN, 1);
-        copy.lend();
+        copy.lendFor("2026/1");
         when(bookCopyRepository.findByCopyId(ISBN + "-1")).thenReturn(Optional.of(copy));
 
-        service.lend(ISBN + "-1");
+        service.lend(ISBN + "-1", "2026/1");
 
         assertEquals(CopyStatus.LENT, copy.getStatus());
         verify(bookCopyRepository, never()).saveAndFlush(any(BookCopy.class));
@@ -136,10 +137,23 @@ class BookCopyServiceImplTest {
     }
 
     @Test
+    void ensureCreationArrivingAfterItsReturnIsNotAnnounced() {
+        BookCopy copy = new BookCopy(ISBN, 1);
+        when(bookCopyRepository.findByCopyId(ISBN + "-1")).thenReturn(Optional.of(copy));
+
+        service.giveBack(ISBN + "-1", "2026/7");
+        service.lend(ISBN + "-1", "2026/7");
+
+        assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
+        verify(bookCopyRepository, times(2)).save(copy);
+        verify(outbox, never()).publishEvent(any(), any(), any());
+    }
+
+    @Test
     void ensureStatusChangeOfUnknownCopyIsRejected() {
         when(bookCopyRepository.findByCopyId(ISBN + "-9")).thenReturn(Optional.empty());
 
-        assertThrows(NotFoundException.class, () -> service.lend(ISBN + "-9"));
+        assertThrows(NotFoundException.class, () -> service.lend(ISBN + "-9", "2026/1"));
     }
 
     @Test

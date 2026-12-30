@@ -9,7 +9,7 @@ public interface BookCopyService {
 
     List<BookCopy> findByIsbn(String isbn);
 
-    void lend(String copyId);
+    void lend(String copyId, String lendingNumber);
 
-    void giveBack(String copyId);
+    void giveBack(String copyId, String lendingNumber);
 }

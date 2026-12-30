@@ -80,7 +80,7 @@ public class BooksMessages {
                             return copy;
                         });
 
-        bookCopyService.lend(copy.getCopyId());
+        bookCopyService.lend(copy.getCopyId(), "2026/1");
 
         return PublishedMessage.of(outboxRepository, "CopyStatusChanged");
     }
@@ -121,7 +121,7 @@ public class BooksMessages {
     private BookCopy givenALentCopy() {
         givenTheBook();
         BookCopy copy = new BookCopy(ISBN, 1);
-        copy.lend();
+        copy.lendFor("2026/1");
         when(bookCopyRepository.findByCopyId(copy.getCopyId())).thenReturn(Optional.of(copy));
         when(bookCopyRepository.saveAndFlush(copy)).thenReturn(copy);
         return copy;

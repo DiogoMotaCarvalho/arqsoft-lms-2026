@@ -121,7 +121,7 @@ class CopyLossIntegrationTest {
 
     private String lentCopy() {
         BookCopy copy = bookCopyService.create("9789723716160");
-        bookCopyService.lend(copy.getCopyId());
+        bookCopyService.lend(copy.getCopyId(), "2026/1");
         receive(EVENTS_PROBE);
         return copy.getCopyId();
     }

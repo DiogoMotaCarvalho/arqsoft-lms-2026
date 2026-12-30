@@ -12,6 +12,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.persistence.Version;
 import lombok.Getter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Entity
 @Table(
@@ -22,6 +24,10 @@ import lombok.Getter;
                     columnNames = {"COPY_ID"})
         })
 public class BookCopy {
+
+    private static final Logger LOG = LoggerFactory.getLogger(BookCopy.class);
+
+    private static final long SEQUENCES_PER_YEAR = 1_000_000_000L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -37,6 +43,9 @@ public class BookCopy {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 16)
     private CopyStatus status;
+
+    @Column(name = "LAST_LENDING_NUMBER", length = 32)
+    private String lastLendingNumber;
 
     @Version @Getter private Long version;
 
@@ -58,12 +67,42 @@ public class BookCopy {
         return this.isbn.toString();
     }
 
-    public void lend() {
-        this.status = transition(CopyStatus.AVAILABLE, CopyStatus.LENT);
+    public void lendFor(String lendingNumber) {
+        if (follows(lendingNumber)) {
+            this.lastLendingNumber = lendingNumber;
+            this.status = unlessLost(CopyStatus.LENT);
+        } else {
+            LOG.debug(
+                    "Copy {} ignores the creation of the older lending {}", copyId, lendingNumber);
+        }
     }
 
-    public void giveBack() {
-        this.status = transition(CopyStatus.LENT, CopyStatus.AVAILABLE);
+    public void giveBackFrom(String lendingNumber) {
+        if (lendingNumber.equals(this.lastLendingNumber) || follows(lendingNumber)) {
+            this.lastLendingNumber = lendingNumber;
+            this.status = unlessLost(CopyStatus.AVAILABLE);
+        } else {
+            LOG.debug("Copy {} ignores the return of the older lending {}", copyId, lendingNumber);
+        }
+    }
+
+    private boolean follows(String lendingNumber) {
+        return this.lastLendingNumber == null
+                || order(lendingNumber) > order(this.lastLendingNumber);
+    }
+
+    private static long order(String lendingNumber) {
+        String[] parts = lendingNumber.split("/");
+        return Long.parseLong(parts[0]) * SEQUENCES_PER_YEAR + Long.parseLong(parts[1]);
+    }
+
+    private CopyStatus unlessLost(CopyStatus target) {
+        if (this.status != CopyStatus.LOST) {
+            return target;
+        } else {
+            throw new IllegalStateException(
+                    "Copy " + this.copyId + " cannot move from " + this.status + " to " + target);
+        }
     }
 
     public void markLost() {

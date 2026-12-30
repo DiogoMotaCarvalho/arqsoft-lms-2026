@@ -31,10 +31,12 @@ public class LendingEventsListener {
     }
 
     private void apply(MessageEnvelope envelope) {
-        String copyId = codec.payload(envelope, LendingPayload.class).copyId();
+        LendingPayload lending = codec.payload(envelope, LendingPayload.class);
         switch (envelope.type()) {
-            case "LendingCreated" -> bookCopyService.lend(copyId);
-            case "LendingReturned" -> bookCopyService.giveBack(copyId);
+            case "LendingCreated" ->
+                    bookCopyService.lend(lending.copyId(), lending.lendingNumber());
+            case "LendingReturned" ->
+                    bookCopyService.giveBack(lending.copyId(), lending.lendingNumber());
             default -> LOG.info("Ignored message type {}", envelope.type());
         }
     }

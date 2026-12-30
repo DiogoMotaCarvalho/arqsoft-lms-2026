@@ -41,28 +41,31 @@ public class BookCopyServiceImpl implements BookCopyService {
 
     @Override
     @Transactional
-    public void lend(String copyId) {
-        changeStatus(copyId, CopyStatus.LENT, BookCopy::lend);
+    public void lend(String copyId, String lendingNumber) {
+        changeStatus(copyId, copy -> copy.lendFor(lendingNumber));
     }
 
     @Override
     @Transactional
-    public void giveBack(String copyId) {
-        changeStatus(copyId, CopyStatus.AVAILABLE, BookCopy::giveBack);
+    public void giveBack(String copyId, String lendingNumber) {
+        changeStatus(copyId, copy -> copy.giveBackFrom(lendingNumber));
     }
 
-    private void changeStatus(String copyId, CopyStatus target, Consumer<BookCopy> transition) {
+    private void changeStatus(String copyId, Consumer<BookCopy> transition) {
         BookCopy copy =
                 bookCopyRepository
                         .findByCopyId(copyId)
                         .orElseThrow(() -> new NotFoundException(BookCopy.class, copyId));
-        if (copy.getStatus() != target) {
-            transition.accept(copy);
+        CopyStatus before = copy.getStatus();
+        transition.accept(copy);
+        if (copy.getStatus() != before) {
             BookCopy saved = bookCopyRepository.saveAndFlush(copy);
             outbox.publishEvent(
                     "books.copy.status-changed",
                     "CopyStatusChanged",
                     CopyPayload.of(saved, requireBook(saved.getIsbn())));
+        } else {
+            bookCopyRepository.save(copy);
         }
     }
 
