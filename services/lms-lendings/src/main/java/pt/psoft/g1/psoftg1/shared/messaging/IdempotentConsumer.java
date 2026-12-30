@@ -19,11 +19,22 @@ public class IdempotentConsumer {
     @Transactional
     public boolean consume(byte[] body, Consumer<MessageEnvelope> handler) {
         MessageEnvelope envelope = codec.read(body);
-        boolean firstDelivery = !processedMessageRepository.existsById(envelope.messageId());
+        return consumeOnce(envelope.messageId(), envelope, handler);
+    }
+
+    @Transactional
+    public boolean consume(String consumer, byte[] body, Consumer<MessageEnvelope> handler) {
+        MessageEnvelope envelope = codec.read(body);
+        return consumeOnce(consumer + ":" + envelope.messageId(), envelope, handler);
+    }
+
+    private boolean consumeOnce(
+            String key, MessageEnvelope envelope, Consumer<MessageEnvelope> handler) {
+        boolean firstDelivery = !processedMessageRepository.existsById(key);
         if (firstDelivery) {
             handler.accept(envelope);
             processedMessageRepository.save(
-                    new ProcessedMessage(envelope.messageId(), envelope.type(), clock.instant()));
+                    new ProcessedMessage(key, envelope.type(), clock.instant()));
         }
         return firstDelivery;
     }
