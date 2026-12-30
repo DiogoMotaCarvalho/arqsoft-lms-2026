@@ -160,12 +160,14 @@ Every number in a campaign report refers to one of these directories.
 
 ## 10. Measured value of Y
 
-Not yet measured. The step campaigns `Y-STEP-books` and `Y-STEP-login` (#61) record the value here, computed by `performance/knee.sh`, with the path of their raw results.
-
 | Workload | Y (req/s) | Raw results |
 |---|---|---|
-| books | – | – |
-| login | – | – |
+| books | Not reached below the generator limit L = 6,000 req/s | `performance/results/Y-STEP-books/2026-12-29-860f175-2-steps-1000-10000` (with the lower ranges `-0-steps-10-100` and `-1-steps-100-1000`) |
+| login | 120 (median of 140, 120, 80); provisional, runs 2 and 3 disturbed | `performance/results/Y-STEP-login/2026-12-30-30af662-1-bootstrap-steps-20-200` |
+
+Books: no step up to the generator limit exceeded p95 500 ms or 1% errors. Every load response had status 200 with a body of about 540 bytes, and the CPU of each lms-books task rose from about 80% to about 230%, so the requests reached the service. From the step of 7,000 req/s on, k6 reached its 1,000 virtual users and dropped iterations (73,317, 226,869 and 167,218 per run). The limit L is the last step that k6 delivered in full in all three runs. Because the peak profile needs 1.5 × Y, the scaling campaigns use the login workload.
+
+Login: readers registered through `/api/public/register` cannot log in on the supplied lms-authnusers, because `UserService.create` encodes the password twice (`performance/results/Y-STEP-login/2026-12-29-30af662-0-seeded-readers-401/incident.txt`). The login workload therefore uses the two bootstrap accounts. The BCrypt cost of a login does not depend on the account.
 
 ## 11. Known limits
 
