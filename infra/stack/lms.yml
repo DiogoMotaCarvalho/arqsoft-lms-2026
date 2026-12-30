@@ -61,13 +61,18 @@ services:
     volumes:
       - books-uploads:/tmp
     ports:
-      - "${BOOKS_PORT}:8080"
+      - "${BOOKS_DIRECT_PORT}:8080"
     networks:
       - books-data
       - messaging
       - flags
+      - edge
     healthcheck: *app-healthcheck
-    deploy: *app-deploy
+    deploy:
+      <<: *app-deploy
+      labels:
+        traefik.enable: "true"
+        traefik.http.services.lms-books.loadbalancer.server.port: "8080"
 
   lms-authnusers:
     image: ${USERS_IMAGE}
@@ -201,6 +206,8 @@ networks:
   messaging:
     driver: overlay
   flags:
+    driver: overlay
+  edge:
     driver: overlay
 
 volumes:

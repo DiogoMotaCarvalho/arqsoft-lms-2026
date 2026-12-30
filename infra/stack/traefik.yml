@@ -1,0 +1,52 @@
+services:
+  traefik:
+    image: traefik:v3.3.4@sha256:cc11989f418e2cfe5e60fc40c92c1813be847f58eda15eced7d5ac890255ad9e
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        test -f /dynamic/routes.yml || printf '%s\n' "$$DEFAULT_ROUTES" > /dynamic/routes.yml;
+        exec traefik
+        --log.level=INFO
+        --ping=true
+        --api.insecure=true
+        --entrypoints.books.address=:8081
+        --entrypoints.books-test.address=:8083
+        --providers.swarm.endpoint=unix:///var/run/docker.sock
+        --providers.swarm.exposedByDefault=false
+        --providers.swarm.network=${STACK_NAME}_edge
+        --providers.file.directory=/dynamic
+        --providers.file.watch=true
+    environment:
+      DEFAULT_ROUTES: |
+        http:
+          routers:
+            books:
+              entryPoints: [books]
+              rule: PathPrefix(`/`)
+              service: lms-books@swarm
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik-dynamic:/dynamic
+    ports:
+      - "${BOOKS_PORT}:8081"
+      - "${BOOKS_TEST_PORT}:8083"
+    networks:
+      - edge
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+
+networks:
+  edge:
+    driver: overlay
+
+volumes:
+  traefik-dynamic:

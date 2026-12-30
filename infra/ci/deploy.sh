@@ -23,15 +23,23 @@ if [ -f "$ENV_FILE" ]; then
   set -a
   . "$ENV_FILE"
   set +a
-  export ENV_NAME
+  STACK_NAME="$STACK"
+  export ENV_NAME STACK_NAME
   FALLBACK_TAG="${FALLBACK_TAG:-main}"
+  STACK_FILES="${STACK_FILES:-lms.yml}"
 else
   echo "Unknown environment $ENV_NAME: $ENV_FILE does not exist"
   exit 1
 fi
 
+compose_files() {
+  for FILE in $STACK_FILES; do
+    printf -- '-c %s ' "$STACK_DIR/$FILE"
+  done
+}
+
 stack_config() {
-  docker stack config -c "$STACK_DIR/lms.yml"
+  docker stack config $(compose_files)
 }
 
 required_secrets() {
@@ -188,7 +196,7 @@ record_update_start lms-authnusers
 
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DIR/rollback.txt" "$OUT_DIR/rollback-tasks.txt"
-docker stack deploy --with-registry-auth --detach=true -c "$STACK_DIR/lms.yml" "$STACK"
+docker stack deploy --with-registry-auth --detach=true $(compose_files) "$STACK"
 wait_for_rollout lms-books "$BOOKS_IMAGE"
 wait_for_rollout lms-authnusers "$USERS_IMAGE"
 wait_for_instances
@@ -196,6 +204,6 @@ wait_for_instances
 : > "$OUT_DIR/deployed.txt"
 verify_service lms-books "$BOOKS_IMAGE"
 verify_service lms-authnusers "$USERS_IMAGE"
-verify_endpoint "$BOOKS_PORT"
-verify_endpoint "$USERS_PORT"
+retry verify_endpoint "$BOOKS_PORT"
+retry verify_endpoint "$USERS_PORT"
 echo "Deployed commit $COMMIT to $STACK"
