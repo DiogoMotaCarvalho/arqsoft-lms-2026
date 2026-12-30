@@ -1,0 +1,9 @@
+phase       requests  errors   error%  statuses
+before          3155       2    0.06%  200=3153 500=2
+step-10         1800     180   10.00%  500=180 200=1620
+rollback        2040      19    0.93%  200=2021 500=19
+after           1234       0    0.00%  200=1234
+before*         3155       2    0.06%
+during*         3840     199    5.18%
+after*          1234       0    0.00%
+Phases start at the 'phase' events of the events file (epoch s). Rows marked * group the steps, the promotion and the rollback as 'during'.

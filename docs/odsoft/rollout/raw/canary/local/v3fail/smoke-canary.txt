@@ -1,0 +1,5 @@
+Smoke test of lms-books in canarytest (--read-only): only requests that change no state
+PASS: http://localhost:28083/actuator/health is UP
+PASS: POST http://localhost:28082/api/public/login as maria@gmail.com returned 200 and a token
+PASS: GET http://localhost:28083/api/books/9789720706386 returned 200 and the seeded book
+Smoke test of lms-books in canarytest passed
