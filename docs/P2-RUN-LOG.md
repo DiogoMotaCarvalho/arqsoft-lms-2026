@@ -24,6 +24,7 @@
 - 2026-12-29: #38 merged (`b68a9f2`) and closed; lms-arq removed. #61 resumed with the lock. #39 dispatched (no lms-arq deploys while campaigns run).
 - 2026-12-29 20:15 UTC: Heartbeat. #61 books step campaign rerun at 100–1000 req/s (no knee at 10–100). #40, #41, #44 committing steadily. main holds unpushed merges (#39, run log) until the campaigns end.
 - 2026-12-29 ~21:15–22:30 UTC: The Mac disk filled (3 GB uncompressed k6 raw file from #61); the Docker VM stopped. Orchestrator restarted Docker Desktop (force-killed a hung backend), pruned the build cache (35 GB freed; 36 GB free), stopped the unrelated `supabase_*` containers of another project, and restarted the stand-in host's inner Docker after removing a stale pid file. lms-staging came back 2/2 with the same digests.
+- 2026-12-30 00:20 UTC: The user reported that `caffeinate` does not keep the company laptop awake. To shorten the critical path, all host-independent work started in parallel (phase 1 of #55, #59, #60, #62; draft of #47). Only stand-in host runs stay serialized.
 
 ## Issue status
 
@@ -48,6 +49,11 @@
 | 57 | odsoft-delivery | code merged into lane (`6ab106d`); push and prod evidence wait until the #61 campaigns end | |
 | 45 | main (local) | phase 1 merged (`316bd3f`); phase 2 runs ≈ 6.5–7 h under the lock | `docs/arqsoft/performance.md` |
 | 46 | main (local) | phase 1 merged (`5233ded`); phase 2 ≈ 30 min after #45 Y | `docs/arqsoft/availability-elasticity.md` |
+| 47 | arqsoft-47 (child) | draft matrix with pending cells in progress | |
+| 55 | odsoft-delivery-55 (child) | phase 1 (Traefik first, blue/green) in progress | |
+| 59 | odsoft-delivery-59 (child) | phase 1 in progress | |
+| 60 | odsoft-delivery-60 (child) | phase 1 in progress | |
+| 62 | odsoft-measure-62 (child) | phase 1 in progress | |
 | others | – | waiting for blockers | |
 
 ## Stand-in host lock queue
