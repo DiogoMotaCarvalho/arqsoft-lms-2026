@@ -105,6 +105,7 @@ Each pact lists only the fields its consumer reads. lms-books, for example, read
 | Path (v1) | Provider | Interaction | Provider state | Response elements in the pact |
 |---|---|---|---|---|
 | `GET /api/books/{isbn}` | lms-books | `a request for a book by ISBN` | `the book 9782826012092 exists` | 200, `ETag`, `isbn`, `title`, `genre`, `description`, `authors[]` |
+| `GET /api/v2/books/{isbn}` (v2) | lms-books | `a v2 request for a book by ISBN` | `the book 9782826012092 exists` | 200, `ETag`, `isbn`, `title`, `genreName`, `description`, `authors[]` |
 | `GET /api/readers/{year}/{seq}` | lms-readers | `a request for a reader by reader number` | `the reader 2026/7 exists` | 200, `ETag`, `readerNumber`, `email`, `fullName`, `phoneNumber`, `membershipStatus` |
 | `GET /api/lendings/{year}/{seq}` | lms-lendings | `a request for a lending by lending number` | `the lending 2025/4242 exists` | 200, `ETag`, `Content-Type: application/hal+json`, `lendingNumber`, `bookTitle`, `startDate`, `limitDate` |
 | `POST /api/v1/lendings/{year}/{seq}/loss` (#43) | lms-library-process | `a report of the loss of the copy of an active lending`, `a report of the loss of the copy of a returned lending` | `the lost copy saga of the lending 2025/7 completes`, `… 2025/8 is rejected` | 200 or 409, `type`, `status`, `operationId`, `failureReason` (409) |
@@ -118,7 +119,7 @@ The consumer of these contracts is `lms-gateway`, on behalf of the clients of th
 |---|---|---|
 | New field in a payload or a response (additive) | Verification passes; consumers ignore unknown fields (Jackson 3 default `FAIL_ON_UNKNOWN_PROPERTIES = false`; Pact allows extra keys) | `docs/arqsoft/demo/arq-contract-additive.patch` adds `available` to `CopyPayload`: `BooksContractTest` passes |
 | Renamed or removed field used by a consumer | Verification fails | `docs/arqsoft/demo/arq-contract-break.patch` renames `CopyPayload.title` to `bookTitle` and updates the own unit test of lms-books: `BookCopyServiceImplTest` passes, `BooksContractTest` fails with `$.payload Actual map is missing the following keys: title` |
-| Renamed or removed field that a client needs | Only in a new version (`/api/v2/...` for HTTP, a new `type` or `version` for messages) | Rule of `docs/P2-ORCHESTRATION.md` §2 and QS-COMPAT-03 |
+| Renamed or removed field that a client needs | Only in a new version (`/api/v2/...` for HTTP, a new `type` or `version` for messages) | Rule of `docs/P2-ORCHESTRATION.md` §2 and QS-COMPAT-03. Example: `GET /api/v2/books/{isbn}` renames `genre` to `genreName`. The gateway routes `/api/v2/books/**` to lms-books. `BooksContractTest` verifies the v1 and the v2 interactions on the same provider: the v1 interaction with `genre` still passes |
 
 The break case also shows why the contract is needed: lms-lendings would read the renamed message without an error and store a copy replica without a title, because unknown fields are ignored and a missing field becomes `null`. Only the provider verification reveals the change before deployment.
 

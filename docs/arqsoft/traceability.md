@@ -28,7 +28,7 @@ This document links every quality scenario and every multi-service user story of
 | QS-ELAST-02 | none specific; add.md §6.1 | §6.1 | `deployment-lms-arq.png` | I-SCALE | T-SCALE | pending: `performance/results/arq-elasticity/<YYYY-MM-DD>-<short-sha>/scale.log`, `replicas.csv`, `stats.csv` |
 | QS-COMPAT-01 | 0005, 0009 | §4.4 | `flow-events.png`, `flow-commands.png` | I-PACT | T-PACT | `docs/arqsoft/raw/44-contracts/2026-12-29-a9fa160-contract-break/` with `docs/arqsoft/demo/arq-contract-break.patch` (verification and `can-i-deploy` fail). Gap G2: the failure stops `./mvnw verify` and `can-i-deploy`, not an image publication pipeline (§5). |
 | QS-COMPAT-02 | 0003, 0009, 0004 | §3.4 | `c4-l2-containers.png` | I-PACT, I-GW | T-PACT, T-GW | `docs/arqsoft/raw/44-contracts/2026-12-29-0b43922/`, `docs/arqsoft/raw/44-contracts/2026-12-29-1f1d15d/`; additive case `docs/arqsoft/demo/arq-contract-additive.patch` (local run only, `contracts.md` §6) |
-| QS-COMPAT-03 | 0009, 0003 | §2.3 | none | I-GW (v1 paths only) | T-GW | Gap G3: no `/api/v2` path exists in the code; the rule is documented only (§5) |
+| QS-COMPAT-03 | 0009, 0003 | §2.3 | none | I-GW, I-PACT | T-GW, T-PACT | `GET /api/v2/books/{isbn}` (`BookV2Controller`) renames `genre` to `genreName`; `GET /api/books/{isbn}` keeps `genre`. Evidence: `BookV2ControllerTest`, the v1 and v2 interactions of `lms-gateway-lms-books.json` (`BooksApiContractTest`, verified by `BooksContractTest`), the v2 row of `LegacyPathRoutingTest`. Gap G3 closed (§5) |
 | C-API-LED | 0009, 0007, 0003 | §2.3–2.4 | `c4-l1-context.png`, `c4-l2-containers.png`, `c4-l3-lms-library-process.png` | I-GW, I-SAGA | T-GW, T-SAGA | `docs/arqsoft/raw/38-lms-arq/2026-12-29-77c4a03/`, `docs/arqsoft/raw/38-lms-arq/2026-12-29-b5e3fd2/` (smoke through the gateway); inspection of the views |
 
 ### 2.2 User Stories
@@ -104,7 +104,7 @@ No other ARQSOFT code or test path was found without a scenario, story or ADR.
 |---|---|---|
 | G1 | QS-AVAIL-02 (rolling update) has no ARQSOFT experiment. The stack defines `update_config` with rollback, but no script updates a service under load. | QS-AVAIL-02 is addressed by design only. |
 | G2 | QS-COMPAT-01 asks that the CI pipeline fails before the image is published. The new services have no Jenkins pipeline (`decomposition.md` §6); the gate is `./mvnw verify` and `can-i-deploy`. | Partially met. |
-| G3 | QS-COMPAT-03: no `/api/v2` path exists, because no breaking change of a client path was needed. | Not demonstrated. |
+| G3 | Closed. QS-COMPAT-03 had no `/api/v2` path. Now `GET /api/v2/books/{isbn}` renames `genre` to `genreName`, and the v1 pact interaction of `GET /api/books/{isbn}` still passes (`contracts.md` §3, §4). | Demonstrated by a local run of the tests; no broker run yet. |
 | G4 | Measured evidence of §6 does not exist yet. | add.md §7 stays pending. |
 | G5 | ADR coverage of QS-ELAST-01/02 and QS-AVAIL-02 is through add.md §6.1 only; no ADR records script-driven scaling or the rolling update. | Decision documented in the design, not in an ADR. |
 
