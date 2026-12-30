@@ -118,6 +118,14 @@ seed_monolith() {
     "$K6_IMAGE" run --quiet /scripts/seed.js
 }
 
+record_host() {
+  {
+    docker ps --format "{{.Names}} {{.Image}} {{.Status}}"
+    echo "stacks on lms-p2-remote:"
+    docker exec lms-p2-remote docker stack ls 2> /dev/null || echo "lms-p2-remote not reachable"
+  } > "$1"
+}
+
 sample_stats() {
   echo "timestamp,container,cpu_percent,mem_usage,mem_percent" > "$1"
   while true; do
@@ -134,6 +142,7 @@ run_once() {
   ensure_disk
   deploy_fresh > "$RUN_DIR/deploy.txt" 2>&1
   docker service ls --filter "name=${STACK}_" --format "{{.Name}} {{.Replicas}} {{.Image}}" > "$RUN_DIR/instances.txt"
+  record_host "$RUN_DIR/docker-ps.txt"
   sample_stats "$RUN_DIR/stats.csv" &
   SAMPLER=$!
   set -- docker run --rm --name k6-arq-compare --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT_DIR:/out" \
