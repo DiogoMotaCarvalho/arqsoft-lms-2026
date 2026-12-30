@@ -21,6 +21,7 @@ x-app-deploy: &app-deploy
 
 x-app-environment: &app-environment
   SPRING_PROFILES_ACTIVE: bootstrap
+  LMS_ENVIRONMENT: ${ENV_NAME}
   SPRING_JPA_HIBERNATE_DDL_AUTO: update
   SPRING_CONFIG_IMPORT: "configtree:/run/secrets/"
   SPRING_DATASOURCE_USERNAME: lms
