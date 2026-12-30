@@ -1,0 +1,40 @@
+Stack lms-mono and its volumes removed
+Stack lms-arq and its volumes removed
+sha256:39535ce0bfc44fdb68024ca5d21172592e3e15d769fd3d19d99fdc20ac219b68
+Secret lms-mono-db-password exists: kept
+Creating network lms-mono_mono-data
+Creating service lms-mono_db
+Creating service lms-mono_app
+1 healthy app instance(s) after 35s
+lms-mono_app scaled to 1
+1 healthy app instance(s) after 5s
+baseline_ref=p2-arqsoft-baseline
+commit=6a3b13cac1a8ff7ed6790b3026605567c803a8f1
+image=lms-monolith:6a3b13c
+image_id=sha256:39535ce0bfc44fdb68024ca5d21172592e3e15d769fd3d19d99fdc20ac219b68
+replicas=1
+Using the seed password in /Users/diogo.carvalho/.local/share/opencode/worktree/040b2d/arqsoft-45/performance/.seed.env
+time="2026-12-30T09:52:41Z" level=info msg="Seed complete" source=console
+
+     ✓ reader created
+     ✓ author created
+     ✓ book created
+
+     checks.........................: 100.00% 1700 out of 1700
+     data_received..................: 1.2 MB  12 kB/s
+     data_sent......................: 1.5 MB  15 kB/s
+     http_req_blocked...............: avg=4.52µs   min=791ns   med=2.16µs  max=1.02ms   p(90)=3.29µs   p(95)=4.37µs  
+     http_req_connecting............: avg=1.3µs    min=0s      med=0s      max=335.41µs p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=58.81ms  min=1.3ms   med=2.99ms  max=295.64ms p(90)=195.05ms p(95)=198.51ms
+       { expected_response:true }...: avg=58.83ms  min=1.3ms   med=2.99ms  max=295.64ms p(90)=195.05ms p(95)=198.51ms
+     http_req_failed................: 0.05%   1 out of 1702
+     http_req_receiving.............: avg=114.62µs min=27.83µs med=99.06µs max=1.11ms   p(90)=192.1µs  p(95)=251.66µs
+     http_req_sending...............: avg=9.57µs   min=3.12µs  med=9.04µs  max=180.54µs p(90)=13.12µs  p(95)=17.12µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s      max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=58.68ms  min=1.24ms  med=2.85ms  max=295.34ms p(90)=194.98ms p(95)=198.46ms
+     http_reqs......................: 1702    16.970152/s
+     iteration_duration.............: avg=1m40s    min=1m40s   med=1m40s   max=1m40s    p(90)=1m40s    p(95)=1m40s   
+     iterations.....................: 1       0.009971/s
+     vus............................: 1       min=1            max=1
+     vus_max........................: 1       min=1            max=1
+
