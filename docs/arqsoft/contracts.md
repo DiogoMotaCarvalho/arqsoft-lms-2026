@@ -47,7 +47,6 @@ flowchart LR
 | `CreateReaderAccount` | `lms.commands`, `users.account.create` | lms-readers | lms-authnusers (`authnusers.accounts`) | `a CreateReaderAccount command` | `AccountCommandsContractTest` | `ReaderServiceImpl.create` |
 | `LendingCreated` | `lms.events`, `lendings.lending.created` | lms-lendings | lms-books (`books.lendings`) | `a LendingCreated event` | `LendingEventsContractTest` | `LendingEventsOutboxWriter.on` |
 | `LendingReturned` | `lms.events`, `lendings.lending.returned` | lms-lendings | lms-books | `a LendingReturned event` | `LendingEventsContractTest` | `LendingEventsOutboxWriter.on` |
-
 | `BookCreated` | `lms.events`, `books.book.created` | lms-books | lms-lendings (`lendings.reports`) | `a BookCreated event` | `BookEventsContractTest` | `BookAnnouncer.created` |
 | `BookUpdated` | `lms.events`, `books.book.updated` | lms-books | lms-lendings | `a BookUpdated event` | `BookEventsContractTest` | `BookAnnouncer.updated` |
 | `GenreMerged` | `lms.events`, `books.genre.merged` | lms-books | lms-lendings | `a GenreMerged event` | `BookEventsContractTest` | `GenreConsolidationServiceImpl.finalizeMerge` |
@@ -163,7 +162,7 @@ The broker verification runs more interactions than the local one (for example 9
 | Authentication and authorization of the HTTP paths | No: the provider test replaces the JWT decoder | Controller integration tests of each service |
 | Commands and replies of the genre consolidation saga (#41) | Yes, §2.1 | — |
 | Commands and replies of the lost copy saga (#43) and `ReaderStatusChanged` | Yes, §2.2 | — |
-| Saga messages of #42 | Added by that issue with the same pattern | — |
+| Saga messages of #42 | Yes, `saga-42-membership-closure.md` §4 | — |
 | Saga behaviour across messages (step order, timeout, compensation after a lost reply) | No: each reply is checked against one saga state | `GenreConsolidationSagaTest`, `GenreConsolidationSagaIntegrationTest`, `LostCopySagaTest`, `LostCopySagaIntegrationTest` |
 | `CommandFailed` replies (sent by the dead-letter recoverer after 3 attempts) | No: the reply is built by the messaging kit, not by a domain service, and has the same shape as `CommandRejected` | Integration tests of the recoverer (#41) |
 | Copy and lending events consumed by the report projection (`lendings.reports`, #40) | No: the replica pacts of §2 cover the same messages for lms-lendings, but with the payload classes of the replica listener | `ReportEventsListener` tests (#40) |

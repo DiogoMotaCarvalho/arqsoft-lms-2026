@@ -160,7 +160,7 @@ The write share and the policy denials have a consequence: after a registered re
 | 1 | pending | pending | pending | pending | pending |
 | 2 | pending | pending | pending | pending | pending |
 
-Pending (§8). After the measurement, the median for one replica is written into quality-scenarios §1.2 as the value of Y.
+Pending (§8). This knee uses the bootstrap data set of the monolith and is kept as a baseline reference. The value of Y that quality-scenarios §1.2 records and that every Y-relative experiment uses is the knee of the `mono-x1-knee` campaign of #45 on the protocol data set (`docs/arqsoft/performance.md` §2.3).
 
 ## 7. Known Limits of the Measurements
 

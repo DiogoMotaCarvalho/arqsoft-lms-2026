@@ -37,7 +37,8 @@ Routes are in `services/lms-gateway/src/main/resources/application.yml`. The low
 | Order | Paths | Owner |
 |---|---|---|
 | 0 | `/api/v1/**` | lms-library-process |
-| 10 | `/api/books/top5`, `/api/books/suggestions`, `/api/books/{isbn}/avgDuration`, `/api/authors/top5`, `/api/readers/top5`, `/api/readers/top5ByGenre`, `/api/lendings/averageMonthlyPerReader`, `/api/genres/**` | monolith (reports, until #40) |
+| 5 | `/api/books/top5`, `/api/genres/lendingsPerMonthLastTwelveMonths`, `/api/genres/lendingsAverageDurationPerMonth` | lms-lendings (read model, since #40) |
+| 10 | `/api/books/suggestions`, `/api/books/{isbn}/avgDuration`, `/api/authors/top5`, `/api/readers/top5`, `/api/readers/top5ByGenre`, `/api/lendings/averageMonthlyPerReader`, `/api/genres/**` | monolith (reports not rebuilt) |
 | 20 | `/api/readers/{year}/{seq}/lendings` | lms-lendings |
 | 30 | `/api/readers`, `/api/readers/**` | lms-readers |
 | 30 | `/api/lendings`, `/api/lendings/**` | lms-lendings |
@@ -61,7 +62,7 @@ Routes are in `services/lms-gateway/src/main/resources/application.yml`. The low
 ## 6. Known limits
 
 - Since #39, replicas, account creation and copy status changes are propagated through RabbitMQ (`messaging.md`). Password and username changes are not applied by lms-readers, since they belong to lms-authnusers.
-- The reports routed to the monolith read the monolith database, not the data of the new services, until #40.
+- The reports that #40 does not rebuild stay routed to the monolith and read the monolith database, not the data of the new services.
 - The new services have no Jenkins pipeline; `./mvnw verify` is the quality gate.
 - Two instances run the `seed` profile at the same time; one instance can fail on a duplicate key and restarts once.
 - lms-books, on Spring Boot 4 and Jackson 3, omits the `_links` field of the monolith book view. lms-lendings serializes `_links` explicitly.
