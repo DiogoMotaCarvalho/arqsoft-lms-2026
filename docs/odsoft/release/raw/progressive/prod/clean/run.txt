@@ -1,0 +1,32 @@
+$ DOCKER_HOST=ssh://lms-remote DEPLOY_HOST=localhost PROGRESSIVE_RATE=140 PROGRESSIVE_TOKENS_FILE=<200 JWTs> progressive-release.sh prod books.summary docs/odsoft/release/raw/progressive/prod/clean   (2026-12-30T06:22:41Z)
+Flag books.summary in prod before the release: {"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"default","constraints":[]}]}
+2026-12-30T06:22:42.523Z prod books.summary on for 0% of the users by userId, strategy [{"name":"flexibleRollout","rollout":"0","stickiness":"userId","groupId":"books.summary"}]
+[06:22:50] traffic started on http://localhost:8081/api/books/{isbn}/summary at 140 req/s
+[06:22:50] phase before: books.summary at 0%
+2026-12-30T06:23:20.773Z prod books.summary on for 10% of the users by userId, strategy [{"name":"flexibleRollout","rollout":"10","stickiness":"userId","groupId":"books.summary"}]
+[06:23:20] phase step-10: books.summary on for 10% of the users
+step 10% (validation window 1798611807..1798611868): requests=8400 status200=1099 status404=7301 errors=0 error%=0.00 exposed%=13.1 users=200 exposed_users=27 p95_ms=12.4
+[06:24:28] step 10% passed
+2026-12-30T06:24:29.244Z prod books.summary on for 25% of the users by userId, strategy [{"name":"flexibleRollout","rollout":"25","stickiness":"userId","groupId":"books.summary"}]
+[06:24:29] phase step-25: books.summary on for 25% of the users
+step 25% (validation window 1798611876..1798611937): requests=8399 status200=2272 status404=6127 errors=0 error%=0.00 exposed%=27.1 users=200 exposed_users=52 p95_ms=5.3
+[06:25:37] step 25% passed
+2026-12-30T06:25:37.770Z prod books.summary on for 50% of the users by userId, strategy [{"name":"flexibleRollout","rollout":"50","stickiness":"userId","groupId":"books.summary"}]
+[06:25:37] phase step-50: books.summary on for 50% of the users
+step 50% (validation window 1798611944..1798612006): requests=8399 status200=4642 status404=3757 errors=0 error%=0.00 exposed%=55.3 users=200 exposed_users=111 p95_ms=6.0
+[06:26:47] step 50% passed
+2026-12-30T06:26:47.905Z prod books.summary on for 100% of the users by userId, strategy [{"name":"flexibleRollout","rollout":"100","stickiness":"userId","groupId":"books.summary"}]
+[06:26:47] phase step-100: books.summary on for 100% of the users
+step 100% (validation window 1798612015..1798612078): requests=8398 status200=8398 status404=0 errors=0 error%=0.00 exposed%=100.0 users=200 exposed_users=200 p95_ms=7.5
+[06:27:58] step 100% passed
+[06:27:58] phase after: books.summary on for every user
+[06:28:28] traffic stopped
+before requests=4132 status200=0 status404=4132 errors=0 error%=0.00 exposed%=0.0 users=200 exposed_users=0 p95_ms=13.5
+step-10 requests=9660 status200=1225 status404=8435 errors=0 error%=0.00 exposed%=12.7 users=200 exposed_users=27 p95_ms=12.1
+step-25 requests=9520 status200=2511 status404=7009 errors=0 error%=0.00 exposed%=26.4 users=200 exposed_users=52 p95_ms=8.1
+step-50 requests=9798 status200=5192 status404=4606 errors=0 error%=0.00 exposed%=53.0 users=200 exposed_users=111 p95_ms=6.1
+step-100 requests=9941 status200=9611 status404=330 errors=0 error%=0.00 exposed%=96.7 users=200 exposed_users=200 p95_ms=9.3
+after requests=4283 status200=4283 status404=0 errors=0 error%=0.00 exposed%=100.0 users=200 exposed_users=200 p95_ms=11.4
+during* requests=38919 status200=18539 status404=20380 errors=0 error%=0.00 exposed%=47.6 users=200 exposed_users=200 p95_ms=9.1
+Progressive release of books.summary in prod finished at 100%: [{"name":"flexibleRollout","rollout":"100","stickiness":"userId","groupId":"books.summary"}]
+exit 0

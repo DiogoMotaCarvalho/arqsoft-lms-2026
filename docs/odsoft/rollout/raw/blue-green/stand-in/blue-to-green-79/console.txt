@@ -1,0 +1,2463 @@
+Started by user admin
+ > git rev-parse --resolve-git-dir /var/jenkins_home/caches/git-c6509a7889f938fb9d720fb3aeec2987/.git # timeout=10
+Setting origin to https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching origin...
+Fetching upstream changes from origin
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git config --get remote.origin.url # timeout=10
+ > git fetch --no-tags --force --progress -- origin +refs/heads/*:refs/remotes/origin/* # timeout=10
+Seen branch in repository origin/ci-and-tests
+Seen branch in repository origin/demo/ci-fail-contract
+Seen branch in repository origin/demo/ci-fail-image-scan
+Seen branch in repository origin/demo/ci-fail-mutation
+Seen branch in repository origin/demo/ci-fail-registry-auth
+Seen branch in repository origin/demo/ci-fail-static
+Seen branch in repository origin/demo/ci-fail-unit
+Seen branch in repository origin/main
+Seen branch in repository origin/system-as-is
+Seen 9 remote branches
+Obtained services/lms-books/Jenkinsfile from 03d8218b8d179582da7d9bca2539121f0d4a7cc6
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/lms-books-ci_main
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/lms-books-ci_main/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git # timeout=10
+Fetching without tags
+Fetching upstream changes from https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress -- https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Checking out Revision 03d8218b8d179582da7d9bca2539121f0d4a7cc6 (main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 03d8218b8d179582da7d9bca2539121f0d4a7cc6 # timeout=10
+Commit message: "Add the stand-in host evidence of lms-books #77, the first blue/green switch in prod from lms-books to lms-books-blue under 70 requests/s with no failed request"
+ > git rev-list --no-walk 03d8218b8d179582da7d9bca2539121f0d4a7cc6 # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 03d8218b8d179582da7d9bca2539121f0d4a7cc6^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[GitCheckoutListener] Recording commits of 'git https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git'
+[GitCheckoutListener] Found previous build 'lms-books-ci/main #78' that contains recorded Git commits
+[GitCheckoutListener] -> Starting recording of new commits since '03d8218'
+[GitCheckoutListener] -> Single parent commit found - branch is already descendant of target branch head
+[GitCheckoutListener] -> Using head commit '03d8218' as starting point
+[GitCheckoutListener] -> No new commits found
+[GitCheckoutListener] -> Git commit decorator successfully obtained 'hudson.plugins.git.browser.GithubWeb@69fd8610' to render commit links
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 1 hr 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (CI)
+[Pipeline] echo
+Warning, empty changelog. Have you run checkout?
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Compile)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw clean compile -Drelease.commit=03d8218b8d179582da7d9bca2539121f0d4a7cc6
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ LMSBooks ---
+[INFO] Deleting /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 138 source files with javac [debug parameters release 21] to target/classes
+[WARNING] /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookViewAMQPMapper.java:[20,34] Unmapped target property: "_links".
+[WARNING] /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/configuration/UnleashClientConfig.java:[25,25] environment(java.lang.String) in io.getunleash.util.UnleashConfig.Builder has been deprecated and marked for removal
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.890 s
+[INFO] Finished at: 2026-12-30T05:33:30Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Static analysis)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+[Pipeline] sh
++ ./mvnw spotless:check checkstyle:check pmd:check
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spotless:2.43.0:check (default-cli) @ LMSBooks ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ LMSBooks ---
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] >>> pmd:3.26.0:check (default-cli) > :pmd @ LMSBooks >>>
+[INFO] 
+[INFO] --- pmd:3.26.0:pmd (pmd) @ LMSBooks ---
+[INFO] PMD version: 7.7.0
+[WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< pmd:3.26.0:check (default-cli) < :pmd @ LMSBooks <<<
+[INFO] 
+[INFO] 
+[INFO] --- pmd:3.26.0:check (default-cli) @ LMSBooks ---
+[WARNING] PMD 7.7.0 has found 116 violations. For more details see: /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/pmd.xml
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.878 s
+[INFO] Finished at: 2026-12-30T05:33:37Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] discoverReferenceBuild
+[ReferenceFinder] Configured reference job: 'lms-books-ci/main'
+[ReferenceFinder] Found last completed build '#78' of reference job 'main'
+[ReferenceFinder] -> Build '#78' has a result SUCCESS
+[Pipeline] recordIssues
+[CheckStyle] Searching for all files in '/var/jenkins_home/workspace/lms-books-ci_main' that match the pattern 'services/lms-books/target/checkstyle-result.xml'
+[CheckStyle] Traversing of symbolic links: enabled
+[CheckStyle] -> found 1 file
+[CheckStyle] Successfully parsed file /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/checkstyle-result.xml
+[CheckStyle] -> found 191 issues (skipped 0 duplicates)
+[CheckStyle] Successfully processed file 'services/lms-books/target/checkstyle-result.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 03d8218b8d179582da7d9bca2539121f0d4a7cc6^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 03d8218b8d179582da7d9bca2539121f0d4a7cc6^{commit} # timeout=10
+[CheckStyle] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[CheckStyle] Creating SCM blamer to obtain author and commit information for affected files
+[CheckStyle] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/lms-books-ci_main'
+[CheckStyle] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/lms-books-ci_main'
+[CheckStyle] -> resolved paths in source directory (53 found, 0 not found)
+[CheckStyle] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[CheckStyle] -> resolved module names for 191 issues
+[CheckStyle] Resolving package names (or namespaces) by parsing the affected files
+[CheckStyle] -> resolved package names of 53 affected files
+[CheckStyle] No filter has been set, publishing all 191 issues
+[CheckStyle] Creating fingerprints for all affected code blocks to track issues over different builds
+[CheckStyle] -> created fingerprints for 191 issues (skipped 0 issues)
+[CheckStyle] Invoking Git blamer to create author and commit information for 53 affected files
+[CheckStyle] -> GIT_COMMIT env = '03d8218b8d179582da7d9bca2539121f0d4a7cc6'
+[CheckStyle] -> Git commit ID = '03d8218b8d179582da7d9bca2539121f0d4a7cc6'
+[CheckStyle] -> Git working tree = '/var/jenkins_home/workspace/lms-books-ci_main'
+[CheckStyle] -> blamed authors of issues in 53 files
+[CheckStyle] Blaming of authors took 1 seconds
+[CheckStyle] Storing 53 source code files for 'warnings:checkstyle' (0 already stored)
+[CheckStyle] -> 53 files transferred, 0 already stored, 0 not found, 0 not permitted, 0 skipped
+[CheckStyle] Skipping cleaning of source code files in old builds
+[CheckStyle] Repository miner is not configured, skipping repository mining
+[PMD] Searching for all files in '/var/jenkins_home/workspace/lms-books-ci_main' that match the pattern 'services/lms-books/target/pmd.xml'
+[PMD] Traversing of symbolic links: enabled
+[PMD] -> found 1 file
+[PMD] Successfully parsed file /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/pmd.xml
+[PMD] -> found 116 issues (skipped 0 duplicates)
+[PMD] Successfully processed file 'services/lms-books/target/pmd.xml'
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 03d8218b8d179582da7d9bca2539121f0d4a7cc6^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 03d8218b8d179582da7d9bca2539121f0d4a7cc6^{commit} # timeout=10
+[PMD] Post processing issues on 'Master' with source code encoding 'UTF-8'
+[PMD] Creating SCM blamer to obtain author and commit information for affected files
+[PMD] -> Git blamer successfully created in working tree '/var/jenkins_home/workspace/lms-books-ci_main'
+[PMD] Resolving file names for all issues in workspace '/var/jenkins_home/workspace/lms-books-ci_main'
+[PMD] -> resolved paths in source directory (31 found, 0 not found)
+[PMD] Resolving module names from module definitions (build.xml, pom.xml, or Manifest.mf files)
+[PMD] -> resolved module names for 116 issues
+[PMD] Resolving package names (or namespaces) by parsing the affected files
+[PMD] -> all affected files already have a valid package name
+[PMD] No filter has been set, publishing all 116 issues
+[PMD] Creating fingerprints for all affected code blocks to track issues over different builds
+[PMD] -> created fingerprints for 116 issues (skipped 0 issues)
+[PMD] Invoking Git blamer to create author and commit information for 31 affected files
+[PMD] -> GIT_COMMIT env = '03d8218b8d179582da7d9bca2539121f0d4a7cc6'
+[PMD] -> Git commit ID = '03d8218b8d179582da7d9bca2539121f0d4a7cc6'
+[PMD] -> Git working tree = '/var/jenkins_home/workspace/lms-books-ci_main'
+[PMD] -> blamed authors of issues in 31 files
+[PMD] Blaming of authors took 1 seconds
+[PMD] Storing 31 source code files for 'warnings:pmd' (0 already stored)
+[PMD] -> 8 files transferred, 23 already stored, 0 not found, 0 not permitted, 0 skipped
+[PMD] Skipping cleaning of source code files in old builds
+[PMD] Repository miner is not configured, skipping repository mining
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 03d8218b8d179582da7d9bca2539121f0d4a7cc6^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Static analysis] Obtaining reference build from reference recorder
+[Static analysis] -> Found 'lms-books CI » main #78'
+[Static analysis] Reference build 'lms-books CI » main #78' does not contain a result action, analyzing previous builds
+[Static analysis] Quality gate successful for reference build 'lms-books CI » main #77', using this build as reference
+[Static analysis] Using reference build 'lms-books-ci/main #77' to compute new, fixed, and outstanding issues
+[Static analysis] Issues delta (vs. reference build): outstanding: 307, new: 0, fixed: 0
+[Static analysis] Detect all issues that are part of modified code
+[Static analysis] -> Using commit '03d8218' as latest commit for build 'lms-books CI » main #79'
+[Static analysis] -> Using commit 'ce3c851' as latest commit for build 'lms-books CI » main #77'
+[Static analysis] -> Invoking Git delta calculator for determining the changes between commits '03d8218' and 'ce3c851' in repository '/var/jenkins_home/workspace/lms-books-ci_main'
+[Static analysis] -> Start scanning for differences between commits...
+[Static analysis] -> 16 files contain changes
+[Static analysis] -> Creating the Git diff file
+[Static analysis] -> Git code delta successfully calculated
+[Static analysis] Issues in modified code: 0 (new: 0, outstanding: 0)
+[Static analysis] Evaluating quality gates
+[Static analysis] -> All quality gates have been passed
+[Static analysis] -> Details for each quality gate:
+[Static analysis]    - [New (any severity)]: ≪Success≫ - (Actual value: 0, Quality gate: 1.00)
+[Static analysis]    - [Total (any severity)]: ≪Success≫ - (Actual value: 307, Quality gate: 400.00)
+[Static analysis] Health report is disabled - skipping
+[Static analysis] Created analysis result for 307 issues (found 0 new issues, fixed 0 issues)
+[Static analysis] Attaching ResultAction with ID 'static-analysis' to build 'lms-books-ci/main #79'.
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Quality gate)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Punit test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 9 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 45 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.shared.model.NameTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in pt.psoft.g1.psoftg1.shared.model.NameTest
+[INFO] Running pt.psoft.g1.psoftg1.shared.model.PhotoTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in pt.psoft.g1.psoftg1.shared.model.PhotoTest
+[INFO] Running pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in pt.psoft.g1.psoftg1.authormanagement.model.AuthorTest
+[INFO] Running pt.psoft.g1.psoftg1.authormanagement.model.BioTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in pt.psoft.g1.psoftg1.authormanagement.model.BioTest
+[INFO] Running pt.psoft.g1.psoftg1.genremanagement.model.GenreTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in pt.psoft.g1.psoftg1.genremanagement.model.GenreTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.BookCopyTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.BookCopyTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.IsbnTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.IsbnTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.AuthorsFirstSummaryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.124 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.AuthorsFirstSummaryTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.DescriptionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.DescriptionTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.BookTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.BookTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.TitleTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.TitleTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.model.BookSummaryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in pt.psoft.g1.psoftg1.bookmanagement.model.BookSummaryTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.api.BookV2ControllerTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.615 s -- in pt.psoft.g1.psoftg1.bookmanagement.api.BookV2ControllerTest
+[INFO] Running pt.psoft.g1.psoftg1.bookmanagement.api.BookSummaryControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.134 s -- in pt.psoft.g1.psoftg1.bookmanagement.api.BookSummaryControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 96, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.232 s
+[INFO] Finished at: 2026-12-30T05:33:44Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Mutation tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw pitest:mutationCoverage
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- pitest:1.31.1:mutationCoverage (default-cli) @ LMSBooks ---
+[INFO] Root dir is : /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[INFO] Found plugin : Default csv report plugin
+[INFO] Found plugin : Default xml report plugin
+[INFO] Found plugin : Log progress during mutation analysis
+[INFO] Found plugin : Default html report plugin
+[INFO] Found plugin : Static initializer code detector plugin
+[INFO] Found plugin : Excluded annotations plugin
+[INFO] Found plugin : Try with resources filter
+[INFO] Found plugin : Inlined finally block filter plugin
+[INFO] Found plugin : Implicit null check filter
+[INFO] Found plugin : Method reference null check filter
+[INFO] Found plugin : For each loop filter
+[INFO] Found plugin : Enum junk filter
+[INFO] Found plugin : Record junk mutation filter
+[INFO] Found plugin : String switch filter
+[INFO] Found plugin : Assertions filter
+[INFO] Found plugin : Enum switch filter
+[INFO] Found plugin : Logging calls filter
+[INFO] Found plugin : Infinite for loop filter
+[INFO] Found plugin : Long running iterator loop filter
+[INFO] Found plugin : For loop counter filter
+[INFO] Found plugin : Kotlin junk mutations filter
+[INFO] Found plugin : Groovy junk mutations filter
+[INFO] Found plugin : Max mutations per class limit
+[INFO] Found plugin : Equals shortcut equivalent mutant filter
+[INFO] Found plugin : Trivial return vals equivalence filter
+[INFO] Found plugin : Filters mutants with line number <= 1
+[INFO] Found plugin : Division by one equivalent mutant filter
+[INFO] Found plugin : Lombok junk mutations filter
+[INFO] Found plugin : Filter mutations to defensive wrappers such as unmodifiableCollection on return or field write
+[INFO] Found plugin : JSpecify nullness filter
+[INFO] Found plugin : Final field null assignment equivalent mutant filter
+[INFO] Found plugin : Mutant export plugin
+[INFO] Found plugin : Auto add java.awt.headless=true to keep keyboard focus on Mac OS
+[INFO] Found plugin : Auto set number of threads based on machine
+[INFO] Found plugin : Automatically add -ea to launch args to enable assertions
+[INFO] Found plugin : Default build verifier
+[INFO] Found plugin : Detect missing JUnit5 plugin
+[INFO] Found plugin : Detect missing TestNG plugin
+[INFO] Found plugin : Detect missing kotlin plugin
+[INFO] Found plugin : Detect missing spring plugin
+[INFO] Found plugin : Default coverage exporter
+[INFO] Found plugin : Basic test statistics
+[INFO] Found shared classpath plugin : Default mutation engine
+[INFO] Found shared classpath plugin : JUnit 5 test framework support
+[INFO] Found shared classpath plugin : JUnit plugin
+[INFO] Found shared classpath plugin : Support for mocking frameworks using javassist
+[INFO] Found shared classpath plugin : Disable JaCoCo
+[INFO] Found shared classpath plugin : Normalise record attributes
+[INFO] Found shared classpath plugin : Reset environment for javassist
+[INFO] Available mutators : EXPERIMENTAL_ARGUMENT_PROPAGATION,FALSE_RETURNS,TRUE_RETURNS,CONDITIONALS_BOUNDARY,CONSTRUCTOR_CALLS,EMPTY_RETURNS,INCREMENTS,INLINE_CONSTS,INVERT_NEGS,MATH,NEGATE_CONDITIONALS,NON_VOID_METHOD_CALLS,NULL_RETURNS,PRIMITIVE_RETURNS,REMOVE_CONDITIONALS_EQUAL_IF,REMOVE_CONDITIONALS_EQUAL_ELSE,REMOVE_CONDITIONALS_ORDER_IF,REMOVE_CONDITIONALS_ORDER_ELSE,VOID_METHOD_CALLS,EXPERIMENTAL_BIG_DECIMAL,EXPERIMENTAL_BIG_INTEGER,EXPERIMENTAL_MEMBER_VARIABLE,EXPERIMENTAL_NAKED_RECEIVER,REMOVE_INCREMENTS,EXPERIMENTAL_SWITCH
+[INFO] Adding org.pitest:pitest-junit5-plugin to SUT classpath
+[INFO] Adding org.pitest:pitest to SUT classpath
+[INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:6.1.3 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
+[INFO] Mutating from /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/classes
+5:33:46 AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+5:33:46 AM PIT >> INFO : Created 18 mutation test units in pre scan
+5:33:47 AM PIT >> INFO : Sending 12 test classes to minion
+5:33:47 AM PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-5:33:47 AM PIT >> INFO : Calculated coverage in 0 seconds.
+5:33:47 AM PIT >> INFO : 0 tests took longer than 2000 ms
+5:33:47 AM PIT >> INFO : Slowest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.bookmanagement.model.AuthorsFirstSummaryTest]/[method:ensureAuthorsAndGenreComeFirstInTheJson()]) took 100 ms
+5:33:47 AM PIT >> INFO : Largest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.bookmanagement.model.BookSummaryTest]/[method:ensureSummaryCarriesTitleAuthorsAndGenre()]) covered 176 blocks
+5:33:47 AM PIT >> INFO : Created 15 mutation test units
+/-\|/-\|/-\|/-\5:33:53 AM PIT >> INFO : Completed in 6 seconds
+================================================================================
+- Mutators
+================================================================================
+> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+>> Generated 8 Killed 8 (100%)
+> KILLED 8 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator
+>> Generated 27 Killed 17 (63%)
+> KILLED 17 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 10 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanTrueReturnValsMutator
+>> Generated 9 Killed 7 (78%)
+> KILLED 7 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 2 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.NullReturnValsMutator
+>> Generated 4 Killed 3 (75%)
+> KILLED 3 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 1 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+>> Generated 13 Killed 13 (100%)
+> KILLED 13 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.BooleanFalseReturnValsMutator
+>> Generated 2 Killed 2 (100%)
+> KILLED 2 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.EmptyObjectReturnValsMutator
+>> Generated 17 Killed 14 (82%)
+> KILLED 14 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 3 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator
+>> Generated 63 Killed 46 (73%)
+> KILLED 46 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 16 EQUIVALENT 0 
+--------------------------------------------------------------------------------
+================================================================================
+- Timings
+================================================================================
+> pre-scan for mutations : < 1 second
+> scan classpath : < 1 second
+> coverage and dependency analysis : < 1 second
+> build mutation tests : < 1 second
+> run mutation analysis : 5 seconds
+--------------------------------------------------------------------------------
+> Total  : 6 seconds
+--------------------------------------------------------------------------------
+> 0 tests took longer than 2000 ms
+> Slowest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.bookmanagement.model.AuthorsFirstSummaryTest]/[method:ensureAuthorsAndGenreComeFirstInTheJson()]) took 100 ms
+> Largest test ([engine:junit-jupiter]/[class:pt.psoft.g1.psoftg1.bookmanagement.model.BookSummaryTest]/[method:ensureSummaryCarriesTitleAuthorsAndGenre()]) covered 176 blocks
+================================================================================
+- Statistics
+================================================================================
+>> Line Coverage (for mutated classes only): 205/271 (76%)
+>> 12 tests examined
+>> Generated 143 mutations Killed 110 (77%)
+>> Mutations with no coverage 32. Test strength 99%
+>> Ran 213 tests (1.49 tests per mutation)
+Enhanced functionality available at https://www.arcmutate.com/
+
+Build messages:- 
+* Project uses Spring, but the Arcmutate Spring plugin is not present. (https://docs.arcmutate.com/docs/spring.html)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.368 s
+[INFO] Finished at: 2026-12-30T05:33:53Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] recordCoverage
+[Coverage] Recording coverage results
+[Coverage] Creating parser for PIT Mutation Testing Reports
+[Coverage] Searching for all files in '/var/jenkins_home/workspace/lms-books-ci_main' that match the pattern 'services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] Traversing of symbolic links: enabled
+[Coverage] -> found 1 file
+[Coverage] Successfully parsed file '/var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] Module Coverage: 100.00% (1/1)
+[Coverage] Package Coverage: 100.00% (4/4)
+[Coverage] File Coverage: 93.33% (14/15)
+[Coverage] Class Coverage: 93.33% (14/15)
+[Coverage] Method Coverage: 84.31% (43/51)
+[Coverage] Line Coverage: 76.85% (83/108)
+[Coverage] Mutation Coverage: 76.92% (110/143)
+[Coverage] Test Strength: 99.10% (110/111)
+[Coverage] Lines of Code: 108
+[Coverage] Successfully processed file 'services/lms-books/target/pit-reports/mutations.xml'
+[Coverage] [-ERROR-] Errors while resolving source files on agent:
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/BookSummary.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/AuthorsFirstSummary.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/FileUtils.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Book.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Title.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/Name.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/genremanagement/model/Genre.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Isbn.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/authormanagement/model/Author.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/StringUtilsCustom.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/Photo.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/BookCopy.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/authormanagement/model/Bio.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/bookmanagement/model/Description.java' not found
+[Coverage] [-ERROR-] - Source file 'pt/psoft/g1/psoftg1/shared/model/EntityWithPhoto.java' not found
+[Coverage] Resolving source code files...
+[Coverage] Searching for source code files in '/var/jenkins_home/workspace/lms-books-ci_main/src/main/java'
+[Coverage] -> finished resolving of absolute paths (found: 0, not found: 15)
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse 03d8218b8d179582da7d9bca2539121f0d4a7cc6^{commit} # timeout=10
+The recommended git tool is: git
+No credentials specified
+[Checks API] No suitable checks publisher found.
+[Coverage] Obtaining result action of reference build
+[Coverage] Obtaining reference build from reference recorder
+[Coverage] -> Found 'lms-books CI » main #78'
+[Coverage] -> Using reference build 'lms-books-ci/main #78'
+[Coverage] -> Reference build has no action for ID 'mutation'
+[Coverage] -> Reference build information adjusted to 'lms-books-ci/main #77'
+[Coverage] Calculating the code delta...
+[Coverage] -> Git delta calculator successfully created for SCM 'hudson.plugins.git.GitSCM@61e0ebaa' in working tree '/var/jenkins_home/workspace/lms-books-ci_main'
+[Coverage] -> Using commit '03d8218' as latest commit for build 'lms-books CI » main #79'
+[Coverage] -> Using commit 'ce3c851' as latest commit for build 'lms-books CI » main #77'
+[Coverage] -> Invoking Git delta calculator for determining the changes between commits '03d8218' and 'ce3c851' in repository '/var/jenkins_home/workspace/lms-books-ci_main'
+[Coverage] -> Start scanning for differences between commits...
+[Coverage] -> 16 files contain changes
+[Coverage] -> Creating the Git diff file
+[Coverage] -> Git code delta successfully calculated
+[Coverage] Preprocessing code changes...
+[Coverage] Successfully mapped SCM paths to coverage report paths
+[Coverage] Successfully verified that the coverage data matches with the code delta
+[Coverage] Obtaining code changes for files...
+[Coverage] Obtaining indirect coverage changes...
+[Coverage] Obtaining coverage delta for files...
+[Coverage] Calculating coverage deltas...
+[Coverage] No quality gates have been set - skipping
+[Coverage] Storing source code files...
+[Coverage] Storing 15 source code files for 'coverage:mutation' (0 already stored)
+[Coverage] -> 0 files transferred, 0 already stored, 15 not found, 0 not permitted, 0 skipped
+[Coverage] Finished coverage processing - adding the action to the build...
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Contract tests)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Ppact-tests test
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 9 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running CDC.consumer.BooksCDCDefinitionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T05:33:56.432Z  WARN 60500 --- [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/var/jenkins_home/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/var/jenkins_home/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-30T05:33:56.442Z  INFO 60500 --- [           main] CDC.consumer.BooksCDCDefinitionTest      : Starting BooksCDCDefinitionTest using Java 21.0.13.1 with PID 60500 (started by jenkins in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books)
+2026-12-30T05:33:56.443Z  INFO 60500 --- [           main] CDC.consumer.BooksCDCDefinitionTest      : The following 2 profiles are active: "bootstrap", "test"
+2026-12-30T05:33:56.445Z DEBUG 60500 --- [           main] o.s.boot.SpringApplication               : Loading source class pt.psoft.g1.psoftg1.bookmanagement.api.BookRabbitmqController,interface pt.psoft.g1.psoftg1.bookmanagement.services.BookService
+2026-12-30T05:33:56.581Z DEBUG 60500 --- [           main] s.c.a.AnnotationConfigApplicationContext : Refreshing org.springframework.context.annotation.AnnotationConfigApplicationContext@1fb2d5e
+2026-12-30T05:33:56.589Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalConfigurationAnnotationProcessor'
+2026-12-30T05:33:56.596Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.internalCachingMetadataReaderFactory'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-30T05:33:57.046Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerProcessor'
+2026-12-30T05:33:57.048Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerFactory'
+2026-12-30T05:33:57.050Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalAutowiredAnnotationProcessor'
+2026-12-30T05:33:57.051Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalCommonAnnotationProcessor'
+2026-12-30T05:33:57.053Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalPersistenceAnnotationProcessor'
+2026-12-30T05:33:57.083Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.test.context.support.internalDynamicPropertyRegistrarBeanInitializer'
+2026-12-30T05:33:57.087Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'bookRabbitmqController'
+2026-12-30T05:33:57.091Z DEBUG 60500 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Autowiring by type from bean name 'bookRabbitmqController' via constructor to bean named 'pt.psoft.g1.psoftg1.bookmanagement.services.BookService#0'
+2026-12-30T05:33:57.099Z DEBUG 60500 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Starting beans in phase -2147483647
+2026-12-30T05:33:57.099Z DEBUG 60500 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Successfully started bean 'springBootLoggingLifecycle'
+2026-12-30T05:33:57.101Z  INFO 60500 --- [           main] CDC.consumer.BooksCDCDefinitionTest      : Started BooksCDCDefinitionTest in 0.849 seconds (process running for 1.536)
+2026-12-30T05:33:57.104Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 0, parentContextCount = 0, hitCount = 0, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.105Z DEBUG 60500 --- [           main] DependencyInjectionTestExecutionListener : Performing dependency injection for test class CDC.consumer.BooksCDCDefinitionTest
+2026-12-30T05:33:57.106Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 1, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.110Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 2, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.119Z DEBUG 60500 --- [           main] sContextBeforeModesTestExecutionListener : Before test method: class [BooksCDCDefinitionTest], method [testBookUpdated], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:33:57.121Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 3, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.126Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 4, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.139Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 5, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.273Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 6, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.276Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 7, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.277Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 8, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.277Z  WARN 60500 --- [       Thread-1] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+2026-12-30T05:33:57.278Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 9, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.279Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 10, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.280Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 11, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.281Z DEBUG 60500 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test method: class [BooksCDCDefinitionTest], method [testBookUpdated], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:33:57.287Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 12, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.288Z DEBUG 60500 --- [           main] DependencyInjectionTestExecutionListener : Performing dependency injection for test class CDC.consumer.BooksCDCDefinitionTest
+2026-12-30T05:33:57.288Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 13, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.289Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 14, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.291Z DEBUG 60500 --- [           main] sContextBeforeModesTestExecutionListener : Before test method: class [BooksCDCDefinitionTest], method [testBookCreated], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:33:57.293Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 15, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.294Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 16, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.296Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 17, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.298Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 18, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.307Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 19, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.308Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 20, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.308Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 21, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.309Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 22, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.309Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 23, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.310Z DEBUG 60500 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test method: class [BooksCDCDefinitionTest], method [testBookCreated], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:33:57.312Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 24, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.313Z DEBUG 60500 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@b55f5b7 size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 25, missCount = 1, failureCount = 0]
+2026-12-30T05:33:57.313Z DEBUG 60500 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test class: class [BooksCDCDefinitionTest], class annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:33:57.317Z  INFO 60500 --- [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to default directory
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.558 s -- in CDC.consumer.BooksCDCDefinitionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.227 s
+[INFO] Finished at: 2026-12-30T05:33:57Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Publish pacts)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ ls target/pacts/lms-books-book-events-consumer-lms-books-book-events-provider.json
++ ./mvnw pact:publish -DPACT_BROKER_URL=http://pact-broker:9292 -Dpact.participant.version=03d8218b8d179582da7d9bca2539121f0d4a7cc6 -Dpact.participant.branch=main
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- pact:4.6.15:publish (default-cli) @ LMSBooks ---
+Publishing 'lms-books-book-events-consumer-lms-books-book-events-provider.json' ... 
+OK
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.715 s
+[INFO] Finished at: 2026-12-30T05:33:59Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Provider verification)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw -Ppact-producer-tests verify -Dpact.verifier.publishResults=true -DPACT_BROKER_URL=http://pact-broker:9292 -Dpact.participant.version=03d8218b8d179582da7d9bca2539121f0d4a7cc6 -Dpact.participant.branch=main
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 9 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ LMSBooks ---
+[INFO] Building jar: /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/LMSBooks-2.0.2.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ LMSBooks ---
+[INFO] Layout: ZIP
+[INFO] Replacing main artifact /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/LMSBooks-2.0.2.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/LMSBooks-2.0.2.jar.original
+[INFO] 
+[INFO] --- failsafe:3.6.1:integration-test (default) @ LMSBooks ---
+[WARNING]  Parameter 'skipTests' is deprecated: use skipITs instead
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [pact.verifier.publishResults] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running CDC.producer.BooksProducerFromPactBrokerCDCIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-30T05:34:03.253Z  WARN 60712 --- [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/var/jenkins_home/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/var/jenkins_home/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-30T05:34:03.261Z  INFO 60712 --- [           main] C.p.BooksProducerFromPactBrokerCDCIT     : Starting BooksProducerFromPactBrokerCDCIT using Java 21.0.13.1 with PID 60712 (started by jenkins in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books)
+2026-12-30T05:34:03.262Z  INFO 60712 --- [           main] C.p.BooksProducerFromPactBrokerCDCIT     : The following 1 profile is active: "test"
+2026-12-30T05:34:03.262Z DEBUG 60712 --- [           main] o.s.boot.SpringApplication               : Loading source class pt.psoft.g1.psoftg1.bookmanagement.infrastructure.publishers.impl.BookEventsRabbitmqPublisherImpl,interface pt.psoft.g1.psoftg1.bookmanagement.services.BookService,class pt.psoft.g1.psoftg1.bookmanagement.api.BookViewAMQPMapperImpl
+2026-12-30T05:34:03.366Z DEBUG 60712 --- [           main] s.c.a.AnnotationConfigApplicationContext : Refreshing org.springframework.context.annotation.AnnotationConfigApplicationContext@33215ffb
+2026-12-30T05:34:03.374Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalConfigurationAnnotationProcessor'
+2026-12-30T05:34:03.381Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.boot.autoconfigure.internalCachingMetadataReaderFactory'
+2026-12-30T05:34:03.410Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.boot.test.context.ImportsContextCustomizer$ImportsCleanupPostProcessor'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-30T05:34:03.996Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerProcessor'
+2026-12-30T05:34:03.999Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerFactory'
+2026-12-30T05:34:04.001Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalAutowiredAnnotationProcessor'
+2026-12-30T05:34:04.003Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalCommonAnnotationProcessor'
+2026-12-30T05:34:04.008Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.context.annotation.internalPersistenceAnnotationProcessor'
+2026-12-30T05:34:04.032Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'org.springframework.test.context.support.internalDynamicPropertyRegistrarBeanInitializer'
+2026-12-30T05:34:04.037Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'bookEventsRabbitmqPublisherImpl'
+2026-12-30T05:34:04.039Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'bookViewAMQPMapperImpl'
+2026-12-30T05:34:04.041Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Autowiring by type from bean name 'bookEventsRabbitmqPublisherImpl' via constructor to bean named 'bookViewAMQPMapperImpl'
+2026-12-30T05:34:04.045Z DEBUG 60712 --- [           main] o.s.b.f.s.DefaultListableBeanFactory     : Creating shared instance of singleton bean 'pt.psoft.g1.psoftg1.TestConfig'
+2026-12-30T05:34:04.051Z DEBUG 60712 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Starting beans in phase -2147483647
+2026-12-30T05:34:04.052Z DEBUG 60712 --- [           main] o.s.c.support.DefaultLifecycleProcessor  : Successfully started bean 'springBootLoggingLifecycle'
+2026-12-30T05:34:04.055Z  INFO 60712 --- [           main] C.p.BooksProducerFromPactBrokerCDCIT     : Started BooksProducerFromPactBrokerCDCIT in 0.97 seconds (process running for 2.418)
+2026-12-30T05:34:04.060Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 0, parentContextCount = 0, hitCount = 0, missCount = 1, failureCount = 0]
+2026-12-30T05:34:04.061Z DEBUG 60712 --- [           main] DependencyInjectionTestExecutionListener : Performing dependency injection for test class CDC.producer.BooksProducerFromPactBrokerCDCIT
+2026-12-30T05:34:04.062Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 1, missCount = 1, failureCount = 0]
+2026-12-30T05:34:04.070Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 2, missCount = 1, failureCount = 0]
+2026-12-30T05:34:04.079Z DEBUG 60712 --- [           main] sContextBeforeModesTestExecutionListener : Before test method: class [BooksProducerFromPactBrokerCDCIT], method [testTemplate], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:34:04.083Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 3, missCount = 1, failureCount = 0]
+2026-12-30T05:34:04.095Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 4, missCount = 1, failureCount = 0]
+2026-12-30T05:34:04.111Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 5, missCount = 1, failureCount = 0]
+
+Verifying a pact between lms-books-book-events-consumer (03d8218b8d179582da7d9bca2539121f0d4a7cc6) and lms-books-book-events-provider
+
+  Notices:
+    1) The pact at http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785 is being verified because the pact content belongs to the consumer versions matching the following criteria:
+    * latest version from branch 'main' (03d8218b8d179582da7d9bca2539121f0d4a7cc6)
+    * consumer version(s) currently deployed to dev (ce3c851385d5e6c128c94e4fdea705d887c2ed88)
+    * latest version from the main branch 'main' (03d8218b8d179582da7d9bca2539121f0d4a7cc6)
+
+  [from Pact Broker http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/cyU1QiU1RCU1QmIlNUQ9bWFpbiZzJTVCJTVEJTVCbCU1RD10cnVlJnMlNUIlNUQlNUJjdiU1RD04NiZzJTVCJTVEJTVCY3YlNUQ9ODQmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9ODY]
+  a book created event
+
+  Test Name: CDC.consumer.BooksCDCDefinitionTest.testBookCreated(List)
+
+2026-12-30T05:34:04.196Z  WARN 60712 --- [       Thread-2] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    generates a message which
+Send Book event to AMQP Broker: title
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T05:34:07.106Z  WARN 60712 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-30T05:34:07.107Z  WARN 60712 --- [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a book updated event
+2026-12-30T05:34:07.108Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 6, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.109Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 7, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.109Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 8, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.110Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 9, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.111Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 10, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.112Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 11, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.113Z DEBUG 60712 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test method: class [BooksProducerFromPactBrokerCDCIT], method [testTemplate], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:34:07.123Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 12, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.124Z DEBUG 60712 --- [           main] DependencyInjectionTestExecutionListener : Performing dependency injection for test class CDC.producer.BooksProducerFromPactBrokerCDCIT
+2026-12-30T05:34:07.124Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 13, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.125Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 14, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.128Z DEBUG 60712 --- [           main] sContextBeforeModesTestExecutionListener : Before test method: class [BooksProducerFromPactBrokerCDCIT], method [testTemplate], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:34:07.129Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 15, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.131Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 16, missCount = 1, failureCount = 0]
+2026-12-30T05:34:07.133Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 17, missCount = 1, failureCount = 0]
+
+Verifying a pact between lms-books-book-events-consumer (03d8218b8d179582da7d9bca2539121f0d4a7cc6) and lms-books-book-events-provider
+
+  Notices:
+    1) The pact at http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785 is being verified because the pact content belongs to the consumer versions matching the following criteria:
+    * latest version from branch 'main' (03d8218b8d179582da7d9bca2539121f0d4a7cc6)
+    * consumer version(s) currently deployed to dev (ce3c851385d5e6c128c94e4fdea705d887c2ed88)
+    * latest version from the main branch 'main' (03d8218b8d179582da7d9bca2539121f0d4a7cc6)
+
+  [from Pact Broker http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/cyU1QiU1RCU1QmIlNUQ9bWFpbiZzJTVCJTVEJTVCbCU1RD10cnVlJnMlNUIlNUQlNUJjdiU1RD04NiZzJTVCJTVEJTVCY3YlNUQ9ODQmcyU1QiU1RCU1QmwlNUQ9dHJ1ZSZzJTVCJTVEJTVCY3YlNUQ9ODY]
+  a book updated event
+
+  Test Name: CDC.consumer.BooksCDCDefinitionTest.testBookUpdated(List)
+
+    generates a message which
+Send Book event to AMQP Broker: title
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-30T05:34:09.112Z  INFO 60712 --- [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[2b5cb1521796ba6a6904a9f651fad6081bba8f82, e41990156752bf1b3cde4a07a2c5042279a004b5])' for consumer 'Consumer(name=lms-books-book-events-consumer)'
+2026-12-30T05:34:09.113Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 18, missCount = 1, failureCount = 0]
+2026-12-30T05:34:09.115Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 19, missCount = 1, failureCount = 0]
+2026-12-30T05:34:09.116Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 20, missCount = 1, failureCount = 0]
+2026-12-30T05:34:09.117Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 21, missCount = 1, failureCount = 0]
+2026-12-30T05:34:09.118Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 22, missCount = 1, failureCount = 0]
+2026-12-30T05:34:09.119Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 23, missCount = 1, failureCount = 0]
+2026-12-30T05:34:09.121Z DEBUG 60712 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test method: class [BooksProducerFromPactBrokerCDCIT], method [testTemplate], class annotated with @DirtiesContext [false] with mode [null], method annotated with @DirtiesContext [false] with mode [null]
+2026-12-30T05:34:09.126Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 24, missCount = 1, failureCount = 0]
+2026-12-30T05:34:09.127Z DEBUG 60712 --- [           main] org.springframework.test.context.cache   : Spring test ApplicationContext cache statistics: [DefaultContextCache@11ad327f size = 1, maxSize = 32, contextUsageCount = 1, parentContextCount = 0, hitCount = 25, missCount = 1, failureCount = 0]
+2026-12-30T05:34:09.127Z DEBUG 60712 --- [           main] .c.s.DirtiesContextTestExecutionListener : After test class: class [BooksProducerFromPactBrokerCDCIT], class annotated with @DirtiesContext [false] with mode [null]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.973 s -- in CDC.producer.BooksProducerFromPactBrokerCDCIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.6.1:verify (default) @ LMSBooks ---
+[WARNING]  Parameter 'skipTests' is deprecated: use skipITs instead
+[INFO] 
+[INFO] --- failsafe:3.6.1:integration-test (integration-tests) @ LMSBooks ---
+[WARNING]  Parameter 'skipTests' is deprecated: use skipITs instead
+[INFO] Skipping execution of surefire because it has already been run for this configuration
+[INFO] 
+[INFO] --- failsafe:3.6.1:verify (integration-tests) @ LMSBooks ---
+[WARNING]  Parameter 'skipTests' is deprecated: use skipITs instead
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.185 s
+[INFO] Finished at: 2026-12-30T05:34:09Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (can-i-deploy)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/pact-broker.sh can-i-deploy lms-books 03d8218b8d179582da7d9bca2539121f0d4a7cc6 dev target/pact-broker
+Environment dev exists in the broker.
+[32mComputer says yes \o/ [0m
+
+CONSUMER                       | C.VERSION  | PROVIDER                       | P.VERSION  | SUCCESS? | RESULT#
+-------------------------------|------------|--------------------------------|------------|----------|--------
+lms-books-book-events-consumer | 03d8218... | lms-books-book-events-provider | 03d8218... | true     | 1      
+
+VERIFICATION RESULTS
+--------------------
+1. http://pact-broker:9292/pacts/provider/lms-books-book-events-provider/consumer/lms-books-book-events-consumer/pact-version/fe9fbd7d35b7154ba3ef4598fb2e068acfa8d785/metadata/Y3ZuPTAzZDgyMThiOGQxNzk1ODJkYTdkOWJjYTI1MzkxMjFmMGQ0YTdjYzY/verification-results/255 (success)
+
+[32mAll required verification results are published and successful[0m
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ ./mvnw package -DskipTests -Drelease.commit=03d8218b8d179582da7d9bca2539121f0d4a7cc6
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 9 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ LMSBooks ---
+[INFO] Building jar: /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/LMSBooks-2.0.2.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ LMSBooks ---
+[INFO] Layout: ZIP
+[INFO] Replacing main artifact /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/LMSBooks-2.0.2.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books/target/LMSBooks-2.0.2.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.454 s
+[INFO] Finished at: 2026-12-30T05:34:13Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image build)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ date -u +%Y-%m-%dT%H:%M:%SZ
++ docker build --build-arg GIT_COMMIT=03d8218b8d179582da7d9bca2539121f0d4a7cc6 --build-arg BUILD_DATE=2026-12-30T05:34:14Z -t ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.22kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#2 DONE 1.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 56B done
+#3 DONE 0.0s
+
+#4 [layers 1/4] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#4 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 111.28MB 0.9s done
+#5 DONE 0.9s
+
+#6 [layers 2/4] WORKDIR /layers
+#6 CACHED
+
+#7 [layers 3/4] COPY target/LMSBooks-*.jar app.jar
+#7 DONE 0.7s
+
+#8 [layers 4/4] RUN java -Djarmode=tools -jar app.jar extract --layers --launcher --destination /layers/extracted
+#8 DONE 1.6s
+
+#9 [stage-1 2/7] RUN addgroup -S app && adduser -S -G app app
+#9 CACHED
+
+#10 [stage-1 3/7] WORKDIR /app
+#10 CACHED
+
+#11 [stage-1 4/7] COPY --from=layers /layers/extracted/dependencies/ ./
+#11 CACHED
+
+#12 [stage-1 5/7] COPY --from=layers /layers/extracted/spring-boot-loader/ ./
+#12 CACHED
+
+#13 [stage-1 6/7] COPY --from=layers /layers/extracted/snapshot-dependencies/ ./
+#13 CACHED
+
+#14 [stage-1 7/7] COPY --from=layers /layers/extracted/application/ ./
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:e5f0123280bafbaaf1aa09802d9fe7f2bf76c46ac5f53770261903c18f3511d9 done
+#15 exporting config sha256:5c9080785ab5095dea6b040cd669df9e22076140a9d309df41b958687812bd1d done
+#15 exporting attestation manifest sha256:f4f5b08a545458d5c3e245856786194d1f23ccaabda0c6b7649c53d658697d43 done
+#15 exporting manifest list sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+#15 exporting manifest list sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1 done
+#15 naming to ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6 done
+#15 unpacking to ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6 0.0s done
+#15 DONE 0.1s
++ mkdir -p target/image
++ docker image inspect ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6
++ docker image inspect -f {{index .Config.Labels "org.opencontainers.image.revision"}} ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6
++ test 03d8218b8d179582da7d9bca2539121f0d4a7cc6 = 03d8218b8d179582da7d9bca2539121f0d4a7cc6
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
++ docker image inspect -f {{.Id}} ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image scan)
+[Pipeline] lock
+Trying to acquire lock on [Resource: trivy-cache]
+Resource [trivy-cache] did not exist. Created.
+Lock acquired on [Resource: trivy-cache] at 2026-12-30T05:34:19+0000 after 0:00:00, resources: [trivy-cache]
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ trivy image --quiet --scanners vuln,secret --format json --output target/image/trivy.json ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6
++ trivy convert --quiet --format table --output target/image/trivy.txt target/image/trivy.json
++ trivy image --quiet --scanners vuln --severity CRITICAL --ignore-unfixed --ignorefile .trivyignore --exit-code 1 ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6
+
+Report Summary
+
+┌─────────────────────────────────────────────────────────────────────────────────┬────────┬─────────────────┐
+│                                     Target                                      │  Type  │ Vulnerabilities │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6    │ alpine │        0        │
+│ (alpine 3.24.4)                                                                 │        │                 │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/HdrHistogram-2.2.2.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/HikariCP-7.1.0.jar                                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/amqp-client-5.37.1.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/angus-activation-2.0.3.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/antlr4-runtime-4.13.2.jar                                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/aspectjweaver-1.9.27.jar                                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/byte-buddy-1.18.17.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/checker-qual-3.55.1.jar                                        │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/classmate-1.8.0.jar                                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/commons-lang3-3.21.0.jar                                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/commons-logging-1.4.0.jar                                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/error_prone_annotations-2.3.4.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/failureaccess-1.0.1.jar                                        │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/flatbuffers-java-25.2.10.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/gson-2.14.0.jar                                                │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/guava-30.1-jre.jar                                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/h2-2.5.252.jar                                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/hibernate-core-7.4.18.Final.jar                                │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/hibernate-models-1.1.2.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/hibernate-validator-9.1.6.Final.jar                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/istack-commons-runtime-4.1.2.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/j2objc-annotations-1.3.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jackson-annotations-2.21.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jackson-core-3.1.9.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jackson-databind-3.1.9.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jackson-dataformat-yaml-3.1.9.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.activation-api-2.1.4.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.annotation-api-3.0.0.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.inject-api-2.0.1.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.persistence-api-3.2.0.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.transaction-api-2.0.1.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.validation-api-3.1.1.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jakarta.xml.bind-api-4.0.5.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jaxb-core-4.0.9.jar                                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jaxb-runtime-4.0.9.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jboss-logging-3.6.3.Final.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jspecify-1.0.1.jar                                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jsr305-3.0.2.jar                                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/jul-to-slf4j-2.0.20.jar                                        │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/launchdarkly-logging-1.1.1.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/log4j-api-2.26.1.jar                                           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/log4j-to-slf4j-2.26.1.jar                                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/logback-classic-1.6.8.jar                                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/logback-core-1.6.8.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/mapstruct-1.5.5.Final.jar                                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-commons-1.18.1.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-core-1.18.1.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-jakarta9-1.18.1.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-observation-1.18.1.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/micrometer-registry-prometheus-1.18.1.jar                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/murmur-1.0.0.jar                                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-buffer-4.2.22.Final.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-4.2.22.Final.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-base-4.2.22.Final.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-classes-quic-4.2.22.Final.jar                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-compression-4.2.22.Final.jar                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-dns-4.2.22.Final.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-http-4.2.22.Final.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-http2-4.2.22.Final.jar                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-http3-4.2.22.Final.jar                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-marshalling-4.2.22.Final.jar                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-linux-aarch_64.jar        │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-linux-x86_64.jar          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-osx-aarch_64.jar          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-osx-x86_64.jar            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-native-quic-4.2.22.Final-windows-x86_64.jar        │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-protobuf-4.2.22.Final.jar                          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-codec-socks-4.2.22.Final.jar                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-common-4.2.22.Final.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-handler-4.2.22.Final.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-handler-proxy-4.2.22.Final.jar                           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-resolver-4.2.22.Final.jar                                │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-resolver-dns-4.2.22.Final.jar                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-resolver-dns-classes-macos-4.2.22.Final.jar              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-resolver-dns-native-macos-4.2.22.Final-osx-x86_64.jar    │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-transport-4.2.22.Final.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-transport-classes-epoll-4.2.22.Final.jar                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-transport-native-epoll-4.2.22.Final-linux-x86_64.jar     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/netty-transport-native-unix-common-4.2.22.Final.jar            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/nimbus-jose-jwt-10.9.1.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/okhttp-eventsource-4.3.0.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/owasp-java-html-sanitizer-20220608.1.jar                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/postgresql-42.7.15.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-config-1.10.0.jar                           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-core-1.10.0.jar                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-exposition-formats-1.10.0.jar               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-exposition-textformats-1.10.0.jar           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-model-1.10.0.jar                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/prometheus-metrics-tracer-common-1.10.0.jar                    │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/reactive-streams-1.0.4.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/reactor-core-3.9.1.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/reactor-netty-core-1.4.1.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/reactor-netty-http-1.4.1.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/slf4j-api-2.0.20.jar                                           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/snakeyaml-2.7.jar                                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/snakeyaml-engine-3.0.1.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-amqp-4.2.1.jar                                          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-aop-7.1.1.jar                                           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-aspects-7.1.1.jar                                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-beans-7.1.1.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-4.2.1.jar                                          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-actuator-4.2.1.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-actuator-autoconfigure-4.2.1.jar                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-autoconfigure-4.2.1.jar                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-data-commons-4.2.1.jar                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-data-jpa-4.2.1.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-health-4.2.1.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-hibernate-4.2.1.jar                                │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-http-codec-4.2.1.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-http-converter-4.2.1.jar                           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-jackson-4.2.1.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-jarmode-tools-4.2.1.jar                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-jdbc-4.2.1.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-jpa-4.2.1.jar                                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-micrometer-metrics-4.2.1.jar                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-micrometer-observation-4.2.1.jar                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-netty-4.2.1.jar                                    │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-persistence-4.2.1.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-rabbitmq-4.2.1.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-reactor-4.2.1.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-reactor-netty-4.2.1.jar                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-security-4.2.1.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-security-oauth2-resource-server-4.2.1.jar          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-servlet-4.2.1.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-sql-4.2.1.jar                                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-tomcat-4.2.1.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-transaction-4.2.1.jar                              │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-validation-4.2.1.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-web-server-4.2.1.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-webflux-4.2.1.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-boot-webmvc-4.2.1.jar                                   │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-context-7.1.1.jar                                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-core-7.1.1.jar                                          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-data-commons-4.2.1.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-data-jpa-4.2.1.jar                                      │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-expression-7.1.1.jar                                    │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-jdbc-7.1.1.jar                                          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-messaging-7.1.1.jar                                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-orm-7.1.1.jar                                           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-rabbit-4.2.1.jar                                        │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-config-7.2.1.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-core-7.2.1.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-crypto-7.2.1.jar                               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-oauth2-core-7.2.1.jar                          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-oauth2-jose-7.2.1.jar                          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-oauth2-resource-server-7.2.1.jar               │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-security-web-7.2.1.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-tx-7.1.1.jar                                            │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-web-7.1.1.jar                                           │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-webflux-7.1.1.jar                                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/spring-webmvc-7.1.1.jar                                        │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-common-3.3.1.jar                     │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-webmvc-api-3.3.1.jar                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/springdoc-openapi-starter-webmvc-ui-3.3.1.jar                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/swagger-annotations-3.0.0.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/swagger-core-3.0.0.jar                                         │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/swagger-models-3.0.0.jar                                       │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/swagger-ui-5.36.0.jar                                          │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/tomcat-embed-core-11.0.30.jar                                  │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/tomcat-embed-el-11.0.30.jar                                    │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/tomcat-embed-websocket-11.0.30.jar                             │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/txw2-4.0.9.jar                                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/unleash-client-java-12.3.3.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/webjars-locator-lite-1.1.5.jar                                 │  jar   │        0        │
+├─────────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+│ app/BOOT-INF/lib/yggdrasil-engine-1.0.4.jar                                     │  jar   │        0        │
+└─────────────────────────────────────────────────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+Lock released on resource [Resource: trivy-cache] at 2026-12-30T05:34:24+0000, resources: [trivy-cache]
+[Pipeline] // lock
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image run check)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/image-run-check.sh ghcr.io/diogomotacarvalho/lms-books:03d8218b8d179582da7d9bca2539121f0d4a7cc6 image-check.env target/image
+Container health: healthy
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image publish)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ export DOCKER_CONFIG=/var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-push
++ trap docker logout ghcr.io; rm -rf "$DOCKER_CONFIG" EXIT
++ . /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/retry.sh
++ retry ghcr_login
++ ATTEMPT=1
++ ghcr_login
++ printf %s ****
++ docker login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-push/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
++ /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/image-publish.sh ghcr.io/diogomotacarvalho/lms-books 03d8218b8d179582da7d9bca2539121f0d4a7cc6 main target/image/published.txt
+Commit tag 03d8218b8d179582da7d9bca2539121f0d4a7cc6 is new: pushing local image sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+The push refers to repository [ghcr.io/diogomotacarvalho/lms-books]
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+fe5f09cf2a61: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Waiting
+55ebfbaf6045: Waiting
+9f9d44839bb7: Waiting
+4ed690956a70: Layer already exists
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+83320cf8f755: Waiting
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+4f4fb700ef54: Layer already exists
+ccb8c60fe8a9: Waiting
+b90627b8f429: Waiting
+83320cf8f755: Waiting
+db144aaf1f14: Waiting
+1ec5968c9852: Layer already exists
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Layer already exists
+55ebfbaf6045: Waiting
+9f9d44839bb7: Layer already exists
+ceceebd0feaa: Waiting
+83320cf8f755: Layer already exists
+ccb8c60fe8a9: Layer already exists
+b90627b8f429: Layer already exists
+55ebfbaf6045: Layer already exists
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+8991d6e11d6e: Layer already exists
+db144aaf1f14: Waiting
+db144aaf1f14: Waiting
+ceceebd0feaa: Pushed
+db144aaf1f14: Pushed
+03d8218b8d179582da7d9bca2539121f0d4a7cc6: digest: sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1 size: 856
+The push refers to repository [ghcr.io/diogomotacarvalho/lms-books]
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Waiting
+9f9d44839bb7: Waiting
+db144aaf1f14: Waiting
+83320cf8f755: Waiting
+55ebfbaf6045: Waiting
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Waiting
+9f9d44839bb7: Waiting
+db144aaf1f14: Waiting
+83320cf8f755: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+db144aaf1f14: Waiting
+83320cf8f755: Waiting
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Waiting
+9f9d44839bb7: Waiting
+db144aaf1f14: Waiting
+83320cf8f755: Waiting
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Waiting
+9f9d44839bb7: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+4ed690956a70: Waiting
+9f9d44839bb7: Waiting
+db144aaf1f14: Waiting
+83320cf8f755: Waiting
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+83320cf8f755: Waiting
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Waiting
+9f9d44839bb7: Waiting
+db144aaf1f14: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+ceceebd0feaa: Waiting
+db144aaf1f14: Waiting
+83320cf8f755: Waiting
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Waiting
+9f9d44839bb7: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+9f9d44839bb7: Waiting
+db144aaf1f14: Waiting
+83320cf8f755: Waiting
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Waiting
+ccb8c60fe8a9: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Waiting
+db144aaf1f14: Waiting
+83320cf8f755: Waiting
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Waiting
+9f9d44839bb7: Waiting
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Waiting
+4f4fb700ef54: Waiting
+1ec5968c9852: Waiting
+ccb8c60fe8a9: Layer already exists
+db144aaf1f14: Waiting
+83320cf8f755: Layer already exists
+55ebfbaf6045: Waiting
+fe5f09cf2a61: Waiting
+4ed690956a70: Layer already exists
+9f9d44839bb7: Waiting
+4f4fb700ef54: Layer already exists
+1ec5968c9852: Layer already exists
+ceceebd0feaa: Waiting
+b90627b8f429: Waiting
+8991d6e11d6e: Layer already exists
+fe5f09cf2a61: Layer already exists
+9f9d44839bb7: Layer already exists
+db144aaf1f14: Waiting
+55ebfbaf6045: Layer already exists
+db144aaf1f14: Layer already exists
+ceceebd0feaa: Waiting
+b90627b8f429: Layer already exists
+ceceebd0feaa: Already exists
+main: digest: sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1 size: 856
+Published: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
++ docker logout ghcr.io
+Removing login credentials for ghcr.io
++ rm -rf /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-push
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] script
+[Pipeline] {
+[Pipeline] readFile
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Image verify)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ export DOCKER_CONFIG=/var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-pull
++ trap docker logout ghcr.io; rm -rf "$DOCKER_CONFIG" EXIT
++ . /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/retry.sh
++ retry ghcr_login
++ ATTEMPT=1
++ ghcr_login
++ printf %s ****
++ docker login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-pull/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
++ /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/image-verify.sh target/image/published.txt image-check.env target/image/verify
+ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1: Pulling from diogomotacarvalho/lms-books
+db144aaf1f14: Pulling fs layer
+db144aaf1f14: Already exists
+Digest: sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+Status: Downloaded newer image for ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+Pushed: sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+Pulled: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+Container health: healthy
++ docker logout ghcr.io
+Removing login credentials for ghcr.io
++ rm -rf /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-pull
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Record deployment)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $PACT_BROKER_PASSWORD
+[Pipeline] {
+[Pipeline] sh
++ /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/pact-broker.sh record-deployment lms-books 03d8218b8d179582da7d9bca2539121f0d4a7cc6 dev target/pact-broker
+Environment dev exists in the broker.
+[32mRecorded deployment of lms-books-book-events-consumer version 03d8218b8d179582da7d9bca2539121f0d4a7cc6 to dev environment in the Pact Broker.[0m
+[32mRecorded deployment of lms-books-book-events-provider version 03d8218b8d179582da7d9bca2539121f0d4a7cc6 to dev environment in the Pact Broker.[0m
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deliver to dev and staging)
+[Pipeline] lock
+Trying to acquire lock on [Resource: stand-in-host]
+Resource [stand-in-host] did not exist. Created.
+Lock acquired on [Resource: stand-in-host] at 2026-12-30T05:35:18+0000 after 0:00:00, resources: [stand-in-host]
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Deploy dev)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $REMOTE_KEY or $REMOTE_KNOWN_HOSTS or $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/remote/ssh-setup.sh lms-remote lms-remote 22 deploy **** ****
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ . /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/retry.sh
++ retry ghcr_login
++ ATTEMPT=1
++ ghcr_login
++ printf %s ****
++ docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-deploy/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+[Pipeline] sh
++ DEPLOY_SERVICE=lms-books sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/deploy.sh dev 03d8218b8d179582da7d9bca2539121f0d4a7cc6 target/deploy/dev
+Docker host ssh://deploy@lms-remote is reachable
+lms-authnusers keeps the running image ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+Secret lms-dev-books-db-password exists
+Secret lms-dev-jwt-private-key exists
+Secret lms-dev-jwt-public-key exists
+Secret lms-dev-rabbitmq-conf exists
+Secret lms-dev-rabbitmq-password exists
+Secret lms-dev-unleash-admin-token exists
+Secret lms-dev-unleash-client-token exists
+Secret lms-dev-unleash-db-password exists
+Secret lms-dev-users-db-password exists
+Updating service lms-dev_lms-authnusers (id: 54b5tiu5w07gseldq89l3hffe)
+Updating service lms-dev_lms-books (id: adc60gyxb32gy9emcvkeyziyo)
+Updating service lms-dev_lms-books-blue (id: j0281a66bzwnfjaepsldrxu4j)
+Updating service lms-dev_users-db (id: ytit2llaetjkyein6l3b6fs03)
+Updating service lms-dev_unleash-db (id: 04z9ps2z5k2grcp7oceqhlx1z)
+Updating service lms-dev_lms-books-canary (id: zl3g18uuwb540gtoy2h46ve9g)
+Updating service lms-dev_unleash (id: inu8pndnf9rr7js5lohrcv0lm)
+Updating service lms-dev_rabbitmq (id: 5xvywg22mhipvxlqds1fuy45u)
+Updating service lms-dev_lms-books-green (id: lxgjpq4xqapw9v42qm5b1d142)
+Updating service lms-dev_books-db (id: vpciydgkiwlqoxsi4f5629kqk)
+lms-dev_lms-books update state after 45s: completed
+lms-dev_lms-books update completed: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books-blue has no rolling update to follow
+lms-dev_lms-books-green has no rolling update to follow
+lms-dev_lms-books-canary has no rolling update to follow
+lms-dev_lms-authnusers has no rolling update to follow
+All instances of each application service run the resolved images after 0s
+lms-dev_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books runs the resolved digest
+lms-dev_lms-books-blue expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books-blue running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books-blue runs the resolved digest
+lms-dev_lms-books-green expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books-green running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books-green runs the resolved digest
+lms-dev_lms-books-canary expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books-canary running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-dev_lms-books-canary runs the resolved digest
+lms-dev_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+lms-dev_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+lms-dev_lms-authnusers runs the resolved digest
+http://lms-remote:10081/actuator/health is UP
+http://lms-remote:10082/actuator/health is UP
+Deployed commit 03d8218b8d179582da7d9bca2539121f0d4a7cc6 to lms-dev
+[Pipeline] sh
++ rm -rf /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-deploy
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] withCredentials
+Masking supported pattern matches of $UNLEASH_ADMIN_TOKEN
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/flags.sh dev
+Unleash of dev is up at http://lms-remote:10242 after 0s
+Flag books.summary exists in dev: kept
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke dev)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/smoke.sh dev lms-books
+Smoke test of lms-books in dev (full): only requests that change no state
+PASS: http://lms-remote:10081/actuator/health is UP
+PASS: POST http://lms-remote:10082/api/public/login as maria@gmail.com returned 200 and a token
+PASS: GET http://lms-remote:10081/api/books/9789720706386 returned 200 and the seeded book
+Smoke test of lms-books in dev passed
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy staging)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $REMOTE_KEY or $REMOTE_KNOWN_HOSTS or $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/remote/ssh-setup.sh lms-remote lms-remote 22 deploy **** ****
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ . /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/retry.sh
++ retry ghcr_login
++ ATTEMPT=1
++ ghcr_login
++ printf %s ****
++ docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-deploy/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+[Pipeline] sh
++ DEPLOY_SERVICE=lms-books sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/deploy.sh staging 03d8218b8d179582da7d9bca2539121f0d4a7cc6 target/deploy/staging
+Docker host ssh://deploy@lms-remote is reachable
+lms-authnusers keeps the running image ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+Secret lms-staging-books-db-password exists
+Secret lms-staging-jwt-private-key exists
+Secret lms-staging-jwt-public-key exists
+Secret lms-staging-rabbitmq-conf exists
+Secret lms-staging-rabbitmq-password exists
+Secret lms-staging-unleash-admin-token exists
+Secret lms-staging-unleash-client-token exists
+Secret lms-staging-unleash-db-password exists
+Secret lms-staging-users-db-password exists
+Updating service lms-staging_lms-books-canary (id: eq64hqc44zaeh9mi791z8yody)
+Updating service lms-staging_lms-books (id: gesjp1g653lfvm2qggfoz8u23)
+Updating service lms-staging_lms-authnusers (id: lvcel7ms6p9u5jsd1l1jf3a5t)
+Updating service lms-staging_lms-books-blue (id: ak8oq1xw6n1il8imrpahdkx2u)
+Updating service lms-staging_lms-books-green (id: q08umygasspzrvsbt0si8ee98)
+Updating service lms-staging_books-db (id: ppdpu1fcsqb7haho8tabm5fcw)
+Updating service lms-staging_users-db (id: 4s7cxsyoggbvyujyv5isr6nub)
+Updating service lms-staging_rabbitmq (id: q6096v8yjamlhc6196ur4je9k)
+Updating service lms-staging_unleash (id: 1xwf2mkffypxsahf0kil4rqg2)
+Updating service lms-staging_unleash-db (id: i4m9kbixp670lpv6dtud8xnza)
+lms-staging_lms-books update state after 45s: completed
+lms-staging_lms-books update completed: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books-blue has no rolling update to follow
+lms-staging_lms-books-green has no rolling update to follow
+lms-staging_lms-books-canary has no rolling update to follow
+lms-staging_lms-authnusers has no rolling update to follow
+All instances of each application service run the resolved images after 0s
+lms-staging_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books runs the resolved digest
+lms-staging_lms-books-blue expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books-blue running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books-blue runs the resolved digest
+lms-staging_lms-books-green expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books-green running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books-green runs the resolved digest
+lms-staging_lms-books-canary expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books-canary running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-staging_lms-books-canary runs the resolved digest
+lms-staging_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+lms-staging_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+lms-staging_lms-authnusers runs the resolved digest
+http://lms-remote:9081/actuator/health is UP
+http://lms-remote:9082/actuator/health is UP
+Deployed commit 03d8218b8d179582da7d9bca2539121f0d4a7cc6 to lms-staging
+[Pipeline] sh
++ rm -rf /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-deploy
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] withCredentials
+Masking supported pattern matches of $UNLEASH_ADMIN_TOKEN
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/flags.sh staging
+Unleash of staging is up at http://lms-remote:9242 after 0s
+Flag books.summary exists in staging: kept
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke staging)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/smoke.sh staging lms-books
+Smoke test of lms-books in staging (full): only requests that change no state
+PASS: http://lms-remote:9081/actuator/health is UP
+PASS: POST http://lms-remote:9082/api/public/login as maria@gmail.com returned 200 and a token
+PASS: GET http://lms-remote:9081/api/books/9789720706386 returned 200 and the seeded book
+Smoke test of lms-books in staging passed
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+Lock released on resource [Resource: stand-in-host] at 2026-12-30T05:37:48+0000, resources: [stand-in-host]
+[Pipeline] // lock
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Notify)
+Stage "Notify" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Approval)
+Stage "Approval" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deliver to prod)
+[Pipeline] lock
+Trying to acquire lock on [Resource: stand-in-host]
+Resource [stand-in-host] did not exist. Created.
+Lock acquired on [Resource: stand-in-host] at 2026-12-30T05:37:48+0000 after 0:00:00, resources: [stand-in-host]
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Deploy prod)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $REMOTE_KEY or $REMOTE_KNOWN_HOSTS or $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/remote/ssh-setup.sh lms-remote lms-remote 22 deploy **** ****
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ . /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/retry.sh
++ retry ghcr_login
++ ATTEMPT=1
++ ghcr_login
++ printf %s ****
++ docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-deploy/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ K6_LOCAL=yes sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/bluegreen.sh prod 03d8218b8d179582da7d9bca2539121f0d4a7cc6 target/deploy/prod
+Traefik runs in lms-prod
+Live service: lms-books-blue. Idle colour: green
+lms-books-blue ghcr.io/diogomotacarvalho/lms-books@sha256:1e62ee1bf2e19e6032b625be7ee62341790a92b2ca68d5f1b0201fa0cfedaf37 replicas=2
+lms-books-green ghcr.io/diogomotacarvalho/lms-books@sha256:c9e7a018e2564b8e93327b89594a8600cb223000af52d6c7690f3d0621edfdea replicas=0
+[05:37:52] traffic started on the live route at 70 req/s
+[05:37:52] deploy 03d8218b8d179582da7d9bca2539121f0d4a7cc6 to the idle colour lms-books-green
+Docker host ssh://deploy@lms-remote is reachable
+lms-books keeps the running image ghcr.io/diogomotacarvalho/lms-books@sha256:c9e7a018e2564b8e93327b89594a8600cb223000af52d6c7690f3d0621edfdea
+lms-authnusers keeps the running image ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+Secret lms-prod-books-db-password exists
+Secret lms-prod-jwt-private-key exists
+Secret lms-prod-jwt-public-key exists
+Secret lms-prod-rabbitmq-conf exists
+Secret lms-prod-rabbitmq-password exists
+Secret lms-prod-unleash-admin-token exists
+Secret lms-prod-unleash-client-token exists
+Secret lms-prod-unleash-db-password exists
+Secret lms-prod-users-db-password exists
+Updating service lms-prod_lms-books-canary (id: lu904zj8c3swplz84tuqnc204)
+Updating service lms-prod_lms-books-green (id: veybrb39dbvs4mzff0fb0lxhy)
+Updating service lms-prod_rabbitmq (id: 6kczb9mvjobj9jp79efjvfp99)
+Updating service lms-prod_traefik (id: aqfhlv7pdhfka1pruahvuguyp)
+Updating service lms-prod_users-db (id: jmg3aveoxf41km98sh88o92gc)
+Updating service lms-prod_books-db (id: 9kr2n1spa9qsyjwzr4p0fk21z)
+Updating service lms-prod_lms-authnusers (id: t5ib5m1hg14dxgpar1774pw7u)
+Updating service lms-prod_lms-books (id: gagabj9ddyrn4log3keqo2hkk)
+Updating service lms-prod_lms-books-blue (id: 33p7z8tjogca1motefits2171)
+Updating service lms-prod_unleash (id: w1jdnpfe6kt4yin0k595q8rdx)
+Updating service lms-prod_unleash-db (id: 2i7bijq081j1d8eqsei7dd6o6)
+lms-prod_lms-books has no rolling update to follow
+lms-prod_lms-books-blue has no rolling update to follow
+lms-prod_lms-books-green has no rolling update to follow
+lms-prod_lms-books-canary has no rolling update to follow
+lms-prod_lms-authnusers has no rolling update to follow
+All instances of each application service run the resolved images after 10s
+lms-prod_lms-books expected: ghcr.io/diogomotacarvalho/lms-books@sha256:c9e7a018e2564b8e93327b89594a8600cb223000af52d6c7690f3d0621edfdea
+lms-prod_lms-books running:  ghcr.io/diogomotacarvalho/lms-books@sha256:c9e7a018e2564b8e93327b89594a8600cb223000af52d6c7690f3d0621edfdea
+lms-prod_lms-books runs the resolved digest
+lms-prod_lms-books-blue expected: ghcr.io/diogomotacarvalho/lms-books@sha256:1e62ee1bf2e19e6032b625be7ee62341790a92b2ca68d5f1b0201fa0cfedaf37
+lms-prod_lms-books-blue running:  ghcr.io/diogomotacarvalho/lms-books@sha256:1e62ee1bf2e19e6032b625be7ee62341790a92b2ca68d5f1b0201fa0cfedaf37
+lms-prod_lms-books-blue runs the resolved digest
+lms-prod_lms-books-green expected: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-prod_lms-books-green running:  ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-prod_lms-books-green runs the resolved digest
+lms-prod_lms-books-canary expected: ghcr.io/diogomotacarvalho/lms-books@sha256:c9e7a018e2564b8e93327b89594a8600cb223000af52d6c7690f3d0621edfdea
+lms-prod_lms-books-canary running:  ghcr.io/diogomotacarvalho/lms-books@sha256:c9e7a018e2564b8e93327b89594a8600cb223000af52d6c7690f3d0621edfdea
+lms-prod_lms-books-canary runs the resolved digest
+lms-prod_lms-authnusers expected: ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+lms-prod_lms-authnusers running:  ghcr.io/diogomotacarvalho/lms-authnusers@sha256:cdb18e928146dc57733398c720fc197ff07ab35ab172770e3009e60dceb1c0b5
+lms-prod_lms-authnusers runs the resolved digest
+http://lms-remote:8081/actuator/health is UP
+http://lms-remote:8082/actuator/health is UP
+Deployed commit 03d8218b8d179582da7d9bca2539121f0d4a7cc6 to lms-prod
+[05:38:29] lms-books-green runs 03d8218b8d179582da7d9bca2539121f0d4a7cc6
+Applied /tmp/tmp.TWvgxHQ0GH/routes.yml to lms-prod_traefik
+Router books serves lms-books-blue@swarm after 0s
+Router books-test serves lms-books-green@swarm after 0s
+[05:38:33] lms-books-green reports UP through the test route after 0s
+Validate idle-green through port 8083: smoke test and k6 at 10 req/s for 30s
+Smoke test of lms-books in prod (--read-only): only requests that change no state
+PASS: http://lms-remote:8083/actuator/health is UP
+PASS: POST http://lms-remote:8082/api/public/login as maria@gmail.com returned 200 and a token
+PASS: GET http://lms-remote:8083/api/books/9789720706386 returned 200 and the seeded book
+Smoke test of lms-books in prod passed
+k6 idle-green: {"url":"http://lms-remote:8083/api/books/9789720706386","rate":10,"requests":301,"failedRate":0,"p95Ms":13.653458,"maxMs":391.001625} exit 0
+[05:39:05] switch started: live=lms-books-green
+Applied /tmp/tmp.TWvgxHQ0GH/routes.yml to lms-prod_traefik
+Router books serves lms-books-green@swarm after 1s
+Router books-test serves lms-books-blue@swarm after 0s
+[05:39:10] switched: live=lms-books-green
+Validate live-lms-books-green through port 8081: smoke test and k6 at 10 req/s for 30s
+Smoke test of lms-books in prod (--read-only): only requests that change no state
+PASS: http://lms-remote:8081/actuator/health is UP
+PASS: POST http://lms-remote:8082/api/public/login as maria@gmail.com returned 200 and a token
+PASS: GET http://lms-remote:8081/api/books/9789720706386 returned 200 and the seeded book
+Smoke test of lms-books in prod passed
+k6 live-lms-books-green: {"url":"http://lms-remote:8081/api/books/9789720706386","rate":10,"requests":301,"failedRate":0,"p95Ms":8.935292,"maxMs":22.131292} exit 0
+[05:39:41] post-switch validation passed
+Keep lms-books-blue for 120s as the instant switch-back target
+[05:41:41] stable period of 120s ended
+[05:41:41] traffic stopped
+phase    requests  errors   error%  statuses
+before       5055       0    0.00%  200=5055
+during       2520       0    0.00%  200=2520
+after        8446       0    0.00%  200=8446
+switch at (epoch s): 1798609145; post-switch validation ended at (epoch s): 1798609181
+[05:42:12] lms-prod_lms-books-blue scaled to 0
+lms-books-blue ghcr.io/diogomotacarvalho/lms-books@sha256:1e62ee1bf2e19e6032b625be7ee62341790a92b2ca68d5f1b0201fa0cfedaf37 replicas=0
+lms-books-green ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1 replicas=2
+Blue/green deploy of 03d8218b8d179582da7d9bca2539121f0d4a7cc6 finished: live=lms-books-green
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] sh
++ rm -rf /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-deploy
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] withCredentials
+Masking supported pattern matches of $UNLEASH_ADMIN_TOKEN
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/flags.sh prod
+Unleash of prod is up at http://lms-remote:8242 after 0s
+Flag books.summary exists in prod: kept
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke prod)
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/smoke.sh prod lms-books --read-only
+Smoke test of lms-books in prod (--read-only): only requests that change no state
+PASS: http://lms-remote:8081/actuator/health is UP
+PASS: POST http://lms-remote:8082/api/public/login as maria@gmail.com returned 200 and a token
+PASS: GET http://lms-remote:8081/api/books/9789720706386 returned 200 and the seeded book
+Smoke test of lms-books in prod passed
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $REMOTE_KEY or $REMOTE_KNOWN_HOSTS or $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/remote/ssh-setup.sh lms-remote lms-remote 22 deploy **** ****
+/var/jenkins_home/.ssh/config includes config.d: kept
+ssh deploy@lms-remote goes to lms-remote:22 with a pinned host key
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ . /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/retry.sh
++ retry ghcr_login
++ ATTEMPT=1
++ ghcr_login
++ printf %s ****
++ docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+Error response from daemon: Get "https://ghcr.io/v2/": writing response to ghcr.io:443: reading HTTP CONNECT: unexpected EOF
++ [ 1 -lt 3 ]
++ echo Attempt 1 of 3 failed: ghcr_login. Retrying in 10 s.
+Attempt 1 of 3 failed: ghcr_login. Retrying in 10 s.
++ ATTEMPT=2
++ sleep 10
++ ghcr_login
++ + printf %s ****
+docker --host unix:///var/run/docker.sock login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-deploy/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+[Pipeline] sh
++ cat target/deploy/prod/live.txt
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/digest-check.sh prod lms-books-green target/image/published.txt
+lms-prod_lms-books-green published: ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-prod_lms-books-green service:   ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+lms-prod_lms-books-green tasks:     ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
+PASS: lms-prod_lms-books-green runs the published digest
+[Pipeline] sh
++ rm -rf /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-deploy
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] script
+[Pipeline] {
+[Pipeline] readFile
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Promote prod tag)
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $GHCR_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ export DOCKER_CONFIG=/var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-promote
++ trap docker logout ghcr.io; rm -rf "$DOCKER_CONFIG" EXIT
++ . /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/retry.sh
++ retry ghcr_login
++ ATTEMPT=1
++ ghcr_login
++ printf %s ****
++ docker login ghcr.io -u DiogoMotaCarvalho --password-stdin
+Error response from daemon: Get "https://ghcr.io/v2/": writing response to ghcr.io:443: reading HTTP CONNECT: unexpected EOF
++ [ 1 -lt 3 ]
++ echo Attempt 1 of 3 failed: ghcr_login. Retrying in 10 s.
+Attempt 1 of 3 failed: ghcr_login. Retrying in 10 s.
++ ATTEMPT=2
++ sleep 10
++ ghcr_login
++ printf %s ****
++ docker login ghcr.io -u DiogoMotaCarvalho --password-stdin
+WARNING! Your password will be stored unencrypted in /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-promote/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
++ sh /var/jenkins_home/workspace/lms-books-ci_main/infra/ci/image-promote.sh target/image/published.txt prod
+#1 [internal] pushing ghcr.io/diogomotacarvalho/lms-books:prod
+#1 0.000 pushing sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1 to ghcr.io/diogomotacarvalho/lms-books:prod
+#1 DONE 1.2s
+Moved ghcr.io/diogomotacarvalho/lms-books:prod to ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1
++ docker logout ghcr.io
+Removing login credentials for ghcr.io
++ rm -rf /var/jenkins_home/workspace/lms-books-ci_main/.docker-ghcr-promote
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+Lock released on resource [Resource: stand-in-host] at 2026-12-30T05:43:11+0000, resources: [stand-in-host]
+[Pipeline] // lock
+[Pipeline] }
+[Pipeline] // stage
+Post stage
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/lms-books-ci_main/services/lms-books
+[Pipeline] {
+[Pipeline] sh
++ REPORTS=target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6
++ mkdir -p target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6
++ [ -e target/checkstyle-result.xml ]
++ cp -R target/checkstyle-result.xml target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
++ [ -e target/pmd.xml ]
++ cp -R target/pmd.xml target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
++ [ -e target/surefire-reports ]
++ cp -R target/surefire-reports target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
++ [ -e target/failsafe-reports ]
++ cp -R target/failsafe-reports target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
++ [ -e target/pit-reports ]
++ cp -R target/pit-reports target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
++ [ -e target/pacts ]
++ cp -R target/pacts target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
++ [ -e target/pact-broker ]
++ cp -R target/pact-broker target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
++ [ -e target/image ]
++ cp -R target/image target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
++ [ -e target/deploy ]
++ cp -R target/deploy target/ci-reports/03d8218b8d179582da7d9bca2539121f0d4a7cc6/
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] archiveArtifacts
+Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

@@ -44,7 +44,7 @@ sequenceDiagram
 | `progressive-release.sh <env> <flag> [out-dir]` | `infra/ci/progressive-release.sh` | Runs the release: before phase, steps, validation, revocation, after phase, report. Exits 1 when the release is revoked. |
 | k6 traffic | `performance/load/progressive/progressive.js` | Constant arrival rate on the summary endpoint. Each request picks one of N users at random and carries the tag `user`. Statuses 200 and 404 are expected; any other status is an error. Raw results go to a k6 CSV. |
 | `progressive-metrics.sh <csv> <from> <to>` | `infra/ci/progressive-metrics.sh` | For a time window: requests, 200, 404, errors, error %, exposed %, users, exposed users, p95. Used for the gate and for the per-phase report. |
-| Demo patch | `docs/odsoft/ci/demo/ci-fail-summary.patch` | The exposed summary answers 500 for the ISBNs with `hashCode mod 5 = 0` (2 of the 10 bootstrap books). Unexposed users still get 404. |
+| Demo patch | `docs/odsoft/ci/demo/ci-fail-summary.patch` | The exposed summary answers 500 for the ISBNs with `hashCode mod 5 = 1` (20 % of the seed books; the local run of §5 used `mod 5 = 0`, which also matches the ISBN of the unit test). Unexposed users still get 404. |
 
 Parameters (environment variables):
 
@@ -140,10 +140,41 @@ Same run with the jar built with `ci-fail-summary.patch`:
 | `raw/progressive/local/failure/` | The same files for the induced-failure run, plus `safe-state.txt` |
 | `raw/progressive/local/runtime.txt` | Commit, jar SHA-256 values, process start times, image digest, k6 version, users, parameters |
 
-## 9. Stand-in host run (pending)
+## 9. Stand-in host run
 
-1. Prerequisites of #57 §10 (Unleash secrets, pipeline run that deploys prod and runs `flags.sh prod`). Seed readers and `SEED_PASSWORD` of #61 in prod.
-2. Before: `docker service inspect -f '{{.Spec.TaskTemplate.ContainerSpec.Image}}' lms-prod_lms-books` and `docker service ps lms-prod_lms-books`.
-3. Clean run (about 6 min): `DEPLOY_HOST=<host> SEED_PASSWORD=<...> sh infra/ci/progressive-release.sh prod books.summary docs/odsoft/release/raw/progressive/prod/clean`.
-4. Induced failure: apply `ci-fail-summary.patch` on a demo branch, deploy it to prod through the pipeline, then run the script again with the output `docs/odsoft/release/raw/progressive/prod/failure` (about 2 min); revert the patch and deploy again.
-5. After: the two commands of step 2, then `flags.sh prod off books.summary`.
+Prod on the stand-in host, two instances of the live colour behind Traefik, run from the laptop: `flags.sh` reached the prod Unleash through an SSH tunnel to port 8242, and the k6 container ran on the stand-in host (`DOCKER_HOST=ssh://lms-remote`, `--network host`). Parameters: `PROGRESSIVE_RATE=140` (the final Y of `docs/odsoft/load/README.md`; the parameter is defined as Y), default steps of 60 s, 200 users. The seed readers of the prod data were registered before the password encoding fix of lms-authnusers and cannot log in, so the run used `PROGRESSIVE_TOKENS_FILE` with 200 JWTs for the subjects `<1000+i>,ab.user<i>@example.org`, signed with the prod JWT key from the git-ignored `infra/stack/local.secrets.env`. The tokens were not committed. The requests use the seed ISBNs of the prod data.
+
+### 9.1 Clean run (`raw/progressive/prod/clean/`)
+
+Image: `lms-books-blue`, `lms-books@sha256:110e44da…` (lms-books #86, commit `ad782dc`), 2 replicas.
+
+| Phase | Requests | 200 | 404 | Errors | Exposed requests | Exposed users | p95 ms |
+|---|---|---|---|---|---|---|---|
+| before (0 %) | 4,132 | 0 | 4,132 | 0 | 0.0 % | 0 / 200 | 13.5 |
+| step-10 | 9,660 | 1,225 | 8,435 | 0 | 12.7 % | 27 / 200 | 12.1 |
+| step-25 | 9,520 | 2,511 | 7,009 | 0 | 26.4 % | 52 / 200 | 8.1 |
+| step-50 | 9,798 | 5,192 | 4,606 | 0 | 53.0 % | 111 / 200 | 6.1 |
+| step-100 | 9,941 | 9,611 | 330 | 0 | 96.7 % | 200 / 200 | 9.3 |
+| after (100 %) | 4,283 | 4,283 | 0 | 0 | 100.0 % | 200 / 200 | 11.4 |
+
+Validation windows: exposed requests 13.1 %, 27.1 %, 55.3 % and 100.0 %; every gate passed with 0 errors and p95 ≤ 12.4 ms. Availability: 0 failed requests out of 47,334 over the whole run. The image and the tasks of the live colour did not change (`runtime-before.txt`, `runtime-after-clean.txt`).
+
+### 9.2 Induced failure (`raw/progressive/prod/failure/`)
+
+`ci-fail-summary.patch` was committed as `ac332a0` and deployed to prod by lms-books #87 (`lms-books-green`, `sha256:be58521a…`). The patch was changed before the run: the faulty ISBNs are those with `hashCode mod 5 = 1` instead of `0`, because the ISBN of `BookSummaryControllerTest` has `hashCode mod 5 = 0`, so the original patch failed the unit tests and could not reach prod. With the 1,000 seed ISBNs, 200 (20 %) are faulty.
+
+| Phase | Requests | 200 | 404 | Errors | Error % | Exposed users | p95 ms |
+|---|---|---|---|---|---|---|---|
+| before (0 %) | 4,223 | 0 | 4,223 | 0 | 0.00 | 0 | 9.7 |
+| step-10 | 9,519 | 1,078 | 8,198 | 243 | 2.55 | 27 | 13.6 |
+| revocation | 3,361 | 67 | 3,278 | 16 | 0.48 | 24 | 10.1 |
+| after (0 %) | 4,279 | 0 | 4,279 | 0 | 0.00 | 0 | 5.2 |
+
+- The validation window of step 10 measured 216 errors in 8,359 requests (2.58 %). The step failed and the script set the rollout to 0 % at 06:43:29.
+- The last 500 was observed at 06:43:32, 3 s after the revocation (within one poll interval).
+- The verification window (2,097 requests) had 0 × 200 and 0 errors: the safe state was verified. Steps 25, 50 and 100 were not run. The script exited 1.
+- Total exposure to the fault: 27 users, 259 failed requests, from 06:42:23 to 06:43:32 (69 s: the 60 s window of step 10 plus the wait and the propagation).
+
+The demo was reverted by `3dedb8b` and lms-books #88 deployed `sha256:01940aee…` to `lms-books-blue`. Afterwards `flags.sh prod off books.summary` turned the flag off (`runtime-after.txt`).
+
+Compared with the local run (§5), the stand-in host has higher latencies (p95 5–14 ms instead of 3–5 ms) because the requests cross Traefik, the Swarm ingress and two instances; the gate decisions and the propagation time are the same.

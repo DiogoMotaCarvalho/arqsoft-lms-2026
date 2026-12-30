@@ -128,7 +128,36 @@ In `v3fail`, the faulty version answered 199 of the 7029 live requests of the ro
 
 The errors before step 10 % (`v2`: 278 timeouts and 4 × 500; `v3fail`: 2 × 500) occur during `docker stack deploy` of the canary. They are a local artefact, the same one that `blue-green.md` §5 describes: Docker Hub was not reachable from the workstation, so `docker stack deploy` could not pin the digests of `postgres:16-alpine` and `rabbitmq:3-management-alpine` and restarted `books-db` and `rabbitmq`. The `books-db` task history shows this restart. A host with registry access does not restart these services.
 
-Evidence from the stand-in host and Jenkins (`ROLLOUT=canary`, 0.5 × Y) goes to `raw/canary/stand-in/`.
+### Stand-in host and Jenkins
+
+Prod on the stand-in host, `APP_REPLICAS=2`, `CANARY_REPLICAS=1`, builds of `lms-books-ci/main` with `ROLLOUT=canary`, `ROLLOUT_TRAFFIC_RATE=70` (0.5 × the final login Y of 140 req/s; the books workload has no knee below 6,000 req/s, see `blue-green.md` §5) and `CANARY_STEP_SECONDS=30`. Directories under `raw/canary/stand-in/`.
+
+Full promotion, lms-books #83 (`0deea91`, `lms-books@sha256:c8164f73…`), stable `lms-books-green`:
+
+| Step | Stable requests / errors / p95 | Canary requests / errors / p95 | Decision |
+|---|---|---|---|
+| 10 % | 1,940 / 0 / 3.8 ms | 216 / 0 / 12.7 ms | pass |
+| 50 % | 1,077 / 0 / 3.9 ms | 1,077 / 0 / 7.0 ms | pass |
+| 100 % | 0 | 2,162 / 0 / 6.1 ms | pass, promotion |
+
+k6 at 70 req/s on the live route: before 2,586 / 0 errors, step-10 2,520 / 0, step-50 2,450 / 0, step-100 2,240 / 0, promotion 6,228 / 0, after 2,121 / 0. The promotion (rolling update of `lms-books-green` to the canary digest) took 58 s. After the run, `lms-books-green` runs `sha256:c8164f73…` with 2 replicas and the canary has 0 (`versions-after.txt`).
+
+Controlled failure, lms-books #85 (`e930ee9`, demo patch), stable `lms-books-green`:
+
+| Step | Stable requests / errors / p95 | Canary requests / errors / p95 | Decision |
+|---|---|---|---|
+| 10 % | 1,945 / 0 / 6.4 ms | 216 / 216 / 11.1 ms | fail, rollback to 0 % |
+
+| Phase | Requests | Errors |
+|---|---|---|
+| before | 3,272 | 8 (0.24 %) |
+| step-10 | 2,241 | 224 (10.0 %) |
+| rollback | 2,519 | 22 (0.87 %) |
+| after | 2,120 | 0 |
+
+The rollback started at 06:10:47 and the live route served only the stable service at 06:10:52. The 8 errors counted in "before" occur at 06:10:14, 1 s before the `phase step-10` event: the route changed before the script logged the event, so they belong to step 10. The faulty version answered 254 of the 10,152 live requests of the run (2.5 %), between 06:10:14 and 06:10:50 (36 s, one step of 30 s plus the measurement and the rollback). `rollback.txt` names `lms-books-green` (`sha256:c8164f73…`); Mailpit received `Prod deploy rolled back: lms-books e930ee9…` (`failure-85/email.eml`).
+
+Compared with blue/green (#81: 392 errors, 100 % of the live requests for about 6 s), the canary limited the fault to about 10 % of the requests but exposed it for about 6 times longer, because a step must run for its full window before it is judged.
 
 ## 7. Comparison with blue/green
 

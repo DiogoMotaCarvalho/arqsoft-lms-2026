@@ -1,0 +1,6 @@
+$ images of lms-prod after the revert (lms-books-ci #88)   (2026-12-30T06:54:23Z)
+lms-prod_lms-books-blue ghcr.io/diogomotacarvalho/lms-books@sha256:01940aeefcda99b2aed33cf661dcf80b46e275b8da32891d32f3b78be0b02263 replicas=2
+lms-prod_lms-books-green ghcr.io/diogomotacarvalho/lms-books@sha256:be58521a2ab3c883166460fb24d665f0faf87232969727109a04a30c0dbdefd4 replicas=0
+$ flags.sh prod off books.summary
+2026-12-30T06:54:23.882Z prod books.summary off
+{"name":"books.summary","environment":"production","enabled":false,"strategies":[{"name":"flexibleRollout","constraints":[]}]}

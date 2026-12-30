@@ -1,0 +1,16 @@
+1798610239 traffic started on the live route at 70 req/s
+1798610239 deploy 0deea91ce1d06a245858c553e6159904c484b970 to lms-books-canary with 1 instance(s)
+1798610268 lms-books-canary runs 0deea91ce1d06a245858c553e6159904c484b970
+1798610272 lms-books-canary reports UP through the test route after 0s
+1798610272 lms-books-canary passed the smoke test through the test route
+1798610276 phase step-10: weights lms-books-green=90 lms-books-canary=10
+1798610308 step 10% passed
+1798610312 phase step-50: weights lms-books-green=50 lms-books-canary=50
+1798610343 step 50% passed
+1798610347 phase step-100: weights lms-books-green=0 lms-books-canary=100
+1798610379 step 100% passed
+1798610379 phase promotion: update lms-books-green to the canary image ghcr.io/diogomotacarvalho/lms-books@sha256:c8164f73cdd5e82bd577c772d801b550084475bd7ba27ad0215bf6332c45ec98
+1798610437 promoted: lms-books-green runs 0deea91ce1d06a245858c553e6159904c484b970 and receives 100%
+1798610468 lms-prod_lms-books-canary scaled to 0
+1798610468 phase after
+1798610498 traffic stopped

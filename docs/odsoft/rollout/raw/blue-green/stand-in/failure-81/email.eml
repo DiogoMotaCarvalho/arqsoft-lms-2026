@@ -1,0 +1,26 @@
+Return-Path: <jenkins@lms.local>
+Received: from 43dc00fec789 (lms-p2-jenkins.lms-ci. [172.24.0.5])
+        by e82ca426be2c (Mailpit) with SMTP
+        for <admin@lms.local>; Wed, 30 Dec 2026 05:51:45 +0000 (UTC)
+Date: Wed, 30 Dec 2026 05:51:45 +0000 (UTC)
+From: jenkins@lms.local
+To: admin@lms.local
+Message-ID: <1741954457.9.1798609905509@43dc00fec789>
+Subject: Prod deploy rolled back: lms-books
+ f6dd95f9eae0f62ddbb26759d779def46ccf4ff3
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_8_1192248475.1798609905498"
+X-Jenkins-Job: main
+X-Jenkins-Result: FAILURE
+
+------=_Part_8_1192248475.1798609905498
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+The prod deploy of lms-books commit f6dd95f9eae0f62ddbb26759d779def46ccf4ff3 rolled back.
+
+Post-switch validation of lms-books-blue failed: the live route was switched back to lms-books-green (ghcr.io/diogomotacarvalho/lms-books@sha256:dd1e15d7df91f1bef7e21e5f83b43e20c0b5c784bf80d722c0cfd1463b9f7be1).
+
+Build: http://localhost:8080/job/lms-books-ci/job/main/81/console
+------=_Part_8_1192248475.1798609905498--

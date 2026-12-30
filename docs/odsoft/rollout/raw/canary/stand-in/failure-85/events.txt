@@ -1,0 +1,11 @@
+1798610968 traffic started on the live route at 70 req/s
+1798610968 deploy e930ee9bd1367d1c3dc518bf717025b0d8bec422 to lms-books-canary with 1 instance(s)
+1798611006 lms-books-canary runs e930ee9bd1367d1c3dc518bf717025b0d8bec422
+1798611010 lms-books-canary reports UP through the test route after 0s
+1798611010 lms-books-canary passed the smoke test through the test route
+1798611015 phase step-10: weights lms-books-green=90 lms-books-canary=10
+1798611047 phase rollback: step 10% failed: lms-books-canary requests=216 errors=216 error%=100.00% p95_ms=11.1
+1798611052 rolled back: lms-books-canary receives 0%
+1798611083 lms-prod_lms-books-canary scaled to 0
+1798611083 phase after
+1798611113 traffic stopped

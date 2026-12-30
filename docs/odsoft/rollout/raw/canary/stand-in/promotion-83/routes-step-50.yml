@@ -1,0 +1,32 @@
+# live: lms-books-green
+# test: lms-books-canary
+# canary-weight: 50
+http:
+  middlewares:
+    books-live:
+      headers:
+        customRequestHeaders:
+          X-LMS-Route: live
+    books-test:
+      headers:
+        customRequestHeaders:
+          X-LMS-Route: test
+  routers:
+    books:
+      entryPoints: [books]
+      rule: PathPrefix(`/`)
+      middlewares: [books-live]
+      service: books-canary-50@file
+    books-test:
+      entryPoints: [books-test]
+      rule: PathPrefix(`/`)
+      middlewares: [books-test]
+      service: lms-books-canary@swarm
+  services:
+    books-canary-50:
+      weighted:
+        services:
+          - name: lms-books-green@swarm
+            weight: 50
+          - name: lms-books-canary@swarm
+            weight: 50

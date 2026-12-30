@@ -103,7 +103,19 @@ Local evidence (Docker Desktop, one-node Swarm, local registry, `APP_REPLICAS=1`
 
 The errors before the switch in `local/v3fail/` (221 timeouts, 2 × 500) occur 8 s to 27 s after `docker stack deploy`. They are a local artefact: Docker Hub was not reachable from the workstation, so `docker stack deploy` could not pin the digests of `postgres:16-alpine` and `rabbitmq:3-management-alpine` and restarted `books-db` and `rabbitmq` at each deploy. A host with registry access does not restart these services.
 
-Evidence from the stand-in host and Jenkins (0.5 × Y, `APP_REPLICAS=2`) goes to `raw/blue-green/stand-in/`.
+### Stand-in host and Jenkins
+
+Prod on the stand-in host, `APP_REPLICAS=2`, builds of `lms-books-ci/main` with `ROLLOUT=bluegreen` and `ROLLOUT_TRAFFIC_RATE=70`. The rate is 0.5 × Y with the final login Y of 140 req/s (`docs/odsoft/load/README.md`). The books workload has no capacity knee below 6,000 req/s, so 0.5 × its own knee is not defined; the login-based value keeps the rate of every rollout run the same. Stable period 120 s. Directories under `raw/blue-green/stand-in/`; each holds `console.txt`, `events.txt`, `traffic-phases.txt`, `traffic-summary.json`, `traffic-requests.csv.gz`, the colour, route, smoke and k6 files.
+
+| Run | Build, commit | Switch | Traffic before / during / after (requests, errors) | Result |
+|---|---|---|---|---|
+| First switch | #77, `ce3c851` | `lms-books` → `lms-books-blue` | 4,447 / 0 · 2,589 / 0 · 8,417 / 0 | Passed. `lms-books` scaled to 0 after the stable period. Digest `lms-books@sha256:1e62ee1b…`. |
+| Blue → green | #79, `03d8218` | `lms-books-blue` → `lms-books-green` | 5,055 / 0 · 2,520 / 0 · 8,446 / 0 | Passed. Route change in 5 s (`switch started` 05:39:05, `switched` 05:39:10), post-switch validation passed 31 s later; blue scaled to 0. Idle validation: 301 requests, p95 13.7 ms; live validation: 301 requests, p95 8.9 ms. Digest `lms-books@sha256:dd1e15d7…`. |
+| Controlled failure | #81, `f6dd95f` (demo) | `lms-books-green` → `lms-books-blue` → back to green | 4,898 / 0 · 770 / 392 (50.9 %) · 28 / 0 | Idle validation passed. After the switch, the live validation failed and the script switched back: `switch started` 05:51:01, `switched` 05:51:07, `switched back` 05:51:12. The 392 responses 500 fall between 05:51:04 and 05:51:09, about 6 s. `rollback.txt` names green (`sha256:dd1e15d7…`); Mailpit received `Prod deploy rolled back: lms-books f6dd95f…` (`failure-81/email.eml`). The `prod` tag did not move. |
+
+Every switch without a fault served the background traffic without a failed request. The fault reached 100 % of the live traffic for about 6 s, which is the cost of blue/green compared with the 10 % exposure of the canary (`canary.md` §6). The idle-failure path was not repeated on the stand-in host; lms-books #75 (`32ed7a7`) shows it by accident: its idle validation failed (k6 could not resolve the host), the live route stayed on `lms-books`, and blue was scaled to 0.
+
+The first prod run needed three fixes, all on `main`: Traefik v3.3.4 used the Docker API 1.24, which Docker Engine 29 of the re-bootstrapped stand-in host refuses, so it was upgraded to v3.6.25 (`6480f1e`); the Traefik Swarm provider also read the `lms-books` services of `lms-staging`, so it is now limited to its own stack (same commit); and the k6 containers started by Jenkins run on the `lms-ci` network with a host entry (`ce3c851`).
 
 ## 6. Trade-offs
 

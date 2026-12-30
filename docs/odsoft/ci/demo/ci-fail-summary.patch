@@ -1,5 +1,5 @@
 diff --git a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookSummaryController.java b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookSummaryController.java
-index 4b89c20..12bfcc1 100644
+index 1c2c771..64afb0e 100644
 --- a/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookSummaryController.java
 +++ b/services/lms-books/src/main/java/pt/psoft/g1/psoftg1/bookmanagement/api/BookSummaryController.java
 @@ -48,7 +48,9 @@ public class BookSummaryController {
@@ -7,7 +7,7 @@ index 4b89c20..12bfcc1 100644
              @PathVariable final String isbn, @AuthenticationPrincipal final Jwt jwt) {
          Variant variant = unleash.getVariant(FLAG, contextOf(jwt));
 -        if (variant.isFeatureEnabled()) {
-+        if (variant.isFeatureEnabled() && Math.floorMod(isbn.hashCode(), 5) == 0) {
++        if (variant.isFeatureEnabled() && Math.floorMod(isbn.hashCode(), 5) == 1) {
 +            throw new IllegalStateException("demo: ci-fail-summary");
 +        } else if (variant.isFeatureEnabled()) {
              return summaryIn(variantNameOf(variant), BookSummary.of(bookService.findByIsbn(isbn)));

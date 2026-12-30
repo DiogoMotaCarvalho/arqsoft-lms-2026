@@ -1,0 +1,22 @@
+$ DOCKER_HOST=ssh://lms-remote DEPLOY_HOST=localhost PROGRESSIVE_RATE=140 PROGRESSIVE_TOKENS_FILE=<200 JWTs> progressive-release.sh prod books.summary docs/odsoft/release/raw/progressive/prod/failure   (2026-12-30T06:41:42Z)
+Flag books.summary in prod before the release: {"name":"books.summary","environment":"production","enabled":true,"strategies":[{"name":"flexibleRollout","constraints":[]}]}
+2026-12-30T06:41:42.831Z prod books.summary on for 0% of the users by userId, strategy [{"name":"flexibleRollout","rollout":"0","stickiness":"userId","groupId":"books.summary"}]
+[06:41:50] traffic started on http://localhost:8081/api/books/{isbn}/summary at 140 req/s
+[06:41:50] phase before: books.summary at 0%
+2026-12-30T06:42:21.172Z prod books.summary on for 10% of the users by userId, strategy [{"name":"flexibleRollout","rollout":"10","stickiness":"userId","groupId":"books.summary"}]
+[06:42:21] phase step-10: books.summary on for 10% of the users
+step 10% (validation window 1798612948..1798613009): requests=8359 status200=1001 status404=7142 errors=216 error%=2.58 exposed%=12.0 users=200 exposed_users=27 p95_ms=12.8
+[06:43:29] phase revocation: step 10% failed (limits: error% <= 1, p95_ms <= 500, requests >= 10): requests=8359 status200=1001 status404=7142 errors=216 error%=2.58 exposed%=12.0 users=200 exposed_users=27 p95_ms=12.8
+2026-12-30T06:43:29.707Z prod books.summary on for 0% of the users by userId, strategy [{"name":"flexibleRollout","rollout":"0","stickiness":"userId","groupId":"books.summary"}]
+[06:43:29] books.summary revoked to 0%
+safe-state window 1798613016..1798613033: requests=2097 status200=0 status404=2097 errors=0 error%=0.00 exposed%=0.0 users=200 exposed_users=0 p95_ms=8.3
+[06:43:53] safe state verified: every request gets 404
+[06:43:53] phase after: books.summary at 0%
+[06:44:23] traffic stopped
+before requests=4223 status200=0 status404=4223 errors=0 error%=0.00 exposed%=0.0 users=200 exposed_users=0 p95_ms=9.7
+step-10 requests=9519 status200=1078 status404=8198 errors=243 error%=2.55 exposed%=11.3 users=200 exposed_users=27 p95_ms=13.6
+revocation requests=3361 status200=67 status404=3278 errors=16 error%=0.48 exposed%=2.0 users=200 exposed_users=24 p95_ms=10.1
+after requests=4279 status200=0 status404=4279 errors=0 error%=0.00 exposed%=0.0 users=200 exposed_users=0 p95_ms=5.2
+during* requests=12880 status200=1145 status404=11476 errors=259 error%=2.01 exposed%=8.9 users=200 exposed_users=27 p95_ms=12.8
+step 10% failed (limits: error% <= 1, p95_ms <= 500, requests >= 10): requests=8359 status200=1001 status404=7142 errors=216 error%=2.58 exposed%=12.0 users=200 exposed_users=27 p95_ms=12.8. books.summary was revoked to 0% and the safe state (404 for every user) was verified.
+exit 1
