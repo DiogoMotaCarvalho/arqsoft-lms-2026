@@ -15,6 +15,7 @@ UNLEASH_TIMEOUT_SECONDS="${UNLEASH_TIMEOUT_SECONDS:-180}"
 UNLEASH_ENVIRONMENT=production
 PROJECT_URL_PATH="api/admin/projects/default/features"
 DECLARED_FLAGS="books.summary"
+BETA_DIR="$(cd "$(dirname "$0")" && pwd)/flags"
 
 if [ -f "$ENV_FILE" ]; then
   . "$ENV_FILE"
@@ -93,6 +94,10 @@ internal_strategy() {
   echo "{\"name\":\"default\",\"constraints\":[{\"contextName\":\"userId\",\"operator\":\"STR_ENDS_WITH\",\"values\":$VALUES}]}"
 }
 
+beta_users() {
+  grep -v '^[[:space:]]*$' "$BETA_DIR/$FLAG.beta" | paste -sd ',' -
+}
+
 state() {
   unleash GET "$FLAG_URL" | jq -c --arg env "$UNLEASH_ENVIRONMENT" \
     '{name, environment: $env, enabled: (.environments[] | select(.name == $env) | .enabled), strategies: [.environments[] | select(.name == $env) | .strategies[] | {name, constraints}]}'
@@ -109,6 +114,11 @@ case "$ACTION" in
   internal)
     replace_strategy "$(internal_strategy)"
     record "on for the users $USERS"
+    ;;
+  beta)
+    USERS="$(beta_users)"
+    replace_strategy "$(internal_strategy)"
+    record "on for the beta list $FLAG.beta: $USERS"
     ;;
   off)
     unleash POST "$FLAG_URL/environments/$UNLEASH_ENVIRONMENT/off" > /dev/null
