@@ -88,7 +88,18 @@ The experiment supports the claim that the database is a single point of failure
 
 Expected result: the error rate of every group is close to 0% before the stop, close to 100% during the stop and returns to close to 0% after the database is healthy. Requests are attributed to a phase by their completion time, so requests that wait for a connection during the outage can be counted in the recovery phase.
 
-Result: pending (§8).
+Result (2026-12-31, one replica, 200 requests per second, raw results in `performance/results/arq-baseline-db-stop/2026-12-31-6a3b13c/x1/summary.md`):
+
+| Group | Before | Outage | Recovery |
+|---|---|---|---|
+| `books` | 0.0% | 93.5% | 12.9% |
+| `books_search` | 0.0% | 94.0% | 12.0% |
+| `authors` | 0.0% | 93.7% | 12.4% |
+| `readers` | 0.0% | 92.9% | 11.8% |
+| `lendings` | 0.0% | 94.7% | 12.6% |
+| `auth` | 0.0% | 93.8% | 12.6% |
+
+The result matches the expectation. Every group, including authentication, fails during the outage, with no group protected by another resource. The first error occurs 3 s after the stop, and the last error 15 s after the start of the database; the recovery errors are the requests of these 15 s. The database is therefore a single point of failure for every capability. `docs/arqsoft/availability-elasticity.md` §5.1 compares this result with the faults of `lms-arq`.
 
 ## 4. Deployment Coupling
 
@@ -157,10 +168,10 @@ The write share and the policy denials have a consequence: after a registered re
 
 | Replicas | Y run 1 | Y run 2 | Y run 3 | Y median (min–max) | Result directory |
 |---|---|---|---|---|---|
-| 1 | pending | pending | pending | pending | pending |
-| 2 | pending | pending | pending | pending | pending |
+| 1 | not reached | not reached | not reached | not reached at 1,200 | `performance/results/arq-baseline-knee/2026-12-31-6a3b13c/x1/` |
+| 2 | not reached | not reached | not reached | not reached at 1,200 | `performance/results/arq-baseline-knee/2026-12-31-6a3b13c/x2/` |
 
-Pending (§8). This knee uses the bootstrap data set of the monolith and is kept as a baseline reference. The value of Y that quality-scenarios §1.2 records and that every Y-relative experiment uses is the knee of the `mono-x1-knee` campaign of #45 on the protocol data set (`docs/arqsoft/performance.md` §2.3). Measured value: **Y = 400 iterations per second** (knee 400 in each of the three runs; `performance/results/arq-compare-mono-x1-knee/2026-12-30-6a3b13c/summary.md`).
+The runs used `STEPS=100,200,300,400,500,600,800,1000,1200`, because a first set of runs with the default steps did not reach the knee at 200 requests per second. With the bootstrap data set, the p95 stays at or below 6 ms and the error rate at 0% up to 1,200 requests per second, in every run and with both replica counts. The ten books of the bootstrap data make B1–B3 negligible, and the readers reach the active-lending limit early, so most lending requests become fast policy denials (§6.1). The knee on this data set is therefore above the range that one host can generate and serve, and it does not measure the bottlenecks of §2.2. This knee uses the bootstrap data set of the monolith and is kept as a baseline reference. The value of Y that quality-scenarios §1.2 records and that every Y-relative experiment uses is the knee of the `mono-x1-knee` campaign of #45 on the protocol data set (`docs/arqsoft/performance.md` §2.3). Measured value: **Y = 400 iterations per second** (knee 400 in each of the three runs; `performance/results/arq-compare-mono-x1-knee/2026-12-30-6a3b13c/summary.md`).
 
 ## 7. Known Limits of the Measurements
 
@@ -169,15 +180,15 @@ Pending (§8). This knee uses the bootstrap data set of the monolith and is kept
 - Three runs per configuration give a limited view of variance.
 - B5 can cause write errors at moderate rates with two replicas. If this happens, the step table of `steps.md` shows it in the `create_lending` column, and Y is then limited by a correctness defect, not by capacity. The per-path columns allow both readings.
 
-## 8. Pending Runs
+## 8. Runs
 
-The runs of §3.2 and §6 require the `stand-in-host` lock. The commands, run from the repository root with `DOCKER_HOST` pointing to the stand-in host, are:
+The runs of §3.2 and §6 were made on 2026-12-31. They require the `stand-in-host` lock. The commands, run from the repository root with `DOCKER_HOST` pointing to the stand-in host, are:
 
 ```sh
-performance/load/arq-baseline/knee.sh 1
-performance/load/arq-baseline/knee.sh 2
+STEPS=100,200,300,400,500,600,800,1000,1200 performance/load/arq-baseline/knee.sh 1
+STEPS=100,200,300,400,500,600,800,1000,1200 performance/load/arq-baseline/knee.sh 2
 performance/load/arq-baseline/stack.sh down
 performance/load/arq-baseline/stack.sh deploy 1
-RATE=<0.5 × Y> performance/resilience/arq-baseline-db-stop/db-stop.sh 1
+RATE=200 performance/resilience/arq-baseline-db-stop/db-stop.sh 1
 performance/load/arq-baseline/stack.sh down
 ```
