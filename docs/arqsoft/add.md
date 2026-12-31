@@ -272,17 +272,25 @@ The outbox poller runs in every instance. Instances claim outbox rows with a row
 
 **Inputs.** #45 (monolith ×1, monolith ×2 and `lms-arq` ×2 under the peak profile), #46 (instance kill of lms-lendings, stop of lms-books, elasticity with the scaling script), #40 (read model staleness), and the value of Y from assessment §6.
 
-| Scenario | Response measure | Measured | Met | Revision |
-|---|---|---|---|---|
-| QS-PERF-01 | Throughput at the p95 limit ≥ 1.25 × baseline; p95 ≤ 500 ms and errors ≤ 1% at 1.5 × Y | pending #45 | pending | pending |
-| QS-PERF-02 | Read p95 with writes ≤ 1.25 × without | pending #45 | pending | pending |
-| QS-AVAIL-01 | Errors ≤ 1%; no gap > 5 s; healthy count ≤ 60 s | pending #46 | pending | pending |
-| QS-AVAIL-02 | As QS-AVAIL-01 during a rolling update | pending #46 | pending | pending |
-| QS-AVAIL-03 | Unrelated endpoints ≤ 1% errors; pending sagas complete after recovery | pending #46 | pending | pending |
-| QS-ELAST-01 | Scale-up after 1 min with p95 > 500 ms | pending #46 | pending | pending |
-| QS-ELAST-02 | Scale-down after 3 min below 0.5 × Y; resource release | pending #46 | pending | pending |
-| QS-COMPAT-01..03 | CI gate, additive changes, `/api/v2` | QS-COMPAT-01 and QS-COMPAT-02: contract break and additive demonstrations of #44 (`contracts.md` §4, §6); QS-COMPAT-03: no `/api/v2` path exists | 01, 02: yes (build gate, not the image publication); 03: not demonstrated | `traceability.md` §4 |
-| C-API-LED | Layers identifiable | Satisfied by design (§2.4) | yes | none |
+Y is measured: **Y = 400 iterations per second**, the median knee of `mono-x1-knee` (`performance/results/arq-compare-mono-x1-knee/2026-12-30-6a3b13c/summary.md`; performance.md §5.2; assessment §6). The verdicts below apply the revision rules at the end of this section. These rules were written before the measurement.
+
+| Scenario | Response measure | Measured | Evidence | Met | Revision |
+|---|---|---|---|---|---|
+| QS-PERF-01 (knee) | Throughput at the p95 limit ≥ 1.25 × baseline (≥ 500 it/s) | Knee of `arq-x2` 500 it/s in 3 of 3 runs, against 400 it/s for `mono-x1` and `mono-x2` | `performance/results/arq-compare-arq-x2-knee/2026-12-30-f4a5030/summary.md`, `performance/results/arq-compare-mono-x1-knee/2026-12-30-6a3b13c/summary.md`; performance.md §5.2 | Yes, exactly at the limit (step resolution 100 it/s) | None |
+| QS-PERF-01 (hold) | p95 ≤ 500 ms and errors ≤ 1% at 1.5 × Y | p95 6,948 ms, errors 7.17% (row `all`). `login`: p95 18.2 s, 53% errors. Other paths within the limits: book reads p95 70 ms, `create_lending` p95 316 ms and 0.83% errors | `performance/results/arq-compare-arq-x2/2026-12-30-d4e4fb2/summary.md`; performance.md §5.3 | Not met | D6.1, D6.2 |
+| QS-PERF-01 (overall) | Both measures above | Knee met, hold not met | As above | Partly | D6.1, D6.2 |
+| QS-PERF-02 | Read p95 with writes ≤ 1.25 × without | `book_by_isbn` 69.9 ms against 9.0 ms; `books_by_title` 70.0 ms against 9.2 ms (about 7.7 ×) | `performance/results/arq-compare-arq-x2/2026-12-30-d4e4fb2/summary.md`, `performance/results/arq-compare-arq-x2-reads/2026-12-31-7bef742/summary.md`; performance.md §5.3, §5.4 | Not met | D6.1, D6.3 |
+| Overhead (quality-scenarios §4) | Reported, no limit | `arq-x2`: about 540% CPU and 6.9 GiB in 21 containers; `mono-x2`: about 550% CPU and 1.4 GiB in 3 containers | performance.md §5.4 (row Overhead), `stats.csv` of each run | Reported; memory about 5 × | D6.4 |
+| Gateway hop (R8) | Rule 2: examined when the host is not saturated | About +1 ms at p50; p95 unchanged | performance.md §5.4 (row Gateway hop) | Not a cause | None |
+| QS-AVAIL-01 | Errors ≤ 1%; no gap > 5 s; healthy count ≤ 60 s | pending: `performance/results/arq-avail-kill-lendings/<YYYY-MM-DD>-<short-sha>/summary.md` | availability-elasticity.md §2 | pending | pending |
+| QS-AVAIL-02 | As QS-AVAIL-01 during a rolling update | Not measured: no experiment exists (traceability.md gap G1) | `infra/stack/arqsoft.yml` (`update_config`, `failure_action: rollback`) | Addressed by design only | D6.6 |
+| QS-AVAIL-03 | Unrelated endpoints ≤ 1% errors; pending effects complete after recovery | Partial evidence: with lms-books stopped, lms-lendings accepts the lending (`201`); the copy status converges in 15–18 s after the restart, all queues empty (messaging.md §7.1). Ordering defects found and fixed: 2 × 200 create-and-return pairs, no inconsistent copy (messaging.md §8, ordering fixes). Under load: pending: `performance/results/arq-avail-stop-books/<YYYY-MM-DD>-<short-sha>/summary.md` | `docs/arqsoft/raw/39-messaging/`, `docs/arqsoft/raw/39-messaging/2026-12-30-48d2ee5-ordering/`; availability-elasticity.md §3 | pending (no lost or duplicated effect so far) | Rule 3 applied in #39: the consumers of lms-books and of the copy replica were revised, not the interaction style |
+| QS-ELAST-01 | Scale-up after 1 min with p95 > 500 ms | pending: `performance/results/arq-elasticity/<YYYY-MM-DD>-<short-sha>/summary.md` (`scale.log`, `replicas.csv`) | availability-elasticity.md §4 | pending | pending |
+| QS-ELAST-02 | Scale-down after 3 min below 0.5 × Y; resource release | pending: `performance/results/arq-elasticity/<YYYY-MM-DD>-<short-sha>/summary.md` (`scale.log`, `replicas.csv`, `stats.csv`) | availability-elasticity.md §4 | pending | pending |
+| Read model staleness (#40) | ≤ 5 s (rule 4) | End to end, 30 rounds per run: p50 470/444/471 ms, p95 492/1,315/494 ms; the 1.3 s tail comes from a run on a shared host | `performance/results/arq-cqrs-staleness/2026-12-30T0503Z-81c4c93/`, `…/2026-12-30T0612Z-68a3d16/`, `…/2026-12-30T0639Z-7f75b3c/`; cqrs-read-model.md §7 | Within the bound | D6.5 |
+| Sagas #41–#43 | Rejection, happy path and compensation | Demonstrated for the three sagas | `docs/arqsoft/raw/stories/{41,42,43}/2026-12-30-7f75b3c/`; saga documents §5.1 | Yes | None |
+| QS-COMPAT-01..03 | CI gate, additive changes, `/api/v2` | QS-COMPAT-01 and QS-COMPAT-02: contract break and additive demonstrations of #44 (`contracts.md` §4, §6); QS-COMPAT-03: no `/api/v2` path exists | `contracts.md` §4, §6 | 01, 02: yes (build gate, not the image publication); 03: not demonstrated | `traceability.md` §4 |
+| C-API-LED | Layers identifiable | Satisfied by design (§2.4) | §2.4 | Yes | None |
 
 Revision rules decided before the measurement, so that the results do not bias the choice:
 
@@ -290,6 +298,25 @@ Revision rules decided before the measurement, so that the results do not bias t
 - If QS-PERF-01 is not met and the host is not saturated, the gateway hop and the lms-books search query (B1, B2 in the supplied code) are examined first.
 - If QS-AVAIL-03 shows lost or duplicated effects, the outbox and idempotency implementation is revised, not the interaction style.
 - If the read model staleness of #40 exceeds the 5 s bound of the process API, the reports are documented as eventually consistent with the measured bound.
+
+### 7.1 Application of the Revision Rules
+
+- **Rule 1 (QS-PERF-01 not met, host saturated).** At 1.5 × Y the host is CPU-bound: lms-authnusers alone has a mean of 132% and a peak of 686% CPU per container (performance.md §4, `arq-compare-arq-x2`). The shortfall is therefore attributed to the single host (quality-scenarios §4) together with the cost of login. The rule names the instance count of lms-books as the parameter to revise. The measurement shows that this parameter is the wrong one: the book reads stay at p95 70 ms, and only `login` fails. The rule is therefore applied with the measured bottleneck in place of lms-books (D6.1).
+- **Rule 2 (host not saturated).** It does not apply. The gateway hop was still examined: it adds about 1 ms at p50 and does not change p95. B1 and B2 are not the cause, because the search paths meet the latency limit.
+- **Rule 3 (lost or duplicated effects).** #39 found reordered lending events that left copies `LENT`. The fix changed the consumers (`last_lending_number` in lms-books and the version check of the copy replica), not the interaction style. The final check of QS-AVAIL-03 under load is pending in #46.
+- **Rule 4 (staleness > 5 s).** It does not apply. The reports are documented as eventually consistent, with a measured p95 below 0.5 s on an isolated host.
+
+### 7.2 Revision Decisions
+
+| ID | Decision | Reason | Status |
+|---|---|---|---|
+| D6.1 | The decomposition is kept. The parameter to revise for QS-PERF-01 is the capacity of lms-authnusers: more instances, or a lower cost factor of the password hash, or both. | The knee improves by 25%, and every path except `login` meets the limits at 1.5 × Y. The bottleneck is in one supplied service, not in a boundary. | Decided; not implemented or measured in this project |
+| D6.2 | The service boundaries of the login path are not changed. Token reuse by clients is the cheaper alternative to more hashing capacity. | The k6 workload logs in on 15–18% of the iterations. A client that reuses its token removes most of this cost. | Recorded as an option |
+| D6.3 | QS-PERF-02 is recorded as not met. Its cause is CPU contention on the single host, not database contention. The data ownership of iteration 2 is kept. | The reads do not wait on a shared pool or schema (performance.md §5.4, row Data ownership). Separate hosts, or limits on CPU per service, would remove the contention; both are outside the single-host constraint. | Accepted (R5, R6, R10) |
+| D6.4 | The memory overhead (about 5 × the baseline) is accepted and reported against parsimonious hardware. No service is merged to reduce it. | Merging services (alternative C, §8) reduces containers but restores the failure coupling of assessment §3.1. Lower JVM heap limits per container are the next step. | Accepted (R5) |
+| D6.5 | The lending reports are documented as eventually consistent, with a measured p50 of about 0.47 s and p95 below 0.5 s. The outbox poll delay of 500 ms is the dominant term. | Rule 4. | Closed (R4) |
+| D6.6 | QS-AVAIL-02 stays addressed by design only. | No rolling-update experiment exists (traceability.md G1). | Open gap |
+| D6.7 | Revisions for QS-AVAIL-01, QS-AVAIL-03 under load, QS-ELAST-01 and QS-ELAST-02 are decided after #46 with the same rules. | Results are not yet available. | Pending #46 |
 
 ## 8. Comparison of Decomposition Alternatives
 
@@ -326,9 +353,11 @@ After the migration, the gateway routes no client path to the monolith except th
 | R1 | RabbitMQ is a single instance and a shared dependency of every saga and replica | QS-AVAIL-03 (its assumption: the broker stays available) | Outbox keeps events while the broker is down; publishers resume afterwards. No broker cluster on one host. | Accepted |
 | R2 | Replicas in lms-lendings lag behind their owners | Correctness of #43, lending creation | The owner validates the command (`MarkCopyLost`, `SuspendLending`); conflicts are rejected by the owner and compensated | Accepted, bounded by event latency |
 | R3 | A saga can stay pending while a participant is down; the client receives 202 | QS-AVAIL-03, usability | Operation resource `/api/v1/operations/{id}`; steps resume after recovery | Accepted |
-| R4 | Read model staleness | QS-PERF-02 reports | Measured by #40 | Pending measurement |
-| R5 | More containers and datastores than the baseline on one host | Parsimonious hardware, QS-PERF-01 | Overhead reported in #45; scale-down to two instances | Accepted |
-| R6 | One host for every element | QS-AVAIL-* | Out of scope (ADR 0001, ADR 0002); scenarios cover instance failure only | Accepted, unmet for host failure |
+| R4 | Read model staleness | QS-PERF-02 reports | Measured by #40: p50 about 0.47 s, p95 below 0.5 s on an isolated host; reports documented as eventually consistent (D6.5) | Accepted, measured |
+| R5 | More containers and datastores than the baseline on one host | Parsimonious hardware, QS-PERF-01 | Measured by #45: similar CPU at the same load, about 5 × the memory (6.9 GiB against 1.4 GiB). Lower heap limits per container are the next step (D6.4); scale-down to two instances | Accepted, unmet for memory |
+| R6 | One host for every element | QS-AVAIL-*, QS-PERF-02 | Out of scope (ADR 0001, ADR 0002); scenarios cover instance failure only. #45 shows that CPU contention on this host is the cause of the QS-PERF-02 shortfall (D6.3) | Accepted, unmet for host failure and for read isolation under peak load |
 | R7 | Notifications run in one monolith instance; the overdue scheduler is not safe for two instances (assessment §3.1) | QS-AVAIL-01 for notifications | Messages wait in the queue while the instance restarts | Accepted for the legacy part |
-| R8 | The gateway adds one hop to every request | QS-PERF-01 | Single-service paths bypass the process layer (§2.3) | To be verified by #45 |
-| R9 | Y is not yet measured | Every Y-relative scenario | Y is a symbol until assessment §6 records it | Pending |
+| R8 | The gateway adds one hop to every request | QS-PERF-01 | Measured by #45: about +1 ms at p50, no change at p95 | Closed |
+| R9 | Y depends on a correctness defect: the monolith knee is set by 409 errors on concurrent lendings (B5), close to the 1% limit | Every Y-relative scenario | Y = 400 it/s is measured (3 of 3 runs). An earlier, discarded campaign gave 300. The dependency is stated in performance.md §5.2 and quality-scenarios §1.2 | Accepted, measured |
+| R10 | lms-authnusers saturates under peak login load (p95 18.2 s, 53% errors at 1.5 × Y) | QS-PERF-01 (hold) | Scale lms-authnusers or lower the hash cost (D6.1); token reuse by clients (D6.2) | Open, unmet |
+| R11 | Availability and elasticity are not yet measured on `lms-arq`; the rolling update has no experiment | QS-AVAIL-01, QS-AVAIL-02, QS-AVAIL-03 (under load), QS-ELAST-01, QS-ELAST-02 | #46 campaigns `arq-avail-kill-lendings`, `arq-avail-stop-books`, `arq-elasticity`; gap G1 for QS-AVAIL-02 | Pending #46; open for QS-AVAIL-02 |
