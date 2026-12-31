@@ -12,7 +12,7 @@ public class BookReadCacheConfig {
 
     @Bean
     public Cache<String, CachedResponse> bookReadCache(
-            @Value("${lms.books.read-cache.spec:maximumSize=20000,expireAfterWrite=5s}")
+            @Value("${lms.books.read-cache.spec:maximumSize=20000,expireAfterWrite=60s}")
                     String spec) {
         return Caffeine.from(spec).build();
     }
