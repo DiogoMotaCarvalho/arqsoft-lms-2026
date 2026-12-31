@@ -4,6 +4,8 @@ status: accepted
 
 # RabbitMQ broker with domain events and commands
 
+Author: diogo.
+
 All service-to-service traffic goes through one RabbitMQ broker. HTTP is used only from clients to the gateway and from the gateway to the process and system APIs (ADR 0009).
 
 - **Domain events** are published to the topic exchange `lms.events` with the routing key `<service>.<aggregate>.<event>` (for example `books.copy.status-changed`, `readers.reader.status-changed`, `lendings.lending.returned`; the full list is in `docs/arqsoft/messaging.md` §1). Consumers bind by pattern; the publisher does not know them.

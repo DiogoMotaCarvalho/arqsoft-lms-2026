@@ -1,5 +1,7 @@
 # Genre consolidation saga (issue #41)
 
+Author: diogo. Rubric item: ARQSOFT 2.2 (the group has one student, who implements the stories of Students A, B and C).
+
 This document describes how a librarian consolidates a redundant genre into another existing genre with one request, how `lms-library-process` orchestrates the steps in lms-books and lms-readers (ADR 0007), and the reusable saga framework that #42 and #43 build on. The sequence view is `docs/arqsoft/views/seq-41-genre-consolidation.png`. Messaging conventions follow `docs/arqsoft/messaging.md`.
 
 ## 1. Process API

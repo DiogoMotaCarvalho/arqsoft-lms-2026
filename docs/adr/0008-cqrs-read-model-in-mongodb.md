@@ -4,6 +4,8 @@ status: accepted
 
 # CQRS read model in MongoDB
 
+Author: diogo.
+
 lms-lendings separates its write side and its read side. Commands change the write model in PostgreSQL (ADR 0004). A projection component in lms-lendings consumes `lendings.lending.*`, `books.copy.*`, `books.book.*` and `books.genre.merged` events (ADR 0005, `docs/arqsoft/cqrs-read-model.md` §3) and writes denormalized documents to a MongoDB database owned by lms-lendings. The report endpoints read only from MongoDB. Three reports are built by #40, which also measures the staleness: the time from the commit of the source change to its visibility in the report. PostgreSQL for writes and MongoDB for reports make the system polyglot.
 
 In the monolith, the reports join `lending`, `book`, `genre` and `reader_details` in one database (B8, `docs/arqsoft/assessment.md`). After the split of ADR 0004 no database contains all these tables.
