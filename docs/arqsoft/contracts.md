@@ -174,3 +174,35 @@ The broker verification runs more interactions than the local one (for example 9
 | `LendingRenewed`, `LendingOverdue` | No service consumer: only the monolith reads them | Same as above |
 
 A pact is a set of examples. It proves that a provider can produce each message and response the consumer expects, and that the consumer can process them. It does not prove that the message is sent at the right moment, sent once, delivered, or delivered in order; those properties are covered by the integration tests and experiments listed above.
+
+## 8. Critical evaluation
+
+### 8.1 Adequacy of the contracts
+
+| Question | Answer | Evidence |
+|---|---|---|
+| Does a breaking change fail? | Yes: removing `title` from `CopyPayload` fails the provider verification of lms-books and `can-i-deploy` | `docs/arqsoft/raw/44-contracts/2026-12-29-a9fa160-contract-break/` |
+| Does an additive change pass? | Yes: `BooksContractTest` passes with `arq-contract-additive.patch` | §6, §4 |
+| Do the pacts cover every consumed message of the services? | Every event and command with a service consumer, except the report projection and the monolith consumer | §7 |
+| Is the result tied to a version? | Yes: consumer and provider version = commit SHA; 17 pacts and 150 broker interactions verified on the deployed code `a97da31` | `docs/arqsoft/raw/44-contracts/2026-12-30-a97da31/` |
+
+The contracts are adequate for the question that QS-COMPAT-01 and QS-COMPAT-02 ask: whether a change of one service breaks the shape of a message or response that another service reads. They are not adequate for behaviour across messages (§7).
+
+### 8.2 False alarms and missed failures
+
+- **False alarm observed.** On `ccccd82` every lms-books interaction failed because the Spring context of the tests could not start, not because a contract changed (§6, corrected in `780e812`). A `can-i-deploy: no` therefore does not by itself identify a contract incompatibility; the verification log must be read.
+- **Missed failure, by design.** The report projection consumes the same copy events with other payload classes (§7). A change that removes a field read only by the projection passes every pact. The pacts of the copy replica reduce this risk because they read similar fields, but they do not remove it.
+- **Missed failure, by design.** A pact checks types and formats, not values. A producer that sends a wrong title with the right type passes.
+- **Selection of the pacts to verify.** The broker verification also returns pacts of earlier versions on the same branch (§6). This makes the verification stricter, not weaker, but it can block a provider on a consumer version that is no longer deployed.
+
+### 8.3 Conditions of applicability
+
+The approach fits this project because every consumer and provider is in one repository and one team. The consumer tests run the real listener, so a pact cannot drift from the consumer code. With independent teams, the same approach needs the broker as the only exchange point and a CI gate per service; here the pacts are verified by `./mvnw verify` and `infra/contracts/arq-pacts.sh`, not by a pipeline that publishes images (`traceability.md` gap G2).
+
+### 8.4 Revisit conditions and proposed improvements
+
+| Condition | Proposed improvement | Status |
+|---|---|---|
+| The new services receive a delivery pipeline | Run `arq-pacts.sh` and `can-i-deploy` before the image publication, as the lms-books pipeline does for its event pacts (`docs/odsoft/contracts/README.md`) | Not implemented (G2) |
+| A field is added to a copy event for the projection only | Add a pact for `lendings.reports` with its own payload classes | Not implemented |
+| A consumer version is retired | Record deployments in the broker and select pacts by `deployedOrReleased` instead of by branch | Not implemented; `record-deployment` is used only in the ODSOFT pipelines |
