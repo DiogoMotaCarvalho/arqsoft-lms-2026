@@ -49,4 +49,41 @@ Strangler Fig ──moves capability + data──▶ Database per service
 | Resource use on one host | More services, databases and a broker than the baseline | Part of the host capacity is spent on infrastructure; reported by #45 | add.md §10, R5 |
 | Extra hop | Gateway on every request | Adds latency to the QS-PERF-01 hot paths | ADR 0009; add.md §10, R8 |
 
-The patterns trade immediate consistency and the simplicity of one local transaction for failure isolation and independent scaling. This trade is accepted because the highest-ranked drivers are availability and performance (`docs/arqsoft/quality-scenarios.md` §3), and because every story that crosses contexts has an owner that validates each step. The measured effect of the trade is evaluated in add.md §7 when #45, #46 and #40 provide the results.
+The patterns trade immediate consistency and the simplicity of one local transaction for failure isolation and independent scaling. This trade is accepted because the highest-ranked drivers are availability and performance (`docs/arqsoft/quality-scenarios.md` §3), and because every story that crosses contexts has an owner that validates each step. The measured effect of the trade is evaluated in add.md §7 and in section 4 below.
+
+## 4. Critical Evaluation with Measured Results
+
+### 4.1 Measured effect of each pattern
+
+| Pattern | Expected benefit | Measured result | Evidence | Assessment |
+|---|---|---|---|---|
+| Strangler Fig, API-led layers | v1 clients keep working; small cost per request | Gateway hop about +1 ms at p50, p95 unchanged | add.md §7 (row Gateway hop), R8 | Benefit obtained at a negligible cost |
+| Database per service | A stopped owner stops its own paths only | lms-books stopped for 60 s: lending paths at most 0.01% errors; monolith with its database stopped: 93–95% errors | `performance/results/arq-avail-stop-books/2026-12-31-3decdbf/`, `performance/results/arq-baseline-db-stop/2026-12-31-6a3b13c/x1/` | Benefit obtained (QS-AVAIL-03 met) |
+| Messaging, outbox, idempotent consumer | No lost or duplicated effect across an outage | Lending accepted during the outage; copy `LENT` 12–14 s after the restart | `performance/results/arq-avail-stop-books/2026-12-31-3decdbf/`; messaging.md §7.1 | Benefit obtained; the convergence time is the start time of the owner |
+| Saga | Cross-service invariants without a distributed transaction | Rejection, happy path and compensation of #41, #42, #43 | `docs/arqsoft/raw/stories/` | Benefit obtained; no time-out compensation (R3) |
+| CQRS, polyglot persistence | Reports without joins across services | Staleness p50 444–471 ms, all rounds visible | `performance/results/arq-cqrs-staleness/`; cqrs-read-model.md §7.1 | Benefit obtained for reports only |
+| All patterns together | Better throughput and read isolation than the monolith | Knee 500 against 400 it/s; hold at 1.5 × Y not met; QS-PERF-02 not met (about 7.7 ×); memory about 5 × | add.md §7, performance.md §5 | Partial: the patterns do not remove CPU contention on one host (D6.3, D6.4) |
+
+### 4.2 Conditions of applicability
+
+- The combination pays off when contexts fail and change independently. Stories that need every context at the same time (for example #42, which touches lms-readers, lms-authnusers and lms-lendings) gain no availability and pay the saga latency.
+- Independent scaling adds capacity only when the instances do not share the saturated resource. On one host, scaling lms-authnusers added no login capacity (add.md D6.8). The patterns assume more than one host for this benefit; ADR 0001 and ADR 0002 exclude it in this project.
+- Eventual consistency is acceptable because each conflicting step is validated by the data owner (section 2). A business rule that needs an immediate cross-context read (for example, a lending limit that must hold exactly under concurrency across two services) would not fit this model without a saga step for it.
+- The CQRS read model helps queries that cross contexts. It does not help single-context reads such as `GET /api/books/{isbn}`, whose QS-PERF-02 shortfall comes from CPU contention (D6.3), not from the write model.
+
+### 4.3 Revisit conditions
+
+| Condition | Decision to revisit |
+|---|---|
+| Read model staleness p95 above the 5 s bound of rule 4 (add.md §7) | Outbox poll delay or a push relay (ADR 0006, ADR 0008) |
+| A saga stays pending longer than the clients accept | Add time-out compensation to the orchestrator (ADR 0007, R3) |
+| The system moves to more than one host | Broker and database redundancy (R1, R6); repeat the QS-PERF-02 and QS-ELAST-01 measurements |
+| Most new stories cross the readers and lendings boundary | Alternative C of add.md §8 (one circulation service) |
+| The notification capability needs change | Complete the Strangler migration with a notification service (add.md §9) |
+
+### 4.4 Improvements validated by measurement
+
+- Ordering of lending events per copy (`aa005c3`) and a separate idempotency key for the report projection (`48d2ee5`): two bursts of 200 create-and-return pairs left no inconsistent copy (`docs/arqsoft/raw/39-messaging/2026-12-30-48d2ee5-ordering/`). The defect showed that the idempotent consumer pattern needs one key per consumer, not per message, when two consumers in one service share a message.
+- Requeue of a command interrupted by a shutdown (`dad423d`): the saga no longer compensates for a command that is later applied (messaging.md §8).
+
+Not validated: the capacity measures D6.1, D6.2 and D6.8 (add.md §7.2) are decided but not implemented or measured.

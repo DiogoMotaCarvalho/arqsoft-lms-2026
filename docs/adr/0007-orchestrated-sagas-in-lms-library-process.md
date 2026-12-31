@@ -4,6 +4,8 @@ status: accepted
 
 # Orchestrated sagas in lms-library-process
 
+Author: diogo.
+
 The user stories that change data in more than one service run as orchestrated sagas in `lms-library-process`. The orchestrator stores the state of each saga in its own PostgreSQL database, sends one command at a time over `lms.commands` (ADR 0005) and waits for the reply. A check is a command validated by the data owner; a rejection is a normal reply. When a step is rejected, the orchestrator sends the compensating commands of the completed steps in reverse order.
 
 | Story | Steps (owner) |

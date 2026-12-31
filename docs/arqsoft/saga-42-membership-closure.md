@@ -1,5 +1,7 @@
 # Membership closure saga (issue #42)
 
+Author: diogo. Rubric item: ARQSOFT 2.2 (the group has one student, who implements the stories of Students A, B and C).
+
 This document describes how a librarian closes the membership of a reader and disables the user account with one request, and how `lms-library-process` orchestrates the steps in lms-lendings, lms-readers and lms-authnusers (ADR 0007). The saga reuses the framework of #41 (`docs/arqsoft/saga-41-genre-consolidation.md` §4) without changes to it. The sequence view is `docs/arqsoft/views/seq-42-membership-closure.png`. Messaging conventions follow `docs/arqsoft/messaging.md`.
 
 ## 1. Process API

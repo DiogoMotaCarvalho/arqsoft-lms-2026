@@ -4,6 +4,8 @@ status: accepted
 
 # Decomposition by bounded context and database per service
 
+Author: diogo.
+
 The system is decomposed into one service per bounded context: lms-books (catalogue, including the new `BookCopy`), lms-authnusers (accounts and authentication), lms-readers (reader details and membership) and lms-lendings (lendings, fines, policies). The process service `lms-library-process` orchestrates the multi-service stories (ADR 0007). Notifications stay in the monolith (ADR 0003). Each service owns one PostgreSQL database; no other service reads or writes it. References across contexts are identifiers (`copyId`, `isbn`, reader number, `userId`, genre ids), not foreign keys. Where a service needs data of another context to validate a request, it keeps a local replica fed by events (ADR 0005). The context analysis and the comparison of alternatives are in `docs/arqsoft/add.md` §2.2, §3 and §8.
 
 The monolith evidence: `Lending` holds `@ManyToOne` relations to `Book` and `ReaderDetails` (`monolith/src/main/java/pt/psoft/g1/psoftg1/lendingmanagement/model/Lending.java:68-75` at `f0a1b4d`), and `ReaderDetails` holds relations to `Reader` and `Genre` (`monolith/src/main/java/pt/psoft/g1/psoftg1/readermanagement/model/ReaderDetails.java:29,45`). These are the only relations that cross a context; the `author ↔ book` and `book ↔ genre` cycles stay inside lms-books (`docs/arqsoft/assessment.md` §4.1).

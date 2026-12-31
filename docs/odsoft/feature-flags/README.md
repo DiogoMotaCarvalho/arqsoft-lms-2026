@@ -126,3 +126,11 @@ The service image and the two task IDs of `lms-prod_lms-books` are identical bef
 | `raw/prod/killswitch-run.txt`, `raw/prod/killswitch/` | Kill-switch result, probe result and log, flags log. |
 | `raw/prod/flags.log` | UTC timestamps of the state changes. |
 | `raw/prod/clock-offset.txt` | Offset between the two clocks of the measurement. |
+
+## 11. Critical evaluation
+
+- **Reproducibility.** The kill switch was measured twice, in a local run (4,562 ms) and in prod on the stand-in host (4,872 ms). Both are below the bound of one refresh interval plus one request (§5). The image and the task IDs did not change across four exposure changes (§10).
+- **Limits of the measurement.** Each run has one probe user and one request every 100 ms, so the result is a time to the first 404 on one path, not the time until no instance serves the feature. With two instances that poll Unleash independently, a second instance can still serve the feature for up to one interval after the first 404 (§5).
+- **Main risk.** The kill switch depends on Unleash. While Unleash is down, the last state stays in memory and the switch is unavailable (§7). The fallbacks (scale to 0, redeploy) are deployments and are slower.
+- **Conditions of applicability.** Flags fit features that can be switched off without data migration, such as the read-only summary endpoint. A flag around a change of the data model would not remove the effect of writes that already happened.
+- **Revisit when** more release flags exist: the retirement procedure (§8) then needs a regular review, and the 5 s interval needs a new check of the load on Unleash per instance (§6).

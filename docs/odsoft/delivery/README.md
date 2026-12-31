@@ -43,6 +43,50 @@ The three Jenkinsfile helpers `deployTo`, `smokeTest` and `remoteDocker` hold th
 
 One parameter selects the path; both Jenkinsfiles contain the same stages, and `when { environment name: 'PROMOTION', value: 'approval' }` skips `Notify` and `Approval` for A.
 
+## Which service has the approval gate
+
+The two sources of the assignment place the gate differently.
+
+| Source | Text | Gate on |
+|---|---|---|
+| ODSOFT project statement, §1.4.2 (functional requirements) | "For service A, the user triggering the pipeline must receive an email (or other type of notification) with the link to the deployed service (not the one in production) for accepting or rejecting promotion to the next environment." | service A |
+| ODSOFT evaluation grid, 3.1 | "Automatic deployment of service A to production": "Pipeline promotion without manual deployment steps, image version and post-deployment checks in production." | none (A automatic) |
+| ODSOFT evaluation grid, 3.2 | "Service B deployment after notification and manual approval": "Notification, approval gate, blocked execution before approval and traceable decision before deployment." | service B |
+
+The two readings cannot both hold for one service: one service cannot be promoted to production with no manual step (grid 3.1) and also wait for an accept or reject decision (statement §1.4.2). The statement does not say which application is service A; the letters are labels only.
+
+### Decision
+
+The implementation follows the grid. Service A is lms-books, with automatic promotion (`PROMOTION = 'auto'` in `services/lms-books/Jenkinsfile`). Service B is lms-authnusers, with notification and approval (`PROMOTION = 'approval'` in `services/lms-authnusers/Jenkinsfile`).
+
+Reasons:
+
+1. The grid is the instrument of assessment. It names both behaviours and gives each a separate subcriterion (3.1, weight 10; 3.2, weight 25). Following the statement literally would leave one of the two subcriteria without a service that shows it.
+2. The gate is placed on the service where a defect has the larger effect. lms-authnusers issues the tokens that every other service accepts, so a defective release blocks all users of all services. A defect in lms-books affects the catalogue only (table above). A manual check of staging before production is therefore of most value on lms-authnusers.
+3. The assignment of the letters is free. After the grid fixes "A automatic, B gated", the safety argument decides which application receives which letter.
+
+### Coverage of both readings
+
+The approval mechanism does not depend on the service. Both Jenkinsfiles contain the same `Notify` and `Approval` stages, and only the value of `PROMOTION` selects the path. A change of that one value on lms-books would put the gate on lms-books; no new stage is necessary.
+
+| Requirement of the statement (§1.4.2) | Evidence (service B run) |
+|---|---|
+| The user who triggers the pipeline receives an email | `emailext` to `requestor()`; lms-authnusers #50 email to `admin@lms.local`, the user that started the build: `raw/pipeline/authnusers-50-approval-email.eml` |
+| The email contains the link to the deployed service, not the production one | The email gives the staging URL `http://localhost:9082/actuator/health`: `raw/pipeline/authnusers-50-approval-email.eml` |
+| Accept promotion to the next environment | lms-authnusers #50, `Approved by Release approver`, prod deployed: `raw/pipeline/authnusers-50-approve.txt` |
+| Reject promotion | lms-authnusers #54, `Rejected by Release approver`, prod unchanged: `raw/pipeline/authnusers-54-reject.txt`, `authnusers-54-reject-prod.txt` |
+
+| Requirement of the grid | Evidence |
+|---|---|
+| 3.1: A promoted to prod with no manual step | lms-books #58, started by branch indexing, `Approval` skipped, digest check passes: `raw/pipeline/books-58-auto-prod.txt` |
+| 3.2: notification, blocked execution, traceable decision | lms-authnusers #50 (approve), #54 (reject and refused non-approver), #58 (timeout): `raw/pipeline/` |
+
+The behaviour that the statement requires is therefore implemented and shown. Under the literal reading of the statement, the only difference is the name of the service that carries the gate.
+
+### Limitation
+
+Under the literal reading, the statement requirement for service A is not met as written: lms-books, which is service A in this project, has no approval step. This is a deliberate choice in favour of the grid, and it is recorded here so that the difference is visible. The revisit condition is a clarification that the statement, not the grid, defines the expected assignment; the change is then the swap of the two `PROMOTION` values and one new evidence run per service.
+
 ## Deploy of one service
 
 Each pipeline publishes only its own image for a commit. `deploy.sh` therefore reads `DEPLOY_SERVICE`. The named service is resolved to the digest of its commit tag. The other application service keeps the image that it runs in that stack. When the stack does not run it yet, the script uses its `main` tag in dev and staging and its `prod` tag in prod (see `docs/odsoft/health-rollback/README.md`). Without `DEPLOY_SERVICE`, the script deploys both services at one commit, as before (`infra/stack/deploy-test.sh` is unchanged). Evidence: `raw/local/deploy-one-service.txt`.

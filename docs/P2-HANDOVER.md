@@ -1,34 +1,31 @@
-# P2 handover (paused 2026-12-30 ~10:30 UTC)
+# P2 handover (updated 2026-12-31 evening)
 
-Read this first when resuming, then `docs/P2-ORCHESTRATION.md` and `docs/P2-RUN-LOG.md`.
+Read this first, then `review/improvement-plan.md`, `review/criteria-plan.md`, `docs/P2-RUN-LOG.md` (incl. "Final report"), `docs/P2-ORCHESTRATION.md`, `docs/P2-CONTEXT.md` (aligned with the original sources in `1941116`) and `~/.config/opencode/AGENTS.md`.
 
 ## State
 
-- `origin/main` holds all merged work. Closed P2 issues: 33, 36, 38–44, 48, 53–62. Every ODSOFT issue except optional #67 is closed.
-- Open: #34, #35, #37 (human review, never close), #45, #46, #47, #67 (optional, start only if everything else is closed).
-- Heartbeat automation `aut_2c303450b001JuD2kjbSig6Y7c` was deleted at the pause. Recreate it on resume (every 2 hours, same prompt as in the original instructions).
-- Nothing runs on the machine: `lms-mono` and `lms-arq` stacks removed; ODSOFT stacks on the stand-in host (`lms-p2-remote`) were removed for #45 exclusivity. Jenkins, Pact broker, Mailpit and `lms-p2-remote` containers stay up.
+- 24 P2 issues closed. Open: #37 (human review, never close), #67 (the student handles Azure himself; do not touch).
+- `review/` is a git-ignored review pack for the student (task files, evaluation criteria, needs-grilling, source comparison, `sources/*.txt` = original statements and rubrics, the source of truth). Never commit it.
+- Student decisions: diogo is the sole author (henrique did not participate); no PO contact happened and that loss is accepted (no invented elicitation).
 
-## #45 (in progress, worktree `~/.local/share/opencode/worktree/040b2d/arqsoft-45`, branch `child/45`, not pushed)
+## Running work
 
-- Phase 1 merged in main. Phase 2 commits on `child/45`: `6f53d28` (knee steps to 1,200 it/s), `79b0cab`, `0491520` (redeploy and reseed before every run), `802c6e6` (raw results).
-- `arq-compare-mono-x1-knee`: runs 1–2 complete, run 3 incomplete (stopped). **Rerun this campaign.**
-- `arq-compare-mono-x2-knee`: complete. Knee per run 400, not reached, not reached → Y not reached in every run; validate as #61 did (achieved vs target rate, dropped iterations, k6 CPU).
-- Remaining: `mono-x1-knee` (rerun), `arq-x2-knee`, then peak campaigns `mono-x1`, `mono-x2`, `arq-x2`, `arq-x2` with `MIX=reads`, using Y = median knee of `mono-x1-knee`; then `report.sh`, Y into `quality-scenarios.md` §1.2 and `assessment.md` §3.2, #45 cells in `traceability.md`. Commands in `docs/arqsoft/performance.md` and `performance/load/arq-compare/run.sh`.
-- Resume by sending the #45 sub-agent (session `ses_d3bda8141ffepDxe2ZLgct9zWZ`) back, or a new `general` agent with this section. It needs the machine exclusively (no ODSOFT stacks).
+- A fleet orchestrator sub-agent (session `ses_d32a8a579ffe3sgONTkxyyk0TB`) runs:
+  - Fleet 1, improvements U1–U8 (`review/improvement-plan.md`): fixers A–E in worktrees under `~/.local/share/opencode/worktree/p2fleet/`, integration branch `improve/p2`, then a separate Verifier. `main` changes only after a pass.
+  - Fleet 2, criteria K1–K7 (`review/criteria-plan.md`): P1 items now on non-conflicting files, P2 after fleet 1 is merged, K7 (review pack update) last.
+- Heartbeat automation `aut_2cd5760f7001J2JIkQIGfVQpuu` (every 3 hours) checks the fleet. Delete it when all work ends.
+- Fleet launcher scripts and prompts: `/private/var/folders/mz/8qwxysl53gd7gtkn1fchpk640000gp/T/opencode/p2/`.
 
-## After #45 (in order, each needs the machine exclusively)
+## Rules that still apply
 
-1. #46: `Y=<lms-arq Y from #45> performance/resilience/arq-avail/{kill-instance,stop-books,elasticity}.sh` with lms-arq deployed (`services/lms-gateway/scripts/arq-stack.sh deploy`), ~30 min. Fill `docs/arqsoft/availability-elasticity.md`.
-2. #34: database stop experiment (`performance/resilience/arq-baseline-db-stop/db-stop.sh`, RATE = 0.5 × Y), cite Y from #45, fill `assessment.md` §3.2/§6.2.
-3. #35: iteration 6 in `docs/arqsoft/add.md` from #45/#46/#40 results.
-4. #47: replace remaining "pending" cells in `docs/arqsoft/traceability.md`; run `python3 docs/arqsoft/raw/check_traceability.py HEAD`.
-5. Merge `child/45` (and any new child) into main, push, comment and close #34, #35, #45, #46, #47 when every acceptance item has evidence.
-6. Final report section in `docs/P2-RUN-LOG.md` (see original instructions §5), delete the heartbeat, remove finished worktrees, push.
+- Only the Verifier runs load or failure experiments, exclusively, one at a time, with hard timeouts.
+- Disk must stay above 15 GB. Allowed clean-up: `~/Library/Caches/JetBrains`; unused `lms-*` build images, dangling images, build cache; anonymous volumes and `lms-arq_*`/`lms-mono_*` volumes. Never remove named volumes of other projects (supabase `engreq_2627_G01`) or images of other projects that cannot be pulled again (`fair-amap`, `video-retrieval-api`, `sca-service`, `rcp-tombstone-manager-topology`, `spcs-discovery-topology`).
+- Docs-only pushes are safe; pushes under `services/lms-books` or `services/lms-authnusers` trigger the ODSOFT pipelines.
+- Stop starting new work on 2027-01-02 18:00 UTC; deadline 2027-01-03.
 
-## Practical notes
+## When the fleet reports
 
-- Builds: `export JAVA_HOME=$(/usr/libexec/java_home -v 21)`, `-s ~/.m2/settings-central.xml`, run wrappers with `sh mvnw`. Spotless ratchet does not work in linked worktrees.
-- Pushing service code under `services/lms-books` or `services/lms-authnusers` triggers both pipelines (deploys to the stand-in host); docs-only pushes do not.
-- Keep k6 raw output compressed; stop below 15 GB free disk. The user allows clearing `~/Library/Caches/JetBrains` only.
-- Docker Desktop recovery used before: force-kill `com.docker.backend`, `open -a Docker`; for the stand-in host, remove `/var/run/docker.pid` (now automatic in `infra/remote/entrypoint.sh`).
+1. Check U1–U8 verdicts and evidence; make sure `main` is pushed and the related issues (#35, #45, #46, #47, #61) have improvement comments.
+2. Make sure K1–K7 are done and `review/` is updated.
+3. Update the "Final report" of `docs/P2-RUN-LOG.md`, delete the heartbeat, remove the fleet worktrees, push.
+4. Tell the student what still needs him (#37 review, #67 Azure, anything not met).

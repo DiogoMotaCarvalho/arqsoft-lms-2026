@@ -4,6 +4,8 @@ status: accepted
 
 # Strangler Fig migration behind lms-gateway
 
+Author: diogo.
+
 The monolith is migrated incrementally with the Strangler Fig pattern. A new experience-layer service, `lms-gateway` (Spring Cloud Gateway), is the single entry point for clients. For each client path of the monolith, the gateway routes the request either to the monolith or to the service that now owns the capability. The existing paths (`/api/books`, `/api/authors`, `/api/genres`, `/api/readers`, `/api/lendings`; for example `monolith/src/main/java/pt/psoft/g1/psoftg1/lendingmanagement/api/LendingController.java:46` at `f0a1b4d`) are served unchanged as version 1. The migration order is in `docs/arqsoft/add.md` §9: catalogue and identity first (supplied services), then readers and lendings; notifications stay in the monolith.
 
 ## Drivers

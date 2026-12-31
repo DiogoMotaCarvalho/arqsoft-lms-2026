@@ -1,5 +1,7 @@
 # Lost copy saga (issue #43)
 
+Author: diogo. Rubric item: ARQSOFT 2.2 (the group has one student, who implements the stories of Students A, B and C).
+
 This document describes how a librarian reports, with one request, the loss of the copy of an active lending, and how `lms-library-process` orchestrates the steps in lms-lendings, lms-books and lms-readers (ADR 0007). The saga reuses the framework of #41 (`docs/arqsoft/saga-41-genre-consolidation.md` §4) without changes to it. The sequence view is `docs/arqsoft/views/seq-43-lost-copy.png`. Messaging conventions follow `docs/arqsoft/messaging.md`.
 
 ## 1. Process API

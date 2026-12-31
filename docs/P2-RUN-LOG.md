@@ -48,6 +48,8 @@
 - 2026-12-31 06:35 UTC: Heartbeat found #46 stalled: four concurrent `stop-books.sh` processes hung since 02:20 UTC. Orchestrator killed them and sent the agent back to add timeouts and run sequentially. #35 iteration 6 drafting started in parallel (documents only).
 - 2026-12-31 08:34 UTC: Heartbeat. #46 raw results committed (kill-lendings `3decdbf`, stop-books `f43cc68`, elasticity `fc8da40`). #34 database-stop experiment being prepared (`ad5a963`). #35 iteration 6 merged and pushed (`8f70e4d`).
 - 2026-12-31 ~09:00 UTC: #46 and #34 completed, merged (`57f97d8`), pushed and closed. #35/#47 pending cells being filled from the #46 results.
+- 2026-12-31 18:27 UTC: Second orchestrator took over. Improvement fleet 1 started: branch `improve/p2` from `1941116`; Fixers A (U1, U3, U4, U5), B (U2), C (U6), D (U7), E (U8) dispatched in worktrees `~/.local/share/opencode/worktree/p2fleet/fix-{a..e}` on branches `improve/p2-{a..e}`. Criteria fleet phase P1 started in parallel: K1a, K2, K3, K4, K5a in worktrees `p2fleet/{k1a,k2,k3,k4,k5a}` on branches `criteria/<k>`. Disk 18 GB free.
+- 2026-12-31 evening: Improvement fleet (U1–U8) and criteria fleet (K1–K7) started under a fleet orchestrator sub-agent. Disk reached 1.3 GB free; cleaned JetBrains cache, build cache, unused lms-* images, dangling images, anonymous and lms-arq/lms-mono volumes (other projects' named volumes kept) → 25 GB free. Handover updated in `docs/P2-HANDOVER.md`.
 
 ## Issue status
 
@@ -132,6 +134,8 @@
 - #62: books workload at 70 req/s; CONT-03 on staging because prod releases through blue/green; failure injected with `--health-cmd 'exit 1'`.
 - Orchestrator: ODSOFT staging/prod stacks removed during #45 to keep the machine exclusive; later pipelines redeploy them.
 - Orchestrator: #35 dispatched before #34 closed, because only the measured value of Y is missing and the ADD design does not depend on its number.
+- Second orchestrator: file ownership in `infra/stack/arqsoft.yml` and `lms.yml` split by service block between fixers (A: lms-authnusers; B: lms-books; C: other services) to avoid merge conflicts. ADR 0010 is reserved for Fixer E; Fixer A may add ADR 0011 only for a security trade-off.
+- Second orchestrator: authorship decision from the student applied — diogo is the only author; no elicitation evidence is invented (criteria fleet K1, K5).
 
 ## Problems and workarounds
 

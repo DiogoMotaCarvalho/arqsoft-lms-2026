@@ -1,6 +1,6 @@
 # Release strategy: A/B testing of the book summary (#60)
 
-Author: **henrique** (rubric ODSOFT 4.4, individual). The internal/beta release strategy (#59) is a separate document by diogo.
+Author: **diogo** (rubric ODSOFT 4.4, individual). The internal/beta release strategy (#59), also by diogo, is a separate document (`beta.md`).
 
 This document describes an A/B release of `GET /api/books/{isbn}/summary` in lms-books. The release uses Unleash variants on the flag `books.summary` of #57. Every authenticated user receives the feature, but each user is assigned to one of two response formats. The assignment is stable per user. The two variants are then compared with metrics per variant.
 
