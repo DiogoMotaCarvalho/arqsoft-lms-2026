@@ -41,6 +41,7 @@
 - 2026-12-30 22:34 UTC: Heartbeat. #45: arq-x2-knee done (`4d87176`), Y = 400 it/s recorded (`9e3da8f`), peak mono-x1 done (`4b9cef8`); mono-x2, arq-x2, arq-x2 reads running. Disk 29 GB free.
 - 2026-12-31 00:34 UTC: Heartbeat. #45: peak mono-x2 (`d4e4fb2`) and arq-x2 (`7bef742`) done; arq-x2 reads running (last campaign). Disk 26 GB free.
 - 2026-12-31 ~01:40 UTC: #45 closed (all 7 campaigns valid; QS-PERF-01 partly met, QS-PERF-02 not met, reported honestly). Merged and pushed (`4933fef`); GitHub warns that nine raw files exceed 50 MB (all below the 100 MB limit). #46 then #34 runs started with exclusive use of the machine.
+- 2026-12-31 02:10 UTC: Free disk fell to 15 GB during #46; orchestrator cleared `~/Library/Caches/JetBrains` (user-approved), 32 GB free. Docker holds ≈ 39 GB of reclaimable images (mostly per-commit lms-arq builds); not pruned without user approval.
 
 ## Issue status
 
