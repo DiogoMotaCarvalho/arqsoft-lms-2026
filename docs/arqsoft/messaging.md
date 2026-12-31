@@ -156,3 +156,32 @@ Observations:
 
   Check: `services/lms-gateway/scripts/ordering-burst.py` creates and immediately returns 200 lendings with 8 readers in parallel through the gateway, waits 30 s, and compares the `LENT` copies of lms-books and of the copy replica with the active lendings. On `aa005c3` (fix 1 only) lms-books was consistent, but 2 copy replicas stayed `LENT`, and 24 in a second burst with statement logging on `lendings-db`, which located the second defect (that burst is not kept). On `48d2ee5`, two bursts of 200 pairs: 200 created, 200 returned, no copy `LENT` without an active lending in either service (`docs/arqsoft/raw/39-messaging/2026-12-30-48d2ee5-ordering/`). The copies left `LENT` by earlier runs were repaired once with SQL before the check (`repair.txt`).
 - `CommandFailureRecoverer` (lms-readers, lms-authnusers) requeues a command whose handler was interrupted by a shutdown (commit `dad423d`). Before, the interruption counted as a failure: the participant answered `CommandFailed`, the saga compensated, and the redelivered command was then applied by the other replica.
+
+## 9. Critical evaluation
+
+### 9.1 What is validated
+
+| Property | Result | Evidence |
+|---|---|---|
+| No lost effect while a consumer is down | Lending accepted with lms-books stopped; copy `LENT` 15–18 s after the restart; queues empty afterwards | §7.1; `docs/arqsoft/raw/39-messaging/2026-12-30-7f75b3c/` |
+| No inconsistent effect under reordering | 2 × 200 create-and-return pairs, no copy `LENT` without an active lending | `docs/arqsoft/raw/39-messaging/2026-12-30-48d2ee5-ordering/` |
+| Isolation under load | lms-books stopped for 60 s at 0.5 × Y: lending paths at most 0.01% errors | `performance/results/arq-avail-stop-books/2026-12-31-3decdbf/` |
+
+### 9.2 Lessons from the defects
+
+The three fixes in §8 (`aa005c3`, `48d2ee5`, `dad423d`) share one cause: the design assumed that at-least-once delivery and per-queue ordering were enough. With two replicas of a consumer on one queue, events of one entity can be applied out of order; with two consumers in one service, a message id is not a unique idempotency key; and a shutdown is not a failure of the command. None of the three defects was found by the unit tests or the contract tests (contracts.md §7); they were found by the ordering burst and the saga runs. Experiments with concurrency and restarts are therefore necessary evidence for this design, not optional ones.
+
+### 9.3 Conditions of applicability
+
+- The convergence time is the start time of the stopped owner (§7.1). Asynchronous messaging hides an outage from the client only when the client accepts that effect.
+- The replicas rely on a monotonic version per entity (the lending number, §8). A new replica needs such a version; arrival order is not sufficient.
+- One RabbitMQ instance (ADR 0005, R1): while it is down, the outboxes keep the messages, but no saga or replica progresses.
+
+### 9.4 Risks and proposed improvements
+
+| Risk | Proposed improvement | Status |
+|---|---|---|
+| Clear-text password in the `CreateReaderAccount` outbox row and message (§8) | Delete published outbox rows after a retention period, and send a one-time password-setting token instead of the password | Not implemented |
+| A lending on a copy that is `LOST` ends in `books.lendings.dlq` without compensation (§8) | Validate the copy in a saga step owned by lms-books before the lending is accepted | Not implemented |
+| The kit is copied per service (§8) | A shared library versioned with the services | Not implemented; the issue asks for the copy |
+| Gateway answers `500` instead of `503` while lms-books has no container (§7.1) | Map the resolution failure to `503` in the gateway | Not implemented |
