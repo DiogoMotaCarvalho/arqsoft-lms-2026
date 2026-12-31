@@ -52,13 +52,14 @@ record_stack() {
     echo "repository commit: $(git -C "$REPO_DIR" rev-parse HEAD)"
     echo "k6 image: $K6_IMAGE"
     echo "Y: $Y"
+    echo "login share: ${LOGIN_SHARE:-0}"
     docker service ls --filter "name=${STACK}_" --format 'service: {{.Name}} {{.Replicas}} {{.Image}}'
   } > "$OUT/stack.txt"
 }
 
 start_k6() {
   set -- docker run --rm --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT:/out" \
-    -e "BASE_URL=$GATEWAY_URL" -e "Y=$Y" -e "PROFILE=$1" -e "DURATION_SECONDS=${2:-240}" \
+    -e "BASE_URL=$GATEWAY_URL" -e "Y=$Y" -e "PROFILE=$1" -e "DURATION_SECONDS=${2:-240}" -e "LOGIN_SHARE=${LOGIN_SHARE:-0}" \
     "$K6_IMAGE" run --quiet --summary-export /out/summary.json --out json=/out/raw.json /scripts/mix.js
   echo "$*" > "$OUT/command.txt"
   mark "k6 start profile=$1"

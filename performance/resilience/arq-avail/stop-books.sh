@@ -6,6 +6,7 @@ set -eu
 BEFORE_SECONDS=60
 OUTAGE_SECONDS="${OUTAGE_SECONDS:-60}"
 LOAD_SECONDS=480
+CONVERGENCE_ISBN="${CONVERGENCE_ISBN:-9781000000016}"
 UNRELATED_PATHS="lending_by_number,create_lending"
 OUT="${OUT:-$(result_dir arq-avail-stop-books)}"
 
@@ -25,7 +26,7 @@ wait_for_load
 sleep "$BEFORE_SECONDS"
 mark "convergence start, outage hold $OUTAGE_SECONDS s"
 STATUS=0
-OUT_DIR="$OUT/convergence" OUTAGE_HOLD_SECONDS="$OUTAGE_SECONDS" ARQ_REPLICAS="$(configured_replicas lms-books)" \
+CONVERGENCE_ISBN="$CONVERGENCE_ISBN" OUT_DIR="$OUT/convergence" OUTAGE_HOLD_SECONDS="$OUTAGE_SECONDS" ARQ_REPLICAS="$(configured_replicas lms-books)" \
   "$REPO_DIR/services/lms-gateway/scripts/convergence.sh" > "$OUT/convergence.out" 2>&1 || STATUS=$?
 mark "convergence end with exit code $STATUS"
 phase_marks
