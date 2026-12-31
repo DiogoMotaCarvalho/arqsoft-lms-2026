@@ -126,3 +126,15 @@ Trivy runs inside the Jenkins container, not as a sibling container. A sibling c
 ## Quality-gate reset
 
 The Boot 4 commit added imports to `SpringDataUserRepository.java`. Ten old Checkstyle issues moved 1 or 2 lines. Warnings NG counted them as 10 new and 10 fixed, with the total unchanged at 165 (`lms-authnusers` `main` #9 to #11). We used the **Reset quality gate** command on #11, the same procedure as in `../ci/README.md`. Build #12 logs `Resetting reference build, ignoring quality gate result for one build`.
+
+## Critical evaluation
+
+| Decision | Benefit shown | Cost or residual risk | Revisit when |
+|---|---|---|---|
+| Copy the CI JAR into the image | The shipped artifact is the tested artifact | The image cannot be built without the CI build | Builds outside Jenkins become necessary |
+| Alpine JRE pinned by digest | 76.3 MB, 0 CRITICAL in the base (§Base image comparison) | A pinned digest does not receive security fixes; 19 HIGH OS findings wait for a manual digest update | A new HIGH or CRITICAL fixable finding appears in the base; a scheduled base update job is the proposed improvement (not implemented) |
+| Gate on fixable CRITICAL only | Every block is actionable; the gate stopped the old base (`demo/ci-fail-image-scan`) and led to Spring Boot 4.2.1 (`d201a1e`) | HIGH findings and secrets do not block; the JWT private key in the JAR is reported but shipped (§Known findings) | The key leaves `src/main/resources`; then add the secret scanner to the blocking rules |
+| Run check with embedded H2 | It found a real start-up defect of lms-authnusers on Boot 4 (§Run check) | It does not test PostgreSQL or RabbitMQ; the smoke tests cover them later | A defect passes the run check and fails only in dev |
+| Host Docker socket for builds | Fast builds with a shared cache | Root access to the host for the Jenkins container (§Jenkins and Docker) | The CI is shared with other users; Docker-in-Docker is then the next option |
+
+The image decisions are adequate for a single-user CI on one laptop. The two risks that matter outside this setting are the shipped JWT private key and the socket access; both are documented, and neither is solved by this stage.

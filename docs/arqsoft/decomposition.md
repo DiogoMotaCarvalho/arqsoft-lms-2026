@@ -86,3 +86,28 @@ Observations during the runs:
 - The new services have no Jenkins pipeline; `./mvnw verify` is the quality gate.
 - Two instances run the `seed` profile at the same time; one instance can fail on a duplicate key and restarts once.
 - lms-books, on Spring Boot 4 and Jackson 3, omits the `_links` field of the monolith book view. lms-lendings serializes `_links` explicitly.
+
+## 7. Critical evaluation
+
+### 7.1 What the running code validates
+
+The stack builds from the repository and every path family answers through the gateway on three commits (§5.1). The same stack is the subject of the measurements of add.md §7: QS-AVAIL-01 and QS-AVAIL-03 are met, the knee of QS-PERF-01 is met, and the peak hold of QS-PERF-01 and QS-PERF-02 are not met. The decomposition is therefore validated for failure isolation and not for capacity on one host (add.md D6.1, D6.3).
+
+### 7.2 Conditions of applicability
+
+- The boundaries follow the bounded contexts of the monolith (add.md §2.2, §8, alternative B). They hold while the stories cross at most two or three contexts; #41, #42 and #43 each need two or three participants.
+- Two instances per service are useful for instance failure (QS-AVAIL-01) only when the second instance does not depend on the same failed element. Each service has one database instance (§1), so a database failure still stops its owner.
+- The running stack has 21 containers against 3 for the monolith (add.md §7, row Overhead). The decomposition fits only where the memory cost of about 5 × is acceptable (D6.4).
+
+### 7.3 Defects found while running the decomposition
+
+The functional runs exposed defects that the unit and integration tests did not show: non-executable Maven wrappers (`4d92188`), stale passwords in old volumes, and the first-start failure of the monolith that can roll back its update (§5.1). The last one is a risk for QS-AVAIL-02, which has no experiment (add.md D6.6).
+
+### 7.4 Revisit conditions
+
+| Condition | Decision to revisit |
+|---|---|
+| Most new stories touch both lms-readers and lms-lendings | Alternative C of add.md §8 |
+| The memory budget of the host is fixed below the measured 6.9 GiB | Lower JVM heap limits per container first (D6.4); merging services only after that |
+| A delivery pipeline per new service is required | §6, third limit; `traceability.md` gap G2 |
+| The notification capability changes | The next Strangler step of add.md §9 |

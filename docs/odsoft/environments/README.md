@@ -124,3 +124,10 @@ Commit `5136497…`, images `lms-books@sha256:3578fd98…` and `lms-authnusers@s
 In the first deploy, lms-books restarts a few times until its database accepts connections. Swarm restarts the task (`restart_policy: any`), and `deploy.sh` waits for convergence. The test checks the result, not the number of restarts.
 
 The `deploy-test.sh` result checks do not reuse the digest logic of `deploy.sh`. They read the `org.opencontainers.image.revision` label from each running container and compare it with the commit.
+
+## Critical evaluation
+
+- **Reproducibility shown.** Staging, dev and prod were each removed and recreated from the versioned files only; the running digests matched the resolved digests and every container carried the commit label (§Evidence). The deploy script refuses an unknown commit and a missing secret without changing the stack.
+- **Conditions of applicability.** The design assumes one Swarm per host (ADR 0001): every environment shares CPU and memory. Removing staging does not affect prod (§Evidence), but a load test in staging competes with prod for the same CPUs. The load and continuity campaigns therefore ran in staging with the threats to validity stated in `../continuity/README.md` §5.
+- **Weak points.** Swarm secrets are immutable, and rotation means removing the stack (§Secrets). The JWT key pair is still inside the images (§Secrets, "Known limit"). `SPRING_JPA_HIBERNATE_DDL_AUTO: update` changes the schema at start, so a recreated environment is reproducible but a rollback does not restore the schema (`../health-rollback/README.md`, Trade-offs).
+- **Revisit when** the environments move to separate hosts: the stack file and `deploy.sh` stay, and only `DOCKER_HOST` and `DEPLOY_HOST` change (`remote-host.md`). Versioned secret names (`…-v2`) and schema migrations with a versioned tool are the proposed improvements; neither is implemented.

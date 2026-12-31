@@ -137,3 +137,10 @@ Versions to delete by hand now (they come from this diagnosis): `lms-books:probe
 | **GHCR** | Yes, free for this use | Classic token with package scopes | No | None: same account as the code | **Chosen.** The code is on GitHub, the OCI `source` label links the image to the repository, and access is managed with the same accounts. |
 | Docker Hub | 1 private repository on the free plan | Access token (read/write or read-only) | Only on paid plans | Account per user, pull rate limits | Not chosen: we need 2 or more private repositories. |
 | Self-hosted `registry:2` | Yes | Basic auth or a token server that we run | No (by config only) | We run TLS, storage, backup and upgrades | Not chosen: more work, and it must be reachable from the deploy host. |
+
+## Critical evaluation
+
+- **What is shown.** Publication by digest, pull by digest on the target, refusal to overwrite a commit tag from the pipeline, and a failed login that hides the token (§Evidence). The deploy uses the digest, not the tag (`../environments/README.md`, Deploy script), so a later tag overwrite does not change a running environment.
+- **Residual risks.** GHCR tags are mutable for any holder of a write token (§Tag-overwrite risk); the overwrite check protects only the pipeline. No image is signed, so the target cannot reject an image that CI did not build. The token rotation and the deletion of the probe tags are listed above as pending owner actions; this document does not record them as done.
+- **Conditions of applicability.** The choice of GHCR depends on the code being on GitHub and on two or more private repositories at no cost (§Registry alternatives). A registry that offers immutable tags would remove the main residual risk at the cost of a second account or a paid plan.
+- **Revisit when** a second person or system holds a write token, or when images leave this project: then add signing (cosign) and verify the signature in `deploy.sh`. Not implemented.
