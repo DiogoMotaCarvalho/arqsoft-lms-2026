@@ -113,3 +113,28 @@ Genre reports: after the 30 rounds on the default book `9789720706386` (a `boots
 - MongoDB writes are outside the PostgreSQL transaction of the idempotent consumer. A failure between the two repeats the message; set-based writes make the repetition harmless.
 - One MongoDB instance on one host (ADR 0008, R5). If it stops, the reports fail and the projection sends its messages to `lendings.reports.dlq` after three attempts; lendings continue. After MongoDB returns, a rebuild restores the facts; the dead-lettered book events must be moved back to the queue.
 - The rebuild is not atomic with concurrent writes (section 5).
+
+## 9. Critical evaluation
+
+### 9.1 Result against the driver
+
+The measured staleness (p50 444–471 ms, §7.1) is far below the 5 s bound of add.md §7 (rule 4), and the outbox poll delay of 500 ms is its dominant term. The read model therefore meets its purpose: reports across lendings, copies and books without joins across services. It does not address QS-PERF-02, which concerns single-context book reads (add.md D6.3).
+
+### 9.2 Conditions of applicability
+
+- The design fits reports that tolerate a lag of about 0.5 s. A report used to take an immediate decision (for example, a check of the current lendings of a reader) must read the write model instead.
+- The projection is complete only for books that have published a `BookCreated` event (§8). The genre reports are therefore correct for the data created through the API, and incomplete for the `bootstrap` data.
+- The rebuild (§5) is safe only without concurrent lendings. It is a maintenance operation, not a recovery during load.
+
+### 9.3 Validated improvement
+
+The projection and the copy replica shared one idempotency key per message, so the first listener made the second skip the event. Commit `48d2ee5` records the projection messages under `lendings.reports:<message id>`. The ordering check after the fix showed no inconsistent copy in two bursts of 200 pairs (`docs/arqsoft/raw/39-messaging/2026-12-30-48d2ee5-ordering/`).
+
+### 9.4 Revisit conditions
+
+| Condition | Decision to revisit |
+|---|---|
+| Staleness p95 above 5 s | Lower the outbox poll delay or relay on commit (ADR 0006) |
+| Genre reports must include the `bootstrap` books | Add a replay of book events to lms-books (§5, step 3) |
+| Reports must survive a MongoDB failure | A MongoDB replica set; today one instance (ADR 0008, R5) |
+| Report queries become a load hot path | Measure them: the load workload of #45 does not call the reports (performance.md §5.4, row CQRS) |
