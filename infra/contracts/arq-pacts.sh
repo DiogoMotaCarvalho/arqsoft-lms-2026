@@ -3,13 +3,16 @@
 # verifies every provider against the broker and stores the evidence.
 #
 # Usage: infra/contracts/arq-pacts.sh [output-dir]
+# The pact files are streamed to the Pact CLI container, so the script also runs inside
+# the Jenkins container, whose workspace is not a path of the Docker host.
+# PACT_BRANCH overrides the branch (Jenkins checks out a detached HEAD).
 # Needs PACT_BROKER_USERNAME and PACT_BROKER_PASSWORD in the environment, for example:
 #   set -a; . infra/jenkins/.env; set +a
 set -eu
 
 ROOT="$(git rev-parse --show-toplevel)"
 SHA="$(git rev-parse HEAD)"
-BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+BRANCH="${PACT_BRANCH:-$(git rev-parse --abbrev-ref HEAD)}"
 OUT_DIR="${1:-$ROOT/docs/arqsoft/raw/44-contracts/$(date -u +%F)-$(git rev-parse --short HEAD)}"
 HOST_BROKER_URL="${HOST_BROKER_URL:-http://localhost:9292}"
 NETWORK_BROKER_URL="${NETWORK_BROKER_URL:-http://pact-broker:9292}"
@@ -55,8 +58,9 @@ run_local_contract_tests() {
 publish_pacts() {
   for DIR in "$ROOT"/services/*/src/test/resources/pacts; do
     echo "== publish $DIR"
-    pact_broker -v "$DIR:/pacts:ro" "$PACT_CLI_IMAGE" pact-broker publish /pacts \
-      --consumer-app-version "$SHA" --branch "$BRANCH"
+    tar -C "$DIR" -cf - . | pact_broker -i --entrypoint sh "$PACT_CLI_IMAGE" -c \
+      'mkdir /tmp/pacts && tar -xf - -C /tmp/pacts && pact-broker publish /tmp/pacts --consumer-app-version "$0" --branch "$1"' \
+      "$SHA" "$BRANCH"
   done > "$OUT_DIR/publish.txt" 2>&1
 }
 

@@ -158,6 +158,37 @@ jobs:
           }
         }
       }
+      multibranchPipelineJob('arqsoft-ci') {
+        displayName('ARQSOFT services CI and contract gate')
+        branchSources {
+          branchSource {
+            source {
+              git {
+                id('arqsoft-ci')
+                remote('${GIT_REPO_URL:-https://github.com/DiogoMotaCarvalho/arqsoft-lms-2026.git}')
+                traits {
+                  gitBranchDiscovery()
+                }
+              }
+            }
+          }
+        }
+        factory {
+          workflowBranchProjectFactory {
+            scriptPath('infra/ci/arqsoft/Jenkinsfile')
+          }
+        }
+        triggers {
+          periodicFolderTrigger {
+            interval('2m')
+          }
+        }
+        orphanedItemStrategy {
+          discardOldItems {
+            numToKeep(20)
+          }
+        }
+      }
       pipelineJob('load-campaign') {
         displayName('Load campaign')
         definition {
