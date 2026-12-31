@@ -181,6 +181,24 @@ Login: readers registered through `/api/public/register` cannot log in on the su
 - Lendings are not held by the supplied services, so the 2,000 lendings of the full data set are not seeded here. lms-books exposes no API to create genres, so the 5 bootstrap genres are used instead of 20.
 - The books workload uses one access token for all virtual users; token validation cost is included, token issuance is not.
 
-## 12. Authorship and reuse
+## 12. Origin of the targets (accepted loss)
 
-Written by group 1 for ODSOFT P2, version 1.1 (version 1.0 with the scaling script, the campaign names and the generated tables added). The stack is a parameter (`STACK`) of the runner and of the scaling script. ARQSOFT #45 reuses `performance/load/`, `performance/run-campaign.sh`, `performance/summarize.sh` and this procedure, and cites this version.
+The ODSOFT objectives require the evaluation scenarios to be elicited and refined with the Product Owner (`Elicit and refine evaluation scenarios with the PO for the provided system`, C1 objectives). No elicitation session took place. Every scenario and every target of this protocol was defined by the author from the project statement, the stack configuration and common practice, and is not an agreed requirement. This gap is accepted as a loss. The table records the origin of each value, so that each value can be revised when a stakeholder target becomes available.
+
+| Value | Used in | Origin |
+|---|---|---|
+| p95 ≤ 500 ms | Y, ES-LOAD-01, ES-SCALE-01 | Common upper bound for interactive read requests (section 3); the same value as `docs/arqsoft/quality-scenarios.md` §1, so that "high demand" has one meaning in both courses |
+| Errors ≤ 1% | Y, ES-LOAD-01, ES-CONT-01, ES-CONT-02 | Separates isolated faults from a saturated service (section 3) |
+| Y | Peak and normal profiles | Measured, not chosen (section 10) |
+| 1.5 × Y, 0.5 × Y | Peak and normal profiles | Assumed peak above capacity and assumed normal load (section 5) |
+| 1 min above 500 ms, 3 min below 0.5 × Y | ES-SCALE-01, ES-SCALE-02, `infra/ci/scale.sh` | Fit the 2 min rise and the 5 min hold of the peak profile (section 6) |
+| 2 to 4 instances | ES-SCALE-01, ES-SCALE-02 | Availability during an update (minimum) and memory of the single stand-in host (maximum) (sections 6 and 8.1) |
+| No gap > 5 s | ES-CONT-01, ES-CONT-02 | Assumed limit between a perceived retry and a perceived outage (section 6) |
+| Recovery ≤ 60 s | ES-CONT-02 | Derived from the restart delay and health-check interval in `infra/stack/lms.yml` (section 6) |
+| 3 failed health checks | ES-CONT-03 | Equal to `retries: 3` in `infra/stack/lms.yml` (section 6) |
+
+Only the values derived from the configuration or from a measurement (Y, recovery time, health-check count) have an objective basis. The others (500 ms, 1%, 1.5 × Y, 5 s) are assumptions of the author. A pass or a fail against them shows the behaviour of the system relative to the assumption, not conformance with a stakeholder need.
+
+## 13. Authorship and reuse
+
+Author: diogo. Written by group 1 for ODSOFT P2, version 1.1 (version 1.0 with the scaling script, the campaign names and the generated tables added). The stack is a parameter (`STACK`) of the runner and of the scaling script. ARQSOFT #45 reuses `performance/load/`, `performance/run-campaign.sh`, `performance/summarize.sh` and this procedure, and cites this version.
