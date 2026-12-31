@@ -244,3 +244,10 @@ All five are merged into `improve/p2` (`109e675`, includes `main`). A Verifier w
 Criteria fleet P1 merged into `main` and pushed: K1a (`0cf81eb`), K2 (`457489b`), K3 (`58028c6`), K4 (`489b6c2`), K5a (`80f66c7`).
 
 Remaining: Verifier run (regression, U1–U7 measurements, verification docs, ADD iteration 7), fix cycles for failed items, merge `improve/p2` into `main`, comments on #45, #46, #61, #47, #35; criteria P2 (K1b: `quality-scenarios.md:73` henrique row and §1.6 misquote; K5b; K6 glossary); P3 (K7 review pack).
+
+## Fleet restarted (2026-12-31 ~18:45 UTC)
+
+- New orchestrator session. State checked against git: `main` at `43dd586`, `improve/p2` at `109e675`, fixer branches `aa2018e`, `4840107`, `6938a5e`, `f410c19`, `36e36e8`; worktrees under `~/.local/share/opencode/worktree/p2fleet/`. No difference from the pause entry.
+- lms-books unit tests pass on `improve/p2` (local, Spotless skipped in the linked worktree).
+- Old heartbeat `aut_2cd5760f7001J2JIkQIGfVQpuu` deleted; new heartbeat `aut_2cd62d3d3001manp2lF6Xmi8pz` (every 3 hours).
+- Verifier dispatched on `improve/p2` (session `ses_d329c4b68ffeZF8gpFzbM3imBd`).
