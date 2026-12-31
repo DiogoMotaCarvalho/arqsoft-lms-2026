@@ -74,7 +74,7 @@ On one host, the scaling rules work, but scaling a CPU-bound service (BCrypt in 
 - **U1 / U3** (`review/improvement-plan.md` §1) change the CPU allocation (per-service reservations or limits), the health-check timeout or start period, or the password hash cost. Revisit the "no CPU reservations" choice and the health-check parameters above if the re-measured elasticity campaign (new folder with the `-improved` suffix) shows that p95 and login errors improve after the scale-up. If they do not improve, the capacity part of QS-ELAST-01 stays recorded as a limit of the single host. A change of the hash cost needs its own ADR and must keep BCrypt cost ≥ 10 (OWASP).
 - **U6** measures a rolling update of `lms-arq` under load. Revisit `order: start-first` and `monitor: 30s` if errors exceed 1 % or a gap without success exceeds 5 s; replace "Not measured" above with the result.
 - The maximum of 4 instances exceeds the CPU that reservations can guarantee on 12 CPUs.
-- A second host becomes available (ADR 0002, issue #67): scaling then adds hardware, and the placement constraints and the maximum instance count must be revised.
+- A second host becomes available (ADR 0002): scaling then adds hardware, and the placement constraints and the maximum instance count must be revised.
 - A permanent production autoscaler is required: replace the k6-driven script with a metric source that exists outside experiments.
 
 ## Where it applies
