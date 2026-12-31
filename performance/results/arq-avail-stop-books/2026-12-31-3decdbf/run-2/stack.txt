@@ -1,0 +1,20 @@
+date: 2026-12-31T06:45:13Z
+repository commit: 3decdbf7d10046316ea3ed955669f15991c84000
+k6 image: grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755
+Y: 400
+login share: 0
+service: lms-arq_books-db 1/1 postgres:16-alpine
+service: lms-arq_lendings-db 1/1 postgres:16-alpine
+service: lms-arq_lendings-mongo 1/1 mongo:7.0
+service: lms-arq_lms-authnusers 2/2 lms-authnusers:7bef742
+service: lms-arq_lms-books 2/2 lms-books:7bef742
+service: lms-arq_lms-gateway 2/2 lms-gateway:7bef742
+service: lms-arq_lms-lendings 2/2 lms-lendings:7bef742
+service: lms-arq_lms-library-process 2/2 lms-library-process:7bef742
+service: lms-arq_lms-readers 2/2 lms-readers:7bef742
+service: lms-arq_monolith 1/1 lms-monolith:7bef742
+service: lms-arq_monolith-db 1/1 postgres:16-alpine
+service: lms-arq_process-db 1/1 postgres:16-alpine
+service: lms-arq_rabbitmq 1/1 rabbitmq:3-management-alpine
+service: lms-arq_readers-db 1/1 postgres:16-alpine
+service: lms-arq_users-db 1/1 postgres:16-alpine
