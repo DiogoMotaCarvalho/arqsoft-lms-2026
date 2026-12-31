@@ -1,0 +1,9 @@
+date: 2026-12-30T22:24:05Z
+command: RUNS=3 MIX=full Y=400 READERS=100 STEPS=25,50,100,150,200,250,300,400,500,600,800,1000,1200 performance/load/arq-compare/run.sh mono-x2
+repository commit: 4b9cef8ca7e9796e352c366e4e6fd33c8e22e18d
+deployed commit: 6a3b13c
+k6 image: grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755
+host: Darwin arm64, 12 CPUs, 28326985728 bytes
+k6 run 1 finished with exit code 99
+k6 run 2 finished with exit code 99
+k6 run 3 finished with exit code 99

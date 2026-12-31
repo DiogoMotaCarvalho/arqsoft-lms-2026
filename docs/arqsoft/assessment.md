@@ -80,7 +80,7 @@ The experiment supports the claim that the database is a single point of failure
 | Item | Value |
 |---|---|
 | Script | `performance/resilience/arq-baseline-db-stop/db-stop.sh`, k6 script `db-stop.js`, summary `db_stop_summary.py` |
-| Load | Constant arrival rate of 0.5 × Y (normal load, quality-scenarios §1.3) for 240 s, requests spread uniformly over six endpoint groups |
+| Load | Constant arrival rate of 0.5 × Y (normal load, quality-scenarios §1.3; Y = 400 iterations per second, §6.2) for 240 s, requests spread uniformly over six endpoint groups |
 | Groups | `books` (`GET /api/books/{isbn}`), `books_search` (`GET /api/books?title=`), `authors` (`GET /api/authors?name=`), `readers` (`GET /api/readers?name=`), `lendings` (`GET /api/lendings/{year}/{seq}`), `auth` (`POST /api/public/login`) |
 | Stimulus | At t = 60 s `docker service scale lms-mono_db=0`; at t = 120 s `docker service scale lms-mono_db=1` |
 | Error | k6 status 0 (timeout or connection error) or HTTP status ≥ 400. All requests of the experiment are valid and expected to succeed. |
@@ -160,7 +160,7 @@ The write share and the policy denials have a consequence: after a registered re
 | 1 | pending | pending | pending | pending | pending |
 | 2 | pending | pending | pending | pending | pending |
 
-Pending (§8). This knee uses the bootstrap data set of the monolith and is kept as a baseline reference. The value of Y that quality-scenarios §1.2 records and that every Y-relative experiment uses is the knee of the `mono-x1-knee` campaign of #45 on the protocol data set (`docs/arqsoft/performance.md` §2.3).
+Pending (§8). This knee uses the bootstrap data set of the monolith and is kept as a baseline reference. The value of Y that quality-scenarios §1.2 records and that every Y-relative experiment uses is the knee of the `mono-x1-knee` campaign of #45 on the protocol data set (`docs/arqsoft/performance.md` §2.3). Measured value: **Y = 400 iterations per second** (knee 400 in each of the three runs; `performance/results/arq-compare-mono-x1-knee/2026-12-30-6a3b13c/summary.md`).
 
 ## 7. Known Limits of the Measurements
 

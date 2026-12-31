@@ -116,17 +116,19 @@ function peakScenario() {
 export function setup() {
     const librarian = token(LIBRARIAN.username, LIBRARIAN.password);
     const readers = [];
-    for (let i = 0; i < READERS; i++) {
-        const reader = readyReader(librarian, i);
+    let attempt = 0;
+    while (readers.length < READERS && attempt < 2 * READERS) {
+        const reader = readyReader(librarian, attempt);
         if (reader !== null) {
             readers.push(reader);
         }
         else {
-            console.warn(`setup: reader ${i} never accepted a lending`);
+            console.warn(`setup: registration ${attempt} never accepted a lending`);
         }
+        attempt++;
     }
     if (readers.length > 0) {
-        console.log(`setup: ${readers.length} of ${READERS} readers ready`);
+        console.log(`setup: ${readers.length} readers ready after ${attempt} registrations`);
         return { librarian: librarian, readers: readers };
     }
     else {
@@ -162,11 +164,11 @@ function readyReader(librarian, i) {
 
 function awaitLendingCycle(librarian, reader, secondsLeft) {
     const bearer = token(reader.username, READER_PASSWORD);
-    const ready = bearer !== null && lendAndReturn(librarian, Object.assign({ token: bearer }, reader), 'setup').returned;
-    if (ready) {
+    const outcome = bearer !== null ? lendAndReturn(librarian, Object.assign({ token: bearer }, reader), 'setup') : { status: 0 };
+    if (outcome.returned) {
         return Object.assign({ token: bearer }, reader);
     }
-    else if (secondsLeft > 0) {
+    else if (secondsLeft > 0 && (outcome.status === 0 || outcome.status === 404)) {
         sleep(1);
         return awaitLendingCycle(librarian, reader, secondsLeft - 1);
     }
@@ -239,10 +241,10 @@ function lendAndReturn(librarian, reader, path) {
         responseCallback: http.expectedStatuses(201, 403, 409),
     });
     if (created.status === 201) {
-        return { created: true, rejected: false, returned: returnLending(reader, created, path) };
+        return { status: 201, created: true, rejected: false, returned: returnLending(reader, created, path) };
     }
     else {
-        return { created: false, rejected: isRuleDenial(created), returned: false };
+        return { status: created.status, created: false, rejected: isRuleDenial(created), returned: false };
     }
 }
 
