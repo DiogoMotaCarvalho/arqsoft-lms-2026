@@ -57,7 +57,7 @@
 | 34 | – | closed | Y = 400 it/s, db-stop evidence |
 | 48 | odsoft-measure | closed | `20793b8`, `b010d7a`, `677f612`; `docs/odsoft/protocol/README.md` |
 | 61 | – | closed | `docs/odsoft/load/`, Y login 140 req/s, books > L 6,000 req/s |
-| 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
+| 35 | – | closed | see issue comment |
 | 36 | arqsoft | closed | ADRs 0003–0009, `docs/arqsoft/patterns.md`, merge `e3abcb6` |
 | 38 | arqsoft | closed | `docs/arqsoft/decomposition.md`, `docs/arqsoft/raw/38-lms-arq/`, merge `b68a9f2` |
 | 39 | – | closed | see issue comment |
@@ -72,7 +72,7 @@
 | 57 | – | closed | `docs/odsoft/feature-flags/raw/prod/` |
 | 45 | – | closed | `docs/arqsoft/performance.md`, Y = 400 it/s |
 | 46 | – | closed | `docs/arqsoft/availability-elasticity.md` |
-| 47 | main (local) | draft merged (`f2d819a`): matrix, path checker, 11 consistency fixes; pending cells await measurements | `docs/arqsoft/traceability.md` |
+| 47 | – | closed | see issue comment |
 | 55 | – | closed | see issue comment |
 | 59 | – | closed | `docs/odsoft/release/raw/beta/prod/` |
 | 60 | – | closed | `docs/odsoft/release/raw/ab/prod/` |
@@ -157,3 +157,68 @@
 - lms-authnusers `UserService.create` double-encoding: fixed in `779a5ac` (supplied code changed).
 - GLOSSARY.md: 48 P2 terms added by agent (`37bd1d6`); check them, especially prod tag, dark launch, kill switch, flags as code.
 - #37 diagrams (aligned with code in `8218c3a`): `docs/arqsoft/views/` (10 PNGs + `lms-arq-views.drawio`). Check L3 component names, the `/api/lendings/reports/*` placeholder, the 'revert MarkCopyLost' label and the deployment view against `infra/stack/arqsoft.yml` after #38.
+
+## Final report (2026-12-31)
+
+### Issues closed (24)
+
+ODSOFT: #48, #53, #54, #55, #56, #57, #58, #59, #60, #61, #62.
+ARQSOFT: #33, #34, #35, #36, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47.
+
+### Issues open, with the reason
+
+- #37 (to-be views): done by agent, needs human review by design (plan §1 rule 11). Files in `docs/arqsoft/views/`.
+- #67 (real remote host): optional, and it has no `# Spec` comment (plan §1 rule 5). Not started.
+
+### Evidence index
+
+| Area | Document | Raw evidence |
+|---|---|---|
+| Protocol, Y (ODSOFT) | `docs/odsoft/protocol/README.md` | `performance/results/Y-STEP-*` |
+| Delivery, approval gate | `docs/odsoft/delivery/README.md` | `docs/odsoft/delivery/raw/` |
+| Health rollback | `docs/odsoft/health-rollback/README.md` | `docs/odsoft/health-rollback/raw/jenkins/` |
+| Blue/green, canary | `docs/odsoft/rollout/blue-green.md`, `canary.md` | `docs/odsoft/rollout/raw/` |
+| Flags, beta, A/B, progressive | `docs/odsoft/feature-flags/README.md`, `docs/odsoft/release/{beta,ab,progressive-exposure}.md` | `docs/odsoft/feature-flags/raw/`, `docs/odsoft/release/raw/` |
+| Load and scaling | `docs/odsoft/load/README.md`, `tables.md` | `performance/results/ES-*` |
+| Continuity | `docs/odsoft/continuity/README.md` | `performance/results/continuity-ES-CONT-*` |
+| Quality scenarios, assessment | `docs/arqsoft/quality-scenarios.md`, `assessment.md` | `performance/results/arq-baseline-*` |
+| ADD, ADRs, patterns | `docs/arqsoft/add.md`, `docs/adr/0003`–`0009`, `docs/arqsoft/patterns.md` | – |
+| Views | `docs/arqsoft/views/` | – |
+| Decomposition, messaging, CQRS | `docs/arqsoft/decomposition.md`, `messaging.md`, `cqrs-read-model.md` | `docs/arqsoft/raw/38-lms-arq/`, `39-messaging/`, `performance/results/arq-cqrs-staleness/` |
+| Sagas | `docs/arqsoft/saga-41-*.md`, `saga-42-*.md`, `saga-43-*.md` | `docs/arqsoft/raw/stories/` |
+| Contracts | `docs/arqsoft/contracts.md` | `docs/arqsoft/raw/44-contracts/` |
+| Load comparison | `docs/arqsoft/performance.md` | `performance/results/arq-compare-*` |
+| Availability, elasticity | `docs/arqsoft/availability-elasticity.md` | `performance/results/arq-avail-*`, `arq-elasticity/` |
+| Traceability | `docs/arqsoft/traceability.md` | `docs/arqsoft/raw/check_traceability.py` |
+
+### Decisions taken without the user
+
+See the section "Decisions taken without the user" above. The most important ones:
+- #35 and wave 4 started before their blockers closed when only measurements were missing.
+- Y(login) = 140 req/s; Y(books) not reached below the generator limit of 6,000 req/s; rollout and continuity traffic at 70 req/s.
+- ARQSOFT Y = 400 it/s (monolith ×1 knee, limited by 409 conflicts); #46 scaled lms-authnusers instead of lms-books.
+- Supplied lms-authnusers code changed to fix the double password encoding (`779a5ac`).
+- `GET /api/v2/books/{isbn}` added to demonstrate QS-COMPAT-03.
+
+### Secrets created (names and locations only)
+
+- `JENKINS_APPROVER_PASSWORD`, `JENKINS_DEVELOPER_PASSWORD`, `UNLEASH_ADMIN_TOKEN`: `infra/jenkins/.env`.
+- `UNLEASH_DB_PASSWORD`, `UNLEASH_ADMIN_TOKEN`, `UNLEASH_CLIENT_TOKEN`: `infra/stack/local.secrets.env`; Swarm secrets `lms-<env>-unleash-*` on the stand-in host.
+- `PROCESS/BOOKS/USERS/READERS/LENDINGS/MONO_DB_PASSWORD`, `MONGO_PASSWORD`, `RABBITMQ_PASSWORD`: `infra/stack/arq.secrets.env`; JWT keys `infra/stack/keys/arq-jwt-{private,public}.pem`.
+- `lms-mono-db-password` (Docker secret, created at deploy time).
+- `SEED_PASSWORD`: `performance/.seed.env`.
+
+### Needs human review
+
+All items in the section "Needs human review" above, in particular:
+- #37 diagrams.
+- Glossary entries added by agents.
+- Negative results reported honestly: ES-LOAD-01 (ODSOFT), QS-PERF-01 peak hold and QS-PERF-02 (ARQSOFT), no capacity gain from scaling on one host.
+- Removed stopped containers of other projects (data volumes kept).
+- Raw files of 50–55 MB in `performance/results/arq-compare-*`.
+
+### Final machine state
+
+- No application stacks run. The ODSOFT `lms-staging` and `lms-prod` stacks were removed for the exclusive ARQSOFT runs; the next pipeline run on `main` redeploys them.
+- Jenkins, Pact broker, Mailpit and the stand-in host container are up.
+- All lane and child worktrees are removed; all work is on `main`. The heartbeat automation is deleted.
