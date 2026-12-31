@@ -46,6 +46,7 @@
 - 2026-12-31 02:34 UTC: Heartbeat. #46 runs in progress (kill-lendings, stop-books, elasticity result folders exist; gap calculator fix `1b3651e`). Disk 47 GB free.
 - 2026-12-31 04:34 UTC: Heartbeat. #46: stop-books rerun after script fixes (`deb8cf2`, `54c45d9`); elasticity runs next, then #34. Disk 40 GB free. Behind the 05:00–07:00 UTC estimate by about 2 h.
 - 2026-12-31 06:35 UTC: Heartbeat found #46 stalled: four concurrent `stop-books.sh` processes hung since 02:20 UTC. Orchestrator killed them and sent the agent back to add timeouts and run sequentially. #35 iteration 6 drafting started in parallel (documents only).
+- 2026-12-31 08:34 UTC: Heartbeat. #46 raw results committed (kill-lendings `3decdbf`, stop-books `f43cc68`, elasticity `fc8da40`). #34 database-stop experiment being prepared (`ad5a963`). #35 iteration 6 merged and pushed (`8f70e4d`).
 
 ## Issue status
 
