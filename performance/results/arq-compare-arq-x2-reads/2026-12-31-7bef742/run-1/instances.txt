@@ -1,0 +1,15 @@
+lms-arq_books-db 1/1 postgres:16-alpine
+lms-arq_lendings-db 1/1 postgres:16-alpine
+lms-arq_lendings-mongo 1/1 mongo:7.0
+lms-arq_lms-authnusers 2/2 lms-authnusers:7bef742
+lms-arq_lms-books 2/2 lms-books:7bef742
+lms-arq_lms-gateway 2/2 lms-gateway:7bef742
+lms-arq_lms-lendings 2/2 lms-lendings:7bef742
+lms-arq_lms-library-process 2/2 lms-library-process:7bef742
+lms-arq_lms-readers 2/2 lms-readers:7bef742
+lms-arq_monolith 1/1 lms-monolith:7bef742
+lms-arq_monolith-db 1/1 postgres:16-alpine
+lms-arq_process-db 1/1 postgres:16-alpine
+lms-arq_rabbitmq 1/1 rabbitmq:3-management-alpine
+lms-arq_readers-db 1/1 postgres:16-alpine
+lms-arq_users-db 1/1 postgres:16-alpine
