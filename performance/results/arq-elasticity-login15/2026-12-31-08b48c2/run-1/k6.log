@@ -1,0 +1,29 @@
+time="2026-12-31T07:04:43Z" level=info msg="setup: 50 of 50 readers registered" source=console
+
+     ✓ books_by_title served
+     ✓ lending_by_number served
+     ✗ create_lending served
+      ↳  99% — ✓ 21765 / ✗ 1
+     ✓ book_by_isbn served
+     ✓ login served
+
+     checks.........................: 99.99% 254905 out of 254906
+     data_received..................: 346 MB 461 kB/s
+     data_sent......................: 150 MB 199 kB/s
+     dropped_iterations.............: 93     0.123895/s
+     http_req_blocked...............: min=625ns    med=2.95µs  p(90)=5.91µs   p(95)=6.95µs   p(99)=12.91µs  max=26.55ms 
+     http_req_connecting............: min=0s       med=0s      p(90)=0s       p(95)=0s       p(99)=0s       max=24.37ms 
+     http_req_duration..............: min=20µs     med=3.34ms  p(90)=75.88ms  p(95)=106.09ms p(99)=240.02ms max=996.38ms
+       { expected_response:true }...: min=20µs     med=3.34ms  p(90)=75.88ms  p(95)=106.09ms p(99)=240.02ms max=996.38ms
+     http_req_failed................: 0.00%  1 out of 254957
+     http_req_receiving.............: min=-61222ns med=40.54µs p(90)=131.54µs p(95)=256.2µs  p(99)=891.6µs  max=88.29ms 
+     http_req_sending...............: min=1.79µs   med=10.79µs p(90)=22.66µs  p(95)=28.08µs  p(99)=65.35µs  max=49.88ms 
+     http_req_tls_handshaking.......: min=0s       med=0s      p(90)=0s       p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: min=0s       med=3.24ms  p(90)=75.77ms  p(95)=105.95ms p(99)=239.92ms max=996.34ms
+     http_reqs......................: 254957 339.655499/s
+     iteration_duration.............: min=561.66µs med=3.49ms  p(90)=76.01ms  p(95)=106.27ms p(99)=240.19ms max=996.44ms
+     iterations.....................: 254906 339.587556/s
+     lms_failed.....................: 0.00%  1 out of 254906
+     vus............................: 1      min=0                max=69
+     vus_max........................: 72     min=50               max=72
+
