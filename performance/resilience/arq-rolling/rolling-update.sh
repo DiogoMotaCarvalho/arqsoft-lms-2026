@@ -47,7 +47,7 @@ if [ "$(healthy_replicas "$SERVICE")" -ge 2 ]; then
   docker service ps --no-trunc "${STACK}_$SERVICE" > "$OUT/tasks.txt"
   service_logs lms-gateway 15m "$OUT/gateway.log"
   service_logs "$SERVICE" 15m "$OUT/service.log"
-  python3 "$HERE/gaps.py" "$OUT/raw.json" "$OUT/events.log" > "$OUT/summary.md"
+  python3 "$AVAIL_DIR/gaps.py" "$OUT/raw.json" "$OUT/events.log" > "$OUT/summary.md"
   grep -E 'update state' "$OUT/events.log" >> "$OUT/summary.md" || true
   compress_raw
   cat "$OUT/summary.md"
