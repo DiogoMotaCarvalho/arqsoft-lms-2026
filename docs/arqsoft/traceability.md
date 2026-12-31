@@ -105,7 +105,7 @@ No other ARQSOFT code or test path was found without a scenario, story or ADR.
 | G1 | QS-AVAIL-02 (rolling update) has no ARQSOFT experiment. The stack defines `update_config` with rollback, but no script updates a service under load. | QS-AVAIL-02 is addressed by design only. |
 | G2 | QS-COMPAT-01 asks that the CI pipeline fails before the image is published. The new services have no Jenkins pipeline (`decomposition.md` §6); the gate is `./mvnw verify` and `can-i-deploy`. | Partially met. |
 | G3 | Closed. QS-COMPAT-03 had no `/api/v2` path. Now `GET /api/v2/books/{isbn}` renames `genre` to `genreName`, and the v1 pact interaction of `GET /api/books/{isbn}` still passes (`contracts.md` §3, §4). | Demonstrated by a local run of the tests; no broker run yet. |
-| G4 | Measured evidence of §6 does not exist yet. | add.md §7 stays pending. |
+| G4 | Closed. The measured evidence of §6 exists for #34, #45 and #46. | add.md §7 records every result and verdict. |
 | G5 | ADR coverage of QS-ELAST-01/02 and QS-AVAIL-02 is through add.md §6.1 only; no ADR records script-driven scaling or the rolling update. | Decision documented in the design, not in an ADR. |
 
 ## 6. Pending Cells
