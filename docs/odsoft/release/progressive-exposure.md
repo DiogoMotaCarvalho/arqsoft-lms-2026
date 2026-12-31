@@ -1,6 +1,6 @@
 # Progressive exposure of `books.summary` with automatic revocation (#58)
 
-Rubric ODSOFT 4.1 and 4.2. Builds on the Unleash setup and the flag `books.summary` of #57 (`docs/odsoft/feature-flags/README.md`), on the k6 probes of #57, #59 and #60, and on the step validation of the canary rollout (#55, `docs/odsoft/rollout/canary.md`). The internal/beta and A/B strategies (#59, #60) are out of scope.
+Author: diogo. Rubric ODSOFT 4.1 and 4.2. Builds on the Unleash setup and the flag `books.summary` of #57 (`docs/odsoft/feature-flags/README.md`), on the k6 probes of #57, #59 and #60, and on the step validation of the canary rollout (#55, `docs/odsoft/rollout/canary.md`). The internal/beta and A/B strategies (#59, #60) are out of scope.
 
 ## 1. Strategy
 

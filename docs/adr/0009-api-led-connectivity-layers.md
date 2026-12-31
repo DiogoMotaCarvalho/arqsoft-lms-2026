@@ -4,6 +4,8 @@ status: accepted
 
 # API-led connectivity layers
 
+Author: diogo.
+
 The APIs are organized in three layers:
 
 | Layer | Element | Responsibility |

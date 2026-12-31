@@ -80,8 +80,8 @@ representative evidence**.
 
 Notes for agents:
 - The statement assigns one story to each of three students: A (genre consolidation), B (membership
-  closure) and C (lost copy). Groups have two students (three exceptionally), so the mapping of
-  stories to group members is a group decision (§9).
+  closure) and C (lost copy). Groups have two students (three exceptionally). In this group
+  only diogo took part, so diogo implements stories A, B and C (§9).
 - Each story spans several aggregates/services (Genre+Book+Reader; Reader+User+Lending;
   Lending+Book/Copy+Reader). In a microservice split this is a **distributed transaction** →
   strong candidates for **Saga + Outbox + Domain Events** (see §4.3).
@@ -441,6 +441,6 @@ P1 second evaluation (optional) is submitted with P2: ARQSOFT 30% / ODSOFT 30% w
 |---|---|
 | 1 | Rubric wins. **Service A = lms-books** (automatic to prod). **Service B = lms-authnusers** (notification + approval). |
 | 2 | ARQSOFT baseline = the P1 `monolith/`, tagged. Decomposition hypothesis: lms-books, lms-authnusers, new **lms-readers**, new **lms-lendings**; notifications stay in the monolith as the not-yet-migrated part. #35 may revise. Note: the monolith has no book-copy concept; #43 needs one. |
-| 3 | diogo: #41 (Student A story) and #42 (Student B story). henrique: #43 (Student C story). |
+| 3 | diogo is the only author: #41 (Student A story), #42 (Student B story) and #43 (Student C story). |
 | 4 | Y = capacity knee of the baseline (p95 > 500 ms or errors > 1%). ODSOFT measures its own Y on the supplied services in staging. |
 | — | Load tool: **k6** in a container. 3 runs per campaign, 1 min warm-up, median and min/max. |

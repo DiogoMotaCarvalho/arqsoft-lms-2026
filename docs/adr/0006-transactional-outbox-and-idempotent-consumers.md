@@ -4,6 +4,8 @@ status: accepted
 
 # Transactional outbox and idempotent consumers
 
+Author: diogo.
+
 Every service that publishes messages writes them to an `outbox` table in the same database transaction as the state change. A scheduled poller in each instance reads unpublished rows, publishes them to RabbitMQ (ADR 0005) and marks them as published. Instances claim rows with `SELECT … FOR UPDATE SKIP LOCKED`, so two instances do not publish the same row concurrently (`docs/arqsoft/add.md` §6.2). Every consumer stores the `messageId` of each handled message in a `processed_message` table, in the same transaction as its own state change, and ignores a message whose id is already stored. A message that fails 3 times goes to the dead-letter queue.
 
 The monolith shows the problem this solves. Its notification listener runs after commit and asynchronously (`monolith/src/main/java/pt/psoft/g1/psoftg1/notificationmanagement/services/LendingEventListener.java:30-31` at `f0a1b4d`). The event lives only in memory, so a crash between the commit and the listener loses it. Across processes, the same gap exists between a commit and a broker publish.
