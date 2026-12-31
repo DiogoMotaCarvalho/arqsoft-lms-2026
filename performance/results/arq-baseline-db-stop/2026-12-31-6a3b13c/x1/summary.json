@@ -1,0 +1,174 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "authors served": {
+                    "path": "::authors served",
+                    "id": "5422507fe7d61ba9c419440bbb635bac",
+                    "passes": 5551,
+                    "fails": 2115,
+                    "name": "authors served"
+                },
+                "books_search served": {
+                    "name": "books_search served",
+                    "path": "::books_search served",
+                    "id": "a60068d56536a9b8a893b6e806b1e1e6",
+                    "passes": 5541,
+                    "fails": 2096
+                },
+                "books served": {
+                    "id": "70a3e31f1faa2c9cb4fffa5f521a99a4",
+                    "passes": 5626,
+                    "fails": 2128,
+                    "name": "books served",
+                    "path": "::books served"
+                },
+                "lendings served": {
+                    "path": "::lendings served",
+                    "id": "4bef6070bf338976242aa5c961db441f",
+                    "passes": 5552,
+                    "fails": 2121,
+                    "name": "lendings served"
+                },
+                "readers served": {
+                    "name": "readers served",
+                    "path": "::readers served",
+                    "id": "f40d96ef798134c0ae1e54f098c82abb",
+                    "passes": 5725,
+                    "fails": 2058
+                },
+                "auth served": {
+                    "fails": 2151,
+                    "name": "auth served",
+                    "path": "::auth served",
+                    "id": "45b9625e2de97e895aa14bcee48ecd71",
+                    "passes": 5654
+                }
+            }
+    },
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "avg": 14.306761133432323,
+            "min": 0.427,
+            "med": 1.5272705000000002,
+            "max": 576.307542,
+            "p(90)": 71.8106625,
+            "p(95)": 73.03220815
+        },
+        "lms_failed": {
+            "passes": 12669,
+            "fails": 33649,
+            "value": 0.2735221728053888
+        },
+        "data_sent": {
+            "count": 31677921,
+            "rate": 131802.42398679702
+        },
+        "http_req_duration": {
+            "avg": 912.0111785693009,
+            "min": 0,
+            "med": 1.312,
+            "max": 30267.427667,
+            "p(90)": 78.834833,
+            "p(95)": 9999.9409154
+        },
+        "http_reqs": {
+            "count": 46319,
+            "rate": 192.7196067142301
+        },
+        "http_req_connecting": {
+            "max": 26.330542,
+            "p(90)": 0.12050820000000004,
+            "p(95)": 0.3262960999999999,
+            "avg": 0.04543429266607661,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_blocked": {
+            "p(90)": 0.1592666000000001,
+            "p(95)": 0.43863749999999974,
+            "avg": 0.05956361575163069,
+            "min": 0,
+            "med": 0.00175,
+            "max": 26.383792
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "http_req_receiving": {
+            "max": 11.102917,
+            "p(90)": 0.063833,
+            "p(95)": 0.092875,
+            "avg": 0.03090188728167731,
+            "min": 0,
+            "med": 0.017875
+        },
+        "http_req_failed": {
+            "passes": 12669,
+            "fails": 33650,
+            "value": 0.273516267622358
+        },
+        "data_received": {
+            "count": 51487893,
+            "rate": 214225.8358234064
+        },
+        "http_req_waiting": {
+            "min": 0,
+            "med": 1.266875,
+            "max": 30267.408125,
+            "p(90)": 78.7998248,
+            "p(95)": 9999.8592344,
+            "avg": 911.9631827126739
+        },
+        "vus": {
+            "value": 4,
+            "min": 0,
+            "max": 2065
+        },
+        "dropped_iterations": {
+            "count": 1683,
+            "rate": 7.002463310953373
+        },
+        "checks": {
+            "passes": 33649,
+            "fails": 12669,
+            "value": 0.7264778271946112
+        },
+        "iteration_duration": {
+            "p(90)": 3091.3361384,
+            "p(95)": 10000.876394199999,
+            "avg": 997.7449679518205,
+            "min": 0.096583,
+            "med": 1.5129579999999998,
+            "max": 30284.935763
+        },
+        "iterations": {
+            "rate": 192.71544601113388,
+            "count": 46318
+        },
+        "vus_max": {
+            "value": 2071,
+            "min": 400,
+            "max": 2071
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0.008833,
+            "max": 3.55525,
+            "p(90)": 0.035042,
+            "p(95)": 0.07125,
+            "avg": 0.017093969343034136
+        }
+    },
+    "setup_data": {
+        "token": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJleGFtcGxlLmlvIiwic3ViIjoiOSxtYXJpYUBnbWFpbC5jb20iLCJleHAiOjE3OTg3NDg3OTUsImlhdCI6MTc5ODcxMjc5NSwicm9sZXMiOiJMSUJSQVJJQU4ifQ.YFTqLKIiWKBwByY9D4BwYZ8QGh_OWv11_26O5XasuqBIZAMPe0A8S7ENEui9Gml9j7FSxGoDE3gJiIRuexbh6xpxeCD7QWPZC42WQiXpizOaRnqLo-vkloQ0larst5enyZU06ZLuQZFTz9Xk8HmHAb5qDaJhUjJ7xxHgJjU5R9L5BC0LOtkBkuGlbfpGckz9TEPURl2SYc94UQeUpOS5Go7JXUiB5KOVEnPA-m40n1yrXJkv9M9oqArHK1sjBBOIdveA5XI6pm_aG58QJ-hg7kMOOknLt3SmoNVLUflD-YQ1pPCvItCB_NUlXWVhCw1Ma4LrprL_YivAgHu8RFeUFahdCNnFTC6OsDyc_FTA1LHPNj_g1cvoH3K940HkiTjOByj3hLjeExAtMkyCElBNgg2BArRBlrWR-8TmkALsogV0oqbRhktvWDRQGPe3W5psP7Cl2KgMgrZS4uZkXcoe9UG2eVMkjW3f-n9zfqJPrrcoVB5xfAI4CX0NpBjF1D40u0wbs_28PWD5r042hGUejWOly0rYGHH3T-MudeT0OyMnIUn2h-FT2f8kA-1stnM4CD03bwOk3s1SsX1vd5qlpj8nCEPpPjiRdnZgJP0KlPNCDbIVzTzjyod_foH_GLZHWODoC19tSWHvJ9Vdl_zuA09QL9i42aICz3hsuu6wWcw"
+    }
+}
