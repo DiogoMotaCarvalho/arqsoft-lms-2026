@@ -1,6 +1,6 @@
 # Blue/green rollout of lms-books in prod (#55)
 
-Author: diogo. Rubric item: ODSOFT 3.8 (individual). The canary strategy of #56 is a different strategy and is documented separately.
+Author: diogo. Rubric item: ODSOFT 3.8 (individual). The canary strategy of #56, also by diogo, is a different strategy and is documented in `canary.md`.
 
 ## 1. Architecture
 

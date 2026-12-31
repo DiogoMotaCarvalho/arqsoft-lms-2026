@@ -1,8 +1,8 @@
 # Canary rollout of lms-books in prod (#56)
 
-Author: henrique. Rubric item: ODSOFT 3.8 (individual). The blue/green strategy of #55 (diogo) is a different strategy and is documented in `blue-green.md`. Both strategies use the same Traefik router.
+Author: diogo. Rubric item: ODSOFT 3.8 (individual). The group has one student, who implements both rollout strategies. The blue/green strategy of #55 is a different strategy and is documented in `blue-green.md`. Both strategies use the same Traefik router.
 
-## 1. Individual contribution
+## 1. Individual contribution (diogo)
 
 | Element | Location |
 |---|---|
