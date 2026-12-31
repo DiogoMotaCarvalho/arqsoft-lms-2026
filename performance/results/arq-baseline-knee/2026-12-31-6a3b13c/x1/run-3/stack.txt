@@ -1,0 +1,16 @@
+Removing service lms-mono_app
+Removing service lms-mono_db
+Removing network lms-mono_mono-data
+sha256:3006a4a8a652fdf21b2ef67d86b153f3901cc19f1fbed84f37a869083264e850
+Secret lms-mono-db-password exists: kept
+Creating network lms-mono_mono-data
+Creating service lms-mono_db
+Creating service lms-mono_app
+1 healthy app instance(s) after 20s
+lms-mono_app scaled to 1
+1 healthy app instance(s) after 5s
+baseline_ref=p2-arqsoft-baseline
+commit=6a3b13cac1a8ff7ed6790b3026605567c803a8f1
+image=lms-monolith:6a3b13c
+image_id=sha256:3006a4a8a652fdf21b2ef67d86b153f3901cc19f1fbed84f37a869083264e850
+replicas=1
