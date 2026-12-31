@@ -45,6 +45,7 @@
 - 2026-12-31 ~02:30 UTC: User closed IntelliJ and approved deleting Docker images not needed. Removed: the JetBrains cache fully; all old per-commit `lms-*` and pulled `ghcr.io/diogomotacarvalho/*` images not in use; unrelated public images (kafka, cassandra, aws, sonarqube, wiremock, mysql, extra postgres, node, pgweb, old maven, old ryuk). Kept: images in use, base images the stacks and builds need, the baseline monolith image, the supabase images (their containers exist) and the locally built images of other projects (`fair-amap`, `video-retrieval-api`, `sca-service`, `rcp-tombstone-manager-topology`, `spcs-discovery-topology`), because they cannot be pulled again. Free disk 49 GB.
 - 2026-12-31 02:34 UTC: Heartbeat. #46 runs in progress (kill-lendings, stop-books, elasticity result folders exist; gap calculator fix `1b3651e`). Disk 47 GB free.
 - 2026-12-31 04:34 UTC: Heartbeat. #46: stop-books rerun after script fixes (`deb8cf2`, `54c45d9`); elasticity runs next, then #34. Disk 40 GB free. Behind the 05:00–07:00 UTC estimate by about 2 h.
+- 2026-12-31 06:35 UTC: Heartbeat found #46 stalled: four concurrent `stop-books.sh` processes hung since 02:20 UTC. Orchestrator killed them and sent the agent back to add timeouts and run sequentially. #35 iteration 6 drafting started in parallel (documents only).
 
 ## Issue status
 
@@ -132,6 +133,7 @@
 
 ## Problems and workarounds
 
+- #46 stop-books hung ~4 h (concurrent launches, a wait without timeout). Killed at 06:35 UTC; timeouts and a single sequential runner required.
 - Fixed (local, push after #61): lms-authnusers double password encoding (`779a5ac`); gap G3 closed with `GET /api/v2/books/{isbn}` (`genre`→`genreName`) routed by the gateway and covered by a pact (`a3ff3bb`, `9a578f9`). `BooksContractTest` cannot resolve `${unleash.url}` under plain `mvn test` (not a Jenkins stage; open).
 - #41 code was not Spotless-formatted; the lms-books CI format check would fail. Orchestrator formatted it (`7619a7f`).
 - lms-readers `GenreInterestIntegrationTest` (#41) fails intermittently with RabbitMQ connection errors in full `verify` runs; passes alone. Open for follow-up.
