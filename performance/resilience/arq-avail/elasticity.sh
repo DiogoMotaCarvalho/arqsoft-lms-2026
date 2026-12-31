@@ -26,7 +26,7 @@ REPLICAS_PID=$!
 start_k6 peak
 wait_for_load
 STOP_FILE="$OUT/scale.stop" STACK="$STACK" Y="$Y" MIN_REPLICAS="$MIN_REPLICAS" \
-  "$REPO_DIR/infra/ci/scale.sh" arq "$SERVICE" "$OUT/raw.json" "$OUT/scale.log" &
+  sh "$REPO_DIR/infra/ci/scale.sh" arq "$SERVICE" "$OUT/raw.json" "$OUT/scale.log" &
 SCALER_PID=$!
 echo "STOP_FILE=$OUT/scale.stop STACK=$STACK Y=$Y MIN_REPLICAS=$MIN_REPLICAS infra/ci/scale.sh arq $SERVICE $OUT/raw.json $OUT/scale.log" \
   >> "$OUT/command.txt"
@@ -41,7 +41,7 @@ compress_raw
 {
   echo "| second | rate (req/s) | p95 (ms) | error rate (%) |"
   echo "|---|---|---|---|"
-  "$REPO_DIR/performance/timeline.sh" "$OUT/raw.json.gz" 30 | awk '{ printf "| %s | %s | %s | %s |\n", $1, $2, $3, $4 }'
+  sh "$REPO_DIR/performance/timeline.sh" "$OUT/raw.json.gz" 30 | awk '{ printf "| %s | %s | %s | %s |\n", $1, $2, $3, $4 }'
   echo
   echo "Scaling decisions:"
   echo
