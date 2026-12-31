@@ -1,0 +1,208 @@
+{
+    "metrics": {
+        "http_req_blocked": {
+            "p(99)": 0.013125,
+            "max": 8.342125,
+            "min": 0.000875,
+            "med": 0.002583,
+            "p(90)": 0.005041,
+            "p(95)": 0.006709
+        },
+        "iterations": {
+            "count": 108001,
+            "rate": 199.75017409205515
+        },
+        "http_req_connecting": {
+            "p(99)": 0,
+            "max": 3.169125,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_receiving": {
+            "p(99)": 0.1963326699999999,
+            "max": 8.944208,
+            "min": 0.008,
+            "med": 0.028791,
+            "p(90)": 0.081667,
+            "p(95)": 0.106375
+        },
+        "data_received": {
+            "count": 154383301,
+            "rate": 285535.23811498185
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0
+        },
+        "http_req_waiting": {
+            "min": 0.414291,
+            "med": 1.393792,
+            "p(90)": 4.596496200000002,
+            "p(95)": 6.054699699999999,
+            "p(99)": 9.705924909999995,
+            "max": 133.7235
+        },
+        "iteration_duration": {
+            "p(95)": 6.312833,
+            "p(99)": 10.157167,
+            "max": 131.736334,
+            "min": 0.483042,
+            "med": 1.552083,
+            "p(90)": 4.84025
+        },
+        "data_sent": {
+            "count": 70545511,
+            "rate": 130475.44100205546
+        },
+        "http_req_failed": {
+            "passes": 13,
+            "fails": 108039,
+            "value": 0.00012031244215747973
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 5
+        },
+        "http_req_sending": {
+            "min": 0.002541,
+            "med": 0.012208,
+            "p(90)": 0.02225,
+            "p(95)": 0.027875,
+            "p(99)": 0.051187089999999956,
+            "max": 13.2565
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0.437375,
+            "med": 1.447625,
+            "p(90)": 4.677917200000001,
+            "p(95)": 6.131212499999996,
+            "p(99)": 9.84563904,
+            "max": 134.134459
+        },
+        "checks": {
+            "passes": 107988,
+            "fails": 13,
+            "value": 0.9998796307441598
+        },
+        "lms_failed": {
+            "fails": 107988,
+            "passes": 13,
+            "value": 0.00012036925584022371
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_req_duration": {
+            "min": 0.437375,
+            "med": 1.4477915000000001,
+            "p(90)": 4.680966700000001,
+            "p(95)": 6.135139699999999,
+            "p(99)": 9.876676589999995,
+            "max": 134.134459
+        },
+        "http_reqs": {
+            "rate": 199.844499689769,
+            "count": 108052
+        }
+    },
+    "setup_data": {
+        "readers": [
+            "2026/352",
+            "2026/353",
+            "2026/354",
+            "2026/355",
+            "2026/356",
+            "2026/357",
+            "2026/358",
+            "2026/359",
+            "2026/360",
+            "2026/361",
+            "2026/362",
+            "2026/363",
+            "2026/364",
+            "2026/365",
+            "2026/366",
+            "2026/367",
+            "2026/368",
+            "2026/369",
+            "2026/370",
+            "2026/371",
+            "2026/372",
+            "2026/373",
+            "2026/374",
+            "2026/375",
+            "2026/376",
+            "2026/377",
+            "2026/378",
+            "2026/379",
+            "2026/380",
+            "2026/381",
+            "2026/382",
+            "2026/383",
+            "2026/384",
+            "2026/385",
+            "2026/386",
+            "2026/387",
+            "2026/388",
+            "2026/389",
+            "2026/390",
+            "2026/391",
+            "2026/392",
+            "2026/393",
+            "2026/394",
+            "2026/395",
+            "2026/396",
+            "2026/397",
+            "2026/398",
+            "2026/399",
+            "2026/400",
+            "2026/401"
+        ],
+        "token": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJleGFtcGxlLmlvIiwic3ViIjoiMixtYXJpYUBnbWFpbC5jb20iLCJleHAiOjE3OTg3OTIyODQsImlhdCI6MTc5ODc1NjI4NCwicm9sZXMiOiJMSUJSQVJJQU4gRkFDVE9SX1BBU1NXT1JEIn0.A1shwpuXDJhPWV8Ln-_MxQITlIOHC94eI6hCoTPpNFnbbTObx--SARcAGQg9KzpSK3iQ-BgjUto8AAfN2he3X78TRS5lrNzCJqvEFJwaGLNN2yu13rskXv81_-9E2RbwYhB22actm7XcTogIZmlcFWIOftRBr90kZazzV9tXnmuyCU10gtnRca-1AtUHBvh3GpB64ml55oJfuVdELGVG8rhQVwyjqinEQ-amu6aq-AEly_JLd2oCpRZxNFQQicE3zJ184sBjS8Eq5GcPWhOi_tOkynyR7zdzU8wpC8jxLN4d47HxWCQJnKhW8Rp2asdt-SySKR6Q0jVmhHI-hMVC5w"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "lending_by_number served": {
+                    "path": "::lending_by_number served",
+                    "id": "8ec3498a2ed145a1b1640c4b1a957165",
+                    "passes": 21419,
+                    "fails": 0,
+                    "name": "lending_by_number served"
+                },
+                "book_by_isbn served": {
+                    "path": "::book_by_isbn served",
+                    "id": "7ebb4f371f07444182f22016fe68e5e0",
+                    "passes": 43265,
+                    "fails": 0,
+                    "name": "book_by_isbn served"
+                },
+                "books_by_title served": {
+                    "name": "books_by_title served",
+                    "path": "::books_by_title served",
+                    "id": "c6c82d16757c9c6e822ff2150b5df8b9",
+                    "passes": 32546,
+                    "fails": 0
+                },
+                "create_lending served": {
+                    "name": "create_lending served",
+                    "path": "::create_lending served",
+                    "id": "c40dc4b2ceead97d733bed1e6fed34a1",
+                    "passes": 10758,
+                    "fails": 13
+                }
+            }
+    }
+}
