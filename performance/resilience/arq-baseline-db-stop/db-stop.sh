@@ -44,7 +44,11 @@ docker service scale --detach lms-mono_db=1 >> "$OUT/events.log" 2>&1
 wait "$K6_PID" || mark "k6 exited with $?"
 mark "k6 end"
 kill "$STATS_PID"
-docker service logs --timestamps --since 10m lms-mono_app > "$OUT/app.log" 2>&1 || true
+docker service logs --timestamps --since 10m lms-mono_app > "$OUT/app.log" 2>&1 &
+LOGS_PID=$!
+sleep 30
+kill "$LOGS_PID" 2> /dev/null || true
+gzip -f "$OUT/app.log"
 python3 "$HERE/db_stop_summary.py" "$OUT/raw.json" "$OUT/events.log" > "$OUT/summary.md"
 gzip -f "$OUT/raw.json"
 cat "$OUT/summary.md"
