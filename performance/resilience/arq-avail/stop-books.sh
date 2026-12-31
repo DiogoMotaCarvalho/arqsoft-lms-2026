@@ -28,7 +28,7 @@ sleep "$BEFORE_SECONDS"
 mark "convergence start, outage hold $OUTAGE_SECONDS s"
 STATUS=0
 CONVERGENCE_ISBN="$CONVERGENCE_ISBN" OUT_DIR="$OUT/convergence" OUTAGE_HOLD_SECONDS="$OUTAGE_SECONDS" ARQ_REPLICAS="$(configured_replicas lms-books)" \
-  "$REPO_DIR/services/lms-gateway/scripts/convergence.sh" > "$OUT/convergence.out" 2>&1 || STATUS=$?
+  sh "$REPO_DIR/services/lms-gateway/scripts/convergence.sh" > "$OUT/convergence.out" 2>&1 || STATUS=$?
 mark "convergence end with exit code $STATUS"
 phase_marks
 finish_k6
