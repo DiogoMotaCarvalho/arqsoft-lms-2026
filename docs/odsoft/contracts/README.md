@@ -107,7 +107,15 @@ git push -f -u origin demo/ci-fail-contract
 
 ## Limits
 
-- Only one contract pair exists, and both sides are in `lms-books`. Cross-service pacts arrive with ARQSOFT #39 and #44.
+- In Jenkins, only one contract pair gates delivery, and both sides are in `lms-books`. The 17 cross-service pacts of ARQSOFT #44 are verified by `infra/contracts/arq-pacts.sh` and `./mvnw verify`, outside Jenkins (`docs/arqsoft/contracts.md` §6, `docs/arqsoft/traceability.md` gap G2).
 - `dev` is not a running environment yet. The recorded deployment stands for the image that `main` published.
 - The runs come from the local Jenkins and broker (`infra/jenkins/`), not the team Jenkins. See `../ci/README.md`.
 - Two duplicate tests that read local pact files (`BooksCDCConsumerIT`, `BooksProducerCDCIT`) were removed. The consumer test and the broker-based provider test cover the same checks.
+
+## Critical evaluation
+
+- **What the gate proves.** A field renamed by the provider fails provider verification, the failed result is published, and no image is built (`demo/ci-fail-contract` #3). The by-hand `can-i-deploy` for the same commit also answers no, so the gate holds even if the verification stage were skipped.
+- **Version management.** The pacticipant version is the commit SHA, which is also the image tag (§Version management). One value therefore links the contract, its verification and the deployed image. This works because each service has one pipeline per commit; a build that publishes two images from one commit would need a second identifier.
+- **Weak points.** The only gated pair has both sides in one service, so the gate shows the mechanism, not independence between teams. `dev` stands for "published from `main`", not for a running environment (§Limits).
+- **Conditions of applicability.** Consumer-driven contracts pay off when a consumer and a provider change at different times. With both sides in one service and one commit, a breaking change is caught equally by a unit test; the value here is the demonstration of the mechanism for the cross-service pacts.
+- **Revisit when** a new service gets a pipeline: add its ARQSOFT pacticipants to the `can-i-deploy` selection of `infra/ci/pact-broker.sh` and use `record-deployment` per real environment. Not implemented.

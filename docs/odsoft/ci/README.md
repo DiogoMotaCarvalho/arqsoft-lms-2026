@@ -158,3 +158,15 @@ The format commit itself moved every old issue, so its `main` builds failed with
 - After any large reformat or rename, the "new issues" check counts old issues as new, and `main` needs a recorded quality-gate reset.
 - A build is skipped if its commit does not change the service folder. If a build fails and the next commit touches only another folder, that next build is skipped and looks green. Starting the build by hand runs all stages.
 - New commits are found within 2 minutes, not on push.
+
+## Critical evaluation
+
+| Gate | What the evidence shows | Where the gate is weak | Revisit when |
+|---|---|---|---|
+| Static analysis (1.1) | A new issue blocks the build (`demo/ci-fail-static`); false positives are analysed per rule (`lms-books/README.md` §1.1, `lms-authnusers/README.md` §1.1) | It is a delta gate: 327 and 165 old issues stay. A large reformat or rename makes old issues look new and needs a recorded quality-gate reset (section "Reformatting") | The old issues fall below a level where an absolute limit no longer blocks every build; then lower the total limits step by step |
+| Unit tests (1.2) | One failed assertion stops the build before the mutation stage (`demo/ci-fail-unit`) | The stage runs only `**/model` classes; services, controllers and repositories are tested in other stages or not at all in CI | A defect reaches a later stage that a unit test of a service class would have found |
+| Mutation tests (1.3) | Weaker tests fail the build although every test passes (`demo/ci-fail-mutation`); scores rose from 17 % to 70 % and from 14 % to 67 % with tests added for the surviving mutants | The score depends on the scope: the Lombok exclusion alone raised lms-books from 44 % to 58 %. With 36 mutants in lms-authnusers, one mutant moves the score by about 3 points | The domain model grows; then raise the threshold to the new measured score, rounded down |
+
+Conditions of applicability. The three stages are cheap (about 17 s together for lms-books, `lms-books/README.md`, "Stage duration"), so they can run on every commit. This holds because PIT mutates only the domain model; a scope that includes services with a Spring context would multiply the cost. The gates catch regressions in the domain classes; they do not show that the services work together, which is the role of the contract stage (`../contracts/README.md`) and the smoke tests.
+
+Validated improvements: the one-time format commit `e65eb10` removed the false "new issues" of reformatting, and the tests added for surviving mutants raised the scores without production changes (per-service READMEs). Not validated: removing `GuardLogStatement` from the PMD rule set and adding `AMQP` to the Checkstyle suppressions (`lms-books/README.md` §1.1) are proposals only.

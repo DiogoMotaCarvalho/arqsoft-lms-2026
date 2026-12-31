@@ -149,3 +149,10 @@ Threats to validity:
 - The rate of 70 req/s is low compared to the capacity of lms-books. A failure at a higher rate can fail more in-flight requests; the error rate per in-flight request is expected to stay similar.
 - ES-CONT-03 ran in staging with a health-command injection, not with the patched image in prod. The Swarm mechanism is the same; the blue/green release path of prod is evaluated in #55.
 - The watcher resolution is 1 s; 3 runs give a range, not a confidence interval.
+
+## 6. Critical evaluation
+
+- **Adequacy of the evidence.** Each scenario ran three times with the same image and rate, and every acceptance criterion was met in every run (§4). The result answers the question of §1 for one service, one injection at a time, at 70 req/s.
+- **Limits of the conclusions.** The rate is low compared with the capacity of lms-books (§5, threats to validity), and the error count of ES-CONT-02 depends on the requests in flight; at a higher rate more requests would fail on the killed task. The results do not cover database or broker failures, nor the Traefik routing of prod.
+- **Consistency with the ARQSOFT stack.** The kill of one lms-lendings instance in `lms-arq` gave a similar result (errors at most 0.012%, recovery 16–17 s; `docs/arqsoft/add.md` §7, QS-AVAIL-01). The rolling update of `lms-arq` has no experiment (`docs/arqsoft/add.md` D6.6), so ES-CONT-01 is evidence for the supplied services only.
+- **Proposed improvements, not implemented.** A graceful stop with connection draining would remove the 1–2 failed requests of ES-CONT-02. A shorter start period would reduce the rollback time of ES-CONT-03, at the risk of counting a slow start as a failure (`../health-rollback/README.md`, Trade-offs).
