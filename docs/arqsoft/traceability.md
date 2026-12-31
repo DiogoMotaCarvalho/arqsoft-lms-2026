@@ -19,8 +19,8 @@ This document links every quality scenario and every multi-service user story of
 
 | Scenario | ADR | Design (add.md) | View | Implementation | Tests | Evidence |
 |---|---|---|---|---|---|---|
-| QS-PERF-01 | 0004, 0009, 0003 | §2.3, §6.1–6.2 | `c4-l2-containers.png`, `deployment-lms-arq.png` | I-STACK, I-GW, I-BOOKS-API | T-LOAD (k6 workload, not a unit test) | pending: `performance/results/arq-compare-arq-x2/<YYYY-MM-DD>-<short-sha>/summary.md` (hold table, row `all`); pending: `performance/results/arq-compare-arq-x2-knee/<YYYY-MM-DD>-<short-sha>/summary.md` against pending: `performance/results/arq-compare-mono-x1-knee/<YYYY-MM-DD>-<short-sha>/summary.md` (monolith SHA = `p2-arqsoft-baseline`); report in `performance.md` §4 |
-| QS-PERF-02 | 0008, 0004 | §3.2, §5 | `c4-l3-lms-lendings.png` | I-REPLICA, I-READMODEL | T-REPLICA, T-READMODEL, T-LOAD | pending: `performance/results/arq-compare-arq-x2/<YYYY-MM-DD>-<short-sha>/summary.md` against pending: `performance/results/arq-compare-arq-x2-reads/<YYYY-MM-DD>-<short-sha>/summary.md` |
+| QS-PERF-01 | 0004, 0009, 0003 | §2.3, §6.1–6.2 | `c4-l2-containers.png`, `deployment-lms-arq.png` | I-STACK, I-GW, I-BOOKS-API | T-LOAD (k6 workload, not a unit test) | `performance/results/arq-compare-arq-x2/2026-12-30-d4e4fb2/summary.md` (hold table, row `all`); `performance/results/arq-compare-arq-x2-knee/2026-12-30-f4a5030/summary.md` against `performance/results/arq-compare-mono-x1-knee/2026-12-30-6a3b13c/summary.md` (monolith SHA = `p2-arqsoft-baseline`); report in `performance.md` §4 |
+| QS-PERF-02 | 0008, 0004 | §3.2, §5 | `c4-l3-lms-lendings.png` | I-REPLICA, I-READMODEL | T-REPLICA, T-READMODEL, T-LOAD | `performance/results/arq-compare-arq-x2/2026-12-30-d4e4fb2/summary.md` against `performance/results/arq-compare-arq-x2-reads/2026-12-31-7bef742/summary.md` |
 | QS-AVAIL-01 | 0004, 0009 (two instances); 0003 | §6.1–6.3 | `deployment-lms-arq.png` | I-STACK (`replicas`, health checks, restart) | T-AVAIL | pending: `performance/results/arq-avail-kill-lendings/<YYYY-MM-DD>-<short-sha>/summary.md` |
 | QS-AVAIL-02 | none specific; add.md §6.1 rolling update | §6.1 | `deployment-lms-arq.png` | I-STACK (`update_config`, `failure_action: rollback`) | none | Gap G1: no ARQSOFT experiment and no run script exist (§5) |
 | QS-AVAIL-03 | 0005, 0006, 0007, 0004 | §3, §4 | `flow-events.png`, `flow-commands.png`, `c4-l2-containers.png` | I-KIT, I-REPLICA, I-SAGA | T-KIT, T-REPLICA, T-SAGA | pending: `performance/results/arq-avail-stop-books/<YYYY-MM-DD>-<short-sha>/summary.md` (with `convergence/convergence.log`); `docs/arqsoft/raw/39-messaging/2026-12-30-7f75b3c/convergence.log`; baseline contrast pending: `performance/results/arq-baseline-db-stop/<YYYY-MM-DD>-<short-sha>/x<replicas>/summary.md` |
@@ -116,13 +116,13 @@ Each row is filled mechanically when the run script writes its result. The scrip
 |---|---|---|
 | #34 | `performance/results/arq-baseline-knee/<YYYY-MM-DD>-<short-sha>/x<replicas>/run-<n>/steps.md` (local date, not UTC; SHA of `p2-arqsoft-baseline`) | `performance/load/arq-baseline/knee.sh` |
 | #34 | `performance/results/arq-baseline-db-stop/<YYYY-MM-DD>-<short-sha>/x<replicas>/summary.md` (local date) | `performance/resilience/arq-baseline-db-stop/db-stop.sh` |
-| #45 | `performance/results/arq-compare-mono-x1-knee/<YYYY-MM-DD>-<short-sha>/summary.md` (gives Y) | `performance/load/arq-compare/run.sh` |
-| #45 | `performance/results/arq-compare-mono-x2-knee/<YYYY-MM-DD>-<short-sha>/summary.md` | idem |
-| #45 | `performance/results/arq-compare-arq-x2-knee/<YYYY-MM-DD>-<short-sha>/summary.md` | idem |
-| #45 | `performance/results/arq-compare-mono-x1/<YYYY-MM-DD>-<short-sha>/summary.md` | idem |
-| #45 | `performance/results/arq-compare-mono-x2/<YYYY-MM-DD>-<short-sha>/summary.md` | idem |
-| #45 | `performance/results/arq-compare-arq-x2/<YYYY-MM-DD>-<short-sha>/summary.md` | idem |
-| #45 | `performance/results/arq-compare-arq-x2-reads/<YYYY-MM-DD>-<short-sha>/summary.md` | idem (`MIX=reads`) |
+| #45 | done: `performance/results/arq-compare-mono-x1-knee/2026-12-30-6a3b13c/summary.md` (gives Y) | `performance/load/arq-compare/run.sh` |
+| #45 | done: `performance/results/arq-compare-mono-x2-knee/2026-12-30-6a3b13c/summary.md` | idem |
+| #45 | done: `performance/results/arq-compare-arq-x2-knee/2026-12-30-f4a5030/summary.md` | idem |
+| #45 | done: `performance/results/arq-compare-mono-x1/2026-12-30-6a3b13c/summary.md` | idem |
+| #45 | done: `performance/results/arq-compare-mono-x2/2026-12-30-6a3b13c/summary.md` | idem |
+| #45 | done: `performance/results/arq-compare-arq-x2/2026-12-30-d4e4fb2/summary.md` | idem |
+| #45 | done: `performance/results/arq-compare-arq-x2-reads/2026-12-31-7bef742/summary.md` | idem (`MIX=reads`) |
 | #46 | `performance/results/arq-avail-kill-lendings/<YYYY-MM-DD>-<short-sha>/summary.md` | `performance/resilience/arq-avail/kill-instance.sh` |
 | #46 | `performance/results/arq-avail-stop-books/<YYYY-MM-DD>-<short-sha>/summary.md` | `performance/resilience/arq-avail/stop-books.sh` |
 | #46 | `performance/results/arq-elasticity/<YYYY-MM-DD>-<short-sha>/summary.md`, `scale.log`, `replicas.csv` | `performance/resilience/arq-avail/elasticity.sh` |
