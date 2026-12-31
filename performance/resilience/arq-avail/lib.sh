@@ -8,10 +8,62 @@ K6_IMAGE="grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d01
 GATEWAY_URL="${GATEWAY_URL:-http://localhost:${ARQ_PORT:-8100}}"
 MIN_FREE_GB="${MIN_FREE_GB:-15}"
 STATS_INTERVAL="${STATS_INTERVAL:-5}"
+LOCK_DIR="${TMPDIR:-/tmp}/arq-avail.lock"
+K6_CONTAINER="arq-avail-k6-$$"
+BACKGROUND_PIDS=""
 Y="${Y:?Set Y to the lms-arq capacity knee of #45 in requests per second}"
 
 result_dir() {
   echo "$REPO_DIR/performance/results/$1/$(date -u +%Y-%m-%d)-$(git -C "$REPO_DIR" rev-parse --short HEAD)"
+}
+
+acquire_lock() {
+  if mkdir "$LOCK_DIR" 2> /dev/null; then
+    echo "$$" > "$LOCK_DIR/pid"
+    trap cleanup EXIT
+    trap 'exit 1' INT TERM
+    start_deadline "$1"
+  else
+    echo "Another experiment holds $LOCK_DIR (pid $(cat "$LOCK_DIR/pid" 2> /dev/null)): abort" >&2
+    exit 1
+  fi
+}
+
+start_deadline() {
+  ( sleep "$1" && echo "Deadline of $1 s reached: stop" >&2 && kill -TERM "$$" && pkill -TERM -P "$$" ) &
+  BACKGROUND_PIDS="$BACKGROUND_PIDS $!"
+}
+
+background() {
+  BACKGROUND_PIDS="$BACKGROUND_PIDS $1"
+}
+
+cleanup() {
+  for PID in $BACKGROUND_PIDS; do
+    pkill -P "$PID" 2> /dev/null || true
+    kill "$PID" 2> /dev/null || true
+  done
+  docker rm -f "$K6_CONTAINER" > /dev/null 2>&1 || true
+  rm -rf "$LOCK_DIR"
+}
+
+bounded() {
+  LIMIT="$1"
+  shift
+  "$@" &
+  BOUNDED_PID=$!
+  ( sleep "$LIMIT" && kill "$BOUNDED_PID" 2> /dev/null ) &
+  WATCHDOG_PID=$!
+  STATUS=0
+  wait "$BOUNDED_PID" || STATUS=$?
+  pkill -P "$WATCHDOG_PID" 2> /dev/null || true
+  kill "$WATCHDOG_PID" 2> /dev/null || true
+  return "$STATUS"
+}
+
+service_logs() {
+  bounded 30 docker service logs --timestamps --since "$2" "${STACK}_$1" > "$3" 2>&1 || true
+  gzip -f "$3"
 }
 
 check_disk() {
@@ -64,23 +116,26 @@ record_stack() {
 
 start_k6() {
   K6_PROFILE="$1"
-  set -- docker run --rm --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT:/out" \
+  set -- docker run --rm --name "$K6_CONTAINER" --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT:/out" \
     -e "BASE_URL=$GATEWAY_URL" -e "Y=$Y" -e "PROFILE=$1" -e "DURATION_SECONDS=${2:-240}" -e "LOGIN_SHARE=${LOGIN_SHARE:-0}" \
     "$K6_IMAGE" run --quiet --summary-export /out/summary.json --out json=/out/raw.json /scripts/mix.js
   echo "$*" > "$OUT/command.txt"
   mark "k6 start profile=$K6_PROFILE"
   "$@" > "$OUT/k6.log" 2>&1 &
   K6_PID=$!
+  background "$K6_PID"
 }
 
 wait_for_load() {
-  until grep -q '"phase":"load"' "$OUT/raw.json" 2> /dev/null || ! kill -0 "$K6_PID" 2> /dev/null; do
+  WAITED=0
+  until grep -q '"phase":"load"' "$OUT/raw.json" 2> /dev/null || ! kill -0 "$K6_PID" 2> /dev/null || [ "$WAITED" -ge 300 ]; do
     sleep 1
+    WAITED=$((WAITED + 1))
   done
-  if kill -0 "$K6_PID" 2> /dev/null; then
+  if kill -0 "$K6_PID" 2> /dev/null && [ "$WAITED" -lt 300 ]; then
     mark "load started"
   else
-    mark "k6 ended before the load phase"
+    mark "no load phase within 300 s"
     exit 1
   fi
 }

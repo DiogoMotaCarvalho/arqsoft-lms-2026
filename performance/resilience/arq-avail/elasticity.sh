@@ -16,18 +16,22 @@ sample_replicas() {
 }
 
 check_disk
+acquire_lock "${DEADLINE_SECONDS:-1110}"
 absolute_out
 docker service scale --detach "${STACK}_$SERVICE=$MIN_REPLICAS" > /dev/null
 record_stack
 sample_stats "$OUT/stats.csv" &
 STATS_PID=$!
+background "$STATS_PID"
 sample_replicas "$OUT/replicas.csv" &
 REPLICAS_PID=$!
+background "$REPLICAS_PID"
 start_k6 peak
 wait_for_load
 STOP_FILE="$OUT/scale.stop" STACK="$STACK" Y="$Y" MIN_REPLICAS="$MIN_REPLICAS" \
   sh "$REPO_DIR/infra/ci/scale.sh" arq "$SERVICE" "$OUT/raw.json" "$OUT/scale.log" &
 SCALER_PID=$!
+background "$SCALER_PID"
 echo "STOP_FILE=$OUT/scale.stop STACK=$STACK Y=$Y MIN_REPLICAS=$MIN_REPLICAS infra/ci/scale.sh arq $SERVICE $OUT/raw.json $OUT/scale.log" \
   >> "$OUT/command.txt"
 finish_k6

@@ -17,11 +17,13 @@ s/^\([^ ]*\) scale ${STACK}_lms-books to \([1-9][0-9]*\)$/\1 phase recovery: lms
 }
 
 check_disk
+acquire_lock "${DEADLINE_SECONDS:-840}"
 absolute_out
 mkdir -p "$OUT/convergence"
 record_stack
 sample_stats "$OUT/stats.csv" &
 STATS_PID=$!
+background "$STATS_PID"
 start_k6 normal "$LOAD_SECONDS"
 wait_for_load
 sleep "$BEFORE_SECONDS"
@@ -33,7 +35,7 @@ mark "convergence end with exit code $STATUS"
 phase_marks
 finish_k6
 kill "$STATS_PID"
-docker service logs --timestamps --since 15m "${STACK}_lms-lendings" > "$OUT/lendings.log" 2>&1 || true
+service_logs lms-lendings 15m "$OUT/lendings.log"
 python3 "$HERE/gaps.py" "$OUT/raw.json" "$OUT/events.log" "$UNRELATED_PATHS" > "$OUT/summary.md"
 {
   echo
