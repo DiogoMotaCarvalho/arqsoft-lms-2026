@@ -7,6 +7,8 @@ const Y = Number(__ENV.Y || 0);
 const PROFILE = __ENV.PROFILE || 'normal';
 const DURATION_SECONDS = Number(__ENV.DURATION_SECONDS || 240);
 const READERS = Number(__ENV.READERS || 50);
+const LENDING = __ENV.LENDING || '2025/1';
+const LOGIN_SHARE = Number(__ENV.LOGIN_SHARE || 0);
 const RUN_ID = __ENV.RUN_ID || `${Date.now()}`;
 const LIBRARIAN = { username: 'maria@gmail.com', password: 'Mariaroberta!123' };
 const ISBNS = [
@@ -94,12 +96,19 @@ function registerReader(i) {
 export default function (data) {
   const auth = { Authorization: `Bearer ${data.token}` };
   const draw = Math.random();
-  if (draw < 0.4) {
+  if (Math.random() < LOGIN_SHARE) {
+    const res = http.post(`${BASE_URL}/api/public/login`, JSON.stringify(LIBRARIAN), {
+      headers: { 'Content-Type': 'application/json' },
+      tags: { path: 'login' },
+      timeout: '10s',
+    });
+    record(res, res.status === 200, 'login');
+  } else if (draw < 0.4) {
     get(`/api/books/${pick(ISBNS)}`, auth, 'book_by_isbn');
   } else if (draw < 0.7) {
     get(`/api/books?title=${pick(TITLES)}`, auth, 'books_by_title');
   } else if (draw < 0.9) {
-    get('/api/lendings/2024/1', auth, 'lending_by_number');
+    get(`/api/lendings/${LENDING}`, auth, 'lending_by_number');
   } else {
     createLending(data, auth);
   }

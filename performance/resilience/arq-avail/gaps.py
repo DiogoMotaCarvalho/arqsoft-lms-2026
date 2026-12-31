@@ -7,7 +7,7 @@ from datetime import datetime
 
 ERROR_LIMIT = 0.01
 GAP_LIMIT_SECONDS = 5.0
-FRACTION = re.compile(r'(\.\d{6})\d+')
+FRACTION = re.compile(r'\.(\d+)')
 
 
 def main(raw_path, events_path, unrelated):
@@ -46,7 +46,11 @@ def is_load_failure_point(entry):
 
 
 def parse(stamp):
-    return datetime.fromisoformat(FRACTION.sub(r'\1', stamp.replace('Z', '+00:00'))).timestamp()
+    return datetime.fromisoformat(FRACTION.sub(micros, stamp.replace('Z', '+00:00'), count=1)).timestamp()
+
+
+def micros(match):
+    return '.' + match.group(1)[:6].ljust(6, '0')
 
 
 def phase_of(moment, marks):

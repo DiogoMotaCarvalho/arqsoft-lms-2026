@@ -24,11 +24,13 @@ wait_for_full_count() {
 }
 
 check_disk
-mkdir -p "$OUT"
+acquire_lock "${DEADLINE_SECONDS:-600}"
+absolute_out
 record_stack
 if [ "$(healthy_replicas "$SERVICE")" -ge 2 ]; then
   sample_stats "$OUT/stats.csv" &
   STATS_PID=$!
+  background "$STATS_PID"
   start_k6 normal $((BEFORE_SECONDS + AFTER_SECONDS))
   wait_for_load
   sleep "$BEFORE_SECONDS"
@@ -39,7 +41,7 @@ if [ "$(healthy_replicas "$SERVICE")" -ge 2 ]; then
   finish_k6
   kill "$STATS_PID"
   docker service ps --no-trunc "${STACK}_$SERVICE" > "$OUT/tasks.txt"
-  docker service logs --timestamps --since 10m "${STACK}_lms-gateway" > "$OUT/gateway.log" 2>&1 || true
+  service_logs lms-gateway 10m "$OUT/gateway.log"
   python3 "$HERE/gaps.py" "$OUT/raw.json" "$OUT/events.log" > "$OUT/summary.md"
   grep -E 'recover' "$OUT/events.log" >> "$OUT/summary.md" || true
   compress_raw

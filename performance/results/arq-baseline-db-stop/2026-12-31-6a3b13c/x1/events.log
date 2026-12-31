@@ -1,0 +1,6 @@
+2026-12-31T10:26:35Z k6 start rate=200
+2026-12-31T10:27:35Z db stop: docker service scale lms-mono_db=0
+lms-mono_db scaled to 0
+2026-12-31T10:28:35Z db start: docker service scale lms-mono_db=1
+lms-mono_db scaled to 1
+2026-12-31T10:30:35Z k6 end
