@@ -74,13 +74,14 @@ representative evidence**.
 
 | Student | User story | Invariants to preserve |
 |---|---|---|
-| A | Librarian **consolidates a redundant genre into another existing genre** in a single request. | Book classifications and readers' interests stay consistent (all references move to the target genre). |
-| A | Librarian **closes a reader's membership and disables the user account** in a single request. | Verify **no active loans**; close membership; disable account; **preserve loan history**. |
-| C | Librarian **reports loss of a book copy** tied to an **active loan** in a single request. | Close loan with a **"lost" outcome**; mark copy **lost / unavailable**; **block reader** from new loans; history keeps reader–loan–lost book link. |
+| A | Librarian **consolidates a redundant genre into another existing genre** in a single request. | Catalogue classifications and readers' interests remain consistent (interpretation: all references move to the target genre). |
+| B | Librarian **closes a reader's membership and disables the user account** in a single request. | Verify **no active loans**; close membership; disable account; **preserve loan history**. |
+| C | Librarian **reports loss of a book copy** tied to an **active loan** in a single request, so that the loan, inventory and reader's standing are updated consistently. | Close loan with a **"lost" outcome**; mark copy **lost / unavailable**; **block reader** from new loans; history keeps reader–loan–lost book link. |
 
 Notes for agents:
-- Statement lists "Student A" twice and "Student C"; there is no "Student B" story. Confirm the
-  assignment with the user.
+- The statement assigns one story to each of three students: A (genre consolidation), B (membership
+  closure) and C (lost copy). Groups have two students (three exceptionally), so the mapping of
+  stories to group members is a group decision (§9).
 - Each story spans several aggregates/services (Genre+Book+Reader; Reader+User+Lending;
   Lending+Book/Copy+Reader). In a microservice split this is a **distributed transaction** →
   strong candidates for **Saga + Outbox + Domain Events** (see §4.3).
@@ -164,15 +165,17 @@ Notes for agents:
 - A **measured regression or inconclusive result is acceptable** if accurately reported and
   explained. It does **not** excuse missing implementation, unexecuted experiments, broken contract
   checks or missing pipeline capabilities.
+- Existing assessment weights and individual assessment arrangements remain unchanged (the S5/S6
+  grids stay authoritative).
 - **The 25% gain and absolute fault resilience are NOT grading thresholds.**
 
 ### 4.2 C2 — Architecturally Significant Requirements (S4)
 
 | ID | Type | Concern | ARQSOFT | ODSOFT |
 |---|---|---|---|---|
-| ASR-PERF | Quality attribute | Performance & scalability | Identify bottlenecks; justify and evaluate architectural/deployment decisions for perf/scalability. | Repeatable automated load tests; compare throughput, latency, errors, resource use across code or deployment configs. |
+| ASR-PERF | Quality attribute | Performance & scalability | Identify bottlenecks; justify and evaluate architectural/deployment decisions for perf/scalability. | Define and automate repeatable load tests; compare throughput, latency, errors, resource use across code or deployment configs. |
 | ASR-AVAIL | Quality attribute | Availability | Analyze failure propagation, redundancy, recovery; evaluate effects of decisions. | Automate controlled failure, update, recovery, rollback tests; measure continuity, degradation, recovery. |
-| ASR-ELAST | Quality attribute | Elasticity & resource economy | Justify capacity-adjustment tactics; evaluate as demand rises and falls, incl. infra overhead. | Automate varying-load campaigns; observe scaling, reaction time, resource consumption and release. |
+| ASR-ELAST | Quality attribute | Elasticity & resource economy | Justify capacity-adjustment tactics; evaluate as demand rises and falls, incl. infra overhead. | Automate varying-load campaigns; observe scaling, reaction time, resource consumption and release **within the available infrastructure**. |
 | ASR-COMPAT | Quality attribute | Consumer compatibility | Justify interface compatibility and independent evolution; consumer-driven contract tests + provider verification. | CDC tests + provider verification; integrate in CI/CD and **gate delivery steps**. |
 | ASR-API-LED | Constraint | SOA with API-led connectivity | Explain, implement and evaluate trade-offs. | Operate/test the supplied APIs; verify contracts and delivery behavior; no redesign. |
 
@@ -221,7 +224,7 @@ data consistency tolerance (eventual vs strong) for the three user stories.
 
 | Level | Score /20 | Descriptor |
 |---|---|---|
-| 0 | 0 | No relevant evidence OR no competence in essentials. **Mandatory zero.** |
+| 0 | 0 | No relevant technical evidence OR no competence in the essentials of the subcriterion. **Mandatory zero, regardless of the apparent quality of the artefact.** |
 | 1 | 2–5 | Very limited evidence, serious flaws, weak justification. |
 | 2 | 6–9 | Partial evidence, relevant limitations, incomplete justification. |
 | 3 | 10–13 | Sufficient evidence, adequate in essentials, main decisions justified, identifiable limits. |
@@ -230,19 +233,28 @@ data consistency tolerance (eventual vs strong) for the three user stories.
 
 ### 5.3 ARQSOFT P2 grid ("Grelha P2")
 
-Total weight = **120%**, final grade capped at 20. Design and implementation weigh equally.
+Scores per subcriterion are 0–100 (rubric level score × 5). The spreadsheet computes:
 
-| # | Criterion | Weight | Evidence expected |
+- `Design = 0.4·s1.1 + 0.4·s1.2 + 0.4·s1.3` (0–120); `Implementation = 0.3·(s2.1 + s2.2 + s2.3 + s2.4)` (0–120);
+- `Total = 0.6·min(Design, 100) + 0.6·min(Implementation, 100)` (0–120);
+- `Grade = min(Total · 20 / 100, 20)`.
+
+Each subcriterion is therefore worth **24% (design) or 18% (implementation) of the grade** below the
+caps. Each block absorbs up to 20 points of shortfall, and the total absorbs another 20%. Design and
+implementation weigh equally. The non-compensatory principle (§5.1) still applies: a level-0
+subcriterion is not rescued by the caps in the oral assessment.
+
+| # | Criterion | Weight in sheet | Evidence expected |
 |---|---|---|---|
-| **1** | **Design** | **60%** | |
-| 1.1 | Alignment with business requirements | 20% | Key business capabilities supported by microservices; justification of **progressive migration scope**. |
-| 1.2 | ADD-driven design, visual models & alternatives | 20% | Technical memos showing systematic ADD; **C4/UML** diagrams of service decomposition, **events, data flows, dependencies**; alternatives with pros/cons and rationale. |
-| 1.3 | Adoption of microservices patterns | 20% | Explicit use + justification of **Strangler Fig, Domain Events, Messaging via broker, CQRS, Database-per-Service, Polyglot persistence, Outbox, Saga**. |
-| **2** | **Implementation** | **60%** | |
-| 2.1 | Implementation reflects design decisions & patterns | 15% | Code realizing decomposition, messaging, patterns, data handling. |
-| 2.2 | Functional requirements | 15% | Code + demo of features in the migration scope (§2.3). |
-| 2.3 | Validation of event-driven interactions via **CDC** | 15% | Consumer-Driven Contract tests proving services produce/consume events/messages per agreed contracts, **without full system integration**. |
-| 2.4 | Performance / load testing | 15% | Load tests, **comparison with the monolith**, multiple instances under comparable conditions; analysis and limits **regardless of gain**. |
+| **1** | **Design** | **0.6 × min(Σ, 100)** | |
+| 1.1 | Alignment with business requirements | 0.4 | Key business capabilities supported by microservices; justification of **progressive migration scope**. |
+| 1.2 | ADD-driven design, visual models & alternatives | 0.4 | Technical memos showing systematic ADD; **C4/UML** diagrams of service decomposition, **events, data flows, dependencies**; alternatives with pros/cons and rationale. |
+| 1.3 | Adoption of microservices patterns | 0.4 | Explicit use + justification of **Strangler Fig, Events (Domain Events in the design requirements), Messaging via broker, CQRS, Database-per-Service, Polyglot persistence, Outbox, Saga**. |
+| **2** | **Implementation** | **0.6 × min(Σ, 100)** | |
+| 2.1 | Implementation reflects design decisions & patterns | 0.3 | Code realizing decomposition, messaging, patterns, data handling. |
+| 2.2 | Implementation of functional requirements | 0.3 | Code + demo of features in the migration scope (§2.3). |
+| 2.3 | Validation of event-driven interactions via **CDC** | 0.3 | Consumer-Driven Contract tests proving services produce/consume events/messages per agreed contracts, **without full system integration**. |
+| 2.4 | Performance / load testing | 0.3 | Load tests, **comparison with the monolith** (a level-3 condition), multiple instances under comparable conditions; analysis and limits **regardless of gain**. |
 
 **Design requirements listed in the grid:**
 - **Domain segregation: ≥ 3 collaborating microservices** (e.g. Books, Readers, Lendings).
@@ -285,38 +297,42 @@ key part of the evaluation.
 ## 6. ODSOFT P2 evaluation (S6)
 
 Rubric scale is the common 0–20 scale (§5.2); the P2 grid uses 0–100 (**multiply rubric score by 5**).
-Global contributions sum to **120%**, final grade capped at 20.
+Each block score is the weighted mean of its subcriteria (`Σ relative·score / Σ relative`, 0–100).
+`Total = 0.10·B1 + 0.20·B2 + 0.45·B3 + 0.45·B4` (max 120); `Grade = min(20, Total · 20 / 100)`.
+The relative weights of block 1 sum to 100, of block 2 to 100, of block 3 to **150** and of block 4
+to 100. The "Eff." column gives the effective share of the grade (relative / block sum × global).
 
 ### 6.1 ODSOFT P2 grid
 
-| # | Criterion | Global | Sub | Evidence expected |
+| # | Criterion | Global | Relative (Eff.) | Evidence expected |
 |---|---|---|---|---|
 | **1** | **Continuous Integration** | **10%** | | Pipeline runs, reports, traceability, justification. |
-| 1.1 | Static analysis in CI | | 1.67 | Versioned rules, reports, justified progression (quality gate), **including a failed verification**. |
-| 1.2 | Automated unit tests in CI (≥ 2 classes) | | 1.67 | Reports for ≥ 2 classes, isolated assertions, commit id, handling of failed tests. |
-| 1.3 | Automated mutation tests in CI (domain classes) | | 1.67 | PIT reports, scope, surviving mutants, interpretation. |
-| 1.4 | **Consumer-driven contract tests + provider verification** | | **60** | Consumer-generated contracts (Pact or equivalent), provider verification in CI, identified versions, **detected incompatibility blocks progression**. |
-| 1.5 | Automated build of a **versioned container image** | | 35 | Build logs, runnable image, tag/digest linked to the commit. |
+| 1.1 | Static analysis in CI | | 1.67 (0.17%) | Versioned rules, reports, justified progression (quality gate), **including a failed verification**. |
+| 1.2 | Automated unit tests in CI (≥ 2 classes) | | 1.67 (0.17%) | Reports for ≥ 2 classes, isolated assertions, commit id, handling of failed tests. |
+| 1.3 | Automated mutation tests in CI (domain classes) | | 1.67 (0.17%) | PIT reports, scope, surviving mutants, interpretation. |
+| 1.4 | **Consumer-driven contract tests + provider verification** | | **60 (6%)** | Consumer-generated contracts (Pact or equivalent), provider verification in CI, identified versions, **detected incompatibility blocks progression**. |
+| 1.5 | Automated build of a **versioned container image** | | 35 (3.5%) | Build logs, runnable image, tag/digest linked to the commit. |
 | **2** | **Provisioning & hosting as code** | **20%** | | Recreate environment; justify provisioning/hosting. |
-| 2.1 | Environment provisioning & hosting config as code | | 70 | Dockerfile, Compose or **Swarm stack**; recreated services, networks, volumes, parameters; secrets justified. |
-| 2.2 | Image publication to a registry | | 30 | Push logs, tag/digest in registry, **pull of the same image**, credentials protected. |
-| **3** | **Rollout / Deployment** | **45%** | | Deployment changes running instances and versions. |
-| 3.1 | Automatic deployment of **service A** to production | | 10 | Promotion without manual steps, image version, post-deploy checks in prod. |
-| 3.2 | **Service B** deployment after **notification + manual approval** | | 25 | Notification, approval gate, blocked before approval, traceable decision; behavior on **reject / timeout**. |
-| 3.3 | Deployment to a **remote Docker server** | | 25 | Identified remote host, running services, remote endpoint, deployed version verified. |
-| 3.4 | **Load tests in staging** | | 30 | Versioned load profile, data, staging run, latency/throughput/errors, acceptance criteria. |
-| 3.5 | **Scaling via scripts** based on load-test results | | 20 | Justified decision, versioned script, replicas before/after, **new measurement**. |
-| 3.6 | Smoke tests in dev and staging | | 5 | Essential checks in both envs; failure blocks progression. |
-| 3.7 | Health checks in production | | 5 | Healthy/unhealthy states, failure detection, configured operational response (→ auto-rollback). |
-| 3.8 | **≥ 1 rollout strategy per student**: canary or blue/green (rolling update only for groups of 3) | | 30 | **Individual contribution identified**; version transition, validation, recovery. |
-| **4** | **Exposure / Release** | **45%** | | Release controls user exposure **separately from deployment**. |
-| 4.1 | Progressive exposure, no observed interruption | | 20 | Traffic/audience steps; requests, errors, availability measured before/during/after. |
-| 4.2 | **Automatic release revocation** when validation tests fail | | 30 | Induced failure, automatic withdrawal/restore of safe version, verified outcome. |
-| 4.3 | **Dark launch and kill switch** | | 20 | Dark launch without public exposure; kill switch **without redeploy** (feature flags); states verified. |
-| 4.4 | **≥ 1 release strategy per student**: internal/beta, gradual or A/B | | 30 | **Individual contribution**; audience inclusion/exclusion, variant config, metrics, interpreted results. |
+| 2.1 | Environment provisioning & hosting config as code | | 70 (14%) | Dockerfile, Compose or **Swarm stack**; recreated services, networks, volumes, parameters; secrets justified. |
+| 2.2 | Image publication to a registry | | 30 (6%) | Push logs, tag/digest in registry, **pull of the same image**, credentials protected. |
+| **3** | **Rollout / Deployment** | **45%** | Σ 150 | Deployment changes running instances and versions. Explain and justify decisions. |
+| 3.1 | Automatic deployment of **service A** to production | | 10 (3%) | Promotion without manual steps, image version, post-deploy checks in prod. |
+| 3.2 | **Service B** deployment after **notification + manual approval** | | 25 (7.5%) | Notification, approval gate, blocked before approval, traceable decision; behavior on **reject / timeout**. |
+| 3.3 | **System** deployment to a **remote Docker server** | | 25 (7.5%) | Identified remote host, running services, remote endpoint, deployed version verified. |
+| 3.4 | **Load tests in staging** | | 30 (9%) | Versioned load profile, data, staging run, latency/throughput/errors, acceptance criteria. |
+| 3.5 | **Scaling via scripts** based on load-test results | | 20 (6%) | Justified decision, versioned script, replicas before/after, **new measurement**. |
+| 3.6 | Smoke tests in dev and staging | | 5 (1.5%) | Essential checks in both envs; failure blocks progression. |
+| 3.7 | Health checks in production | | 5 (1.5%) | Healthy/unhealthy states, failure detection, configured operational response (→ auto-rollback). |
+| 3.8 | **≥ 1 rollout strategy per student**: canary or blue/green (rolling update only for groups of 3) | | 30 (9%) | **Individual contribution identified**; version transition, validation, recovery. |
+| **4** | **Exposure / Release** | **45%** | Σ 100 | Release controls user exposure **separately from deployment**. Explain and justify decisions. |
+| 4.1 | Progressive exposure, no observed interruption | | 20 (9%) | Traffic/audience steps; requests, errors, availability measured before/during/after. |
+| 4.2 | **Automatic release revocation** when validation tests detect problems | | 30 (13.5%) | Induced failure, automatic withdrawal/restore of safe version, verified outcome. |
+| 4.3 | **Dark launch and kill switch** | | 20 (9%) | Dark launch without public exposure; kill switch **without redeploy** (feature flags); states verified. |
+| 4.4 | **≥ 1 release strategy per student**: internal/beta, gradual or A/B | | 30 (13.5%) | **Individual contribution**; audience inclusion/exclusion, variant config, metrics, interpreted results. |
 
-> Weights in 1.x look inconsistent in the source (1.67 / 1.67 / 1.67 / 60 / 35 ≈ 100). Treat
-> 1.4 (contracts) and 1.5 (image) as the bulk of criterion 1.
+> The relative weights of block 1 sum exactly to 100 (3 × 1.67 + 60 + 35). Criteria 1.4 and 1.5
+> carry almost all of block 1. The largest single items of the ODSOFT grade are 2.1 (14%), 4.2 and
+> 4.4 (13.5% each).
 
 ### 6.2 ODSOFT P2 level-5 hints (from rubric)
 - **1.1** Reproducible pass and fail cases; alternatives; false positives analyzed.
@@ -412,11 +428,12 @@ P1 second evaluation (optional) is submitted with P2: ARQSOFT 30% / ODSOFT 30% w
 |---|---|---|---|
 | 1 | Statement: **service A** gets the approval email. Rubric: **A = automatic to prod**, **B = notification + manual approval**. | S2 §1.4.2 vs S6 3.1/3.2 | Ask faculty. Safe option: A auto-deploys; B (or both) uses the notify+approve gate. |
 | 2 | ARQSOFT P2 grid asks for **comparison with the monolith** and **≥ 3 microservices** + many patterns; C1 says the start point is **two supplied microservices**. | S5 vs S3 | Confirm baseline (monolith vs supplied services) and required number of services. |
-| 3 | ARQSOFT stories list "Student A" twice and "Student C"; no Student B. | S1 §1.3.2 | Confirm assignment per group member. |
+| 3 | ARQSOFT stories are assigned to Students A, B and C (one each); groups have two students. | S1 §1.3.2 | Decide which member owns which story. |
 | 4 | **Y** (requests/period) is undefined. | S1, S2 | Elicit from PO; record as scenario. |
-| 5 | ODSOFT 1.x relative weights look inconsistent (1.67 ×3, 60, 35). | S6 | Prioritize 1.4 and 1.5. |
+| 5 | (Withdrawn: the ODSOFT 1.x relative weights sum to 100 and are consistent.) | S6 | — |
 | 6 | 25% gain is stated as NFR but **not a grading threshold**. | S1/S2 vs S3 | Measure and explain; do not fake. |
 | 7 | Rolling update is only admitted as rollout strategy for **groups of three**. | S6 3.8 | Groups of 2: use canary or blue/green. |
+| 8 | Rule 12 of §8 replaces the scenario elicitation required by S1 §1.3.1, S3 and S4 with group-defined criteria. | S1, S3, S4 vs §8 | The sources win; confirm with faculty how elicitation evidence is expected. |
 
 **Resolved by the group (grilling of #33 and #48, 2026-12-29):**
 
@@ -424,6 +441,6 @@ P1 second evaluation (optional) is submitted with P2: ARQSOFT 30% / ODSOFT 30% w
 |---|---|
 | 1 | Rubric wins. **Service A = lms-books** (automatic to prod). **Service B = lms-authnusers** (notification + approval). |
 | 2 | ARQSOFT baseline = the P1 `monolith/`, tagged. Decomposition hypothesis: lms-books, lms-authnusers, new **lms-readers**, new **lms-lendings**; notifications stay in the monolith as the not-yet-migrated part. #35 may revise. Note: the monolith has no book-copy concept; #43 needs one. |
-| 3 | diogo: #41 and #42. henrique: #43. |
+| 3 | diogo: #41 (Student A story) and #42 (Student B story). henrique: #43 (Student C story). |
 | 4 | Y = capacity knee of the baseline (p95 > 500 ms or errors > 1%). ODSOFT measures its own Y on the supplied services in staging. |
 | — | Load tool: **k6** in a container. 3 runs per campaign, 1 min warm-up, median and min/max. |
