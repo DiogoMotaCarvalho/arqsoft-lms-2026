@@ -1,0 +1,349 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for pt.ipp.isep:LMSLibraryProcess:jar:0.0.1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: au.com.dius.pact.consumer:junit5:jar -> duplicate declaration of version ${pact.version} @ line 72, column 15
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: au.com.dius.pact.provider:junit5:jar -> duplicate declaration of version ${pact.version} @ line 78, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] -------------------< pt.ipp.isep:LMSLibraryProcess >--------------------
+[INFO] Building LMSLibraryProcess 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSLibraryProcess ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSLibraryProcess ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSLibraryProcess ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSLibraryProcess ---
+[INFO] Copying 6 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSLibraryProcess ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSLibraryProcess ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.AccountRepliesContractTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+18:49:08.749 [Thread-1] WARN au.com.dius.pact.core.support.Metrics -- 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+18:49:08.752 [main] INFO au.com.dius.pact.consumer.junit5.PactConsumerTestExt$Companion -- Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.059 s -- in pt.psoft.g1.psoftg1.contracts.AccountRepliesContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest
+18:49:08.972 [main] INFO au.com.dius.pact.consumer.junit5.PactConsumerTestExt$Companion -- Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LibraryProcessContractTest
+18:49:09.041 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.LibraryProcessContractTest]: LibraryProcessContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:49:09.107 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSLibraryProcess for test class pt.psoft.g1.psoftg1.contracts.LibraryProcessContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-31T18:49:09.297Z  WARN 39359 --- [LMS-Library-Process] [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2026-12-31T18:49:09.304Z  INFO 39359 --- [LMS-Library-Process] [           main] p.p.g.p.c.LibraryProcessContractTest     : Starting LibraryProcessContractTest using Java 21.0.4 with PID 39359 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process)
+2026-12-31T18:49:09.304Z  INFO 39359 --- [LMS-Library-Process] [           main] p.p.g.p.c.LibraryProcessContractTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-31T18:49:09.772Z  INFO 39359 --- [LMS-Library-Process] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-31T18:49:09.804Z  INFO 39359 --- [LMS-Library-Process] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 27 ms. Found 3 JPA repository interfaces.
+2026-12-31T18:49:10.150Z  INFO 39359 --- [LMS-Library-Process] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-31T18:49:10.157Z  INFO 39359 --- [LMS-Library-Process] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-31T18:49:10.157Z  INFO 39359 --- [LMS-Library-Process] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-31T18:49:10.181Z  INFO 39359 --- [LMS-Library-Process] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 802 ms
+2026-12-31T18:49:10.330Z  INFO 39359 --- [LMS-Library-Process] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-31T18:49:10.354Z  INFO 39359 --- [LMS-Library-Process] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-31T18:49:10.453Z  INFO 39359 --- [LMS-Library-Process] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-31T18:49:10.466Z  INFO 39359 --- [LMS-Library-Process] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-31T18:49:10.545Z  INFO 39359 --- [LMS-Library-Process] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:process user=SA
+2026-12-31T18:49:10.546Z  INFO 39359 --- [LMS-Library-Process] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-31T18:49:10.582Z  INFO 39359 --- [LMS-Library-Process] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:process]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: PROCESS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-31T18:49:10.884Z  INFO 39359 --- [LMS-Library-Process] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-31T18:49:10.902Z  INFO 39359 --- [LMS-Library-Process] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-31T18:49:10.949Z  INFO 39359 --- [LMS-Library-Process] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-31T18:49:11.678Z  INFO 39359 --- [LMS-Library-Process] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-31T18:49:11.914Z  INFO 39359 --- [LMS-Library-Process] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 58918 (http) with context path '/'
+2026-12-31T18:49:11.921Z  INFO 39359 --- [LMS-Library-Process] [           main] p.p.g.p.c.LibraryProcessContractTest     : Started LibraryProcessContractTest in 2.728 seconds (process running for 4.477)
+2026-12-31T18:49:11.957Z  WARN 39359 --- [LMS-Library-Process] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-31T18:49:11.958Z  WARN 39359 --- [LMS-Library-Process] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a BlockReader command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.ReaderBlockCommandsContractTest.ensureBlockReaderBlocksTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.229Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-31T18:49:12.230Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CloseMembership command
+2026-12-31T18:49:12.230Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenMembership command
+2026-12-31T18:49:12.230Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a CloseMembership command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipCommandsContractTest.ensureCloseMembershipClosesTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.352Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-31T18:49:12.353Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenMembership command
+2026-12-31T18:49:12.353Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a ReopenMembership command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.MembershipCommandsContractTest.ensureReopenMembershipReopensTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.470Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-31T18:49:12.470Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReplaceGenreInterest command
+
+Verifying a pact between lms-readers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-readers-lms-library-process.json]
+  a ReplaceGenreInterest command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreInterestCommandsContractTest.ensureReplaceGenreInterestReplacesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.560Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+
+Verifying a pact between lms-authnusers and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-authnusers-lms-library-process.json]
+  a DisableUser command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.AccountStatusCommandsContractTest.ensureDisableUserDisablesTheAccount(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.665Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a CloseLendingAsLost command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest.ensureCloseLendingAsLostClosesTheLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.752Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-31T18:49:12.752Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ReopenLending command
+2026-12-31T18:49:12.752Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ResumeLending command
+2026-12-31T18:49:12.752Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a ReopenLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest.ensureReopenLendingReopensTheLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.814Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-31T18:49:12.814Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a ResumeLending command
+2026-12-31T18:49:12.814Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a ResumeLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest.ensureResumeLendingResumesTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.897Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 4 were verified. The following were missing:
+2026-12-31T18:49:12.897Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a SuspendLending command
+
+Verifying a pact between lms-lendings and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-lendings-lms-library-process.json]
+  a SuspendLending command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest.ensureSuspendLendingSuspendsTheReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:12.980Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a ConsolidateGenre command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureConsolidateGenreConsolidatesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:13.050Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-31T18:49:13.050Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a FinalizeGenreMerge command
+2026-12-31T18:49:13.050Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MarkCopyLost command
+2026-12-31T18:49:13.050Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-31T18:49:13.050Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a FinalizeGenreMerge command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureFinalizeGenreMergeFinalizesForTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:13.107Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-31T18:49:13.107Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a MarkCopyLost command
+2026-12-31T18:49:13.107Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-31T18:49:13.107Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a MarkCopyLost command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureMarkCopyLostMarksTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:13.155Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-31T18:49:13.155Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RestoreLostCopy command
+2026-12-31T18:49:13.155Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a RestoreLostCopy command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyLossCommandsContractTest.ensureRestoreLostCopyRestoresTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:13.198Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2026-12-31T18:49:13.199Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a RevertGenreConsolidation command
+
+Verifying a pact between lms-books and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-books-lms-library-process.json]
+  a RevertGenreConsolidation command
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.GenreCommandsContractTest.ensureRevertGenreConsolidationRestoresTheMovedBooks(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2026-12-31T18:49:13.241Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+2026-12-31T18:49:13.247Z  INFO 39359 --- [LMS-Library-Process] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lost copy saga of the lending 2025/7 completes':SETUP
+
+Verifying a pact between lms-gateway and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-gateway-lms-library-process.json]
+  Given the lost copy saga of the lending 2025/7 completes
+  a report of the loss of the copy of an active lending
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayRoutesTheLossReportToTheProcessApi(MockServer)
+
+  Comments:
+
+2026-12-31T18:49:13.278Z  INFO 39359 --- [LMS-Library-Process] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-31T18:49:13.278Z  INFO 39359 --- [LMS-Library-Process] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-31T18:49:13.279Z  INFO 39359 --- [LMS-Library-Process] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2026-12-31T18:49:13.325Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2026-12-31T18:49:13.326Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a report of the loss of the copy of a returned lending
+2026-12-31T18:49:13.330Z  INFO 39359 --- [LMS-Library-Process] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lost copy saga of the lending 2025/8 is rejected':SETUP
+
+Verifying a pact between lms-gateway and lms-library-process
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-library-process/target/test-classes/pacts/lms-gateway-lms-library-process.json]
+  Given the lost copy saga of the lending 2025/8 is rejected
+  a report of the loss of the copy of a returned lending
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LibraryProcessApiContractTest.ensureGatewayKeepsTheConflictOfARejectedLoss(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 409 (OK)
+      has a matching body (OK)
+2026-12-31T18:49:13.337Z  WARN 39359 --- [LMS-Library-Process] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.353 s -- in pt.psoft.g1.psoftg1.contracts.LibraryProcessContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.ReaderRepliesContractTest
+2026-12-31T18:49:13.347Z  INFO 39359 --- [LMS-Library-Process] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in pt.psoft.g1.psoftg1.contracts.ReaderRepliesContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.ReadersRepliesContractTest
+2026-12-31T18:49:13.382Z  INFO 39359 --- [LMS-Library-Process] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in pt.psoft.g1.psoftg1.contracts.ReadersRepliesContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.CopyRepliesContractTest
+2026-12-31T18:49:13.396Z  INFO 39359 --- [LMS-Library-Process] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in pt.psoft.g1.psoftg1.contracts.CopyRepliesContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest
+2026-12-31T18:49:13.427Z  INFO 39359 --- [LMS-Library-Process] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest
+2026-12-31T18:49:13.452Z  INFO 39359 --- [LMS-Library-Process] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.MembershipRepliesContractTest
+2026-12-31T18:49:13.469Z  INFO 39359 --- [LMS-Library-Process] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in pt.psoft.g1.psoftg1.contracts.MembershipRepliesContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.845 s
+[INFO] Finished at: 2026-12-31T18:49:15Z
+[INFO] ------------------------------------------------------------------------
