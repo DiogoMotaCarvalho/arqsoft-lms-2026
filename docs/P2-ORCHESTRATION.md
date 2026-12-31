@@ -70,7 +70,7 @@
 | ODSOFT baseline | The supplied services, 2 instances each, in staging. |
 | Decomposition hypothesis | lms-books, lms-authnusers (supplied) + **lms-readers** + **lms-lendings** (extracted from the monolith). Notifications stay in the monolith as the not-yet-migrated part (Strangler Fig). #35 may refine it. |
 | Book copy | New `BookCopy` in lms-books (copy id, isbn, status AVAILABLE/LENT/LOST). Lendings reference a copy; lms-lendings keeps a replica of copy availability. |
-| Student ownership | diogo: #41, #42, #55, #59. henrique: #43, #56, #60. Each student's rollout and release strategy must differ from the other's. |
+| Student ownership | diogo is the only author: #41, #42, #43, #55, #56, #59, #60. The two rollout strategies (#55, #56) differ, and the two release strategies (#59, #60) differ. |
 | Y | Capacity knee: lowest constant rate where p95 > 500 ms or errors > 1%. ARQSOFT measures it on the monolith; ODSOFT on the supplied services in staging. |
 | Peak profile | Rise to 1.5 × Y in 2 min, hold 5 min, fall to 0.2 × Y, hold 5 min. |
 | Hot paths | lms-books `GET /api/books/{isbn}`, `GET /api/books?title=`; lms-authnusers `POST /api/public/login`; monolith/lendings `POST /api/lendings`. |
@@ -92,8 +92,8 @@
 | Rollback | Swarm `failure_action: rollback`, `monitor: 30s`; pipeline detects `rollback_completed`. Failures are induced with demo patches under `docs/odsoft/ci/demo/`, never with test hooks in production code. |
 | Feature flags | Unleash (self-hosted, own Postgres) per environment; flag `books.summary` on new `GET /api/books/{isbn}/summary` = dark launch + kill switch; flags as code via `infra/ci/flags.sh`. |
 | CDC (ARQSOFT) | Pact JVM v4 message pacts + HTTP pacts, existing Pact broker. |
-| Rollout | diogo #55 = blue/green; henrique #56 = canary. Both on lms-books in prod behind **Traefik**. Traefik is the first deliverable of #55; #56 starts after it is merged. |
-| Release | diogo #59 = internal/beta; henrique #60 = A/B (variants on `books.summary`). #58 = Unleash gradual rollout 10→25→50→100 with k6 validation and automatic revocation to 0%. |
+| Rollout | #55 = blue/green; #56 = canary (both diogo). Both on lms-books in prod behind **Traefik**. Traefik is the first deliverable of #55; #56 starts after it is merged. |
+| Release | #59 = internal/beta; #60 = A/B (both diogo) (variants on `books.summary`). #58 = Unleash gradual rollout 10→25→50→100 with k6 validation and automatic revocation to 0%. |
 | Stories | #41 genre MERGED soft-state then finalize; #42 `SuspendLending` → `CloseMembership` → `DisableUser`; #43 `CloseLendingAsLost` → `MarkCopyLost` → `BlockReader`. Compensations in each spec. |
 | Experiments | #45 monolith ×1, ×2 vs `lms-arq` ×2; #46 kill lendings instance, stop lms-books, elasticity with #61's `scale.sh`; #40 three reports in MongoDB with staleness measured. |
 
@@ -126,7 +126,7 @@ Update this table at the end of every grilling session and when an issue closes.
 | 40 | CQRS read model, polyglot | ARQSOFT | **yes** | 39 |
 | 41 | Consolidate genre (diogo) | ARQSOFT | **yes** | 39 |
 | 42 | Close membership (diogo) | ARQSOFT | **yes** | 39 |
-| 43 | Lost copy (henrique) | ARQSOFT | **yes** | 39 |
+| 43 | Lost copy (diogo) | ARQSOFT | **yes** | 39 |
 | 44 | CDC for events and HTTP | ARQSOFT | **yes** | 39 |
 | 45 | Load: monolith vs microservices | ARQSOFT | **yes** | 34, 38 |
 | 46 | Availability + elasticity experiments | ARQSOFT | **yes** | 38 |
@@ -134,11 +134,11 @@ Update this table at the end of every grilling session and when an issue closes.
 | 53 | Smoke tests, auto prod for A, approval gate for B | ODSOFT | **yes** | – (50, 52 done) |
 | 54 | Prod health checks + automatic rollback | ODSOFT | **yes** | 53 |
 | 55 | Rollout strategy (diogo) | ODSOFT | **yes** | 54 |
-| 56 | Rollout strategy (henrique) | ODSOFT | **yes** | 54 |
+| 56 | Rollout strategy (diogo) | ODSOFT | **yes** | 54 |
 | 57 | Feature flags: dark launch + kill switch | ODSOFT | **yes** | 53 |
 | 58 | Progressive exposure + automatic revocation | ODSOFT | **yes** | 55, 57 |
 | 59 | Release strategy (diogo) | ODSOFT | **yes** | 57 |
-| 60 | Release strategy (henrique) | ODSOFT | **yes** | 57 |
+| 60 | Release strategy (diogo) | ODSOFT | **yes** | 57 |
 | 61 | Load campaigns + scaling scripts | ODSOFT | **yes** | 48, 52 |
 | 62 | Continuity campaigns | ODSOFT | **yes** | 48, 54 |
 | 67 | Real remote host (**optional, last**) | ODSOFT | parked decisions in body | – |
