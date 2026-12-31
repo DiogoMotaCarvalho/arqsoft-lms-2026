@@ -24,7 +24,7 @@ wait_for_full_count() {
 }
 
 check_disk
-mkdir -p "$OUT"
+absolute_out
 record_stack
 if [ "$(healthy_replicas "$SERVICE")" -ge 2 ]; then
   sample_stats "$OUT/stats.csv" &

@@ -16,7 +16,7 @@ sample_replicas() {
 }
 
 check_disk
-mkdir -p "$OUT"
+absolute_out
 docker service scale --detach "${STACK}_$SERVICE=$MIN_REPLICAS" > /dev/null
 record_stack
 sample_stats "$OUT/stats.csv" &

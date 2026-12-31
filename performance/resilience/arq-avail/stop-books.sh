@@ -17,6 +17,7 @@ s/^\([^ ]*\) scale ${STACK}_lms-books to \([1-9][0-9]*\)$/\1 phase recovery: lms
 }
 
 check_disk
+absolute_out
 mkdir -p "$OUT/convergence"
 record_stack
 sample_stats "$OUT/stats.csv" &

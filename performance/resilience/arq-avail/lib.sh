@@ -24,6 +24,11 @@ check_disk() {
   fi
 }
 
+absolute_out() {
+  mkdir -p "$OUT"
+  OUT="$(cd "$OUT" && pwd)"
+}
+
 mark() {
   echo "$(date -u +%Y-%m-%dT%H:%M:%S.000Z) $1" >> "$OUT/events.log"
 }
@@ -58,20 +63,26 @@ record_stack() {
 }
 
 start_k6() {
+  K6_PROFILE="$1"
   set -- docker run --rm --network host -v "$LOAD_DIR:/scripts:ro" -v "$OUT:/out" \
     -e "BASE_URL=$GATEWAY_URL" -e "Y=$Y" -e "PROFILE=$1" -e "DURATION_SECONDS=${2:-240}" -e "LOGIN_SHARE=${LOGIN_SHARE:-0}" \
     "$K6_IMAGE" run --quiet --summary-export /out/summary.json --out json=/out/raw.json /scripts/mix.js
   echo "$*" > "$OUT/command.txt"
-  mark "k6 start profile=$1"
+  mark "k6 start profile=$K6_PROFILE"
   "$@" > "$OUT/k6.log" 2>&1 &
   K6_PID=$!
 }
 
 wait_for_load() {
-  until grep -q '"phase":"load"' "$OUT/raw.json" 2> /dev/null; do
+  until grep -q '"phase":"load"' "$OUT/raw.json" 2> /dev/null || ! kill -0 "$K6_PID" 2> /dev/null; do
     sleep 1
   done
-  mark "load started"
+  if kill -0 "$K6_PID" 2> /dev/null; then
+    mark "load started"
+  else
+    mark "k6 ended before the load phase"
+    exit 1
+  fi
 }
 
 finish_k6() {
