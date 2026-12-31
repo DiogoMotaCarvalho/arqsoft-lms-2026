@@ -226,3 +226,21 @@ All items in the section "Needs human review" above, in particular:
 - No application stacks run. The ODSOFT `lms-staging` and `lms-prod` stacks were removed for the exclusive ARQSOFT runs; the next pipeline run on `main` redeploys them.
 - Jenkins, Pact broker, Mailpit and the stand-in host container are up.
 - All lane and child worktrees are removed; all work is on `main`. The heartbeat automation is deleted.
+
+## Fleet paused (2026-12-31 18:33 UTC)
+
+Paused on request at a safe point; a new orchestrator session takes over. No agent runs. Nothing on `improve/p2*` is pushed.
+
+| Fixer | Branch | Last commit | Finished |
+|---|---|---|---|
+| A (U1, U3, U4, U5) | `improve/p2-a` | `aa2018e` | yes (stack-only fix: lms-authnusers health check and CPU reservation) |
+| B (U2) | `improve/p2-b` | `4840107` | yes (Caffeine book-read cache in lms-books, 189 tests green) |
+| C (U6) | `improve/p2-c` | `6938a5e` | yes (experiment `performance/resilience/arq-rolling/`, not run) |
+| D (U7) | `improve/p2-d` | `f410c19` | yes (job `arqsoft-ci`, not loaded in Jenkins) |
+| E (U8) | `improve/p2-e` | `36e36e8` | yes (ADR 0010) |
+
+All five are merged into `improve/p2` (`109e675`, includes `main`). A Verifier worktree exists at `~/.local/share/opencode/worktree/p2fleet/verify` on `improve/p2`; the Verifier was NOT started. Its prompt is in `/private/var/folders/mz/8qwxysl53gd7gtkn1fchpk640000gp/T/opencode/p2/verify.txt`.
+
+Criteria fleet P1 merged into `main` and pushed: K1a (`0cf81eb`), K2 (`457489b`), K3 (`58028c6`), K4 (`489b6c2`), K5a (`80f66c7`).
+
+Remaining: Verifier run (regression, U1–U7 measurements, verification docs, ADD iteration 7), fix cycles for failed items, merge `improve/p2` into `main`, comments on #45, #46, #61, #47, #35; criteria P2 (K1b: `quality-scenarios.md:73` henrique row and §1.6 misquote; K5b; K6 glossary); P3 (K7 review pack).
