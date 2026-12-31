@@ -1,0 +1,63 @@
+2026-12-31T02:17:20.289089547Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 2026-12-31T02:17:20.281Z  WARN 1 --- [LMS-Gateway] [tor-http-nio-10] r.netty.http.client.HttpClientConnect    : [14223777-53, L:/10.0.6.3:47916 ! R:lms-lendings/10.0.6.22:8080] The connection observed an error
+2026-12-31T02:17:20.289157047Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 
+2026-12-31T02:17:20.289161422Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | reactor.netty.http.client.PrematureCloseException: Connection prematurely closed BEFORE response
+2026-12-31T02:17:20.289162672Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 
+2026-12-31T02:17:20.318371130Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 2026-12-31T02:17:20.316Z ERROR 1 --- [LMS-Gateway] [tor-http-nio-10] b.w.a.e.AbstractErrorWebExceptionHandler : [97410363-184344]  500 Server Error for HTTP GET "/api/lendings/2025/1"
+2026-12-31T02:17:20.318394838Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 
+2026-12-31T02:17:20.318399838Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | reactor.netty.http.client.PrematureCloseException: Connection prematurely closed BEFORE response
+2026-12-31T02:17:20.318404047Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 	Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: 
+2026-12-31T02:17:20.318419588Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | Error has been observed at the following site(s):
+2026-12-31T02:17:20.318421838Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 	*__checkpoint ⇢ org.springframework.cloud.gateway.filter.WeightCalculatorWebFilter@f5bf288
+2026-12-31T02:17:20.318423297Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 	*__checkpoint ⇢ HTTP GET "/api/lendings/2025/1" [ExceptionHandlingWebHandler]
+2026-12-31T02:17:20.318424088Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | Original Stack Trace:
+2026-12-31T02:17:20.318424797Z lms-arq_lms-gateway.1.r8r3yhqg93q0@docker-desktop    | 
+2026-12-31T02:12:44.913462336Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 2026-12-31T02:12:44.891Z  WARN 1 --- [LMS-Gateway] [ctor-http-nio-4] r.netty.http.client.HttpClientConnect    : [48156a72-23, L:/10.0.6.4:44266 - R:lms-lendings/10.0.6.22:8080] The connection observed an error
+2026-12-31T02:12:44.913497169Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 
+2026-12-31T02:12:44.913499711Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | java.net.SocketException: Connection reset
+2026-12-31T02:12:44.913500836Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(Unknown Source) ~[na:na]
+2026-12-31T02:12:44.913501961Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at java.base/sun.nio.ch.SocketChannelImpl.read(Unknown Source) ~[na:na]
+2026-12-31T02:12:44.913502919Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.buffer.AdaptivePoolingAllocator$AdaptiveByteBuf.setBytes(AdaptivePoolingAllocator.java:2599) ~[netty-buffer-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913504044Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1141) ~[netty-buffer-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913504961Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:350) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913527086Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:161) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913528127Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913528919Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913529752Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:564) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913530502Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:539) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913531294Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:480) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913532086Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:452) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913532877Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:299) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913533627Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:216) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913535336Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244) ~[netty-common-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913536169Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[netty-common-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913537086Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[netty-common-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.913537877Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+2026-12-31T02:12:44.913538586Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 
+2026-12-31T02:12:44.950093377Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 2026-12-31T02:12:44.948Z ERROR 1 --- [LMS-Gateway] [ctor-http-nio-4] b.w.a.e.AbstractErrorWebExceptionHandler : [bf5a5709-166341]  500 Server Error for HTTP GET "/api/lendings/2025/1"
+2026-12-31T02:12:44.950117336Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 
+2026-12-31T02:12:44.950118377Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | java.net.SocketException: Connection reset
+2026-12-31T02:12:44.950119336Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(Unknown Source) ~[na:na]
+2026-12-31T02:12:44.950120544Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: 
+2026-12-31T02:12:44.950121294Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | Error has been observed at the following site(s):
+2026-12-31T02:12:44.950122002Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	*__checkpoint ⇢ org.springframework.cloud.gateway.filter.WeightCalculatorWebFilter@1e3f86d5
+2026-12-31T02:12:44.950123502Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 	*__checkpoint ⇢ HTTP GET "/api/lendings/2025/1" [ExceptionHandlingWebHandler]
+2026-12-31T02:12:44.950132669Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | Original Stack Trace:
+2026-12-31T02:12:44.950133336Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(Unknown Source) ~[na:na]
+2026-12-31T02:12:44.950134127Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at java.base/sun.nio.ch.SocketChannelImpl.read(Unknown Source) ~[na:na]
+2026-12-31T02:12:44.950134836Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.buffer.AdaptivePoolingAllocator$AdaptiveByteBuf.setBytes(AdaptivePoolingAllocator.java:2599) ~[netty-buffer-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950135711Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1141) ~[netty-buffer-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950136502Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:350) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950137294Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:161) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950138086Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:448) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950138919Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950139711Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:564) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950140461Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:539) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950141586Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:480) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950142377Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:452) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950143127Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:299) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950143919Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:216) ~[netty-transport-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950144669Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244) ~[netty-common-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950145461Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[netty-common-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950146211Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[netty-common-4.2.22.Final.jar:4.2.22.Final]
+2026-12-31T02:12:44.950147002Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 		at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+2026-12-31T02:12:44.950147669Z lms-arq_lms-gateway.2.tca5ligrb9ly@docker-desktop    | 
