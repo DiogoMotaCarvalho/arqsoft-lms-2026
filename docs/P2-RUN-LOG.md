@@ -47,13 +47,14 @@
 - 2026-12-31 04:34 UTC: Heartbeat. #46: stop-books rerun after script fixes (`deb8cf2`, `54c45d9`); elasticity runs next, then #34. Disk 40 GB free. Behind the 05:00–07:00 UTC estimate by about 2 h.
 - 2026-12-31 06:35 UTC: Heartbeat found #46 stalled: four concurrent `stop-books.sh` processes hung since 02:20 UTC. Orchestrator killed them and sent the agent back to add timeouts and run sequentially. #35 iteration 6 drafting started in parallel (documents only).
 - 2026-12-31 08:34 UTC: Heartbeat. #46 raw results committed (kill-lendings `3decdbf`, stop-books `f43cc68`, elasticity `fc8da40`). #34 database-stop experiment being prepared (`ad5a963`). #35 iteration 6 merged and pushed (`8f70e4d`).
+- 2026-12-31 ~09:00 UTC: #46 and #34 completed, merged (`57f97d8`), pushed and closed. #35/#47 pending cells being filled from the #46 results.
 
 ## Issue status
 
 | # | Lane | Status | Notes |
 |---|---|---|---|
 | 33 | arqsoft | closed | `661a2d3`, `docs/arqsoft/quality-scenarios.md` |
-| 34 | arqsoft | open: analysis merged (`fb7bae6`), Y + db-stop runs queued for the lock | tag `p2-arqsoft-baseline` → `6a3b13c` |
+| 34 | – | closed | Y = 400 it/s, db-stop evidence |
 | 48 | odsoft-measure | closed | `20793b8`, `b010d7a`, `677f612`; `docs/odsoft/protocol/README.md` |
 | 61 | – | closed | `docs/odsoft/load/`, Y login 140 req/s, books > L 6,000 req/s |
 | 35 | arqsoft | open: iterations 1–5 merged (`f0a1b4d`); iteration 6 waits for #45/#46/#40 | |
@@ -70,7 +71,7 @@
 | 54 | – | closed | `docs/odsoft/health-rollback/` (lms-books #67) |
 | 57 | – | closed | `docs/odsoft/feature-flags/raw/prod/` |
 | 45 | – | closed | `docs/arqsoft/performance.md`, Y = 400 it/s |
-| 46 | main (local) | phase 1 merged (`5233ded`); phase 2 ≈ 30 min after #45 Y | `docs/arqsoft/availability-elasticity.md` |
+| 46 | – | closed | `docs/arqsoft/availability-elasticity.md` |
 | 47 | main (local) | draft merged (`f2d819a`): matrix, path checker, 11 consistency fixes; pending cells await measurements | `docs/arqsoft/traceability.md` |
 | 55 | – | closed | see issue comment |
 | 59 | – | closed | `docs/odsoft/release/raw/beta/prod/` |
@@ -150,6 +151,7 @@
 
 ## Needs human review
 
+- During #46 an agent ran a Docker clean-up that removed all stopped containers on the engine, including those of other projects (supabase `engreq_2627_G01`, kafka, mysql, cassandra, wiremock, sonar). Their data volumes still exist (for supabase: db, storage, edge runtime); the containers can be recreated with each project's own tooling (e.g. `supabase start`).
 - Nine #45 raw k6 files are 50–55 MB (GitHub warns above 50 MB, rejects above 100 MB). Consider Git LFS or trimming if the repository size matters.
 - #47 gaps: G1 no rolling-update experiment for QS-AVAIL-02; G2 no CI gate for the new services (gate = `./mvnw verify` + `can-i-deploy`); G3 no `/api/v2` path, QS-COMPAT-03 not demonstrated; G5 no ADR for elasticity/rolling update.
 - lms-authnusers `UserService.create` double-encoding: fixed in `779a5ac` (supplied code changed).
