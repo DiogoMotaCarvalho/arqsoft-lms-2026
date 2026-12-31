@@ -40,6 +40,7 @@
 - 2026-12-30 20:34 UTC: Heartbeat. #45: mono-x1-knee (`08c5ca8`) and mono-x2-knee (`f4a5030`) rerun and committed; arq-x2-knee running; deploy race fixed (`5c94a2b`). Disk 30 GB free.
 - 2026-12-30 22:34 UTC: Heartbeat. #45: arq-x2-knee done (`4d87176`), Y = 400 it/s recorded (`9e3da8f`), peak mono-x1 done (`4b9cef8`); mono-x2, arq-x2, arq-x2 reads running. Disk 29 GB free.
 - 2026-12-31 00:34 UTC: Heartbeat. #45: peak mono-x2 (`d4e4fb2`) and arq-x2 (`7bef742`) done; arq-x2 reads running (last campaign). Disk 26 GB free.
+- 2026-12-31 ~01:40 UTC: #45 closed (all 7 campaigns valid; QS-PERF-01 partly met, QS-PERF-02 not met, reported honestly). Merged and pushed (`4933fef`); GitHub warns that nine raw files exceed 50 MB (all below the 100 MB limit). #46 then #34 runs started with exclusive use of the machine.
 
 ## Issue status
 
@@ -62,7 +63,7 @@
 | 53 | odsoft-delivery | closed | `docs/odsoft/delivery/`, merge `9e003f1` |
 | 54 | – | closed | `docs/odsoft/health-rollback/` (lms-books #67) |
 | 57 | – | closed | `docs/odsoft/feature-flags/raw/prod/` |
-| 45 | main (local) | phase 1 merged (`316bd3f`); phase 2 runs ≈ 6.5–7 h under the lock | `docs/arqsoft/performance.md` |
+| 45 | – | closed | `docs/arqsoft/performance.md`, Y = 400 it/s |
 | 46 | main (local) | phase 1 merged (`5233ded`); phase 2 ≈ 30 min after #45 Y | `docs/arqsoft/availability-elasticity.md` |
 | 47 | main (local) | draft merged (`f2d819a`): matrix, path checker, 11 consistency fixes; pending cells await measurements | `docs/arqsoft/traceability.md` |
 | 55 | – | closed | see issue comment |
@@ -142,6 +143,7 @@
 
 ## Needs human review
 
+- Nine #45 raw k6 files are 50–55 MB (GitHub warns above 50 MB, rejects above 100 MB). Consider Git LFS or trimming if the repository size matters.
 - #47 gaps: G1 no rolling-update experiment for QS-AVAIL-02; G2 no CI gate for the new services (gate = `./mvnw verify` + `can-i-deploy`); G3 no `/api/v2` path, QS-COMPAT-03 not demonstrated; G5 no ADR for elasticity/rolling update.
 - lms-authnusers `UserService.create` double-encoding: fixed in `779a5ac` (supplied code changed).
 - GLOSSARY.md: 48 P2 terms added by agent (`37bd1d6`); check them, especially prod tag, dark launch, kill switch, flags as code.
