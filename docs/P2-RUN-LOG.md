@@ -259,3 +259,8 @@ Remaining: Verifier run (regression, U1–U7 measurements, verification docs, AD
 - Decision: cycle 2 only for U1, U2, U3 (CPU allocation can still give lms-authnusers the ≈ 5.4 cores the U1 login rate needs). No cycle for U4 and U5: ≈ 13.6 cores needed > 12 available; reported as not met.
 - Verifier decisions accepted: date fixture fix `b9784b2`, gaps.py path `e58d0f2`, job `arqsoft-ci` created through the Jenkins API (still defined there), manual staging deploy for U5.
 - Disk fell to 13 GB. Freed: build cache (4.2 GB), fixer worktrees C, D, E, `target/` folders. Free: 23 GB. Needs human review: `jenkins_home` holds 44 GB (not cleaned; not in the allowed list).
+
+## Criteria phase P2 (2027-01-01)
+
+- K1b, K5b (`0954986`) and K6 (`39dcb49`) merged into `main`. Only `docs/arqsoft/quality-scenarios.md` and `GLOSSARY.md` changed.
+- Needs human review: the labels "diogo (Student A/B/C)" in quality-scenarios §1.6; the glossary entry "Automatic rollback" ("after 3 failed health checks") is close to, but not exactly, the Swarm `monitor` rule; "Staging and prod run at least two instances" depends on `APP_REPLICAS`.
