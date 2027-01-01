@@ -1,0 +1,260 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< pt.ipp.isep:LMSLendings >-----------------------
+[INFO] Building LMSLendings 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSLendings ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSLendings ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSLendings ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSLendings ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSLendings ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSLendings ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.BookEventsContractTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+01:54:24.898 [Thread-1] WARN au.com.dius.pact.core.support.Metrics -- 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+01:54:24.921 [main] INFO au.com.dius.pact.consumer.junit5.PactConsumerTestExt$Companion -- Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.013 s -- in pt.psoft.g1.psoftg1.contracts.BookEventsContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest
+01:54:25.133 [main] INFO au.com.dius.pact.consumer.junit5.PactConsumerTestExt$Companion -- Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in pt.psoft.g1.psoftg1.contracts.LostLendingCommandsContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.LendingsContractTest
+01:54:25.200 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.LendingsContractTest]: LendingsContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:54:25.279 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSLendings for test class pt.psoft.g1.psoftg1.contracts.LendingsContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2027-01-01T01:54:25.475Z  WARN 18890 --- [LMS-Lendings] [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2027-01-01T01:54:25.482Z  INFO 18890 --- [LMS-Lendings] [           main] p.p.g.p.contracts.LendingsContractTest   : Starting LendingsContractTest using Java 21.0.4 with PID 18890 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings)
+2027-01-01T01:54:25.482Z  INFO 18890 --- [LMS-Lendings] [           main] p.p.g.p.contracts.LendingsContractTest   : No active profile set, falling back to 1 default profile: "default"
+2027-01-01T01:54:26.000Z  INFO 18890 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2027-01-01T01:54:26.001Z  INFO 18890 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2027-01-01T01:54:26.032Z  INFO 18890 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.reportmanagement.infrastructure.repositories.MongoCatalogueRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2027-01-01T01:54:26.033Z  INFO 18890 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.reportmanagement.infrastructure.repositories.MongoLendingFactRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2027-01-01T01:54:26.050Z  INFO 18890 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 43 ms. Found 6 JPA repository interfaces.
+2027-01-01T01:54:26.069Z  INFO 18890 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2027-01-01T01:54:26.070Z  INFO 18890 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2027-01-01T01:54:26.079Z  INFO 18890 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.repositories.impl.SpringDataCopyReplicaRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2027-01-01T01:54:26.080Z  INFO 18890 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.repositories.impl.SpringDataFineRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2027-01-01T01:54:26.080Z  INFO 18890 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.repositories.impl.SpringDataLendingRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2027-01-01T01:54:26.080Z  INFO 18890 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.lendingmanagement.infrastructure.repositories.impl.SpringDataReaderReplicaRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2027-01-01T01:54:26.081Z  INFO 18890 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.shared.messaging.OutboxRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2027-01-01T01:54:26.081Z  INFO 18890 --- [LMS-Lendings] [           main] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface pt.psoft.g1.psoftg1.shared.messaging.ProcessedMessageRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2027-01-01T01:54:26.092Z  INFO 18890 --- [LMS-Lendings] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 21 ms. Found 2 MongoDB repository interfaces.
+2027-01-01T01:54:26.504Z  INFO 18890 --- [LMS-Lendings] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2027-01-01T01:54:26.512Z  INFO 18890 --- [LMS-Lendings] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2027-01-01T01:54:26.512Z  INFO 18890 --- [LMS-Lendings] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2027-01-01T01:54:26.542Z  INFO 18890 --- [LMS-Lendings] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 986 ms
+2027-01-01T01:54:26.676Z  INFO 18890 --- [LMS-Lendings] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2027-01-01T01:54:26.767Z  INFO 18890 --- [LMS-Lendings] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:lendings user=SA
+2027-01-01T01:54:26.768Z  INFO 18890 --- [LMS-Lendings] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2027-01-01T01:54:26.827Z  INFO 18890 --- [LMS-Lendings] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2027-01-01T01:54:26.857Z  INFO 18890 --- [LMS-Lendings] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2027-01-01T01:54:26.965Z  INFO 18890 --- [LMS-Lendings] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2027-01-01T01:54:27.014Z  INFO 18890 --- [LMS-Lendings] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:lendings]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: LENDINGS/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2027-01-01T01:54:27.077Z  WARN 18890 --- [LMS-Lendings] [           main] org.hibernate.orm.deprecation            : HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at pt.psoft.g1.psoftg1.lendingmanagement.model.Lending.limitDate.
+2027-01-01T01:54:27.078Z  WARN 18890 --- [LMS-Lendings] [           main] org.hibernate.orm.deprecation            : HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at pt.psoft.g1.psoftg1.lendingmanagement.model.Lending.returnedDate.
+2027-01-01T01:54:27.079Z  WARN 18890 --- [LMS-Lendings] [           main] org.hibernate.orm.deprecation            : HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal] at pt.psoft.g1.psoftg1.lendingmanagement.model.Lending.startDate.
+2027-01-01T01:54:27.358Z  INFO 18890 --- [LMS-Lendings] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2027-01-01T01:54:27.377Z  INFO 18890 --- [LMS-Lendings] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2027-01-01T01:54:27.424Z  INFO 18890 --- [LMS-Lendings] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2027-01-01T01:54:27.974Z  INFO 18890 --- [LMS-Lendings] [           main] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|spring-boot|sync", "version": "5.13.0"}, "os": {"type": "Darwin", "name": "Mac OS X", "architecture": "aarch64", "version": "26.7.3"}, "platform": "Java/Eclipse Adoptium/21.0.4+7-LTS"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, maxAdaptiveRetries=null, enableOverloadRetargeting=false, readConcern=ReadConcern{level=null}, credential=null, transportSettings=null, commandListeners=[io.micrometer.core.instrument.binder.mongodb.MongoMetricsCommandListener@99bff40], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@f979195, com.mongodb.Jep395RecordCodecProvider@4eebbf28, com.mongodb.KotlinCodecProvider@18d9ba1, EnumCodecProvider{}]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=<hidden>, password=<hidden>}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=<hidden>, password=<hidden>}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[io.micrometer.core.instrument.binder.mongodb.MongoMetricsConnectionPoolListener@123de29f], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=UNSPECIFIED, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null, timeoutMS=null}
+2027-01-01T01:54:27.979Z  INFO 18890 --- [LMS-Lendings] [localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, cryptd=false, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=9328875, minRoundTripTimeNanos=0}
+2027-01-01T01:54:28.196Z  WARN 18890 --- [LMS-Lendings] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2027-01-01T01:54:28.377Z  INFO 18890 --- [LMS-Lendings] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2027-01-01T01:54:28.634Z  INFO 18890 --- [LMS-Lendings] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 62392 (http) with context path '/'
+2027-01-01T01:54:28.643Z  INFO 18890 --- [LMS-Lendings] [           main] p.p.g.p.contracts.LendingsContractTest   : Started LendingsContractTest in 3.281 seconds (process running for 4.938)
+2027-01-01T01:54:28.673Z  WARN 18890 --- [LMS-Lendings] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a CommandRejected reply to CloseLendingAsLost
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureRejectedClosureEndsTheSagaCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:29.052Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:29.052Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingClosedAsLost reply
+2027-01-01T01:54:29.052Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReopened reply
+2027-01-01T01:54:29.053Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2027-01-01T01:54:29.053Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2027-01-01T01:54:29.053Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingClosedAsLost reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureClosedLendingLeadsToMarkCopyLost(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:29.206Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:29.206Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReopened reply
+2027-01-01T01:54:29.206Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2027-01-01T01:54:29.207Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2027-01-01T01:54:29.207Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingReopened reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LostLendingRepliesContractTest.ensureReopenedLendingEndsTheSagaCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:29.291Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:29.292Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingResumed reply
+2027-01-01T01:54:29.292Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2027-01-01T01:54:29.292Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingResumed reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingResumedEndsCompensated(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:29.381Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:29.381Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspended reply
+2027-01-01T01:54:29.381Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingSuspended reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspendedClosesTheMembership(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:29.555Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:29.556Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingSuspensionRejected reply
+
+Verifying a pact between lms-library-process and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-library-process-lms-lendings.json]
+  a LendingSuspensionRejected reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingRepliesContractTest.ensureLendingSuspensionRejectedEndsCompensatedWithTheLoans(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:29.655Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+2027-01-01T01:54:29.664Z  INFO 18890 --- [LMS-Lendings] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the lending 2025/4242 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-gateway-lms-lendings.json]
+  Given the lending 2025/4242 exists
+  a request for a lending by lending number
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingsApiContractTest.ensureGatewayKeepsTheV1LendingPath(MockServer)
+
+  Comments:
+
+2027-01-01T01:54:29.693Z  INFO 18890 --- [LMS-Lendings] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2027-01-01T01:54:29.694Z  INFO 18890 --- [LMS-Lendings] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2027-01-01T01:54:29.695Z  INFO 18890 --- [LMS-Lendings] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2027-01-01T01:54:29.754Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+
+Verifying a pact between lms-books and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-books-lms-lendings.json]
+  a LendingCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingCreatedLendsTheCopy(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:29.824Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2027-01-01T01:54:29.824Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LendingReturned event
+
+Verifying a pact between lms-books and lms-lendings
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-lendings/target/test-classes/pacts/lms-books-lms-lendings.json]
+  a LendingReturned event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.LendingEventsContractTest.ensureLendingReturnedGivesTheCopyBack(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:29.876Z  WARN 18890 --- [LMS-Lendings] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Skipping publishing of verification results as it has been disabled (pact.verifier.publishResults is not 'true')
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.731 s -- in pt.psoft.g1.psoftg1.contracts.LendingsContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest
+2027-01-01T01:54:29.910Z  INFO 18890 --- [LMS-Lendings] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest
+2027-01-01T01:54:29.945Z  INFO 18890 --- [LMS-Lendings] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in pt.psoft.g1.psoftg1.contracts.SuspensionCommandsContractTest
+[INFO] Running pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest
+2027-01-01T01:54:29.965Z  INFO 18890 --- [LMS-Lendings] [           main] .c.d.p.c.j.PactConsumerTestExt$Companion : Writing pacts out to directory from @PactDirectory annotation
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in pt.psoft.g1.psoftg1.contracts.ReaderEventsContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.532 s
+[INFO] Finished at: 2027-01-01T01:54:32Z
+[INFO] ------------------------------------------------------------------------

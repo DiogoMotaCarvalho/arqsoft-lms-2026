@@ -1,0 +1,43 @@
+[32mComputer says yes \o/ [0m
+
+CONSUMER            | C.VERSION  | PROVIDER            | P.VERSION  | SUCCESS? | RESULT#
+--------------------|------------|---------------------|------------|----------|--------
+lms-authnusers      | 99223ea... | lms-library-process | 99223ea... | true     | 1      
+lms-authnusers      | 99223ea... | lms-readers         | 99223ea... | true     | 2      
+lms-books           | 99223ea... | lms-lendings        | 99223ea... | true     | 3      
+lms-books           | 99223ea... | lms-library-process | 99223ea... | true     | 4      
+lms-gateway         | 99223ea... | lms-authnusers      | 99223ea... | true     | 5      
+lms-gateway         | 99223ea... | lms-books           | 99223ea... | true     | 6      
+lms-gateway         | 99223ea... | lms-lendings        | 99223ea... | true     | 7      
+lms-gateway         | 99223ea... | lms-library-process | 99223ea... | true     | 8      
+lms-gateway         | 99223ea... | lms-readers         | 99223ea... | true     | 9      
+lms-lendings        | 99223ea... | lms-books           | 99223ea... | true     | 10     
+lms-lendings        | 99223ea... | lms-library-process | 99223ea... | true     | 11     
+lms-lendings        | 99223ea... | lms-readers         | 99223ea... | true     | 12     
+lms-library-process | 99223ea... | lms-authnusers      | 99223ea... | true     | 13     
+lms-library-process | 99223ea... | lms-books           | 99223ea... | true     | 14     
+lms-library-process | 99223ea... | lms-lendings        | 99223ea... | true     | 15     
+lms-library-process | 99223ea... | lms-readers         | 99223ea... | true     | 16     
+lms-readers         | 99223ea... | lms-library-process | 99223ea... | true     | 17     
+
+VERIFICATION RESULTS
+--------------------
+1. http://pact-broker:9292/pacts/provider/lms-library-process/consumer/lms-authnusers/pact-version/50bda56330e938c2f829f6c7a75290f87bccafc7/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/427 (success)
+2. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-authnusers/pact-version/2ee31c74c5c05151b38267faa99462a79ff78609/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/418 (success)
+3. http://pact-broker:9292/pacts/provider/lms-lendings/consumer/lms-books/pact-version/fcaa9cca6bfcf00588fa3bbf1c2c1ea256e78b19/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/422 (success)
+4. http://pact-broker:9292/pacts/provider/lms-library-process/consumer/lms-books/pact-version/069c1a3aa5aa2760e958a822985204584409c651/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/428 (success)
+5. http://pact-broker:9292/pacts/provider/lms-authnusers/consumer/lms-gateway/pact-version/5866cbde9f409bf0064df45c5db284e67235e9d8/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/425 (success)
+6. http://pact-broker:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/d062f2022393940e61a929e0f7fa75345733ab00/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/415 (success)
+7. http://pact-broker:9292/pacts/provider/lms-lendings/consumer/lms-gateway/pact-version/55fbc17972f5211b2760382a91ea640b3f57753d/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/423 (success)
+8. http://pact-broker:9292/pacts/provider/lms-library-process/consumer/lms-gateway/pact-version/ac5052df36dcf23598c817974b54df24b1949643/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/429 (success)
+9. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-gateway/pact-version/258c898491fa664cce11c440b69241efa8d5022a/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/419 (success)
+10. http://pact-broker:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/416 (success)
+11. http://pact-broker:9292/pacts/provider/lms-library-process/consumer/lms-lendings/pact-version/0e7a567a677cc623ec914de346af63f1a0df9da2/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/430 (success)
+12. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-lendings/pact-version/f73bcca27f09912064d2400d204862163591c604/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/420 (success)
+13. http://pact-broker:9292/pacts/provider/lms-authnusers/consumer/lms-library-process/pact-version/94e320de7179a9ea67cb5f4fa476a99b1ef55ea5/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/426 (success)
+14. http://pact-broker:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/417 (success)
+15. http://pact-broker:9292/pacts/provider/lms-lendings/consumer/lms-library-process/pact-version/cf6d859ce0c8460d6a1d41c39542dda6048bbc6b/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/424 (success)
+16. http://pact-broker:9292/pacts/provider/lms-readers/consumer/lms-library-process/pact-version/759e2ab6ff1caa391fc1f07d505e62dc0d1f35f1/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/421 (success)
+17. http://pact-broker:9292/pacts/provider/lms-library-process/consumer/lms-readers/pact-version/d3a178f4f659adf86f5b2eb7ea89ae5d90e7886e/metadata/Y3ZuPTk5MjIzZWE2ZjlkOGMzZDZhMGY5NDc0MDdlZjdiMDFkODkwZjcwNmE/verification-results/431 (success)
+
+[32mAll required verification results are published and successful[0m

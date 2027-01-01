@@ -1,0 +1,12 @@
+date 2027-01-01T01:53:10Z commit 99223ea user maria@gmail.com; each line = 6 requests (gateway balances over 2 instances)
+correct x6: 200 200 200 200 200 200 
+wrong after correct x6: 401 401 401 401 401 401 
+correct prefix of the password x6: 401 401 401 401 401 401 
+UPDATE 1
+password changed in users-db (new BCrypt cost 10 hash)
+old password after change x6: 401 401 401 401 401 401 
+new password after change x6: 200 200 200 200 200 200 
+UPDATE 1
+original hash restored
+old password after restore x6: 200 200 200 200 200 200 
+changed password after restore x6: 401 401 401 401 401 401 
