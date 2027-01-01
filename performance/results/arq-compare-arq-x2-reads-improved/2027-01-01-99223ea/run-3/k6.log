@@ -1,0 +1,28 @@
+time="2027-01-01T04:00:06Z" level=info msg="setup: 100 readers ready after 100 registrations" source=console
+
+     ✓ login served
+     ✓ book_by_isbn served
+     ✓ books_by_title served
+
+     checks.........................: 100.00% 259800 out of 259800
+     data_received..................: 163 MB  175 kB/s
+     data_sent......................: 150 MB  161 kB/s
+     http_req_blocked...............: min=667ns    med=1.79µs   avg=2.51µs  p(50)=1.79µs   p(95)=5.12µs  p(99)=10.79µs  max=1.85ms  
+     http_req_connecting............: min=0s       med=0s       avg=41ns    p(50)=0s       p(95)=0s      p(99)=0s       max=580.79µs
+     http_req_duration..............: min=354.37µs med=904.12µs avg=1.65ms  p(50)=904.12µs p(95)=3.79ms  p(99)=7.23ms   max=963.18ms
+       { expected_response:true }...: min=354.37µs med=903.79µs avg=1.62ms  p(50)=903.79µs p(95)=3.78ms  p(99)=7.1ms    max=963.18ms
+     ✓ { phase:load }...............: min=354.37µs med=881.16µs avg=1.5ms   p(50)=881.16µs p(95)=3.54ms  p(99)=6.2ms    max=147.75ms
+     http_req_failed................: 0.03%   100 out of 260301
+     ✓ { phase:load }...............: 0.00%   0 out of 255000
+     http_req_receiving.............: min=5.04µs   med=18.54µs  avg=25.68µs p(50)=18.54µs  p(95)=56.62µs p(99)=117.29µs max=22.6ms  
+     http_req_sending...............: min=2µs      med=8.41µs   avg=10.85µs p(50)=8.41µs   p(95)=22.45µs p(99)=41.95µs  max=28.15ms 
+     http_req_tls_handshaking.......: min=0s       med=0s       avg=0s      p(50)=0s       p(95)=0s      p(99)=0s       max=0s      
+     http_req_waiting...............: min=332.2µs  med=873.95µs avg=1.61ms  p(50)=873.95µs p(95)=3.72ms  p(99)=7.1ms    max=962.32ms
+     http_reqs......................: 260301  279.638692/s
+     iteration_duration.............: min=404.41µs med=975.39µs avg=1.66ms  p(50)=975.39µs p(95)=3.9ms   p(99)=7ms      max=148.34ms
+     iterations.....................: 259800  279.100473/s
+     lms_failed.....................: 0.00%   0 out of 259800
+     ✓ { phase:load }...............: 0.00%   0 out of 255000
+     vus............................: 0       min=0                max=6 
+     vus_max........................: 50      min=50               max=50
+

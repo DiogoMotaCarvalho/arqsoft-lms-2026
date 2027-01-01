@@ -91,6 +91,7 @@ Each scenario follows the template of the course material. The field "Rationale"
 | Response measure | During the 1.5 × Y hold: p95 ≤ 500 ms and error rate ≤ 1%. Throughput at the p95 limit ≥ 1.25 × the throughput of the baseline at its p95 limit |
 | Rationale | The 1.25 factor is the 25% gain of the statement. The same p95 and error limits as the definition of Y make the comparison consistent with the baseline knee |
 | Assumptions | Same host, data set, profile and k6 version as the baseline run; three runs, median reported with minimum and maximum |
+| Result (iteration 7) | Hold at 1.5 × Y met after the verified-password cache of lms-authnusers (ADR 0011): p95 12.1 ms, errors 0.02 %, median of 3 runs (`docs/arqsoft/improvements/verification.md` §13.3). The result assumes repeated logins of the same users |
 
 | Field | QS-PERF-02 |
 |---|---|

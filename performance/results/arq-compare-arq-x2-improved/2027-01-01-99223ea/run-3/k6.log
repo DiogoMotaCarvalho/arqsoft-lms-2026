@@ -1,0 +1,33 @@
+time="2027-01-01T02:50:50Z" level=info msg="setup: 100 readers ready after 100 registrations" source=console
+
+     ✓ book_by_isbn served
+     ✓ login served
+     ✓ books_by_title served
+     ✓ create_lending served
+     ✗ return_lending served
+      ↳  99% — ✓ 38614 / ✗ 8
+
+     checks.........................: 99.99% 298000 out of 298008
+     data_received..................: 198 MB 213 kB/s
+     data_sent......................: 185 MB 199 kB/s
+     dropped_iterations.............: 413    0.444319/s
+     http_req_blocked...............: min=625ns    med=3.04µs  avg=5.72µs  p(50)=3.04µs  p(95)=7.41µs   p(99)=13.25µs  max=90.15ms 
+     http_req_connecting............: min=0s       med=0s      avg=757ns   p(50)=0s      p(95)=0s       p(99)=0s       max=84.61ms 
+     http_req_duration..............: min=373.45µs med=2.14ms  avg=4.23ms  p(50)=2.14ms  p(95)=12.42ms  p(99)=28.01ms  max=676.88ms
+       { expected_response:true }...: min=373.45µs med=2.14ms  avg=4.2ms   p(50)=2.14ms  p(95)=12.39ms  p(99)=26.68ms  max=676.88ms
+     ✓ { phase:load }...............: min=373.45µs med=2.11ms  avg=4.12ms  p(50)=2.11ms  p(95)=12.38ms  p(99)=24.72ms  max=676.88ms
+     http_req_failed................: 0.03%  108 out of 298509
+     ✓ { phase:load }...............: 0.00%  8 out of 292528
+     http_req_receiving.............: min=5.7µs    med=36.2µs  avg=58.8µs  p(50)=36.2µs  p(95)=110.62µs p(99)=303.73µs max=94.19ms 
+     http_req_sending...............: min=2.33µs   med=11.79µs avg=16.53µs p(50)=11.79µs p(95)=29µs     p(99)=54.66µs  max=41.45ms 
+     http_req_tls_handshaking.......: min=0s       med=0s      avg=0s      p(50)=0s      p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: min=350.12µs med=2.08ms  avg=4.15ms  p(50)=2.08ms  p(95)=12.34ms  p(99)=27.61ms  max=676.69ms
+     http_reqs......................: 298509 321.145927/s
+     iteration_duration.............: min=421.62µs med=1.98ms  avg=4.97ms  p(50)=1.98ms  p(95)=16.98ms  p(99)=32.95ms  max=847.25ms
+     iterations.....................: 259386 279.0561/s
+     lms_failed.....................: 0.00%  8 out of 298008
+     ✓ { phase:load }...............: 0.00%  8 out of 292528
+     lms_lending_rejected...........: 0.12%  47 out of 38669
+     vus............................: 1      min=0                max=70
+     vus_max........................: 93     min=50               max=93
+

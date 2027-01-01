@@ -1,0 +1,9 @@
+date: 2027-01-01T03:05:41Z
+command: RUNS=3 MIX=reads Y=400 READERS=100 STEPS=25,50,100,150,200,250,300,400,500,600,800,1000,1200 performance/load/arq-compare/run.sh arq-x2
+repository commit: f48ad5e874041b7b7ae3fddbb467e08e20964ef3
+deployed commit: f48ad5e
+k6 image: grafana/k6:0.54.0@sha256:1f40432b1cbe7234e977f96c362c9bc550a2d2b583d014dd8669fe40d3e9e755
+host: Darwin arm64, 12 CPUs, 28326985728 bytes
+k6 run 1 finished with exit code 0
+k6 run 2 finished with exit code 0
+k6 run 3 finished with exit code 0

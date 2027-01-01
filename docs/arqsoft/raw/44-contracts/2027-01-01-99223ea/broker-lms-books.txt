@@ -1,0 +1,928 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< pt.ipp.isep:LMSBooks >------------------------
+[INFO] Building LMSBooks 2.0.2
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:4.2.1:build-info (default) @ LMSBooks ---
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ LMSBooks ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ LMSBooks ---
+[INFO] Copying 9 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ LMSBooks ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ LMSBooks ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification
+01:54:48.472 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification]: BooksBrokerContractVerification does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:54:48.478 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [pt.psoft.g1.psoftg1.contracts.BooksContractTest]: BooksContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+01:54:48.566 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration pt.psoft.g1.psoftg1.LMSBooks for test class pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2027-01-01T01:54:49.277Z  WARN 19222 --- [LMS-Books] [           main] ory$DuplicateJsonObjectContextCustomizer : 
+
+Found multiple occurrences of org.json.JSONObject on the class path:
+
+	jar:file:/Users/diogo.carvalho/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar!/org/json/JSONObject.class
+	jar:file:/Users/diogo.carvalho/.m2/repository/org/json/json/20240205/json-20240205.jar!/org/json/JSONObject.class
+
+You may wish to exclude one of them to ensure predictable runtime behavior
+
+2027-01-01T01:54:49.283Z  INFO 19222 --- [LMS-Books] [           main] .p.g.p.c.BooksBrokerContractVerification : Starting BooksBrokerContractVerification using Java 21.0.4 with PID 19222 (started by diogo.carvalho in /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books)
+2027-01-01T01:54:49.283Z  INFO 19222 --- [LMS-Books] [           main] .p.g.p.c.BooksBrokerContractVerification : The following 1 profile is active: "bootstrap"
+2027-01-01T01:54:49.874Z  INFO 19222 --- [LMS-Books] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2027-01-01T01:54:49.965Z  INFO 19222 --- [LMS-Books] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 86 ms. Found 8 JPA repository interfaces.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/diogo.carvalho/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2027-01-01T01:54:50.908Z  INFO 19222 --- [LMS-Books] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2027-01-01T01:54:50.920Z  INFO 19222 --- [LMS-Books] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2027-01-01T01:54:50.921Z  INFO 19222 --- [LMS-Books] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2027-01-01T01:54:50.954Z  INFO 19222 --- [LMS-Books] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1592 ms
+2027-01-01T01:54:51.167Z  INFO 19222 --- [LMS-Books] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2027-01-01T01:54:51.197Z  INFO 19222 --- [LMS-Books] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2027-01-01T01:54:51.312Z  INFO 19222 --- [LMS-Books] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2027-01-01T01:54:51.327Z  INFO 19222 --- [LMS-Books] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2027-01-01T01:54:51.402Z  INFO 19222 --- [LMS-Books] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:books_1 user=SA
+2027-01-01T01:54:51.403Z  INFO 19222 --- [LMS-Books] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2027-01-01T01:54:51.430Z  INFO 19222 --- [LMS-Books] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:books_1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: BOOKS_1/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2027-01-01T01:54:51.872Z  INFO 19222 --- [LMS-Books] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2027-01-01T01:54:51.900Z  INFO 19222 --- [LMS-Books] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2027-01-01T01:54:51.945Z  INFO 19222 --- [LMS-Books] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+autoDeleteQueue_Book_Created created!
+2027-01-01T01:54:52.646Z  INFO 19222 --- [LMS-Books] [           main] i.g.repository.FeatureBackupHandlerFile  : Unleash will try to load feature toggle states from temporary backup
+2027-01-01T01:54:52.650Z  INFO 19222 --- [LMS-Books] [           main] i.g.repository.PollingFeatureFetcher     : Starting polling client
+2027-01-01T01:54:52.654Z  WARN 19222 --- [LMS-Books] [sh-api-executor] io.getunleash.event.UnleashSubscriber    : Could not fetch toggles
+
+io.getunleash.UnleashException: Could not fetch toggles
+	at io.getunleash.repository.HttpFeatureFetcher.fetchFeatures(HttpFeatureFetcher.java:45) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at io.getunleash.repository.PollingFeatureFetcher.lambda$runInitialFetch$1(PollingFeatureFetcher.java:87) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at io.getunleash.util.UnleashScheduledExecutorImpl.lambda$scheduleOnce$1(UnleashScheduledExecutorImpl.java:53) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:531) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:636) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.<init>(HttpClient.java:280) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:386) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:408) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getNewHttpClient(HttpURLConnection.java:1304) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1237) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1123) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1052) ~[na:na]
+	at io.getunleash.repository.HttpFeatureFetcher.fetchFeatures(HttpFeatureFetcher.java:41) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	... 6 common frames omitted
+
+2027-01-01T01:54:52.668Z  WARN 19222 --- [LMS-Books] [sh-api-executor] io.getunleash.event.UnleashSubscriber    : Could not post to Unleash API
+
+io.getunleash.UnleashException: Could not post to Unleash API
+	at io.getunleash.metric.DefaultHttpMetricsSender.post(DefaultHttpMetricsSender.java:106) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at io.getunleash.metric.DefaultHttpMetricsSender.registerClient(DefaultHttpMetricsSender.java:49) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at io.getunleash.metric.UnleashMetricServiceImpl.register(UnleashMetricServiceImpl.java:60) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at io.getunleash.EngineProxyImpl.<init>(EngineProxyImpl.java:43) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at io.getunleash.DefaultUnleash.defaultToggleRepository(DefaultUnleash.java:39) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at io.getunleash.DefaultUnleash.<init>(DefaultUnleash.java:43) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	at pt.psoft.g1.psoftg1.configuration.UnleashClientConfig.unleash(UnleashClientConfig.java:28) ~[classes/:na]
+	at pt.psoft.g1.psoftg1.configuration.UnleashClientConfig$$SpringCGLIB$$0.CGLIB$unleash$0(<generated>) ~[classes/:na]
+	at pt.psoft.g1.psoftg1.configuration.UnleashClientConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>) ~[classes/:na]
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258) ~[spring-core-7.1.1.jar:7.1.1]
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:431) ~[spring-context-7.1.1.jar:7.1.1]
+	at pt.psoft.g1.psoftg1.configuration.UnleashClientConfig$$SpringCGLIB$$0.unleash(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:144) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:61) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:141) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:642) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:634) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1347) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1179) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:552) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:512) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:360) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:192) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1228) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1709) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1656) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:901) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:780) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:229) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1367) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1206) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:552) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:512) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:360) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:187) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1221) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1187) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1117) ~[spring-beans-7.1.1.jar:7.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:984) ~[spring-context-7.1.1.jar:7.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:611) ~[spring-context-7.1.1.jar:7.1.1]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:132) ~[spring-boot-web-server-4.2.1.jar:4.2.1]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:743) ~[spring-boot-4.2.1.jar:4.2.1]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:432) ~[spring-boot-4.2.1.jar:4.2.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:310) ~[spring-boot-4.2.1.jar:4.2.1]
+	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$2(SpringBootContextLoader.java:144) ~[spring-boot-test-4.2.1.jar:4.2.1]
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:47) ~[spring-core-7.1.1.jar:7.1.1]
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:35) ~[spring-core-7.1.1.jar:7.1.1]
+	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1455) ~[spring-boot-4.2.1.jar:4.2.1]
+	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:589) ~[spring-boot-test-4.2.1.jar:4.2.1]
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:144) ~[spring-boot-test-4.2.1.jar:4.2.1]
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:103) ~[spring-boot-test-4.2.1.jar:4.2.1]
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:236) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(DefaultCacheAwareContextLoaderDelegate.java:156) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.springframework.test.context.cache.DefaultContextCache.put(DefaultContextCache.java:203) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:149) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:117) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.springframework.test.context.bean.override.BeanOverrideTestExecutionListener.injectFields(BeanOverrideTestExecutionListener.java:96) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.springframework.test.context.bean.override.BeanOverrideTestExecutionListener.prepareTestInstance(BeanOverrideTestExecutionListener.java:59) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:249) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(SpringExtension.java:234) ~[spring-test-7.1.1.jar:7.1.1]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$1(ClassBasedTestDescriptor.java:423) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(ClassBasedTestDescriptor.java:428) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$0(ClassBasedTestDescriptor.java:422) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197) ~[na:na]
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:422) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(ClassBasedTestDescriptor.java:334) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:333) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(ClassBasedTestDescriptor.java:322) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.Optional.orElseGet(Optional.java:364) ~[na:na]
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(ClassBasedTestDescriptor.java:321) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:27) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:127) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:126) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0(NodeTestTask.java:144) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:144) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:110) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:268) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask$DefaultDynamicTestExecutor.execute(NodeTestTask.java:246) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:96) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$1(TemplateExecutor.java:59) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.Optional.ifPresent(Optional.java:178) ~[na:na]
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.lambda$executeForProvider$0(TemplateExecutor.java:59) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762) ~[na:na]
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.executeForProvider(TemplateExecutor.java:57) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TemplateExecutor.execute(TemplateExecutor.java:46) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:112) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.jupiter.engine.descriptor.TestTemplateTestDescriptor.execute(TestTemplateTestDescriptor.java:40) ~[junit-jupiter-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71) ~[junit-platform-launcher-6.1.3.jar:6.1.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251) ~[surefire-junit-platform-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547) ~[surefire-booter-3.6.1.jar:3.6.1]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535) ~[surefire-booter-3.6.1.jar:3.6.1]
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:549) ~[na:na]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592) ~[na:na]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[na:na]
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:531) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:636) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.<init>(HttpClient.java:280) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:386) ~[na:na]
+	at java.base/sun.net.www.http.HttpClient.New(HttpClient.java:408) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getNewHttpClient(HttpURLConnection.java:1304) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1237) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1123) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1052) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getOutputStream0(HttpURLConnection.java:1446) ~[na:na]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getOutputStream(HttpURLConnection.java:1417) ~[na:na]
+	at io.getunleash.metric.DefaultHttpMetricsSender.post(DefaultHttpMetricsSender.java:96) ~[unleash-client-java-12.3.3.jar:12.3.3]
+	... 165 common frames omitted
+
+2027-01-01T01:54:53.068Z  WARN 19222 --- [LMS-Books] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2027-01-01T01:54:53.510Z  INFO 19222 --- [LMS-Books] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2027-01-01T01:54:53.571Z  INFO 19222 --- [LMS-Books] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 62462 (http) with context path '/'
+2027-01-01T01:54:53.579Z  INFO 19222 --- [LMS-Books] [           main] .p.g.p.c.BooksBrokerContractVerification : Started BooksBrokerContractVerification in 4.408 seconds (process running for 5.598)
+2027-01-01T01:54:53.836Z  WARN 19222 --- [LMS-Books] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a BookCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureBookCreatedFeedsTheReportProjection(List)
+
+2027-01-01T01:54:53.911Z  WARN 19222 --- [LMS-Books] [       Thread-3] au.com.dius.pact.core.support.Metrics    : 
+            Please note: we are tracking events anonymously to gather important usage statistics like JVM version
+            and operating system. To disable tracking, set the 'pact_do_not_track' system property or environment
+            variable to 'true'.
+            
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:54.327Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:54.327Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a BookUpdated event
+2027-01-01T01:54:54.328Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyCreated event
+2027-01-01T01:54:54.328Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:54.328Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a BookUpdated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureBookUpdatedRefreshesTheReportProjection(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:54.467Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:54.467Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyCreated event
+2027-01-01T01:54:54.467Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:54.467Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:54.603Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:54.603Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:54.603Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyStatusChangedRefreshesTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:54.790Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:54.790Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a GenreMerged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureGenreMergedMovesTheReportsToTheTargetGenre(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:54.929Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json, pact=null)
+2027-01-01T01:54:54.935Z  INFO 19222 --- [LMS-Books] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json]
+  Given the book 9782826012092 exists
+  a request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayKeepsTheV1BookPath(MockServer)
+
+  Comments:
+
+2027-01-01T01:54:54.973Z  INFO 19222 --- [LMS-Books] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2027-01-01T01:54:54.973Z  INFO 19222 --- [LMS-Books] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2027-01-01T01:54:54.976Z  INFO 19222 --- [LMS-Books] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2027-01-01T01:54:55.026Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2027-01-01T01:54:55.026Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a v2 request for a book by ISBN
+2027-01-01T01:54:55.031Z  INFO 19222 --- [LMS-Books] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json]
+  Given the book 9782826012092 exists
+  a v2 request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayRoutesTheV2BookPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2027-01-01T01:54:55.039Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json, pact=null)
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a CommandRejected reply to ConsolidateGenre
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureRejectedConsolidationCompensatesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.142Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:55.142Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyMarkedLost reply
+2027-01-01T01:54:55.142Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidated reply
+2027-01-01T01:54:55.142Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:55.142Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:55.142Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a CopyMarkedLost reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyRepliesContractTest.ensureLostCopyLeadsToBlockReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.241Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:55.241Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidated reply
+2027-01-01T01:54:55.241Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:55.242Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:55.242Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a GenreConsolidated reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreConsolidatedRecordsTheMovedBooksAndReplacesInterests(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.342Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:55.342Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:55.342Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:55.342Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a GenreConsolidationReverted reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreConsolidationRevertedEndsTheCompensation(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.436Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:55.436Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:55.436Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a GenreMergeFinalized reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreMergeFinalizedCompletesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.530Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:55.530Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a LostCopyRestored reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyRepliesContractTest.ensureRestoredCopyLeadsToReopenLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.613Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json, pact=null)
+2027-01-01T01:54:55.616Z  INFO 19222 --- [LMS-Books] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/d062f2022393940e61a929e0f7fa75345733ab00 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/d062f2022393940e61a929e0f7fa75345733ab00/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2MA]
+  Given the book 9782826012092 exists
+  a request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayKeepsTheV1BookPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2027-01-01T01:54:55.622Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2027-01-01T01:54:55.622Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a v2 request for a book by ISBN
+2027-01-01T01:54:55.626Z  INFO 19222 --- [LMS-Books] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/d062f2022393940e61a929e0f7fa75345733ab00 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-gateway/pact-version/d062f2022393940e61a929e0f7fa75345733ab00/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2MA]
+  Given the book 9782826012092 exists
+  a v2 request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayRoutesTheV2BookPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2027-01-01T01:54:55.680Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[e29f3aee25075fa2f0327ce62ca04aabcfd0d3b5, fd369ce74b45dd27dd4da13fe579254a980936cd])' for consumer 'Consumer(name=lms-gateway)'
+
+Verifying a pact between lms-lendings (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2Mw]
+  a BookCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureBookCreatedFeedsTheReportProjection(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.758Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:55.758Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a BookUpdated event
+2027-01-01T01:54:55.758Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyCreated event
+2027-01-01T01:54:55.759Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:55.759Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2Mw]
+  a BookUpdated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureBookUpdatedRefreshesTheReportProjection(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.829Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:55.829Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyCreated event
+2027-01-01T01:54:55.829Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:55.829Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2Mw]
+  a CopyCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.913Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:55.913Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:55.913Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2Mw]
+  a CopyStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyStatusChangedRefreshesTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:55.989Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:55.989Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-lendings/pact-version/0f1d22e1e2bbce93a7935d0bba1b1041e909af94/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2Mw]
+  a GenreMerged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureGenreMergedMovesTheReportsToTheTargetGenre(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.101Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[dc90813c7385fa84788dfe1c8dc577a2cec4932c, 64c28984424e3a96d858bc5b647a51efbb14a57a, 0a75b9b689a72f3369ba35fa78ed77efb61238ff, d5594ef46d51fad676defb596d95d16c3703f629, 9b74cc3c1c1d3bb6b4a37bac558cd97cfc3614a3])' for consumer 'Consumer(name=lms-lendings)'
+
+Verifying a pact between lms-library-process (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2MQ]
+  a CommandRejected reply to ConsolidateGenre
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureRejectedConsolidationCompensatesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.149Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.149Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyMarkedLost reply
+2027-01-01T01:54:56.149Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidated reply
+2027-01-01T01:54:56.149Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:56.150Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:56.150Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2MQ]
+  a CopyMarkedLost reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyRepliesContractTest.ensureLostCopyLeadsToBlockReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.198Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.199Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidated reply
+2027-01-01T01:54:56.199Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:56.199Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:56.199Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2MQ]
+  a GenreConsolidated reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreConsolidatedRecordsTheMovedBooksAndReplacesInterests(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.241Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.241Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:56.241Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:56.242Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2MQ]
+  a GenreConsolidationReverted reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreConsolidationRevertedEndsTheCompensation(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.283Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.283Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:56.283Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2MQ]
+  a GenreMergeFinalized reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreMergeFinalizedCompletesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.328Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.328Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process (99223ea6f9d8c3d6a0f947407ef7b01d890f706a) and lms-books
+
+  Notices:
+    1) The pact at http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913 is being verified because the pact content belongs to the consumer version matching the following criterion:
+    * latest version from branch 'improve/p2' (99223ea6f9d8c3d6a0f947407ef7b01d890f706a)
+
+  [from Pact Broker http://localhost:9292/pacts/provider/lms-books/consumer/lms-library-process/pact-version/75d57300b9cb7067f87dd56251a328d3fd0ad913/metadata/cyU1QiU1RCU1QmIlNUQ9aW1wcm92ZSUyRnAyJnMlNUIlNUQlNUJsJTVEPXRydWUmcyU1QiU1RCU1QmN2JTVEPTI2MQ]
+  a LostCopyRestored reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyRepliesContractTest.ensureRestoredCopyLeadsToReopenLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.419Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Published verification result of 'Ok(interactionIds=[408a722c2c8101679bd4ce25d97db28d30160841, ce3898a0491be00175b3d53cdfc767aa381be652, daf7991cdd0ee1589709bb18aa74c9043ee6a953, b829567f6ad85eba25b8daab803c72aa3c7b4e87, 610af4153d186b45d8844d5057aad5878dbc1968, 900515d8932540816da1eafaa9dce0c2f24ea007])' for consumer 'Consumer(name=lms-library-process)'
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a BookCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureBookCreatedFeedsTheReportProjection(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.474Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:56.474Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a BookUpdated event
+2027-01-01T01:54:56.474Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyCreated event
+2027-01-01T01:54:56.474Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:56.474Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a BookUpdated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureBookUpdatedRefreshesTheReportProjection(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.512Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:56.512Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyCreated event
+2027-01-01T01:54:56.512Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:56.512Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyCreated event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyCreatedFeedsTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.567Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:56.567Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyStatusChanged event
+2027-01-01T01:54:56.567Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a CopyStatusChanged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyEventsContractTest.ensureCopyStatusChangedRefreshesTheCopyReplica(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.609Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 5 were verified. The following were missing:
+2027-01-01T01:54:56.610Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMerged event
+
+Verifying a pact between lms-lendings and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json]
+  a GenreMerged event
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BookEventsContractTest.ensureGenreMergedMovesTheReportsToTheTargetGenre(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.652Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-lendings-lms-books.json, pact=null)
+2027-01-01T01:54:56.655Z  INFO 19222 --- [LMS-Books] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json]
+  Given the book 9782826012092 exists
+  a request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayKeepsTheV1BookPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2027-01-01T01:54:56.660Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 2 were verified. The following were missing:
+2027-01-01T01:54:56.660Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a v2 request for a book by ISBN
+2027-01-01T01:54:56.663Z  INFO 19222 --- [LMS-Books] [           main] rificationStateChangeExtension$Companion : Invoking state change method 'the book 9782826012092 exists':SETUP
+
+Verifying a pact between lms-gateway and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json]
+  Given the book 9782826012092 exists
+  a v2 request for a book by ISBN
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksApiContractTest.ensureGatewayRoutesTheV2BookPath(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (OK)
+2027-01-01T01:54:56.683Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-gateway-lms-books.json, pact=null)
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a CommandRejected reply to ConsolidateGenre
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureRejectedConsolidationCompensatesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.735Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.736Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a CopyMarkedLost reply
+2027-01-01T01:54:56.736Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidated reply
+2027-01-01T01:54:56.736Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:56.736Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:56.736Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a CopyMarkedLost reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyRepliesContractTest.ensureLostCopyLeadsToBlockReader(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.783Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.783Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidated reply
+2027-01-01T01:54:56.783Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:56.783Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:56.784Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a GenreConsolidated reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreConsolidatedRecordsTheMovedBooksAndReplacesInterests(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.825Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.825Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreConsolidationReverted reply
+2027-01-01T01:54:56.825Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:56.825Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a GenreConsolidationReverted reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreConsolidationRevertedEndsTheCompensation(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.866Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.866Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a GenreMergeFinalized reply
+2027-01-01T01:54:56.866Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a GenreMergeFinalized reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.BooksRepliesContractTest.ensureGenreMergeFinalizedCompletesTheSaga(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.914Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   : Not all of the 6 were verified. The following were missing:
+2027-01-01T01:54:56.915Z  WARN 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultTestResultAccumulator   :     a LostCopyRestored reply
+
+Verifying a pact between lms-library-process and lms-books
+  [Using File /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json]
+  a LostCopyRestored reply
+
+  Test Name: pt.psoft.g1.psoftg1.contracts.CopyRepliesContractTest.ensureRestoredCopyLeadsToReopenLending(List)
+
+    generates a message which
+      has a matching body (OK)
+      has matching metadata (OK)
+2027-01-01T01:54:56.968Z  INFO 19222 --- [LMS-Books] [           main] a.c.d.p.p.DefaultVerificationReporter    : Skipping publishing verification results for source FileSource(file=/Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/services/lms-books/target/test-classes/pacts/lms-library-process-lms-books.json, pact=null)
+[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.583 s -- in pt.psoft.g1.psoftg1.contracts.BooksBrokerContractVerification
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.402 s
+[INFO] Finished at: 2027-01-01T01:54:59Z
+[INFO] ------------------------------------------------------------------------

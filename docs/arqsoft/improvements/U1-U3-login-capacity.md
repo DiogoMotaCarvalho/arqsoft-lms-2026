@@ -87,3 +87,67 @@ grep authnusers <run-dir>/stats.csv | cut -d, -f2 | sort -u | wc -l
 |---|---|
 | U1 | Hold at 1.5 × Y in `summary.md`: p95 ≤ 500 ms and errors ≤ 1 % on the hot paths (median of 3 runs). |
 | U3 | `scale.log` shows the scale-up and the scale-down by the rules, **and** the p95 and the errors after the scale-up are lower than before the scale-up and lower than in `arq-elasticity/2026-12-31-f43cc68/`. |
+
+## 8. Cycle 2
+
+### 8.1 Result of cycle 1 and cause
+
+The verification of `109e675` (`docs/arqsoft/improvements/verification.md` §4, §6) shows that the cycle 1 change stopped the replacement loop (2–3 tasks per run against 10) and lowered the login errors from 53.46 % to 0.46 %. The targets were not met: login p95 20,824 ms at the hold (U1), and no capacity gain after the scale-up (U3; login errors 60–74 %, p95 at the 10 s timeout).
+
+The cause is now only the CPU cost of the logins. About 80 logins per second × 65 ms need about 5.4 cores. The two instances used a mean of 166.6 % CPU each (about 3.3 cores together), because the other services use the rest of the 12 cores. The login service rate is therefore below the arrival rate, and the queue grows during the whole hold. Further instances on the same host add no cores, so U3 cannot gain capacity through scaling while each login costs one BCrypt computation. Reservations (cycle 1) do not cap the other services.
+
+### 8.2 Alternatives
+
+| Alternative | Effect on U1/U3 | Disadvantages | Decision |
+|---|---|---|---|
+| A. Verified-password cache: a repeated correct login is checked against an HMAC-SHA256 digest (random per-instance key) stored under the BCrypt hash after the first successful verification | Removes BCrypt from repeated logins; the k6 workload logs in the same 100 readers and the librarians repeatedly, so almost all logins in the hold are hits | Security trade-off (password-derived value in memory for up to 10 min); no effect for unique users | **Chosen**, ADR 0011 |
+| B. CPU limits on the other services | Moves cores to lms-authnusers | 5.4 cores for login alone plus the other paths exceed the host; the other hot paths get slower | Rejected |
+| C. Larger reservations or limits per lms-authnusers instance | Scaling maps to cores | Swarm reservations are placement only; limits cap the instance; the host has no free cores | Rejected |
+| D. Bounded login concurrency (Tomcat threads or a semaphore) with rejection | Protects the p95 of the other paths | Rejected logins are errors; the 1 % error target fails | Rejected |
+| E. BCrypt cost < 10 | 2–4 × capacity | Below OWASP guidance; forbidden by the guard rails | Rejected |
+
+### 8.3 Decision and change
+
+Alternative A. It keeps the stored hashes and all new hashes at BCrypt cost 10, keeps one BCrypt computation for each wrong password (so online guessing is not cheaper), and removes the CPU that causes the queue. The stimulus does not change.
+
+| Commit | Files | Change |
+|---|---|---|
+| `6e2e492` | `services/lms-authnusers/pom.xml`, `.../auth/infrastructure/VerifiedPasswordCache.java`, `.../configuration/SecurityConfig.java`, `VerifiedPasswordCacheTest.java` | `PasswordEncoder` decorator; Caffeine cache `maximumSize=10000,expireAfterWrite=10m` (`lms.auth.verified-password-cache.spec`); key from `KeyGenerator` `HmacSHA256` at start-up |
+| see `git log` | `docs/adr/0011-verified-password-cache-in-lms-authnusers.md` | ADR of the trade-off |
+
+The cycle 1 health check and reservation stay. No stack file changes.
+
+Tests (test-first, JDK 21, `sh mvnw -s ~/.m2/settings-central.xml -Dspotless.check.skip=true test checkstyle:check pmd:check` in `services/lms-authnusers`): 75 tests, 0 failures, including 7 new tests in `VerifiedPasswordCacheTest` (delegated encode, first verification delegated, repeated correct password verified once, wrong password always delegated, other password not accepted from the cache, changed hash verified again, upgrade decision delegated). Checkstyle and PMD pass.
+
+### 8.4 Expected effect
+
+| Item | Expected effect |
+|---|---|
+| U1 | After the first login of each user on each instance (about 100–200 BCrypt computations per instance), a login costs an HMAC (microseconds) plus the JWT signature (RSA, about 1 ms). The login p95 drops from seconds to the range of the other paths, and the all-paths p95 to ≤ 500 ms. |
+| U3 | The login queue no longer builds. If the p95 rule (> 500 ms for 60 s) still triggers a scale-up, the new instances serve logins at low cost after a few misses, so the errors and the p95 after the scale-up are lower than in `arq-elasticity-improved/2026-12-31-109e675/`. |
+| U2 | Less CPU contention on the host (lms-authnusers used up to 749 % CPU); the book-read p95 with writes is expected to approach the reads-only value. |
+
+### 8.5 Risks
+
+- U3: if the p95 stays below 500 ms, `scale.sh` does not scale up. The rule "rules met" then depends on whether the scale-up is still triggered; the verifier must report it. The stimulus and the rules must not be changed to force a scale-up.
+- The effect depends on the repeat rate of the credentials in the workload. This is a threat to validity of the result for workloads of unique users (ADR 0011).
+- Security trade-off, see ADR 0011 (revisit conditions).
+
+### 8.6 How to verify (cycle 2)
+
+Rebuild the images from this branch, then run the commands of §7 with new folders:
+
+```sh
+OUT_DIR="$PWD/performance/results/arq-compare-arq-x2-improved/$(date -u +%Y-%m-%d)-$(git rev-parse --short HEAD)" RUNS=3 Y=400 READERS=100 performance/load/arq-compare/run.sh arq-x2
+for n in 1 2 3; do
+  Y=400 SERVICE=lms-authnusers LOGIN_SHARE=0.25 OUT="$PWD/performance/results/arq-elasticity-improved/$(date -u +%Y-%m-%d)-$(git rev-parse --short HEAD)/run-$n" performance/resilience/arq-avail/elasticity.sh
+done
+# security sanity: a wrong password after a correct one is rejected (expect 401)
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' -d '{"username":"<reader>","password":"wrong"}' http://localhost:8100/api/public/login
+```
+
+| Item | Pass criteria (unchanged) |
+|---|---|
+| U1 | Hold at 1.5 × Y, median of 3 runs: p95 ≤ 500 ms and errors ≤ 1 % on the hot paths. |
+| U3 | Scaling rules met, and the p95 and the errors after the scale-up are lower than before it and lower than in `arq-elasticity-improved/2026-12-31-109e675/`. |
+| Security | The wrong-password request returns 401. |
