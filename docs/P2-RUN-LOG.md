@@ -270,3 +270,12 @@ Remaining: Verifier run (regression, U1–U7 measurements, verification docs, AD
 - Fixer A (`improve/p2-a2`: `6e2e492`, `d48d124`): verified-password cache in lms-authnusers (HMAC-SHA256 digest with a per-instance random key, in memory, 10,000 entries, 10 min), ADR 0011. BCrypt cost 10 stays for storage; wrong passwords always go through BCrypt. 75 tests green. No stack change.
 - Decision: the change is accepted for verification only. It is a security trade-off (a memory dump exposes fast-to-test digests) and its gain depends on repeated logins of the same users (the k6 workload reuses 100 readers). Needs human review: accept or reject ADR 0011 before the defence.
 - `improve/p2` rebuilt from `main` + `improve/p2-a2` (`99223ea`). Verifier cycle 2 dispatched for U1, U2, U3 (session `ses_d3118d104ffeRrRxYcW7fJ44Nx`).
+
+## Verifier cycle 2 and merge (2027-01-01 ~04:50 UTC)
+
+- Cycle 2 (`99223ea`, §13 of `docs/arqsoft/improvements/verification.md`): U1 met (all paths p95 12.1 ms, 0.02 % errors; login p95 6.0 ms). U2 not met (2.1 × / 1.9 ×, absolute gap ≈ 2 ms). U3 not met as formulated: login p95 stays ≈ 5 ms, so the scale-up rule never triggers; 2 of 3 runs (run 3 stopped by the disk guard, `run-3-not-run.txt`).
+- Security regression of ADR 0011 passed (wrong password and prefix → 401 after a correct login; a changed password invalidates the old one).
+- Decision: no cycle 3. U2's remaining gap is shared-host CPU; U3 cannot trigger without changing the stimulus (forbidden); disk is below 15 GB, so no further experiment may start. U2, U3, U4, U5 are reported as not met with the measured improvement.
+- `improve/p2` (`8c0e30a`) merged into `main` (`93e3575`).
+- Final verdicts: U1 met (with ADR 0011), U6, U7, U8 met; U2, U3, U4, U5 not met (improved).
+- Needs human review: ADR 0011 (accept or revert; if reverted, U1 returns to the cycle 1 result); `jenkins_home` 44 GB is what keeps the disk near 15 GB.
