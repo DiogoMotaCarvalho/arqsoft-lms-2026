@@ -251,3 +251,11 @@ Remaining: Verifier run (regression, U1–U7 measurements, verification docs, AD
 - lms-books unit tests pass on `improve/p2` (local, Spotless skipped in the linked worktree).
 - Old heartbeat `aut_2cd5760f7001J2JIkQIGfVQpuu` deleted; new heartbeat `aut_2cd62d3d3001manp2lF6Xmi8pz` (every 3 hours).
 - Verifier dispatched on `improve/p2` (session `ses_d329c4b68ffeZF8gpFzbM3imBd`).
+
+## Verifier cycle 1 (2027-01-01 ~01:30 UTC)
+
+- Verdicts (`docs/arqsoft/improvements/verification.md`, `docs/odsoft/improvements/verification.md`): U6, U7, U8 met; U1, U2, U3, U4, U5 not met. Errors fell in all five (U1 7.17 % → 0.15 %, U4 12.6 % → 0 %), U2 ratio 7.7 × → 2.6 ×. Cause of the rest: 12 CPUs of one host, BCrypt cost 10.
+- Decision: `improve/p2` (`bf224b1`) merged into `main` (`febf5d8`): the regression suite passed and no scenario regressed in errors. U1 overall p95 rose (6,948 → 12,435 ms) because many more logins succeed and queue; recorded as a threat, not a regression in service.
+- Decision: cycle 2 only for U1, U2, U3 (CPU allocation can still give lms-authnusers the ≈ 5.4 cores the U1 login rate needs). No cycle for U4 and U5: ≈ 13.6 cores needed > 12 available; reported as not met.
+- Verifier decisions accepted: date fixture fix `b9784b2`, gaps.py path `e58d0f2`, job `arqsoft-ci` created through the Jenkins API (still defined there), manual staging deploy for U5.
+- Disk fell to 13 GB. Freed: build cache (4.2 GB), fixer worktrees C, D, E, `target/` folders. Free: 23 GB. Needs human review: `jenkins_home` holds 44 GB (not cleaned; not in the allowed list).
