@@ -19,6 +19,8 @@ This document records the independent measurement of the improvements U1, U2, U3
 | U7 CI contract gate | pipeline runs verify, contracts and `can-i-deploy`, and blocks on failure | manual run only | green build on `improve/p2`, red build in `Contract gate` on the breaking branch | **Met** |
 | U8 ADR 0010 | ADR with alternatives and revisit conditions | none | ADR 0010 with 3 decision groups, alternatives, evidence and revisit conditions | **Met** |
 
+Cycle 2 (`99223ea`, §13): U1 **met** (p95 12.1 ms, errors 0.02 %); U2 not met (1.9–2.1 ×); U3 not met as formulated (no scale-up triggered, 0 errors).
+
 ## 2. Conditions
 
 | Condition | Baseline | Verification | Same |
@@ -200,3 +202,137 @@ Verdict: **met**. The verifier updated the ADR with the results of this verifica
 |---|---|---|
 | U1, U2, U3 | 1 of 3 | Returned to Fixer A (U1, U3) and Fixer B (U2) with the numbers above. The measured residual cause is the CPU of one host; a further cycle on this host can only change the trade-off (for example a lower hash cost with an ADR, or CPU limits for lms-authnusers), not add capacity. |
 | U6, U7, U8 | 1 of 3 | Passed; final improvement in `docs/arqsoft/add.md` §11 (iteration 7). |
+
+Cycle 2 of U1, U2 and U3 is in §13.
+
+## 13. Cycle 2 (`99223ea`)
+
+### 13.1 Code under test and conditions
+
+| Item | Value |
+|---|---|
+| Code under test | `99223ea`: `improve/p2` (`109e675` and the merged `main` at `9058849`) plus `improve/p2-a2` (verified-password cache in lms-authnusers, `6e2e492`; ADR 0011) |
+| Images | built by `services/lms-gateway/scripts/arq-stack.sh build` from `99223ea`; ids in `docs/arqsoft/raw/38-lms-arq/2027-01-01-99223ea/images.txt` (lms-authnusers `sha256:e38c3eee…`, lms-books `sha256:7ee811f0…`, lms-gateway `sha256:51efdda6…`) |
+| Campaign commit | the images were tagged with `f48ad5e` (evidence commit on top of `99223ea`, no code change) and deployed with `SKIP_BUILD=1`; `run-*/deploy.txt` shows the same image ids |
+
+| Condition | Baseline and cycle 1 | Cycle 2 | Same |
+|---|---|---|---|
+| Host | Darwin arm64, 12 CPUs, 28,326,985,728 bytes | the same | Yes |
+| k6 image | `grafana/k6:0.54.0@sha256:1f40432b…` | the same (`run-*/command.txt`) | Yes |
+| Profiles and Y | `peak`, Y = 400, READERS = 100, the same STEPS; `arq-avail` peak with `LOGIN_SHARE=0.25` | the same | Yes |
+| Data set | `seed.sh` and the `seed` profiles | the same | Yes |
+| Runs | 3 | 3 for U1 and U2; **2 for U3** (see difference 2) | Partly |
+| Fresh stack per run; elasticity on the stack of the last reads-only run | yes | the same | Yes |
+| Other containers | `lms-p2-jenkins`, `lms-p2-pact-broker`, `lms-p2-pact-broker-db`, `lms-p2-remote`, `lms-p2-mailpit`, `otel-collector` | the same set; no stack on `lms-p2-remote`; no Jenkins build ran during the campaigns | Yes |
+
+Differences:
+
+1. Before the campaigns, the pipelines started by the push of `main` had deployed `lms-dev`, `lms-staging` and `lms-prod` on `lms-p2-remote`. The verifier waited until no Jenkins build was running and then removed the three stacks, as in cycle 1.
+2. The third elasticity run did not start. `elasticity.sh` stopped at its own disk guard (14 GB free, limit 15 GB) after runs 1 and 2. No allowed clean-up item freed space on the host (`run-3-not-run.txt`). U3 has 2 runs; both runs give the same result (below).
+3. The runs took place on 1 January 2027 between 02:00 and 04:41 UTC. The free disk space was 14–18 GB.
+4. The monolith image of the stack (`lms-monolith:99223ea`) was built from the same `monolith/` folder as in cycle 1; the monolith is not on the measured paths of U1–U3.
+
+### 13.2 Regression suite
+
+| Check | Result | Evidence |
+|---|---|---|
+| lms-authnusers unit and contract tests, Checkstyle, PMD (JDK 21) | 75 tests, 0 failures | `docs/arqsoft/raw/38-lms-arq/2027-01-01-99223ea/authnusers-tests.txt` |
+| lms-arq deploy, seed and smoke test | 15 PASS, 0 failures | `docs/arqsoft/raw/38-lms-arq/2027-01-01-99223ea/smoke.txt` |
+| Sagas #41, #42, #43 | COMPLETED, rejection and COMPENSATED as in cycle 1 | `docs/arqsoft/raw/stories/4{1,2,3}/2027-01-01-99223ea/` |
+| `infra/contracts/arq-pacts.sh` and `can-i-deploy` | `local 0`, `verification 0`, `can-i-deploy 0` | `docs/arqsoft/raw/44-contracts/2027-01-01-99223ea/run.txt` |
+| Security check through the gateway (6 requests per step, both instances) | correct password 200; wrong password after a correct login 401; a prefix of the correct password 401; after a change of the stored hash the old password 401 and the new one 200; after the restore of the hash the old password 200 and the changed one 401 | `docs/arqsoft/raw/38-lms-arq/2027-01-01-99223ea/security.txt` |
+
+The password change was made by a direct update of the BCrypt hash in `users-db`, because the lms-arq data set has no administrator account for `PUT /api/admin/users/{id}`. The cache is keyed on the stored hash (ADR 0011), so the test exercises the same invalidation path.
+
+### 13.3 U1: QS-PERF-01 peak hold
+
+Command: `SKIP_BUILD=1 OUT_DIR=…/arq-compare-arq-x2-improved/2027-01-01-99223ea RUNS=3 Y=400 READERS=100 performance/load/arq-compare/run.sh arq-x2`.
+
+Hold at 1.5 × Y, median (min to max) of 3 runs:
+
+| Path | Baseline p95 ms / errors % | Cycle 1 p95 ms / errors % | Cycle 2 p50 ms | Cycle 2 p95 ms | Cycle 2 p99 ms | Cycle 2 errors % |
+|---|---|---|---|---|---|---|
+| all | 6,948 / 7.17 | 12,435 / 0.15 | 2.0 (2.0–2.1) | 12.1 (12.1–12.3) | 26.6 (24.7–26.9) | 0.02 (0.02–0.03) |
+| book_by_isbn | 69.9 / 0.00 | 15.1 / 0.00 | 1.3 (1.3–1.3) | 3.5 (3.4–3.8) | 14.9 (14.3–16.7) | 0.00 |
+| books_by_title | 70.0 / 0.00 | 16.1 / 0.00 | 1.3 (1.3–1.4) | 3.8 (3.6–4.0) | 13.9 (13.5–14.6) | 0.00 |
+| login | 18,174 / 53.46 | 20,824 / 0.46 | 2.9 (2.9–3.0) | 6.0 (5.7–6.5) | 21.0 (20.4–21.8) | 0.00 |
+| create_lending | 316.1 / 0.83 | 112.3 / 0.59 | 10.2 (10.0–10.4) | 19.6 (18.7–19.8) | 88.4 (65.0–89.5) | 0.12 (0.11–0.17) |
+| return_lending | 167.7 / 0.14 | 48.1 / 0.07 | 3.6 (3.6–3.8) | 8.4 (7.9–8.8) | 27.5 (26.1–33.0) | 0.02 (0.01–0.04) |
+
+| Measure | Baseline | Cycle 1 | Cycle 2 |
+|---|---|---|---|
+| Throughput in the hold (req/s) | 631.6 (587.5–659.7) | 609.0 (589.9–631.2) | 688.4 (687.8–689.1) |
+| Successful logins in the hold | about 11,600 | about 23,250 | 26,914 (26,811–26,933), 0 errors |
+| Distinct lms-authnusers tasks per run (2 slots) | 10, 10, 10 | 2, 3, 2 | 2, 2, 2 |
+| Mean CPU of lms-authnusers per container (max) | 131.7 % (685.5 %) | 166.6 % (748.6 %) | 9.7 % (55.3 %) |
+| Total of the mean CPU over the services | 348.4 % | 353.1 % | 187.1 % |
+
+Evidence: `performance/results/arq-compare-arq-x2-improved/2027-01-01-99223ea/summary.md`, `run-*/stats.csv`, `run-*/deploy.txt`.
+
+Verdict: **met**. The median p95 of all paths is 12.1 ms (target ≤ 500 ms; the maximum of the 3 runs is 12.3 ms) and the errors are 0.02 % (target ≤ 1 %). Every hot path meets both limits in every run. The throughput in the hold reaches the offered 1.5 × Y without a queue. The CPU of lms-authnusers falls by a factor of 17, which confirms the cause found in cycle 1 (one BCrypt computation per login).
+
+### 13.4 U2: QS-PERF-02 reads under writes
+
+Command: the U1 campaign (with writes) and `SKIP_BUILD=1 OUT_DIR=…/arq-compare-arq-x2-reads-improved/2027-01-01-99223ea RUNS=3 MIX=reads Y=400 READERS=100 performance/load/arq-compare/run.sh arq-x2`.
+
+| Path | Baseline ratio | Cycle 1 ratio | Cycle 2 with writes p95 ms | Cycle 2 reads only p95 ms | Cycle 2 ratio | Target |
+|---|---|---|---|---|---|---|
+| book_by_isbn | 7.8 × (69.9 / 9.0) | 2.6 × (15.1 / 5.8) | 3.5 (3.4–3.8) | 1.7 (1.7–1.8) | 2.1 × | ≤ 1.25 × |
+| books_by_title | 7.6 × (70.0 / 9.2) | 2.6 × (16.1 / 6.1) | 3.8 (3.6–4.0) | 2.0 (2.0–2.0) | 1.9 × | ≤ 1.25 × |
+
+| Measure (reads only, hold) | Baseline | Cycle 1 | Cycle 2 |
+|---|---|---|---|
+| Errors of the book reads | 0.00 % | 0.00 % | 0.00 % |
+| Throughput (req/s) | 599.6 | 599.4 | 600.0 |
+| all p95 | 323.4 ms | 152.2 ms | 2.6 ms |
+| login p95 | 693.4 ms | 384.9 ms | 3.3 ms |
+
+Evidence: `performance/results/arq-compare-arq-x2-reads-improved/2027-01-01-99223ea/summary.md`.
+
+Verdict: **not met** against the ratio. The ratio falls from 2.6 × to 1.9–2.1 ×. In absolute terms, the book reads with writes (p95 3.5–3.8 ms) are now faster than the reads-only baseline (9.0–9.2 ms). The remaining difference is about 2 ms at the p95 and about 0.6 ms at the p50 (1.3 ms against 0.7 ms). It comes from the shared CPU of the lending paths (lms-lendings, lendings-db, RabbitMQ; `summary.md`, resource table) and from the gateway work for the additional requests. At these values, the ratio measures the fixed cost of a busier host, not a degradation that a user perceives. The target remains a relative target, and the verifier does not change it. Cycle 2 did not change the read path; the gain comes from the lower CPU use of lms-authnusers.
+
+### 13.5 U3: QS-ELAST-01 capacity gain from scaling
+
+Command, for n = 1, 2 (run 3 not started, §13.1): `Y=400 SERVICE=lms-authnusers LOGIN_SHARE=0.25 OUT=…/arq-elasticity-improved/2027-01-01-99223ea/run-n performance/resilience/arq-avail/elasticity.sh`.
+
+| Campaign | Run | Scale-ups | Rows with fewer healthy than configured | Distinct lms-authnusers tasks | Login errors, whole run | Login p95, whole run | all p95 at the peak (baseline and cycle 1: window after the scale-up; cycle 2: highest 30 s value of the hold) |
+|---|---|---|---|---|---|---|---|
+| Baseline | 1–3 | 2 → 3 → 4 | 45, 52, 50 | 18, 18, 18 | 49.6–51.8 % | 10 s timeout | 10,001–10,003 ms |
+| Cycle 1 | 1–3 | 2 → 3 → 4 | 15, 9, 8 | 5, 4, 4 | 38.0–46.2 % | 10 s timeout | 10,002 ms |
+| Cycle 2 | 1 | none | 0 of 147 | 2 | 0 of 63,761 (0.00 %) | 4.9 ms | 5.3 ms |
+| Cycle 2 | 2 | none | 0 of 147 | 2 | 0 of 64,066 (0.00 %) | 4.8 ms | 3.8 ms |
+
+All requests of both runs succeeded (254,962 and 255,051). `scale.log` records p95 values between 3 ms and 8 ms at the login path, against the scale-up rule of p95 > 500 ms for 60 s, so `scale.sh` keeps 2 instances during the whole run. The scale-down rule is not exercised either.
+
+Evidence: `performance/results/arq-elasticity-improved/2027-01-01-99223ea/run-{1,2}/` (`scale.log`, `replicas.csv`, `summary.md`, `raw.json.gz`), `run-3-not-run.txt`.
+
+Verdict: **not met as formulated**. The criterion requires a scale-up and a lower p95 and error rate after it. With the change, 2 instances serve the peak with no error and a p95 of about 5 ms, so the scaling rule is never triggered, and there is no "after the scale-up" window. The verifier did not change the stimulus or the rule to force a scale-up (Fixer A, `U1-U3-login-capacity.md` §8.5). The quality concern behind QS-ELAST-01 (the service keeps the latency limit at the peak) is satisfied without scaling; the capacity gain from additional instances remains undemonstrated on this host, because a CPU-bound path that needs scaling no longer exists in the workload.
+
+### 13.6 Other scenarios
+
+| Scenario | Cycle 1 | Cycle 2 | Regression |
+|---|---|---|---|
+| `arq-x2`, hold at 0.2 × Y, all paths | p95 70.2 ms, 0.00 % | p95 15.3 ms (15.1–15.7), 0.00 % | No |
+| `arq-x2`, hold at 0.2 × Y, login | p95 76.2 ms | p50 2.9 ms, p95 65.1 ms (64.1–65.1), p99 73.3 ms | No |
+| `arq-x2`, hold at 0.2 × Y, `create_lending` | p95 17.7 ms | p95 20.2 ms (20.0–21.0), 0.00 % | No (within 3 ms) |
+| `arq-x2-reads`, hold at 1.5 × Y, all paths | p95 152.2 ms | p95 2.6 ms, 0.00 % | No |
+| Sagas, contracts, smoke | passed | passed (§13.2) | No |
+| Rejection of wrong passwords | one BCrypt computation | one BCrypt computation (ADR 0011); 401 in all checks | No |
+
+The login p95 at 0.2 × Y (65 ms) is higher than at 1.5 × Y (6 ms). The low phase starts about 10 minutes after the first logins of the run, which is the `expireAfterWrite` time of the cache. The entries of the 100 readers therefore expire in this phase, and a share of the logins pays one BCrypt computation again. This is the expected behaviour of the cache and stays far below 500 ms.
+
+### 13.7 Threats to validity
+
+- **Repeated credentials.** The gain depends on repeated logins of the same users. The k6 workload logs in 100 readers and the librarians again and again, so almost every login after the first one per user and instance is a cache hit. A workload of unique users (for example a log-in wave of distinct accounts) pays one BCrypt computation per login as before, and the cycle 1 result (p95 about 20 s at about 80 logins per second) still describes that case on this host. The result of U1 is valid for the workload of the protocol, not for every login pattern.
+- **Security trade-off.** A password-derived value (HMAC with a random per-instance key) stays in memory for up to 10 minutes. ADR 0011 records this trade-off and its revisit conditions. The security check of §13.2 shows no loss of correctness for wrong, partial or changed passwords.
+- **U3 sample.** U3 has 2 runs instead of 3. Both runs show 0 errors and no scale-up; a third run cannot change the verdict, because the verdict depends on the absence of a trigger, not on a median.
+- **One host.** All measurements share 12 CPUs. The U2 ratio is now a ratio of values of a few milliseconds and is sensitive to small fixed costs.
+- **Time between the campaigns.** The baseline, cycle 1 and cycle 2 ran on three consecutive nights with the same Docker engine and infrastructure images.
+
+### 13.8 Cycle status
+
+| Item | Cycle | Verdict | Next action |
+|---|---|---|---|
+| U1 | 2 of 3 | Met | Final improvement in `docs/arqsoft/add.md` §11 (iteration 7), `traceability.md` and `quality-scenarios.md`. |
+| U2 | 2 of 3 | Not met (1.9–2.1 ×, from 7.7 ×; absolute p95 3.5–3.8 ms) | Reported with the measured improvement and the cause. A third cycle is possible; the remaining gap is about 2 ms of shared-host cost. |
+| U3 | 2 of 3 | Not met as formulated (no scale-up triggered; 0 errors, login p95 about 5 ms at the peak) | Reported with the measured improvement. A demonstration of the capacity gain would need a workload that saturates lms-authnusers again (for example unique users), which is a change of the stimulus and is outside the guard rails. |
