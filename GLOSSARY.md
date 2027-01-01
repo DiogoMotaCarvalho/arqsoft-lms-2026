@@ -7,7 +7,7 @@ A pass/fail rule that a pipeline stage applies to a measured result. When the ru
 _Avoid_: check, threshold (alone)
 
 **Controlled failure**
-A failure that we cause on purpose, in a reproducible way, to show that a quality gate blocks progression.
+A failure caused on purpose, in a reproducible way, to show that a quality gate blocks progression.
 _Avoid_: broken build, red build
 
 **Surviving mutant**
@@ -62,6 +62,14 @@ _Avoid_: hidden release, soft launch
 A feature flag that turns a feature off in a running environment, without a redeploy.
 _Avoid_: toggle (alone), circuit breaker
 
+**Rolling update**
+The replacement of the instances of one application service by a new task specification, one instance at a time, by Docker Swarm (`update_config` of the `x-app-deploy` anchor: `parallelism: 1`, `order: start-first`, `monitor: 30s`, `failure_action: rollback`). QS-AVAIL-02 measures requests during a rolling update (`docs/adr/0010-script-driven-elasticity-and-swarm-rolling-update.md`, `docs/arqsoft/improvements/U6-rolling-update.md`).
+_Avoid_: redeploy, blue-green (a different strategy)
+
+**Contract gate (arqsoft-ci)**
+The Jenkins job `arqsoft-ci` (`infra/ci/arqsoft/Jenkinsfile`), which runs `infra/contracts/arq-pacts.sh` to verify every consumer-driven contract of the ARQSOFT services at one commit and fails the build when a provider breaks a contract (`docs/arqsoft/improvements/U7-ci-contract-gate.md`). It is a quality gate for QS-COMPAT-01 and QS-COMPAT-02.
+_Avoid_: contract test (alone), can-i-deploy (one step of the gate)
+
 **Flags as code**
 The definition of the feature flags of each environment in versioned files that a script applies to the flag server, instead of manual changes in its user interface.
 _Avoid_: flag config, manual flags
@@ -81,12 +89,20 @@ A Docker server on the CI machine, reached only over SSH like a remote host, use
 _Avoid_: fake remote, local remote, remote host (for the stand-in)
 
 **Application service**
-A service that contains our business code, for example lms-books or lms-authnusers. Databases and message brokers are not application services.
+A service that contains the business code of the library system, for example lms-books or lms-authnusers. Databases and message brokers are not application services.
 _Avoid_: microservice (when infrastructure is included), container
 
 **Instance**
 One running copy of an application service in an environment. Staging and prod run at least two instances of each application service.
 _Avoid_: replica (outside orchestration config), node, pod
+
+**Task replacement**
+The stop of an unhealthy instance and the start of a new one by Docker Swarm after the health check fails `retries` times. On a CPU-saturated host, task replacement removes capacity instead of adding it (`docs/arqsoft/improvements/U1-U3-login-capacity.md` §1).
+_Avoid_: restart (alone), crash
+
+**CPU reservation**
+The Swarm setting `resources.reservations.cpus`, which guarantees CPU time to each instance of a service. Only lms-authnusers reserves CPU (`cpus: "1.0"`, `memory: 512M`); no service has a CPU limit (`docs/adr/0010-script-driven-elasticity-and-swarm-rolling-update.md`).
+_Avoid_: CPU limit (that caps use, a reservation guarantees it), quota
 
 **Service A**
 The application service that goes to prod with no manual step. A label for an approval mode, not a service name.
@@ -195,6 +211,10 @@ _Avoid_: error reply, exception
 **Replica**
 A local, read-only copy of data owned by another service, fed by its events. lms-lendings keeps a copy replica (status of each book copy) and a reader replica (membership status of each reader). A replica is not an instance.
 _Avoid_: cache, mirror
+
+**Book-read cache**
+The bounded in-memory response cache of each lms-books instance for `GET` book reads (`BookReadCacheFilter`, `BookReadCacheConfig`: at most 20,000 entries, kept 60 s). A catalogue write or a book event evicts the affected entries (`docs/arqsoft/improvements/U2-read-path.md`). It is not shared between instances.
+_Avoid_: replica, read model
 
 **Source version**
 The `@Version` of the source aggregate, carried by each event and stored by the replica. The replica ignores an event older than the state it holds, so arrival order does not matter.
