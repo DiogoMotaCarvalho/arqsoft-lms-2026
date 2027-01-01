@@ -164,6 +164,24 @@
 
 ## Final report (2026-12-31)
 
+### Improvement and criteria fleets (update 2027-01-01)
+
+| Item | Verdict | Evidence |
+|---|---|---|
+| U1 QS-PERF-01 hold | Met in cycle 2 (p95 12.1 ms, 0.02 % errors; login p95 6.0 ms) with ADR 0011 | `docs/arqsoft/improvements/verification.md` §13 |
+| U2 QS-PERF-02 | Not met (7.7 × → 1.9–2.1 ×) | same, §5 and §13 |
+| U3 QS-ELAST-01 | Not met (no capacity gain in cycle 1; no scale-up trigger in cycle 2) | same, §6 and §13 |
+| U4 ES-LOAD-01 | Not met (errors 12.6 % → 0 %; p95 11,239 ms) | `docs/odsoft/improvements/verification.md` |
+| U5 ES-SCALE-01 | Not met (p95 12,711 ms, 0 % errors) | same |
+| U6 QS-AVAIL-02 rolling update | Met | `performance/results/arq-rolling-update-improved/` |
+| U7 CI contract gate | Met | `docs/arqsoft/raw/44-contracts/*-u7-*` |
+| U8 ADR 0010 | Met | `docs/adr/0010-*.md` |
+
+- K1–K7 done (K7: local `review/` pack, not committed).
+- The ADR 0011 code is delivered to dev, staging and prod by `lms-authnusers-ci` #128 (`0c719e5`, approved as `approver`).
+- Human review added: accept or revert ADR 0011; `jenkins_home` 44 GB; job `arqsoft-ci` exists in Jenkins but not in `casc.yaml`; glossary and §1.6 label items of criteria P2.
+- Fleet worktrees, branches `improve/p2*`, `criteria/p2` and the heartbeat automation are removed.
+
 ### Issues closed (24)
 
 ODSOFT: #48, #53, #54, #55, #56, #57, #58, #59, #60, #61, #62.
@@ -288,3 +306,4 @@ Remaining: Verifier run (regression, U1–U7 measurements, verification docs, AD
 - Criteria P3 (K7) done: `review/` updated locally (not committed).
 - `lms-authnusers-ci` #125 (`4e1e130`, docs-only): all stages skipped by the `changeset` rule.
 - `lms-authnusers-ci` #126 (manual build of `4e1e130`, approved as `approver`): dev and staging deployed; Deploy prod failed: `http://lms-remote:8081/actuator/health` returned 404. Cause: the persisted volume `lms-prod_traefik-dynamic` kept a blue/green route (`live: lms-books-blue`, 0 replicas) from 2026-12-30, after the prod stack was removed and recreated for the exclusive measurements. Fix: the routes file was deleted and `lms-prod_traefik` restarted, which rewrote the default route to `lms-books@swarm` (health 200). Only the top-level stage `CI` is restartable, and the commit tag is immutable, so the delivery is repeated with a manual build of this commit.
+- `lms-authnusers-ci` #128 (`0c719e5`): SUCCESS, including Deploy prod and Promote prod tag.

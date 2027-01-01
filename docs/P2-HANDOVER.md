@@ -29,3 +29,10 @@ Read this first, then `review/improvement-plan.md`, `review/criteria-plan.md`, `
 2. Make sure K1–K7 are done and `review/` is updated.
 3. Update the "Final report" of `docs/P2-RUN-LOG.md`, delete the heartbeat, remove the fleet worktrees, push.
 4. Tell the student what still needs him (#37 review, #67 Azure, anything not met).
+
+## Fleet result (2027-01-01)
+
+1. U1, U6, U7, U8 met; U2, U3, U4, U5 not met but improved (see "Final report" of `docs/P2-RUN-LOG.md`). `main` is pushed; #35, #45, #46, #47, #61 have improvement comments.
+2. K1–K7 done; `review/` is updated (local only).
+3. Final report updated; heartbeat deleted; fleet worktrees and branches removed.
+4. Needs the student: ADR 0011 (accept or revert), #37 review, #67 Azure, the items in `review/needs-grilling.md`.
