@@ -2,14 +2,17 @@ package pt.psoft.g1.psoftg1.configuration;
 
 import static java.lang.String.format;
 
+import com.github.benmanes.caffeine.cache.Caffeine;
 import com.nimbusds.jose.jwk.JWK;
 import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
+import java.security.NoSuchAlgorithmException;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
+import javax.crypto.KeyGenerator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -41,6 +44,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
+import pt.psoft.g1.psoftg1.auth.infrastructure.VerifiedPasswordCache;
 import pt.psoft.g1.psoftg1.usermanagement.model.Role;
 import pt.psoft.g1.psoftg1.usermanagement.repositories.UserRepository;
 
@@ -181,8 +185,23 @@ public class SecurityConfig {
 
     // Set password encoding schema
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+    public PasswordEncoder passwordEncoder(
+            @Value(
+                            "${lms.auth.verified-password-cache.spec:maximumSize=10000,expireAfterWrite=10m}")
+                    final String cacheSpec) {
+        final KeyGenerator keyGenerator = newHmacKeyGenerator();
+        return new VerifiedPasswordCache(
+                new BCryptPasswordEncoder(),
+                Caffeine.from(cacheSpec).build(),
+                keyGenerator.generateKey());
+    }
+
+    private KeyGenerator newHmacKeyGenerator() {
+        try {
+            return KeyGenerator.getInstance("HmacSHA256");
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     // Used by spring security if CORS is enabled.

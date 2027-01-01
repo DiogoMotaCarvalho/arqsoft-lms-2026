@@ -109,3 +109,18 @@ Pass criteria (plan §1, unchanged):
 - no error increase on the book reads (0.00 % in the baseline).
 
 Additional checks: count of distinct lms-authnusers tasks in each `run-*/stats.csv` (expected 2 if Fixer A's change works), and the lms-arq smoke test for a book update followed by a read (the read must return the new version).
+
+## 7. Cycle 2
+
+Result of cycle 1 (`verification.md` §5): ratio 2.6 × (15.1 / 5.8 ms) with the response cache in place. The cache removes the database work of the reads, so the remaining difference is CPU contention on the host: with writes, the login queue kept lms-authnusers at up to 749 % CPU, and the reads-only campaign has almost no login backlog (login p95 385 ms).
+
+| Alternative | Pros | Cons | Decision |
+|---|---|---|---|
+| A. Remove the login CPU at its source (verified-password cache, U1 cycle 2, ADR 0011) | Removes the largest CPU consumer of the write mix without caps on any service | Depends on repeated credentials in the workload | **Chosen** (shared with U1/U3) |
+| B. CPU limits on lms-authnusers or the lending services | Isolates the readers | Caps the write paths and the login, which U1 measures; a login queue grows again | Rejected |
+| C. `Cache-Control`/`ETag` at the gateway | Standard HTTP caching | The k6 client does not cache; no effect without a change of the stimulus | Rejected |
+| D. Separate lms-books instances for reads and event consumption | Isolates the copy updates | Needs a new service split and routing; the copy updates are a small CPU share (books-db 2 %) | Rejected |
+
+Change: no lms-books change in cycle 2; commit `6e2e492` (lms-authnusers). Expected effect: the book-read p95 with writes approaches the reads-only p95; a ratio ≤ 1.25 × is possible but not certain, because the lending paths still add load to the gateway, lms-books (events) and RabbitMQ. Risk: if the ratio stays above 1.25 ×, the residual cause is the write traffic on the shared gateway and host, reported as in the plan (§8).
+
+How to verify: the two commands of §6 with new `-improved/<date>-<sha>` folders; pass criteria unchanged (both book-read paths ≤ 1.25 ×, no error increase).
