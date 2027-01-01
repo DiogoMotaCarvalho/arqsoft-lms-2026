@@ -1,0 +1,36 @@
+time="2026-12-31T19:39:55Z" level=info msg="setup: 100 readers ready after 100 registrations" source=console
+time="2026-12-31T19:43:53Z" level=warning msg="Insufficient VUs, reached 1000 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=load
+
+     ✗ login served
+      ↳  98% — ✓ 34438 / ✗ 385
+     ✓ create_lending served
+     ✗ return_lending served
+      ↳  99% — ✓ 34785 / ✗ 11
+     ✓ books_by_title served
+     ✓ book_by_isbn served
+
+     checks.........................: 99.85% 267587 out of 267983
+     data_received..................: 178 MB 191 kB/s
+     data_sent......................: 167 MB 179 kB/s
+     dropped_iterations.............: 26612  28.57395/s
+     http_req_blocked...............: min=541ns    med=3.91µs  avg=17.8µs   p(50)=3.91µs  p(95)=14.41µs p(99)=49.45µs  max=120.79ms
+     http_req_connecting............: min=0s       med=0s      avg=8.4µs    p(50)=0s      p(95)=0s      p(99)=0s       max=99.65ms 
+     http_req_duration..............: min=23.75µs  med=5.9ms   avg=1.13s    p(50)=5.9ms   p(95)=11.96s  p(99)=17.7s    max=30.14s  
+       { expected_response:true }...: min=23.75µs  med=5.88ms  avg=1.12s    p(50)=5.88ms  p(95)=11.94s  p(99)=17.65s   max=29.94s  
+     ✗ { phase:load }...............: min=23.75µs  med=5.97ms  avg=1.15s    p(50)=5.97ms  p(95)=12.06s  p(99)=17.74s   max=30.14s  
+     http_req_failed................: 0.18%  496 out of 268484
+     ✓ { phase:load }...............: 0.15%  396 out of 262454
+     http_req_receiving.............: min=5.91µs   med=56.83µs avg=186.17µs p(50)=56.83µs p(95)=636.7µs p(99)=2.49ms   max=343ms   
+     http_req_sending...............: min=2.16µs   med=13.91µs avg=30.35µs  p(50)=13.91µs p(95)=41.5µs  p(99)=208.97µs max=64.37ms 
+     http_req_tls_handshaking.......: min=0s       med=0s      avg=0s       p(50)=0s      p(95)=0s      p(99)=0s       max=0s      
+     http_req_waiting...............: min=0s       med=5.67ms  avg=1.13s    p(50)=5.67ms  p(95)=11.96s  p(99)=17.7s    max=30.14s  
+     http_reqs......................: 268484 288.277788/s
+     iteration_duration.............: min=447.41µs med=5.43ms  avg=1.3s     p(50)=5.43ms  p(95)=12.56s  p(99)=17.98s   max=30.14s  
+     iterations.....................: 233187 250.378542/s
+     lms_failed.....................: 0.14%  396 out of 267983
+     ✓ { phase:load }...............: 0.15%  396 out of 262454
+     lms_lending_rejected...........: 0.38%  133 out of 34929
+     vus............................: 1      min=0                max=1000
+     vus_max........................: 1000   min=50               max=1000
+
+time="2026-12-31T19:53:25Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"

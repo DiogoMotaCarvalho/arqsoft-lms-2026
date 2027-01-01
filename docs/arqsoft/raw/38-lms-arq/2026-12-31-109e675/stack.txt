@@ -1,0 +1,32 @@
+Creating network lms-arq_readers-data
+Creating network lms-arq_lendings-data
+Creating network lms-arq_messaging
+Creating network lms-arq_process-data
+Creating network lms-arq_edge
+Creating network lms-arq_books-data
+Creating network lms-arq_users-data
+Creating network lms-arq_mono-data
+Creating service lms-arq_lendings-db
+Creating service lms-arq_lms-lendings
+Creating service lms-arq_process-db
+Creating service lms-arq_users-db
+Creating service lms-arq_lms-authnusers
+Creating service lms-arq_monolith-db
+Creating service lms-arq_lms-readers
+Creating service lms-arq_rabbitmq
+Creating service lms-arq_lms-books
+Creating service lms-arq_lms-gateway
+Creating service lms-arq_books-db
+Creating service lms-arq_readers-db
+Creating service lms-arq_lms-library-process
+Creating service lms-arq_lendings-mongo
+Creating service lms-arq_monolith
+Every application service of lms-arq is healthy after 60s
+commit=109e675e9a39afbbab5e81f7de667d9df96f2996
+lms-gateway image=lms-gateway:109e675 id=sha256:9581dca566a03b3f10663e9df45549550f373eef769659e971c85f019db6f10e replicas=2
+lms-library-process image=lms-library-process:109e675 id=sha256:45c6b495835a715c8d0f9e05b3c36fb5928fcbda3ac82bb9df16879ea78954f8 replicas=2
+lms-books image=lms-books:109e675 id=sha256:7ea6ca53f74097ac16786c94a66811151d9178d23c705355579bbf0fefe77e30 replicas=2
+lms-authnusers image=lms-authnusers:109e675 id=sha256:b3b00f6d185007f93ed9af0325ce295d1301fff6ec1cec0634ffb9ea2c9d5182 replicas=2
+lms-readers image=lms-readers:109e675 id=sha256:161060d86c93d6365ceac2e5e9717c242d28d81c2914714ba8a2468cdf636738 replicas=2
+lms-lendings image=lms-lendings:109e675 id=sha256:fdc0d67ce7be8179feba5bf99ef3e1468d7940689ec86ca40717f2ff674fd3d2 replicas=2
+monolith image=lms-monolith:109e675 id=sha256:33d638536ee08fce1787b97c6690e2e7324435a5e72bb3368ef39f1b3e5c0163 replicas=1

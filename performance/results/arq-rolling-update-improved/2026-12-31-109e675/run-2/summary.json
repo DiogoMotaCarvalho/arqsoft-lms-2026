@@ -1,0 +1,208 @@
+{
+    "setup_data": {
+        "readers": [
+            "2026/302",
+            "2026/303",
+            "2026/304",
+            "2026/305",
+            "2026/306",
+            "2026/307",
+            "2026/308",
+            "2026/309",
+            "2026/310",
+            "2026/311",
+            "2026/312",
+            "2026/313",
+            "2026/314",
+            "2026/315",
+            "2026/316",
+            "2026/317",
+            "2026/318",
+            "2026/319",
+            "2026/320",
+            "2026/321",
+            "2026/322",
+            "2026/323",
+            "2026/324",
+            "2026/325",
+            "2026/326",
+            "2026/327",
+            "2026/328",
+            "2026/329",
+            "2026/330",
+            "2026/331",
+            "2026/332",
+            "2026/333",
+            "2026/334",
+            "2026/335",
+            "2026/336",
+            "2026/337",
+            "2026/338",
+            "2026/339",
+            "2026/340",
+            "2026/341",
+            "2026/342",
+            "2026/343",
+            "2026/344",
+            "2026/345",
+            "2026/346",
+            "2026/347",
+            "2026/348",
+            "2026/349",
+            "2026/350",
+            "2026/351"
+        ],
+        "token": "eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJleGFtcGxlLmlvIiwic3ViIjoiMixtYXJpYUBnbWFpbC5jb20iLCJleHAiOjE3OTg3OTE2NDgsImlhdCI6MTc5ODc1NTY0OCwicm9sZXMiOiJMSUJSQVJJQU4gRkFDVE9SX1BBU1NXT1JEIn0.GJadhmi6_R2g3kPWdbAUDjoKqEVzB-R4tCSL5TKcuSQ-bYWNziP0KIvzmKe0zDreEY8BJOGQgj6joj451rNnzo7MXardSJCaQBFic4vKOl46S2sVN0ZlXIynhu6pjSfw6bth8GH1xAVuPnI2gHP2XazRxsYYDUtL5D5o6fRzr2MAvYddgQSdjQ9s0kEMn1oAV0bGjbxBtYk7aqsykg6oB2ZLyMPbRiq4BctAVjr7dCw3iWtutuL98hOAHXZ-OIkbiCeXOrjLfbR5Xa8JLjvn-5h48o9zi_2HBxrC_-acELn3lVX1tbfy_XtYrxevVX27dOdSyVV8TGj-yFz8WV8H_w"
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "books_by_title served": {
+                    "name": "books_by_title served",
+                    "path": "::books_by_title served",
+                    "id": "c6c82d16757c9c6e822ff2150b5df8b9",
+                    "passes": 32358,
+                    "fails": 0
+                },
+                "book_by_isbn served": {
+                    "name": "book_by_isbn served",
+                    "path": "::book_by_isbn served",
+                    "id": "7ebb4f371f07444182f22016fe68e5e0",
+                    "passes": 43006,
+                    "fails": 0
+                },
+                "lending_by_number served": {
+                    "name": "lending_by_number served",
+                    "path": "::lending_by_number served",
+                    "id": "8ec3498a2ed145a1b1640c4b1a957165",
+                    "passes": 21763,
+                    "fails": 0
+                },
+                "create_lending served": {
+                    "passes": 10868,
+                    "fails": 6,
+                    "name": "create_lending served",
+                    "path": "::create_lending served",
+                    "id": "c40dc4b2ceead97d733bed1e6fed34a1"
+                }
+            },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "http_req_duration": {
+            "min": 0.401792,
+            "med": 1.4055835,
+            "p(90)": 4.5385,
+            "p(95)": 5.924160449999998,
+            "p(99)": 9.62282767,
+            "max": 156.961333
+        },
+        "iteration_duration": {
+            "max": 158.130292,
+            "min": 0.444417,
+            "med": 1.513459,
+            "p(90)": 4.697959,
+            "p(95)": 6.105167,
+            "p(99)": 9.882041
+        },
+        "lms_failed": {
+            "fails": 107995,
+            "passes": 6,
+            "value": 0.00005555504115702633
+        },
+        "iterations": {
+            "count": 108001,
+            "rate": 199.65713336606936
+        },
+        "data_sent": {
+            "count": 70554707,
+            "rate": 130431.66771699287
+        },
+        "http_req_failed": {
+            "passes": 6,
+            "fails": 108046,
+            "value": 0.00005552881945729834
+        },
+        "http_req_waiting": {
+            "p(95)": 5.845375,
+            "p(99)": 9.46221276,
+            "max": 156.773416,
+            "min": 0.378875,
+            "med": 1.349958,
+            "p(90)": 4.4569834
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_reqs": {
+            "count": 108052,
+            "rate": 199.75141502829166
+        },
+        "http_req_blocked": {
+            "p(99)": 0.013958,
+            "max": 8.522958,
+            "min": 0.000875,
+            "med": 0.002708,
+            "p(90)": 0.005375,
+            "p(95)": 0.007125
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 9
+        },
+        "checks": {
+            "passes": 107995,
+            "fails": 6,
+            "value": 0.9999444449588429
+        },
+        "http_req_receiving": {
+            "p(90)": 0.081,
+            "p(95)": 0.105917,
+            "p(99)": 0.197,
+            "max": 22.812417,
+            "min": 0.008833,
+            "med": 0.02925
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 4.721458,
+            "min": 0
+        },
+        "http_req_sending": {
+            "min": 0.002916,
+            "med": 0.012709,
+            "p(90)": 0.022833,
+            "p(95)": 0.028375,
+            "p(99)": 0.05056208999999996,
+            "max": 5.156042
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0.401792,
+            "med": 1.4055625,
+            "p(90)": 4.5372295000000005,
+            "p(95)": 5.9226562499999975,
+            "p(99)": 9.602422699999998,
+            "max": 154.283916
+        },
+        "data_received": {
+            "count": 153348389,
+            "rate": 283489.0394907907
+        }
+    }
+}

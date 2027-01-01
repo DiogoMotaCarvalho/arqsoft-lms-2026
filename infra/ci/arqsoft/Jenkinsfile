@@ -1,0 +1,71 @@
+pipeline {
+  agent any
+
+  triggers {
+    pollSCM('H/5 * * * *')
+  }
+
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '30'))
+    disableConcurrentBuilds()
+    timeout(time: 60, unit: 'MINUTES')
+  }
+
+  environment {
+    MAVEN_ARGS = '-B -ntp'
+    ARQSOFT_SERVICES = 'lms-gateway lms-lendings lms-library-process lms-readers'
+    CONTRACTS_DIR = 'target/arqsoft-contracts'
+    TESTCONTAINERS_HOST_OVERRIDE = 'host.docker.internal'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        script {
+          currentBuild.description = "commit ${env.GIT_COMMIT}"
+        }
+      }
+    }
+    stage('Verify') {
+      steps {
+        script {
+          env.ARQSOFT_SERVICES.split(' ').each { service ->
+            stage("Verify ${service}") {
+              dir("services/${service}") {
+                sh 'sh ./mvnw clean verify'
+              }
+            }
+          }
+        }
+      }
+      post {
+        always {
+          junit allowEmptyResults: true, testResults: 'services/*/target/surefire-reports/*.xml, services/*/target/failsafe-reports/*.xml'
+        }
+      }
+    }
+    stage('Contract gate') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'pact-broker', usernameVariable: 'PACT_BROKER_USERNAME', passwordVariable: 'PACT_BROKER_PASSWORD')]) {
+          withEnv(["HOST_BROKER_URL=${env.PACT_BROKER_URL}", "NETWORK_BROKER_URL=${env.PACT_BROKER_URL}", "PACT_BRANCH=${env.BRANCH_NAME}"]) {
+            sh 'sh "$WORKSPACE/infra/contracts/arq-pacts.sh" "$WORKSPACE/$CONTRACTS_DIR"'
+          }
+        }
+      }
+    }
+    stage('Deployable') {
+      steps {
+        echo "Commit ${env.GIT_COMMIT} passed verify, the contract tests, the broker verification and can-i-deploy."
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: "${env.CONTRACTS_DIR}/**", allowEmptyArchive: true
+    }
+    failure {
+      echo 'Blocked: a gate failed. See the failed stage and target/arqsoft-contracts/run.txt (local, verification, can-i-deploy).'
+    }
+  }
+}

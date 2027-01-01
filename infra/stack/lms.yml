@@ -127,8 +127,18 @@ services:
     networks:
       - users-data
       - messaging
-    healthcheck: *app-healthcheck
-    deploy: *app-deploy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- -T 15 http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 15s
+      retries: 6
+      start_period: 180s
+    deploy:
+      <<: *app-deploy
+      resources:
+        reservations:
+          cpus: "1.0"
+          memory: 512M
 
   books-db:
     image: postgres:16-alpine

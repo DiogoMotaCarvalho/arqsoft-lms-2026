@@ -1,0 +1,228 @@
+Stack lms-mono and its volumes removed
+Stack lms-arq and its volumes removed
+Secrets file /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/infra/stack/arq.secrets.env created
+JWT key pair created in /Users/diogo.carvalho/.local/share/opencode/worktree/p2fleet/verify/infra/stack/keys
+Secret lms-arq-process-db-password exists: kept
+Secret lms-arq-books-db-password exists: kept
+Secret lms-arq-users-db-password exists: kept
+Secret lms-arq-readers-db-password exists: kept
+Secret lms-arq-lendings-db-password exists: kept
+Secret lms-arq-mono-db-password exists: kept
+Secret lms-arq-mongo-password exists: kept
+Secret lms-arq-rabbitmq-password exists: kept
+Secret lms-arq-rabbitmq-conf exists: kept
+Secret lms-arq-jwt-private-key exists: kept
+Secret lms-arq-jwt-public-key exists: kept
+Creating network lms-arq_mono-data
+Creating network lms-arq_books-data
+Creating network lms-arq_messaging
+Creating network lms-arq_lendings-data
+Creating network lms-arq_edge
+Creating network lms-arq_users-data
+Creating network lms-arq_process-data
+Creating network lms-arq_readers-data
+Creating service lms-arq_rabbitmq
+Creating service lms-arq_monolith-db
+Creating service lms-arq_readers-db
+Creating service lms-arq_lendings-db
+Creating service lms-arq_lms-gateway
+Creating service lms-arq_lendings-mongo
+Creating service lms-arq_lms-readers
+Creating service lms-arq_process-db
+Creating service lms-arq_books-db
+Creating service lms-arq_lms-authnusers
+Creating service lms-arq_lms-lendings
+Creating service lms-arq_lms-library-process
+Creating service lms-arq_lms-books
+Creating service lms-arq_users-db
+Creating service lms-arq_monolith
+Every application service of lms-arq is healthy after 50s
+commit=3a3c2b931c1c99d6fa34ed7acd7827f1c86b9553
+lms-gateway image=lms-gateway:3a3c2b9 id=sha256:9581dca566a03b3f10663e9df45549550f373eef769659e971c85f019db6f10e replicas=2
+lms-library-process image=lms-library-process:3a3c2b9 id=sha256:45c6b495835a715c8d0f9e05b3c36fb5928fcbda3ac82bb9df16879ea78954f8 replicas=2
+lms-books image=lms-books:3a3c2b9 id=sha256:7ea6ca53f74097ac16786c94a66811151d9178d23c705355579bbf0fefe77e30 replicas=2
+lms-authnusers image=lms-authnusers:3a3c2b9 id=sha256:b3b00f6d185007f93ed9af0325ce295d1301fff6ec1cec0634ffb9ea2c9d5182 replicas=2
+lms-readers image=lms-readers:3a3c2b9 id=sha256:161060d86c93d6365ceac2e5e9717c242d28d81c2914714ba8a2468cdf636738 replicas=2
+lms-lendings image=lms-lendings:3a3c2b9 id=sha256:fdc0d67ce7be8179feba5bf99ef3e1468d7940689ec86ca40717f2ff674fd3d2 replicas=2
+monolith image=lms-monolith:3a3c2b9 id=sha256:33d638536ee08fce1787b97c6690e2e7324435a5e72bb3368ef39f1b3e5c0163 replicas=1
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /scripts/seed.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 30m30s max duration (incl. graceful stop):
+              * seed: 1 iterations shared among 1 VUs (maxDuration: 30m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m01.0s/30m0s  0/1 shared iters
+
+running (00m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m02.0s/30m0s  0/1 shared iters
+
+running (00m03.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m03.0s/30m0s  0/1 shared iters
+
+running (00m04.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m04.0s/30m0s  0/1 shared iters
+
+running (00m05.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m05.0s/30m0s  0/1 shared iters
+
+running (00m06.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m06.0s/30m0s  0/1 shared iters
+
+running (00m07.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m07.0s/30m0s  0/1 shared iters
+
+running (00m08.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m08.0s/30m0s  0/1 shared iters
+
+running (00m09.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m09.0s/30m0s  0/1 shared iters
+
+running (00m10.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m10.0s/30m0s  0/1 shared iters
+
+running (00m11.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m11.0s/30m0s  0/1 shared iters
+
+running (00m12.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m12.0s/30m0s  0/1 shared iters
+
+running (00m13.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m13.0s/30m0s  0/1 shared iters
+
+running (00m14.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m14.0s/30m0s  0/1 shared iters
+
+running (00m15.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m15.0s/30m0s  0/1 shared iters
+
+running (00m16.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m16.0s/30m0s  0/1 shared iters
+
+running (00m17.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m17.0s/30m0s  0/1 shared iters
+
+running (00m18.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m18.0s/30m0s  0/1 shared iters
+
+running (00m19.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m19.0s/30m0s  0/1 shared iters
+
+running (00m20.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m20.0s/30m0s  0/1 shared iters
+
+running (00m21.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m21.0s/30m0s  0/1 shared iters
+
+running (00m22.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m22.0s/30m0s  0/1 shared iters
+
+running (00m23.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m23.0s/30m0s  0/1 shared iters
+
+running (00m24.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m24.0s/30m0s  0/1 shared iters
+
+running (00m25.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m25.0s/30m0s  0/1 shared iters
+
+running (00m26.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m26.0s/30m0s  0/1 shared iters
+
+running (00m27.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m27.0s/30m0s  0/1 shared iters
+
+running (00m28.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m28.0s/30m0s  0/1 shared iters
+
+running (00m29.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m29.0s/30m0s  0/1 shared iters
+
+running (00m30.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m30.0s/30m0s  0/1 shared iters
+
+running (00m31.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m31.0s/30m0s  0/1 shared iters
+
+running (00m32.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m32.0s/30m0s  0/1 shared iters
+
+running (00m33.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m33.0s/30m0s  0/1 shared iters
+
+running (00m34.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m34.0s/30m0s  0/1 shared iters
+
+running (00m35.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m35.0s/30m0s  0/1 shared iters
+
+running (00m36.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m36.0s/30m0s  0/1 shared iters
+
+running (00m37.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m37.0s/30m0s  0/1 shared iters
+
+running (00m38.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m38.0s/30m0s  0/1 shared iters
+
+running (00m39.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m39.0s/30m0s  0/1 shared iters
+
+running (00m40.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m40.0s/30m0s  0/1 shared iters
+
+running (00m41.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m41.0s/30m0s  0/1 shared iters
+
+running (00m42.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m42.0s/30m0s  0/1 shared iters
+
+running (00m43.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m43.0s/30m0s  0/1 shared iters
+
+running (00m44.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m44.0s/30m0s  0/1 shared iters
+
+running (00m45.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m45.0s/30m0s  0/1 shared iters
+
+running (00m46.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+seed   [   0% ] 1 VUs  00m46.0s/30m0s  0/1 shared iters
+time="2026-12-31T19:10:02Z" level=info msg="Seed complete" source=console
+
+     ✓ reader created
+     ✓ author created
+     ✓ book created
+
+     checks.........................: 100.00% 1700 out of 1700
+     data_received..................: 929 kB  20 kB/s
+     data_sent......................: 1.1 MB  24 kB/s
+     http_req_blocked...............: avg=3.79µs   min=1.33µs  med=2.83µs   max=1.1ms    p(90)=4.12µs   p(95)=5.41µs  
+     http_req_connecting............: avg=449ns    min=0s      med=0s       max=765.54µs p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=27.09ms  min=3.1ms   med=9.04ms   max=718.53ms p(90)=70.67ms  p(95)=72.82ms 
+       { expected_response:true }...: avg=27.01ms  min=3.1ms   med=9.03ms   max=718.53ms p(90)=70.66ms  p(95)=72.8ms  
+     http_req_failed................: 0.05%   1 out of 1702
+     http_req_receiving.............: avg=140.19µs min=39.33µs med=123.45µs max=3.71ms   p(90)=202.16µs p(95)=233.11µs
+     http_req_sending...............: avg=13.29µs  min=4.75µs  med=12.29µs  max=277.25µs p(90)=17.03µs  p(95)=21.07µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=26.94ms  min=3.05ms  med=8.9ms    max=717.22ms p(90)=70.48ms  p(95)=72.65ms 
+     http_reqs......................: 1702    36.689956/s
+     iteration_duration.............: avg=46.38s   min=46.38s  med=46.38s   max=46.38s   p(90)=46.38s   p(95)=46.38s  
+     iterations.....................: 1       0.021557/s
+     vus............................: 1       min=1            max=1
+     vus_max........................: 1       min=1            max=1
+
+
+running (00m46.4s), 0/1 VUs, 1 complete and 0 interrupted iterations
+seed ✓ [ 100% ] 1 VUs  00m46.4s/30m0s  1/1 shared iters
+Copies created: 2000
+lms-readers and lms-lendings are seeded by their 'seed' profile (ARQ_DATA_PROFILES=bootstrap,seed)

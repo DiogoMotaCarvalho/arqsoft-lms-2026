@@ -99,8 +99,8 @@ class LendingServiceImplTest {
 
     @Test
     void ensureLendingNumberFollowsTheYearlySequence() {
-        existingLending(1, 2, TODAY);
-        existingLending(2, 1, TODAY);
+        existingLending(1, 0, TODAY);
+        existingLending(2, 0, TODAY);
 
         assertEquals(TODAY.getYear() + "/3", lend().getLendingNumber());
     }
