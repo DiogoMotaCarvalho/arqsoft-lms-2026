@@ -264,3 +264,9 @@ Remaining: Verifier run (regression, U1–U7 measurements, verification docs, AD
 
 - K1b, K5b (`0954986`) and K6 (`39dcb49`) merged into `main`. Only `docs/arqsoft/quality-scenarios.md` and `GLOSSARY.md` changed.
 - Needs human review: the labels "diogo (Student A/B/C)" in quality-scenarios §1.6; the glossary entry "Automatic rollback" ("after 3 failed health checks") is close to, but not exactly, the Swarm `monitor` rule; "Staging and prod run at least two instances" depends on `APP_REPLICAS`.
+
+## Fixer A cycle 2 and Verifier cycle 2 (2027-01-01)
+
+- Fixer A (`improve/p2-a2`: `6e2e492`, `d48d124`): verified-password cache in lms-authnusers (HMAC-SHA256 digest with a per-instance random key, in memory, 10,000 entries, 10 min), ADR 0011. BCrypt cost 10 stays for storage; wrong passwords always go through BCrypt. 75 tests green. No stack change.
+- Decision: the change is accepted for verification only. It is a security trade-off (a memory dump exposes fast-to-test digests) and its gain depends on repeated logins of the same users (the k6 workload reuses 100 readers). Needs human review: accept or reject ADR 0011 before the defence.
+- `improve/p2` rebuilt from `main` + `improve/p2-a2` (`99223ea`). Verifier cycle 2 dispatched for U1, U2, U3 (session `ses_d3118d104ffeRrRxYcW7fJ44Nx`).
