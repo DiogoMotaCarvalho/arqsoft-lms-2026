@@ -1,6 +1,6 @@
 # Quality Scenarios and Architectural Drivers
 
-This document turns the qualitative non-functional requirements of the ARQSOFT Project 2 statement into measurable quality scenarios. Each scenario has a stable identifier that architectural decision records, views, tests and results cite. All numeric criteria are evaluation criteria defined by the group; each one has a stated reason. Values that depend on measurement are expressed through the symbol Y and are calibrated after the first baseline run.
+This document turns the qualitative non-functional requirements of the ARQSOFT Project 2 statement into measurable quality scenarios. Each scenario has a stable identifier that architectural decision records, views, tests and results cite. All numeric criteria are evaluation criteria defined by the author; each one has a stated reason. Values that depend on measurement are expressed through the symbol Y and are calibrated after the first baseline run.
 
 Code references point to commit `8d18b0e` unless stated otherwise.
 
@@ -12,7 +12,7 @@ The baseline is the Project 1 monolith (`monolith/`) at the git tag `p2-arqsoft-
 
 ### 1.2 Definition of Y and High Demand
 
-The statement requires a 25% performance gain "under high demand (above Y requests per period)" but does not give Y. The group defines Y as follows.
+The statement requires a 25% performance gain "under high demand (above Y requests per period)" but does not give Y. The author defines Y as follows.
 
 > **Y** is the capacity knee of the baseline: the lowest constant request rate, in requests per second, at which the 95th percentile latency exceeds 500 ms or the error rate exceeds 1%, measured with the k6 setup of issue #48 on the hot paths of §1.4.
 
@@ -24,7 +24,7 @@ The thresholds have the following reasons. A latency limit of 500 ms at p95 is a
 
 ### 1.3 Peak Profile
 
-The statement describes peaks above Y as rare. The group defines one peak profile, shared with ODSOFT, that every performance and elasticity experiment uses.
+The statement describes peaks above Y as rare. The author defines one peak profile, shared with ODSOFT, that every performance and elasticity experiment uses.
 
 | Phase | Target rate | Duration | Purpose |
 |---|---|---|---|
@@ -68,15 +68,15 @@ The monolith has no book-copy concept: no class under `monolith/src/main/java` m
 
 | Student | Issues | User story |
 |---|---|---|
-| diogo | #41 | Consolidate a redundant genre into another existing genre |
-| diogo | #42 | Close a reader's membership and disable the user account |
-| henrique | #43 | Report the loss of a book copy tied to an active loan |
+| diogo (Student A) | #41 | Consolidate a redundant genre into another existing genre |
+| diogo (Student B) | #42 | Close a reader's membership and disable the user account |
+| diogo (Student C) | #43 | Report the loss of a book copy tied to an active loan |
 
-The statement lists "Student A" twice and "Student C" once. The group is composed of two students; the two "Student A" stories are assigned to one student and the "Student C" story to the other.
+The statement (ARQSOFT Project 2, §1.3.2) assigns one user story to each of three students: Student A consolidates a redundant genre, Student B closes a reader's membership and Student C reports the loss of a book copy tied to an active loan. The project has one author, diogo, who implements the three stories A, B and C.
 
 ## 2. Quality Scenarios
 
-Each scenario follows the template of the course material. The field "Rationale" states why the group chose the response measure.
+Each scenario follows the template of the course material. The field "Rationale" states why the author chose the response measure.
 
 ### 2.1 Performance (ASR-PERF)
 
@@ -230,16 +230,32 @@ The ADD iterations (#35) address the drivers in this order. Availability and per
 
 ## 4. Conflicts Between Drivers
 
-**Performance against parsimonious hardware.** More instances raise throughput (QS-PERF-01) but consume CPU and memory that the statement asks to use parsimoniously. On a single host, extra instances also compete for the same cores, so the gain may flatten or reverse. The group resolves the conflict through elasticity: instances are added only above the latency limit and removed after the fall (QS-ELAST-01, QS-ELAST-02). The infrastructure overhead of the microservice architecture (gateway, broker, several databases) is reported against the baseline and not hidden.
+**Performance against parsimonious hardware.** More instances raise throughput (QS-PERF-01) but consume CPU and memory that the statement asks to use parsimoniously. On a single host, extra instances also compete for the same cores, so the gain may flatten or reverse. The author resolves the conflict through elasticity: instances are added only above the latency limit and removed after the fall (QS-ELAST-01, QS-ELAST-02). The infrastructure overhead of the microservice architecture (gateway, broker, several databases) is reported against the baseline and not hidden.
 
-**Elasticity and availability against consistency.** Independent scaling and failure isolation (QS-AVAIL-03) require each service to own its data and to coordinate the multi-service user stories through sagas and domain events. The result is eventual consistency: for a bounded time, for example, a genre may be consolidated in lms-books while lms-readers still lists the old genre as an interest. The invariants that the statement attaches to the user stories of §1.6 must hold after the saga completes, and compensations must restore them when a step fails. The group accepts this window in exchange for availability and records its bound in the experiments.
+**Elasticity and availability against consistency.** Independent scaling and failure isolation (QS-AVAIL-03) require each service to own its data and to coordinate the multi-service user stories through sagas and domain events. The result is eventual consistency: for a bounded time, for example, a genre may be consolidated in lms-books while lms-readers still lists the old genre as an interest. The invariants that the statement attaches to the user stories of §1.6 must hold after the saga completes, and compensations must restore them when a step fails. The author accepts this window in exchange for availability and records its bound in the experiments.
 
 **Performance against availability.** A floor of two instances (QS-ELAST-02) costs resources during low demand but keeps QS-AVAIL-01 satisfiable. Health checks and retries also add latency and load.
 
-**Compatibility against independent evolution.** Contract tests and API versioning (QS-COMPAT-01 to QS-COMPAT-03) protect clients but slow provider change: every breaking change requires a new version and a period in which both versions run. The group limits the cost by allowing additive change without a new version (QS-COMPAT-02).
+**Compatibility against independent evolution.** Contract tests and API versioning (QS-COMPAT-01 to QS-COMPAT-03) protect clients but slow provider change: every breaking change requires a new version and a period in which both versions run. The author limits the cost by allowing additive change without a new version (QS-COMPAT-02).
 
 **API-led layering against performance.** Each additional layer adds a network hop to the request path. The layering is therefore applied where it composes several services (process APIs for the user stories) and not on single-service read paths, which keeps the hot paths of QS-PERF-01 short.
 
 ## 5. Calibration and Traceability
 
 Every value expressed in terms of Y becomes concrete after the first baseline run (#34, #45). The calibrated Y, the commit SHA of the baseline tag and the path of the raw k6 results are then recorded in the results of #45. Issue #47 verifies that every identifier in this document is cited by at least one ADR, view, test and result.
+
+### 5.1 Origin of the Scenarios and Targets (Accepted Loss)
+
+The statement asks for quality scenarios "elicited and refined by the students through questions to the Product Owner (PO)" (ARQSOFT Project 2, §1.3.1). No elicitation session took place. Every scenario and every target in this document was defined by the author from the statement, the stack configuration and common practice; none is an agreed stakeholder requirement. This gap is accepted as a loss, as in `docs/odsoft/protocol/README.md` §12. The table records the reason for each value, so that each value can be revised when a stakeholder target becomes available.
+
+| Value | Used in | Reason |
+|---|---|---|
+| 1.25 × baseline throughput | QS-PERF-01 | The 25% gain is stated by the statement; it is the only target not chosen by the author |
+| p95 ≤ 500 ms | Y (§1.2), QS-PERF-01, QS-ELAST-01 | Common upper bound for interactive requests; the same value as the ODSOFT protocol, so that "high demand" has one meaning in both courses |
+| Error rate ≤ 1% | Y (§1.2), QS-PERF-01, QS-AVAIL-01 to QS-AVAIL-03 | Separates isolated faults from a saturated service |
+| Y | §1.2, §1.3, QS-ELAST-02 | Measured on the baseline, not chosen (§1.2) |
+| Read p95 ≤ 1.25 × without writes | QS-PERF-02 | Mirrors the 25% gain target as a degradation bound |
+| 5 s without a successful response | QS-AVAIL-01, QS-AVAIL-02 | Longest interruption that a client perceives as a retry rather than an outage |
+| 60 s to recover | QS-AVAIL-01, QS-AVAIL-02 | Covers the start time of a Spring Boot service and the health-check intervals with margin |
+| Scale up after 1 min above the p95 limit | QS-ELAST-01 | The trigger equals the saturation limit of Y; one minute filters short bursts |
+| Scale down after 3 min below 0.5 × Y, minimum 2 instances | QS-ELAST-02 | A longer window than scale-up avoids oscillation; two instances keep QS-AVAIL-01 satisfiable |
