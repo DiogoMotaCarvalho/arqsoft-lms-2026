@@ -279,3 +279,10 @@ Remaining: Verifier run (regression, U1–U7 measurements, verification docs, AD
 - `improve/p2` (`8c0e30a`) merged into `main` (`93e3575`).
 - Final verdicts: U1 met (with ADR 0011), U6, U7, U8 met; U2, U3, U4, U5 not met (improved).
 - Needs human review: ADR 0011 (accept or revert; if reverted, U1 returns to the cycle 1 result); `jenkins_home` 44 GB is what keeps the disk near 15 GB.
+
+## lms-authnusers delivery of ADR 0011 (2027-01-01)
+
+- `lms-books-ci` #129 on `979adba`: SUCCESS.
+- `lms-authnusers-ci` #123 on `979adba`: ABORTED; the Approval input expired after 30 min (the approval task used a wrong crumb URL).
+- `lms-authnusers-ci` #124 (manual rebuild of `979adba`): FAILURE at image publish; `image-publish.sh` refuses to overwrite the immutable commit tag already pushed by #123 (the gate works as designed). Decision: deliver through this new docs-only commit, which gives a new commit tag.
+- Criteria P3 (K7) done: `review/` updated locally (not committed).
